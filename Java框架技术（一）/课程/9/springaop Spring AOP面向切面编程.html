@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>springaop · Spring AOP 面向切面编程 - Java框架技术</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 10px; font-size: 26px; }
+        .subtitle { color: #7f8c8d; font-size: 14px; margin-bottom: 20px; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; font-size: 21px; }
+        h3 { color: #16a085; margin-top: 30px; font-size: 18px; }
+        h4 { color: #7f8c8d; margin-top: 20px; font-size: 16px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 18px 20px; border-radius: 5px; overflow-x: auto; line-height: 1.6; }
+        pre code { font-family: 'Consolas', 'Monaco', monospace; font-size: 13.5px; }
+        code { font-family: 'Consolas', 'Monaco', monospace; background: #eef2f5; padding: 2px 6px; border-radius: 3px; color: #c0392b; font-size: 13.5px; }
+        pre code { background: transparent; padding: 0; color: inherit; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .note-title { font-weight: bold; margin-bottom: 6px; }
+        .note .note-title { color: #2471a3; }
+        .warning .note-title { color: #9a7d0a; }
+        .tip .note-title { color: #1e7e34; }
+        blockquote { background: #f8f9fa; border-left: 4px solid #adb5bd; color: #495057; margin: 16px 0; padding: 10px 20px; border-radius: 0 4px 4px 0; }
+        blockquote p { margin: 4px 0; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; vertical-align: top; }
+        th { background: #3498db; color: white; font-weight: 600; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 6px 0; }
+        .filepath { display: inline-block; background: #2c3e50; color: #7fe3a1; font-family: 'Consolas', 'Monaco', monospace; font-size: 12.5px; padding: 4px 10px; border-radius: 4px; margin: 12px 0 6px; word-break: break-all; }
+        .srcmap { background: #f4f7fa; border: 1px solid #d6e2ef; border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+        .srcmap ul { margin: 6px 0 0; }
+        .srcmap li { font-family: 'Consolas', 'Monaco', monospace; font-size: 13px; }
+        .badge { display: inline-block; background: #eaf3fb; color: #1a6fa8; border: 1px solid #bcd8ee; border-radius: 4px; font-size: 12px; padding: 1px 8px; margin-right: 6px; }
+        hr { border: none; border-top: 1px solid #e6e6e6; margin-top: 50px; }
+        .footer { text-align: center; color: #999; font-size: 13.5px; margin-top: 14px; }
+        html { scroll-behavior: smooth; }
+        h2, h3 { scroll-margin-top: 20px; }
+        .toc { background: #f4f7fa; border: 1px solid #d6e2ef; border-radius: 6px; padding: 16px 22px; margin: 18px 0 26px; }
+        .toc-title { font-weight: bold; color: #2471a3; margin-bottom: 8px; }
+        .toc ol { columns: 2; column-gap: 36px; margin: 0; padding-left: 22px; }
+        .toc li { margin: 3px 0; break-inside: avoid; }
+        .toc a { color: #2471a3; text-decoration: none; font-size: 14px; }
+        .toc a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+<h1>springaop · Spring AOP 面向切面编程</h1>
+<div class="subtitle">课程代码 1960229 · Java框架技术 · 配套项目 <code>SpringSpringMVCMybatis</code>（Spring 4.3.30 + AspectJ 1.9.22）　<span class="badge">学习时长 4 学时</span><span class="badge">课程外补充模块</span><span class="badge">实测环境 JDK 21</span></div>
+<div class="tip"><div class="note-title">📦 模块说明</div><p>本模块把 Spring 的另一块基石 <strong>AOP（面向切面编程）</strong>拆开讲：为什么需要切面、7 个核心术语、<strong>5 种通知</strong>的执行顺序（含实测时序）、<code>execution</code> 切点表达式、<strong>注解与 XML 两套等价实现</strong>，以及 JDK 动态代理与 CGLIB 的区别。</p><p>代码位于 <code>com.Spring.Aop.xml</code>（XML 方式）/ <code>com.Spring.Aop.Annotation</code>（注解方式），配置 <code>springaop/aop-xml.xml</code>。</p></div>
+<div class="toc"><div class="toc-title">🔖 本页目录</div><ol>
+<li><a href="#s1">一、为什么需要 AOP</a></li>
+<li><a href="#s2">二、核心概念与术语</a></li>
+<li><a href="#s3">三、五种通知与执行顺序</a></li>
+<li><a href="#s4">四、切点表达式 execution 语法</a></li>
+<li><a href="#s5">五、注解方式实现</a></li>
+<li><a href="#s6">六、XML 方式实现</a></li>
+<li><a href="#s7">七、代理方式：JDK 动态代理 vs CGLIB</a></li>
+<li><a href="#s8">完整源码</a></li>
+<li><a href="#s9">注意事项与踩坑</a></li>
+<li><a href="#s10">运行结果（本机实测）</a></li>
+</ol></div>
+<h2 id="s1">一、为什么需要 AOP</h2>
+<h3>1.1 横切关注点</h3>
+<p>日志、事务、权限校验、缓存、性能统计 —— 这些逻辑<strong>不属于任何一个业务方法</strong>，却要横插到很多方法里，称为<strong>横切关注点（cross-cutting concern）</strong>。不用 AOP 时只能把模板代码写进每个方法：</p>
+<span class="badge">java</span><pre><code>public void saveUser(String name) {
+    System.out.println("日志：调用 saveUser，参数 " + name);   // 与业务无关
+    long start = System.currentTimeMillis();
+    System.out.println("正在保存用户: " + name);                // 真正的业务，只有 1 行
+    System.out.println("耗时：" + (System.currentTimeMillis() - start));
+}</code></pre>
+<p>问题：模板代码侵入业务、改一次要改 N 个方法、业务与技术实现耦合。</p>
+<h3>1.2 AOP 的做法</h3>
+<p>业务类<strong>只留业务</strong>，日志逻辑集中到切面里，由容器在运行期把切面"织入"到方法调用前后：</p>
+<span class="badge">java</span><pre><code>// 业务类：干净
+@Component("userService")
+public class UserServiceImpl implements UserService {
+    @Override
+    public void saveUser(String name) {
+        System.out.println("    [saveUser] 正在保存用户: " + name);
+    }
+}
+
+// 切面：所有日志逻辑集中在这里
+@Aspect
+@Component
+public class LogAspect {
+    @Around("execution(* com.Spring.Aop.Annotation.UserService.*(..))")
+    public Object aroundLog(ProceedingJoinPoint pjp) throws Throwable { ... }
+}</code></pre>
+<div class="tip"><div class="note-title">📦 AOP 的前提正是 IoC</div><p>只有对象由 Spring 创建，Spring 才有机会把它替换成<strong>代理对象</strong>，从而在方法调用的前后插入逻辑。</p></div>
+<h2 id="s2">二、核心概念与术语</h2>
+<table><thead><tr><th>术语</th><th>英文</th><th>在本项目里对应什么</th></tr></thead><tbody><tr><td>切面</td><td>Aspect</td><td><code>LogAspect</code> 类（<code>@Aspect</code>）</td></tr><tr><td>连接点</td><td>JoinPoint</td><td>程序执行中可被拦截的点，Spring AOP <strong>只支持方法级</strong></td></tr><tr><td>切点</td><td>Pointcut</td><td><code>execution(* com.Spring.Aop.xml.UserService.*(..))</code></td></tr><tr><td>通知</td><td>Advice</td><td><code>@Before</code> / <code>@AfterReturning</code> / <code>@AfterThrowing</code> / <code>@After</code> / <code>@Around</code></td></tr><tr><td>目标对象</td><td>Target</td><td><code>UserServiceImpl</code> 实例</td></tr><tr><td>代理对象</td><td>Proxy</td><td>Spring 运行时生成，业务代码拿到的其实是它</td></tr><tr><td>织入</td><td>Weaving</td><td>Spring AOP 在<strong>运行期</strong>通过动态代理织入（编译期织入是 AspectJ 的能力）</td></tr></tbody></table>
+<span class="badge">text</span><pre><code>主程序 proxy.saveUser("张三")
+      ↓
+   代理对象 ──► 通知链（Before → Around → …）
+                    ↓
+                目标对象 UserServiceImpl.saveUser()</code></pre>
+<h2 id="s3">三、五种通知与执行顺序</h2>
+<h3>3.1 通知类型</h3>
+<table><thead><tr><th>通知</th><th>注解</th><th>XML 标签</th><th>特点</th></tr></thead><tbody><tr><td>前置通知</td><td><code>@Before</code></td><td><code>&lt;aop:before&gt;</code></td><td>目标方法前执行，<strong>拦不住</strong>（不能阻止执行）</td></tr><tr><td>后置返回通知</td><td><code>@AfterReturning</code></td><td><code>&lt;aop:after-returning&gt;</code></td><td>正常返回后执行，<strong>拿得到返回值</strong></td></tr><tr><td>后置异常通知</td><td><code>@AfterThrowing</code></td><td><code>&lt;aop:after-throwing&gt;</code></td><td>抛异常后执行，<strong>拿得到异常对象</strong></td></tr><tr><td>最终通知</td><td><code>@After</code></td><td><code>&lt;aop:after&gt;</code></td><td><strong>无论正常还是异常都执行</strong>（类似 finally）</td></tr><tr><td>环绕通知</td><td><code>@Around</code></td><td><code>&lt;aop:around&gt;</code></td><td>最强：可改参数、改返回值、捕获异常、控制是否执行目标方法</td></tr></tbody></table>
+<h3>3.2 实测执行顺序（XML 版 com.Spring.Aop.xml.LogAspect）</h3>
+<h4>正常返回</h4>
+<span class="badge">text</span><pre><code>  ⏰ @Before 前置通知 — [saveUser] 参数: [张三]
+  🌯 @Around 环绕 — 进入 [saveUser] 参数: [张三]
+  🌯 @Around 环绕 — 修改参数后: [[已加密]张三]
+    [saveUser] 正在保存用户: [已加密]张三          ← 目标方法拿到的是改后的参数
+  🌯 @Around 环绕 — 退出 [saveUser] 耗时: 0ms 返回: null
+  🔔 @After 最终通知 — [saveUser] 参数: [张三]
+  ✅ @AfterReturning — [saveUser] 参数: [张三] → 返回: null</code></pre>
+<h4>抛出异常</h4>
+<span class="badge">text</span><pre><code>  ⏰ @Before 前置通知 — [riskyOperation] 参数: []
+  🌯 @Around 环绕 — 进入 [riskyOperation] 参数: []
+    [riskyOperation] 执行危险操作...
+  🌯 @Around 环绕 — 异常 [riskyOperation] 耗时: 0ms
+  🔔 @After 最终通知 — [riskyOperation] 参数: []
+  ❌ @AfterThrowing — [riskyOperation] 参数: [] 异常: 模拟数据库连接失败!</code></pre>
+<ul><li>异常时 <strong>没有 <code>@AfterReturning</code></strong>，取而代之的是 <code>@AfterThrowing</code>；<code>@After</code> 依然执行。</li><li><code>@Around</code> 用 <code>try/catch</code> 包住 <code>pjp.proceed()</code>，所以能同时拿到"耗时"和"异常"。</li></ul>
+<h3>3.3 返回值与参数</h3>
+<table><thead><tr><th>细节</th><th>说明</th></tr></thead><tbody><tr><td><code>@Around</code> 的返回值</td><td>必须 <code>return pjp.proceed(...)</code>，否则调用方拿到 <code>null</code></td></tr><tr><td><code>@AfterReturning</code> 拿返回值</td><td><code>returning = "result"</code>，方法签名多加一个 <code>Object result</code></td></tr><tr><td><code>@AfterThrowing</code> 拿异常</td><td><code>throwing = "ex"</code>，方法签名多加一个 <code>Throwable ex</code></td></tr><tr><td><code>@Before</code> / <code>@After</code></td><td>只有 <code>JoinPoint jp</code>，能拿 <code>jp.getSignature().getName()</code>、<code>jp.getArgs()</code></td></tr><tr><td>改参数</td><td>只能通过 <code>pjp.proceed(newArgs)</code>，<strong>只有目标方法（及位于 Around 内层的通知）能看到新参数</strong></td></tr></tbody></table>
+<p>实测中 <code>findUser</code> 的返回值会"带上被改过的参数"：</p>
+<span class="badge">text</span><pre><code>  🌯 @Around 环绕 — 退出 [findUser] 耗时: 1ms 返回: 用户[[已加密]李四]
+  ✅ @AfterReturning — [findUser] 参数: [李四] → 返回: 用户[[已加密]李四]
+  &gt;&gt;&gt; 主程序拿到返回值: 用户[[已加密]李四]</code></pre>
+<p>因为 <code>UserServiceImpl.findUser</code> 的返回值就是 <code>"用户[" + name + "]"</code>，而 <code>name</code> 已被 Around 改成 <code>[已加密]李四</code>。</p>
+<h2 id="s4">四、切点表达式 execution 语法</h2>
+<span class="badge">text</span><pre><code>execution( 修饰符? 返回值类型 包名.类名.方法名(参数类型) throws? )</code></pre>
+<table><thead><tr><th>符号</th><th>含义</th></tr></thead><tbody><tr><td><code>*</code></td><td>任意字符序列（但<strong>不跨包</strong>）</td></tr><tr><td><code>..</code></td><td>包路径中表示<strong>任意层包</strong>；参数中表示<strong>任意个任意类型参数</strong></td></tr><tr><td><code>+</code></td><td>该类及其子类</td></tr></tbody></table>
+<p>本项目用到的两种写法：</p>
+<span class="badge">java</span><pre><code>// 本模块：接口 UserService 的所有方法
+@Pointcut("execution(* com.Spring.Aop.Annotation.UserService.*(..))")
+
+// Spring 整合 MyBatis 模块：给所有 Service 加事务（类名含 Service）
+execution(* com.Spring.dao.xml.*Service*.*(..))</code></pre>
+<table><thead><tr><th>表达式</th><th>含义</th></tr></thead><tbody><tr><td><code>execution(* *(..))</code></td><td>任意类的任意方法（最宽的切点，调试时常用）</td></tr><tr><td><code>execution(public * com.a.service.*.*(..))</code></td><td><code>service</code> 包下所有 public 方法</td></tr><tr><td><code>execution(* com.a..*Service.*(..))</code></td><td><code>com.a</code> 及其子包下所有 <code>*Service</code> 的方法</td></tr><tr><td><code>execution(* save*(..))</code></td><td>任意以 <code>save</code> 开头的方法</td></tr><tr><td><code>execution(* *(String, ..))</code></td><td>第一个参数是 String 的方法</td></tr><tr><td><code>within(com.a.service..*)</code></td><td>按类型匹配（不加方法名）</td></tr><tr><td><code>this(com.a.service.UserService)</code></td><td>代理对象实现了该接口</td></tr><tr><td><code>target(com.a.service.UserService)</code></td><td>目标对象是该类型</td></tr><tr><td><code>args(java.lang.String)</code></td><td>运行时参数是 String</td></tr><tr><td><code>@annotation(com.a.Log)</code></td><td>标注了 <code>@Log</code> 的方法</td></tr><tr><td><code>@within(org.springframework.stereotype.Service)</code></td><td>类上有 <code>@Service</code> 的方法</td></tr></tbody></table>
+<p><code>@Pointcut</code> 定义命名切点后，其他通知可以直接引用方法名，便于复用：</p>
+<span class="badge">java</span><pre><code>@Pointcut("execution(* com.Spring.Aop.Annotation.UserService.*(..))")
+public void servicePointcut() { }          // 空方法，只作名字用</code></pre>
+<h2 id="s5">五、注解方式实现</h2>
+<h3>5.1 三个必备要素</h3>
+<span class="badge">java</span><pre><code>@Configuration
+@ComponentScan(basePackages = "com.Spring.Aop.Annotation")
+@EnableAspectJAutoProxy(proxyTargetClass = false)   // 开启自动代理
+public class AopAnnotationConfig { }</code></pre>
+<span class="badge">java</span><pre><code>@Aspect          // 声明这是切面
+@Component       // 同时必须是 Bean！只写 @Aspect 是一个"哑切面"
+public class LogAspect {
+
+    @Pointcut("execution(* com.Spring.Aop.Annotation.UserService.*(..))")
+    public void servicePointcut() { }
+
+    @Before("servicePointcut()")
+    public void beforeLog(JoinPoint jp) { ... }
+
+    @AfterReturning(pointcut = "servicePointcut()", returning = "result")
+    public void afterReturningLog(JoinPoint jp, Object result) { ... }
+
+    @AfterThrowing(pointcut = "servicePointcut()", throwing = "ex")
+    public void afterThrowingLog(JoinPoint jp, Throwable ex) { ... }
+
+    @After("servicePointcut()")
+    public void afterLog(JoinPoint jp) { ... }
+
+    @Around("servicePointcut()")
+    public Object aroundLog(ProceedingJoinPoint pjp) throws Throwable { ... }
+}</code></pre>
+<table><thead><tr><th>要素</th><th>作用</th></tr></thead><tbody><tr><td><code>@Aspect</code> + <code>@Component</code></td><td>切面 + 注册为 Bean</td></tr><tr><td><code>@EnableAspectJAutoProxy</code></td><td>注册 <code>AnnotationAwareAspectJAutoProxyCreator</code>，它是个 <strong>BeanPostProcessor</strong>，在初始化阶段把目标对象替换为代理</td></tr><tr><td><code>proxyTargetClass</code></td><td><code>false</code>=有接口用 JDK 代理；<code>true</code>=一律用 CGLIB</td></tr></tbody></table>
+<h3>5.2 环绕通知模板</h3>
+<span class="badge">java</span><pre><code>@Around("servicePointcut()")
+public Object aroundLog(ProceedingJoinPoint pjp) throws Throwable {
+    String method = pjp.getSignature().getName();
+    Object[] args = pjp.getArgs();
+
+    Object[] newArgs = args.clone();
+    if (newArgs.length &gt; 0 &amp;&amp; newArgs[0] instanceof String) {
+        newArgs[0] = "[已加密]" + newArgs[0];      // 改参数
+    }
+
+    long start = System.currentTimeMillis();
+    try {
+        Object ret = pjp.proceed(newArgs);         // 放行（必须传参并 return）
+        System.out.println("耗时: " + (System.currentTimeMillis() - start));
+        return ret;
+    } catch (Throwable t) {
+        System.out.println("异常，耗时: " + (System.currentTimeMillis() - start));
+        throw t;                                    // 异常必须往外抛，否则事务/上层感知不到
+    }
+}</code></pre>
+<h2 id="s6">六、XML 方式实现</h2>
+<span class="badge">xml</span><pre><code>&lt;bean id="userService" class="com.Spring.Aop.xml.UserServiceImpl"/&gt;
+&lt;bean id="logAspect"   class="com.Spring.Aop.xml.LogAspect"/&gt;
+
+&lt;aop:config&gt;
+    &lt;aop:aspect ref="logAspect"&gt;
+        &lt;aop:pointcut id="servicePointcut"
+                      expression="execution(* com.Spring.Aop.xml.UserService.*(..))"/&gt;
+
+        &lt;aop:before          method="beforeLog"         pointcut-ref="servicePointcut"/&gt;
+        &lt;aop:after-returning method="afterReturningLog" pointcut-ref="servicePointcut" returning="result"/&gt;
+        &lt;aop:after-throwing  method="afterThrowingLog"  pointcut-ref="servicePointcut" throwing="ex"/&gt;
+        &lt;aop:after           method="afterLog"          pointcut-ref="servicePointcut"/&gt;
+        &lt;aop:around          method="aroundLog"         pointcut-ref="servicePointcut"/&gt;
+    &lt;/aop:aspect&gt;
+&lt;/aop:config&gt;</code></pre>
+<p>XML 方式下切面类<strong>不需要任何注解</strong>，就是个普通 POJO：</p>
+<span class="badge">java</span><pre><code>public class LogAspect {
+    public void beforeLog(JoinPoint jp) { ... }                  // JoinPoint 由 Spring 传
+    public void afterReturningLog(JoinPoint jp, Object result) { ... }
+    public void afterThrowingLog(JoinPoint jp, Throwable ex) { ... }
+    public Object aroundLog(ProceedingJoinPoint pjp) throws Throwable { ... }
+}</code></pre>
+<ul><li>通知方法的<strong>参数表</strong>：<code>JoinPoint</code> / <code>ProceedingJoinPoint</code> 由 Spring 自动注入；<code>returning</code> / <code>throwing</code> 指定的参数名对应方法里的形参名。</li><li>返回值/异常通过 <code>returning="result"</code>、<code>throwing="ex"</code> 声明，<strong>名字必须与方法形参名一致</strong>。</li></ul>
+<h3>两种方式对比</h3>
+<table><thead><tr><th>维度</th><th>注解方式</th><th>XML 方式</th></tr></thead><tbody><tr><td>切面类</td><td><code>@Aspect</code> + <code>@Component</code></td><td>纯 POJO</td></tr><tr><td>开关</td><td><code>@EnableAspectJAutoProxy</code></td><td><code>&lt;aop:config&gt;</code>（或 <code>&lt;aop:aspectj-autoproxy/&gt;</code>）</td></tr><tr><td>切点定义</td><td><code>@Pointcut</code> 方法</td><td><code>&lt;aop:pointcut id expression&gt;</code></td></tr><tr><td>通知声明</td><td><code>@Before</code> / <code>@Around</code> …</td><td><code>&lt;aop:before&gt;</code> / <code>&lt;aop:around&gt;</code> …</td></tr><tr><td>通知方法参数</td><td>注解属性 <code>returning</code> / <code>throwing</code></td><td>标签属性 <code>returning</code> / <code>throwing</code></td></tr><tr><td>可读性</td><td>与代码在一起，改切点方便</td><td>集中，切点与类解耦</td></tr><tr><td>本项目对应类</td><td><code>com.Spring.Aop.Annotation.LogAspect</code></td><td><code>com.Spring.Aop.xml.LogAspect</code></td></tr></tbody></table>
+<h2 id="s7">七、代理方式：JDK 动态代理 vs CGLIB</h2>
+<table><thead><tr><th>对比</th><th>JDK 动态代理</th><th>CGLIB</th></tr></thead><tbody><tr><td>前提</td><td>目标类<strong>必须实现接口</strong></td><td>无接口也可，生成<strong>子类</strong></td></tr><tr><td>生成方式</td><td><code>Proxy.newProxyInstance</code></td><td>字节码生成子类，覆写方法</td></tr><tr><td>生效范围</td><td>接口中声明的方法</td><td>public / protected 非 final 方法</td></tr><tr><td>切换</td><td><code>proxyTargetClass=false</code>（默认）</td><td><code>proxyTargetClass=true</code></td></tr><tr><td>限制</td><td>必须用<strong>接口类型</strong>接收 Bean</td><td>final 类/方法无法代理</td></tr></tbody></table>
+<p>本模块 <code>UserServiceImpl</code> 实现了 <code>UserService</code> 接口，所以走 JDK 动态代理：</p>
+<span class="badge">java</span><pre><code>UserService proxy = ctx.getBean(UserService.class);            // ✅ 用接口接收
+// UserServiceImpl impl = ctx.getBean(UserServiceImpl.class);  // ❌ JDK 代理下会失败</code></pre>
+<div class="note"><div class="note-title">📌 Java 9+ 需要 --add-opens</div><p>Spring 4.3 的 CGLIB 是内置的，在 Java 9+ 模块系统下需要 <code>--add-opens java.base/java.lang=ALL-UNNAMED</code>，否则 <code>@Configuration</code> 的 CGLIB 代理创建会失败。本项目 <code>maven-surefire-plugin</code> 的 <code>argLine</code> 里已加。</p></div>
+<h2 id="s8">完整源码</h2>
+<div class="note"><div class="note-title">📌 关于本节</div><p>以下为本模块源文件的<strong>完整内容</strong>（未删减、注释保留），直接从配套项目 <code>SpringSpringMVCMybatis</code> 同步，与上面的讲解逐段对应。</p></div>
+<h3>接口与实现（XML 方式）</h3>
+<span class="filepath">src/main/java/com/Spring/Aop/xml/UserService.java</span><span class="badge">java</span><span class="badge">12 行</span><pre><code>package com.Spring.Aop.xml;
+
+public interface UserService {
+
+    void saveUser(String name);
+
+    int deleteUser(String name);
+
+    String findUser(String name);
+
+    void riskyOperation();
+}</code></pre>
+<span class="filepath">src/main/java/com/Spring/Aop/xml/UserServiceImpl.java</span><span class="badge">java</span><span class="badge">27 行</span><pre><code>package com.Spring.Aop.xml;
+
+public class UserServiceImpl implements UserService {
+
+    @Override
+    public void saveUser(String name) {
+        System.out.println("    [saveUser] 正在保存用户: " + name);
+    }
+
+    @Override
+    public int deleteUser(String name) {
+        System.out.println("    [deleteUser] 正在删除用户: " + name);
+        return 1;
+    }
+
+    @Override
+    public String findUser(String name) {
+        System.out.println("    [findUser] 正在查询用户: " + name);
+        return "用户[" + name + "]";
+    }
+
+    @Override
+    public void riskyOperation() {
+        System.out.println("    [riskyOperation] 执行危险操作...");
+        throw new RuntimeException("模拟数据库连接失败!");
+    }
+}</code></pre>
+<h3>切面（XML 方式）</h3>
+<span class="filepath">src/main/java/com/Spring/Aop/xml/LogAspect.java</span><span class="badge">java</span><span class="badge">57 行</span><pre><code>package com.Spring.Aop.xml;
+
+import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.ProceedingJoinPoint;
+
+import java.util.Arrays;
+
+public class LogAspect {
+
+    public void beforeLog(JoinPoint jp) {
+        String method = jp.getSignature().getName();
+        Object[] args = jp.getArgs();
+        System.out.println("  ⏰ @Before 前置通知 — [" + method + "] 参数: " + Arrays.toString(args));
+    }
+
+    public void afterReturningLog(JoinPoint jp, Object result) {
+        String method = jp.getSignature().getName();
+        Object[] args = jp.getArgs();
+        System.out.println("  ✅ @AfterReturning — [" + method + "] 参数: " + Arrays.toString(args) + " → 返回: " + result);
+    }
+
+    public void afterThrowingLog(JoinPoint jp, Throwable ex) {
+        String method = jp.getSignature().getName();
+        Object[] args = jp.getArgs();
+        System.out.println("  ❌ @AfterThrowing — [" + method + "] 参数: " + Arrays.toString(args) + " 异常: " + ex.getMessage());
+    }
+
+    public void afterLog(JoinPoint jp) {
+        String method = jp.getSignature().getName();
+        Object[] args = jp.getArgs();
+        System.out.println("  🔔 @After 最终通知 — [" + method + "] 参数: " + Arrays.toString(args));
+    }
+
+    public Object aroundLog(ProceedingJoinPoint pjp) throws Throwable {
+        String method = pjp.getSignature().getName();
+        Object[] args = pjp.getArgs();
+        System.out.println("  🌯 @Around 环绕 — 进入 [" + method + "] 参数: " + Arrays.toString(args));
+
+        Object[] newArgs = args.clone();
+        if (newArgs.length &gt; 0 &amp;&amp; newArgs[0] instanceof String) {
+            newArgs[0] = "[已加密]" + newArgs[0];
+            System.out.println("  🌯 @Around 环绕 — 修改参数后: " + Arrays.toString(newArgs));
+        }
+
+        long start = System.currentTimeMillis();
+        try {
+            Object ret = pjp.proceed(newArgs);
+            long cost = System.currentTimeMillis() - start;
+            System.out.println("  🌯 @Around 环绕 — 退出 [" + method + "] 耗时: " + cost + "ms 返回: " + ret);
+            return ret;
+        } catch (Throwable t) {
+            long cost = System.currentTimeMillis() - start;
+            System.out.println("  🌯 @Around 环绕 — 异常 [" + method + "] 耗时: " + cost + "ms");
+            throw t;
+        }
+    }
+}</code></pre>
+<h3>AOP 配置文件</h3>
+<span class="filepath">src/main/resources/springaop/aop-xml.xml</span><span class="badge">xml</span><span class="badge">41 行</span><pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/aop
+           http://www.springframework.org/schema/aop/spring-aop.xsd"&gt;
+
+    &lt;bean id="userService" class="com.Spring.Aop.xml.UserServiceImpl"/&gt;
+
+    &lt;bean id="logAspect" class="com.Spring.Aop.xml.LogAspect"/&gt;
+
+    &lt;aop:config&gt;
+        &lt;aop:aspect ref="logAspect"&gt;
+
+            &lt;aop:pointcut id="servicePointcut"
+                          expression="execution(* com.Spring.Aop.xml.UserService.*(..))"/&gt;
+
+            &lt;aop:before method="beforeLog"
+                        pointcut-ref="servicePointcut"/&gt;
+
+            &lt;aop:after-returning method="afterReturningLog"
+                                 pointcut-ref="servicePointcut"
+                                 returning="result"/&gt;
+
+            &lt;aop:after-throwing method="afterThrowingLog"
+                                pointcut-ref="servicePointcut"
+                                throwing="ex"/&gt;
+
+            &lt;aop:after method="afterLog"
+                       pointcut-ref="servicePointcut"/&gt;
+
+            &lt;aop:around method="aroundLog"
+                        pointcut-ref="servicePointcut"/&gt;
+
+        &lt;/aop:aspect&gt;
+    &lt;/aop:config&gt;
+
+&lt;/beans&gt;</code></pre>
+<h3>接口与实现（注解方式）</h3>
+<span class="filepath">src/main/java/com/Spring/Aop/Annotation/UserService.java</span><span class="badge">java</span><span class="badge">12 行</span><pre><code>package com.Spring.Aop.Annotation;
+
+public interface UserService {
+
+    void saveUser(String name);
+
+    int deleteUser(String name);
+
+    String findUser(String name);
+
+    void riskyOperation();
+}</code></pre>
+<span class="filepath">src/main/java/com/Spring/Aop/Annotation/UserServiceImpl.java</span><span class="badge">java</span><span class="badge">30 行</span><pre><code>package com.Spring.Aop.Annotation;
+
+import org.springframework.stereotype.Component;
+
+@Component("userService")
+public class UserServiceImpl implements UserService {
+
+    @Override
+    public void saveUser(String name) {
+        System.out.println("    [saveUser] 正在保存用户: " + name);
+    }
+
+    @Override
+    public int deleteUser(String name) {
+        System.out.println("    [deleteUser] 正在删除用户: " + name);
+        return 1;
+    }
+
+    @Override
+    public String findUser(String name) {
+        System.out.println("    [findUser] 正在查询用户: " + name);
+        return "用户[" + name + "]";
+    }
+
+    @Override
+    public void riskyOperation() {
+        System.out.println("    [riskyOperation] 执行危险操作...");
+        throw new RuntimeException("模拟数据库连接失败!");
+    }
+}</code></pre>
+<h3>切面（注解方式）</h3>
+<span class="filepath">src/main/java/com/Spring/Aop/Annotation/LogAspect.java</span><span class="badge">java</span><span class="badge">76 行</span><pre><code>package com.Spring.Aop.Annotation;
+
+import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.After;
+import org.aspectj.lang.annotation.AfterReturning;
+import org.aspectj.lang.annotation.AfterThrowing;
+import org.aspectj.lang.annotation.Around;
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.annotation.Pointcut;
+import org.springframework.stereotype.Component;
+
+import java.util.Arrays;
+
+@Aspect
+@Component
+public class LogAspect {
+
+    @Pointcut("execution(* com.Spring.Aop.Annotation.UserService.*(..))")
+    public void servicePointcut() {
+    }
+
+    @Before("servicePointcut()")
+    public void beforeLog(JoinPoint jp) {
+        String method = jp.getSignature().getName();
+        Object[] args = jp.getArgs();
+        System.out.println("  ⏰ @Before — [" + method + "] 参数: " + Arrays.toString(args));
+    }
+
+    @AfterReturning(pointcut = "servicePointcut()", returning = "result")
+    public void afterReturningLog(JoinPoint jp, Object result) {
+        String method = jp.getSignature().getName();
+        Object[] args = jp.getArgs();
+        System.out.println("  ✅ @AfterReturning — [" + method + "] 参数: " + Arrays.toString(args) + " → 返回: " + result);
+    }
+
+    @AfterThrowing(pointcut = "servicePointcut()", throwing = "ex")
+    public void afterThrowingLog(JoinPoint jp, Throwable ex) {
+        String method = jp.getSignature().getName();
+        Object[] args = jp.getArgs();
+        System.out.println("  ❌ @AfterThrowing — [" + method + "] 参数: " + Arrays.toString(args) + " 异常: " + ex.getMessage());
+    }
+
+    @After("servicePointcut()")
+    public void afterLog(JoinPoint jp) {
+        String method = jp.getSignature().getName();
+        Object[] args = jp.getArgs();
+        System.out.println("  🔔 @After — [" + method + "] 参数: " + Arrays.toString(args));
+    }
+
+    @Around("servicePointcut()")
+    public Object aroundLog(ProceedingJoinPoint pjp) throws Throwable {
+        String method = pjp.getSignature().getName();
+        Object[] args = pjp.getArgs();
+        System.out.println("  🌯 @Around — 进入 [" + method + "] 参数: " + Arrays.toString(args));
+
+        Object[] newArgs = args.clone();
+        if (newArgs.length &gt; 0 &amp;&amp; newArgs[0] instanceof String) {
+            newArgs[0] = "[已加密]" + newArgs[0];
+            System.out.println("  🌯 @Around — 修改参数后: " + Arrays.toString(newArgs));
+        }
+
+        long start = System.currentTimeMillis();
+        try {
+            Object ret = pjp.proceed(newArgs);
+            long cost = System.currentTimeMillis() - start;
+            System.out.println("  🌯 @Around — 退出 [" + method + "] 耗时: " + cost + "ms 返回: " + ret);
+            return ret;
+        } catch (Throwable t) {
+            long cost = System.currentTimeMillis() - start;
+            System.out.println("  🌯 @Around — 异常 [" + method + "] 耗时: " + cost + "ms");
+            throw t;
+        }
+    }
+}</code></pre>
+<h3>注解配置类</h3>
+<span class="filepath">src/main/java/com/Spring/Aop/Annotation/AopAnnotationConfig.java</span><span class="badge">java</span><span class="badge">11 行</span><pre><code>package com.Spring.Aop.Annotation;
+
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.EnableAspectJAutoProxy;
+
+@Configuration
+@ComponentScan(basePackages = "com.Spring.Aop.Annotation")
+@EnableAspectJAutoProxy(proxyTargetClass = false)
+public class AopAnnotationConfig {
+}</code></pre>
+<h3>测试（可运行入口）</h3>
+<span class="filepath">src/test/java/com/Spring/Aop/xml/AopXmlTest.java</span><span class="badge">java</span><span class="badge">65 行</span><pre><code>package com.Spring.Aop.xml;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class AopXmlTest {
+
+    @Test
+    @DisplayName("1. 正常返回的方法 (saveUser + findUser)")
+    void test01_normalReturn() {
+        System.out.println("==============================================");
+        System.out.println("   Spring AOP - XML 配置方式  完整示例");
+        System.out.println("==============================================\n");
+
+        ClassPathXmlApplicationContext ctx =
+                new ClassPathXmlApplicationContext("springaop/aop-xml.xml");
+
+        UserService proxy = ctx.getBean(UserService.class);
+
+        System.out.println("===== 1. 正常返回的方法 (saveUser + findUser) =====");
+        proxy.saveUser("张三");
+        System.out.println();
+        String result = proxy.findUser("李四");
+        System.out.println("  &gt;&gt;&gt; 主程序拿到返回值: " + result);
+
+        ctx.close();
+    }
+
+    @Test
+    @DisplayName("2. 返回值是 int 的方法 (deleteUser)")
+    void test02_intReturn() {
+        ClassPathXmlApplicationContext ctx =
+                new ClassPathXmlApplicationContext("springaop/aop-xml.xml");
+
+        UserService proxy = ctx.getBean(UserService.class);
+
+        System.out.println("\n===== 2. 返回值是 int 的方法 (deleteUser) =====");
+        int del = proxy.deleteUser("王五");
+        System.out.println("  &gt;&gt;&gt; 主程序拿到返回值: " + del);
+
+        ctx.close();
+    }
+
+    @Test
+    @DisplayName("3. 抛出异常的方法 (riskyOperation)")
+    void test03_exceptionThrow() {
+        ClassPathXmlApplicationContext ctx =
+                new ClassPathXmlApplicationContext("springaop/aop-xml.xml");
+
+        UserService proxy = ctx.getBean(UserService.class);
+
+        System.out.println("\n===== 3. 抛出异常的方法 (riskyOperation) =====");
+        try {
+            proxy.riskyOperation();
+        } catch (Exception ignored) {
+        }
+
+        System.out.println("\n==============================================");
+        System.out.println("  关闭容器");
+        System.out.println("==============================================");
+
+        ctx.close();
+    }
+}</code></pre>
+<span class="filepath">src/test/java/com/Spring/Aop/Annotation/AopAnnotationTest.java</span><span class="badge">java</span><span class="badge">65 行</span><pre><code>package com.Spring.Aop.Annotation;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+public class AopAnnotationTest {
+
+    @Test
+    @DisplayName("1. 正常返回的方法 (saveUser + findUser)")
+    void test01_normalReturn() {
+        System.out.println("==============================================");
+        System.out.println("   Spring AOP - 注解配置方式  完整示例");
+        System.out.println("==============================================\n");
+
+        AnnotationConfigApplicationContext ctx =
+                new AnnotationConfigApplicationContext(AopAnnotationConfig.class);
+
+        UserService proxy = ctx.getBean(UserService.class);
+
+        System.out.println("===== 1. 正常返回的方法 (saveUser + findUser) =====");
+        proxy.saveUser("张三");
+        System.out.println();
+        String result = proxy.findUser("李四");
+        System.out.println("  &gt;&gt;&gt; 主程序拿到返回值: " + result);
+
+        ctx.close();
+    }
+
+    @Test
+    @DisplayName("2. 返回值是 int 的方法 (deleteUser)")
+    void test02_intReturn() {
+        AnnotationConfigApplicationContext ctx =
+                new AnnotationConfigApplicationContext(AopAnnotationConfig.class);
+
+        UserService proxy = ctx.getBean(UserService.class);
+
+        System.out.println("\n===== 2. 返回值是 int 的方法 (deleteUser) =====");
+        int del = proxy.deleteUser("王五");
+        System.out.println("  &gt;&gt;&gt; 主程序拿到返回值: " + del);
+
+        ctx.close();
+    }
+
+    @Test
+    @DisplayName("3. 抛出异常的方法 (riskyOperation)")
+    void test03_exceptionThrow() {
+        AnnotationConfigApplicationContext ctx =
+                new AnnotationConfigApplicationContext(AopAnnotationConfig.class);
+
+        UserService proxy = ctx.getBean(UserService.class);
+
+        System.out.println("\n===== 3. 抛出异常的方法 (riskyOperation) =====");
+        try {
+            proxy.riskyOperation();
+        } catch (Exception ignored) {
+        }
+
+        System.out.println("\n==============================================");
+        System.out.println("  关闭容器");
+        System.out.println("==============================================");
+
+        ctx.close();
+    }
+}</code></pre>
+<h2 id="s9">注意事项与踩坑</h2>
+<div class="warning"><div class="note-title">⚠️ 坑 1：@Aspect 不等于 Bean</div><p>只写 <code>@Aspect</code> 而不加 <code>@Component</code>（或在 XML 里注册），切面<strong>不会被容器管理</strong>，通知永远不触发，而且<strong>没有任何报错</strong>。</p></div>
+<div class="warning"><div class="note-title">⚠️ 坑 2：同类内部调用不走代理（最经典）</div><pre><code>public void a() { this.b(); }   // this.b() 不经过代理，b 上的通知失效</code></pre><p>只有<strong>通过代理对象</strong>发起的调用才会被拦截。要和 AOP 一起用，得注入自己（<code>@Autowired private UserService self;</code>）再 <code>self.b()</code>。</p></div>
+<div class="warning"><div class="note-title">⚠️ 坑 3：@Around 忘记 return pjp.proceed()</div><p>目标方法照常执行，但<strong>调用方拿到 <code>null</code></strong>。对于 <code>int</code> / <code>boolean</code> 返回值的方法，拆箱直接抛 <code>NullPointerException</code>。</p></div>
+<div class="warning"><div class="note-title">⚠️ 坑 4：同一连接点上多个通知的顺序不可依赖（本项目实测差异）</div><p>同一份业务代码、两套功能等价的切面，<strong>输出顺序和参数可见性并不一致</strong>：</p><table><thead><tr><th>观测项</th><th>XML 版（<code>aop-xml.xml</code>）</th><th>注解版（<code>@Aspect</code>）</th></tr></thead><tbody><tr><td>第 1 个输出</td><td><code>@Before</code></td><td><code>@Around</code>（进入）</td></tr><tr><td>第 2 个输出</td><td><code>@Around</code>（进入）</td><td><code>@Around</code>（修改参数后）</td></tr><tr><td>第 3 个输出</td><td><code>@Around</code>（修改参数后）</td><td><code>@Before</code></td></tr><tr><td><code>@Before</code> 看到的参数</td><td><code>[张三]</code>（<strong>原始</strong>）</td><td><code>[[已加密]张三]</code>（<strong>已改</strong>）</td></tr><tr><td><code>@After</code> / <code>@AfterReturning</code> 看到的参数</td><td><code>[张三]</code>（<strong>原始</strong>）</td><td><code>[[已加密]张三]</code>（<strong>已改</strong>）</td></tr><tr><td>目标方法收到的参数</td><td><code>[已加密]张三</code></td><td><code>[已加密]张三</code></td></tr></tbody></table><p>原因：两种方式<strong>生成通知链的顺序不同</strong>，<code>@Around</code> 的"位置"也不同 —— XML 下 <code>@Around</code> 位于链路最内层（最贴近目标方法），注解下 <code>@Around</code> 位于最外层，于是内层/外层通知取到的参数快照不一样。</p><p><strong>结论</strong>：① 不要依赖同一连接点上多个通知的先后顺序，需要确定顺序时把通知拆到不同切面并用 <code>@Order</code>（或实现 <code>Ordered</code>）显式指定；② 不要指望别的通知能看到 <code>@Around</code> 改过的参数；③ 改后的参数只对<strong>目标方法</strong>可靠。</p></div>
+<ul><li><strong>切点写错不会报错，只是静默失效</strong>：拼错包名、方法名匹配不上，容器正常启动、业务正常执行，日志里一句提示都没有。排查办法：先把切点放宽成 <code>execution(* *(..))</code>，确认切面本身生效，再逐步收窄。</li><li><strong><code>JoinPoint.getArgs()</code> 拿到的是数组引用</strong>，直接改它的元素会影响后续（这也是为什么 Around 里要 <code>args.clone()</code> 再改）。</li><li><strong><code>@AfterReturning</code> 的返回值参数</strong>：<code>returning = "result"</code> 里的名字必须与方法形参名<strong>完全一致</strong>；异常时它不执行，改由 <code>@AfterThrowing</code> 顶上。</li><li><strong>事务也是 AOP</strong>：<code>@Transactional</code> 基于 AOP 实现（<code>DataSourceTransactionManager</code> + <code>aop:advisor</code>），同样受"方法非 public 不生效""内部调用不生效"这些规则约束（详见 springdao 模块）。</li></ul>
+<h2 id="s10">运行结果（本机实测）</h2>
+<div class="note"><div class="note-title">📌 关于这份输出</div><p>以下为本机实跑输出（JDK 21 / Spring 4.3.30 / AspectJ 1.9.22），日志已过滤掉 Spring 容器启动等框架噪声行，保留切面与业务方法的全部输出，<strong>未删减</strong>。</p></div>
+<h3>① XML 方式 —— com.Spring.Aop.xml.AopXmlTest</h3>
+<span class="badge">text</span><pre><code>==============================================
+   Spring AOP - XML 配置方式  完整示例
+==============================================
+===== 1. 正常返回的方法 (saveUser + findUser) =====
+  ⏰ @Before 前置通知 — [saveUser] 参数: [张三]
+  🌯 @Around 环绕 — 进入 [saveUser] 参数: [张三]
+  🌯 @Around 环绕 — 修改参数后: [[已加密]张三]
+    [saveUser] 正在保存用户: [已加密]张三
+  🌯 @Around 环绕 — 退出 [saveUser] 耗时: 0ms 返回: null
+  🔔 @After 最终通知 — [saveUser] 参数: [张三]
+  ✅ @AfterReturning — [saveUser] 参数: [张三] → 返回: null
+  ⏰ @Before 前置通知 — [findUser] 参数: [李四]
+  🌯 @Around 环绕 — 进入 [findUser] 参数: [李四]
+  🌯 @Around 环绕 — 修改参数后: [[已加密]李四]
+    [findUser] 正在查询用户: [已加密]李四
+  🌯 @Around 环绕 — 退出 [findUser] 耗时: 1ms 返回: 用户[[已加密]李四]
+  🔔 @After 最终通知 — [findUser] 参数: [李四]
+  ✅ @AfterReturning — [findUser] 参数: [李四] → 返回: 用户[[已加密]李四]
+  &gt;&gt;&gt; 主程序拿到返回值: 用户[[已加密]李四]
+===== 2. 返回值是 int 的方法 (deleteUser) =====
+  ⏰ @Before 前置通知 — [deleteUser] 参数: [王五]
+  🌯 @Around 环绕 — 进入 [deleteUser] 参数: [王五]
+  🌯 @Around 环绕 — 修改参数后: [[已加密]王五]
+    [deleteUser] 正在删除用户: [已加密]王五
+  🌯 @Around 环绕 — 退出 [deleteUser] 耗时: 1ms 返回: 1
+  🔔 @After 最终通知 — [deleteUser] 参数: [王五]
+  ✅ @AfterReturning — [deleteUser] 参数: [王五] → 返回: 1
+  &gt;&gt;&gt; 主程序拿到返回值: 1
+===== 3. 抛出异常的方法 (riskyOperation) =====
+  ⏰ @Before 前置通知 — [riskyOperation] 参数: []
+  🌯 @Around 环绕 — 进入 [riskyOperation] 参数: []
+    [riskyOperation] 执行危险操作...
+  🌯 @Around 环绕 — 异常 [riskyOperation] 耗时: 0ms
+  🔔 @After 最终通知 — [riskyOperation] 参数: []
+  ❌ @AfterThrowing — [riskyOperation] 参数: [] 异常: 模拟数据库连接失败!
+==============================================
+  关闭容器
+==============================================</code></pre>
+<h3>② 注解方式 —— com.Spring.Aop.Annotation.AopAnnotationTest</h3>
+<span class="badge">text</span><pre><code>==============================================
+   Spring AOP - 注解配置方式  完整示例
+==============================================
+===== 1. 正常返回的方法 (saveUser + findUser) =====
+  🌯 @Around — 进入 [saveUser] 参数: [张三]
+  🌯 @Around — 修改参数后: [[已加密]张三]
+  ⏰ @Before — [saveUser] 参数: [[已加密]张三]
+    [saveUser] 正在保存用户: [已加密]张三
+  🌯 @Around — 退出 [saveUser] 耗时: 1ms 返回: null
+  🔔 @After — [saveUser] 参数: [[已加密]张三]
+  ✅ @AfterReturning — [saveUser] 参数: [[已加密]张三] → 返回: null
+  🌯 @Around — 进入 [findUser] 参数: [李四]
+  🌯 @Around — 修改参数后: [[已加密]李四]
+  ⏰ @Before — [findUser] 参数: [[已加密]李四]
+    [findUser] 正在查询用户: [已加密]李四
+  🌯 @Around — 退出 [findUser] 耗时: 1ms 返回: 用户[[已加密]李四]
+  🔔 @After — [findUser] 参数: [[已加密]李四]
+  ✅ @AfterReturning — [findUser] 参数: [[已加密]李四] → 返回: 用户[[已加密]李四]
+  &gt;&gt;&gt; 主程序拿到返回值: 用户[[已加密]李四]
+===== 2. 返回值是 int 的方法 (deleteUser) =====
+  🌯 @Around — 进入 [deleteUser] 参数: [王五]
+  🌯 @Around — 修改参数后: [[已加密]王五]
+  ⏰ @Before — [deleteUser] 参数: [[已加密]王五]
+    [deleteUser] 正在删除用户: [已加密]王五
+  🌯 @Around — 退出 [deleteUser] 耗时: 3ms 返回: 1
+  🔔 @After — [deleteUser] 参数: [[已加密]王五]
+  ✅ @AfterReturning — [deleteUser] 参数: [[已加密]王五] → 返回: 1
+  &gt;&gt;&gt; 主程序拿到返回值: 1
+===== 3. 抛出异常的方法 (riskyOperation) =====
+  🌯 @Around — 进入 [riskyOperation] 参数: []
+  ⏰ @Before — [riskyOperation] 参数: []
+    [riskyOperation] 执行危险操作...
+  🌯 @Around — 异常 [riskyOperation] 耗时: 1ms
+  🔔 @After — [riskyOperation] 参数: []
+  ❌ @AfterThrowing — [riskyOperation] 参数: [] 异常: 模拟数据库连接失败!
+==============================================
+  关闭容器
+==============================================</code></pre>
+<div class="warning"><div class="note-title">⚠️ 两版输出对比</div><p>注解版第 1 个输出是 <code>@Around（进入）</code>、且 <code>@Before</code> 看到的参数已经是 <code>[[已加密]张三]</code>；XML 版第 1 个输出是 <code>@Before</code>、看到的是原始参数 <code>[张三]</code>。这是<strong>真实的实测差异</strong>，说明<strong>不能依赖通知之间的顺序</strong>，详见上面「注意事项与踩坑」第 4 条。</p></div>
+<div class="srcmap"><strong>🔗 相关模块</strong><ul><li>上一模块：springioc Spring IoC 与依赖注入（AOP 的前提）</li><li>下一模块：springdao Spring 整合 MyBatis（声明式事务就是 AOP 的应用）</li></ul></div>
+        <hr>
+        <p class="footer">Java框架技术 · 课程代码 1960229 · springaop · Spring AOP 面向切面编程</p>
+    </div>
+</body>
+</html>

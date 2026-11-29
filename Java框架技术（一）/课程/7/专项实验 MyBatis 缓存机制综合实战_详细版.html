@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专项实验 MyBatis 缓存机制综合实战_详细版 - 详细版 - 第09章 MyBatis缓存机制</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 10px; font-size: 26px; }
+        .subtitle { color: #7f8c8d; font-size: 14px; margin-bottom: 30px; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; font-size: 21px; }
+        h3 { color: #16a085; margin-top: 30px; font-size: 18px; }
+        h4 { color: #7f8c8d; margin-top: 20px; font-size: 16px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 18px 20px; border-radius: 5px; overflow-x: auto; line-height: 1.6; }
+        pre code { font-family: 'Consolas', 'Monaco', monospace; font-size: 13.5px; }
+        code { font-family: 'Consolas', 'Monaco', monospace; background: #eef2f5; padding: 2px 6px; border-radius: 3px; color: #c0392b; font-size: 13.5px; }
+        pre code { background: transparent; padding: 0; color: inherit; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .note-title { font-weight: bold; margin-bottom: 6px; }
+        .note .note-title { color: #2471a3; }
+        .warning .note-title { color: #9a7d0a; }
+        .tip .note-title { color: #1e7e34; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; vertical-align: top; }
+        th { background: #3498db; color: white; font-weight: 600; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 6px 0; }
+        .filepath { display: inline-block; background: #2c3e50; color: #7fe3a1; font-family: 'Consolas', 'Monaco', monospace; font-size: 12.5px; padding: 4px 10px; border-radius: 4px; margin: 12px 0 6px; word-break: break-all; }
+        .srcmap { background: #f4f7fa; border: 1px solid #d6e2ef; border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+        .srcmap ul { margin: 6px 0 0; }
+        .srcmap li { font-family: 'Consolas', 'Monaco', monospace; font-size: 13px; }
+        .badge { display: inline-block; background: #eaf3fb; color: #1a6fa8; border: 1px solid #bcd8ee; border-radius: 4px; font-size: 12px; padding: 1px 8px; margin-right: 6px; }
+        hr { border: none; border-top: 1px solid #e6e6e6; margin-top: 50px; }
+        .footer { text-align: center; color: #999; font-size: 13.5px; margin-top: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+<h1>第09章 第专项 MyBatis 缓存机制综合实战 - 详细版</h1>
+<div class="subtitle">课程代码 1960229 · Java框架技术 · 配套项目：SpringSpringMVCMybatis（Spring 4.3.30.RELEASE + MyBatis 3.5.13）</div>
+<h2>一、学习目标</h2>
+<ol>
+<li>独立搭建缓存实验环境（配置文件、Mapper XML、实体序列化）</li>
+<li>完整复现 11 个测试场景并记录每个场景的 SQL 次数</li>
+<li>能解释每个场景背后的缓存机制原理</li>
+<li>能排查命中失败、脏读、缓存未失效三类问题</li>
+</ol>
+<h2>二、核心知识点</h2>
+<h3>本专项涉及的项目文件</h3>
+<p>全部位于 <code>com.chapterCatch</code> 包（Catch 是缓存专题的包名）。</p>
+<span class="badge">text</span><pre><code>src/main/java/com/chapterCatch/
+├── entity/Student.java               # 实现 Serializable（二级缓存前提）
+└── mapper/StudentMapper.java         # selectById/selectByMajor/selectAll/insert/update/delete
+
+src/main/resources/chapterCatch/
+├── mybatis-config.xml                # localCacheScope + cacheEnabled + 日志
+└── mapper/StudentMapper.xml          # &lt;cache/&gt; + useCache/flushCache 演示
+
+src/test/java/com/chapterCatch/
+└── CacheTest.java                    # 11 个测试 = 11 个缓存场景
+
+运行前准备：
+1. 数据库需有 test.student 表（id/name/age/email/major/score）
+   ⚠️ 项目 sql/ 目录暂无 student 建表脚本，可参考 mp_student.sql
+   自行建表并插入测试数据（无需 version/deleted 列）
+2. 确保 common/db.properties 连接信息正确</code></pre>
+<h3>11 个测试场景清单（CacheTest 中的顺序）</h3>
+<p>前四个验证一级缓存，中间五个验证二级缓存，最后两个是综合演练与 CacheKey。</p>
+<span class="badge">text</span><pre><code>一、testL1Cache_sameSqlSession          同 Session 同查询 → 1 次 SQL
+二、testL1Cache_differentSqlSession     跨 Session → 各发 1 次 SQL
+三、testL1Cache_invalidateByUpdate      增删改清空一级缓存
+四、testL1Cache_clearCache              手动 clearCache 清空
+五、testL2Cache_basic                   close 后跨 Session 命中二级 ✅
+六、testL2Cache_notCommitNoCache        未 close/commit → 二级无数据
+七、testL2Cache_invalidateByUpdate      insert 清空本 Mapper 二级缓存
+八、testL2Cache_differentMapperIsolation Mapper 间缓存隔离
+九、testL2Cache_useCacheFalse           useCache=false 不进二级
+十、testL1VsL2_overview                 五阶段综合演练
+十一、testCacheKey                      CacheKey 组成验证</code></pre>
+<h3>实验记录模板</h3>
+<p>每个场景跑完立刻填表——「SQL 发了几次、为什么」，这张表就是本专项的核心产出。</p>
+<span class="badge">text</span><pre><code>| 场景 | 预期 SQL 次数 | 实际 | 命中层 | 原因 |
+|------|---------------|------|--------|------|
+| 一、同 Session 查两次 id=1 | 1 |  | 一级 | 第二次 key 相同命中 |
+| 二、跨 Session 查 id=1    | 2 |  | 无   | 一级缓存不共享 |
+| 五、close 后新 Session 查 | 1 |  | 二级 | close 时提交二级 |
+| 六、未 close 的新 Session 查 | 2 |  | 无 | 二级缓存未提交 |
+| 七、insert 后再查         | 2 |  | 无   | 增删改清空两级 |
+| 九、selectAll 连查两次    | 2 |  | 无   | useCache=false |</code></pre>
+<h2>四、项目源码对照</h2>
+<div class="srcmap">
+<strong>📁 本章对应项目源码（SpringSpringMVCMybatis）</strong>
+<ul>
+<li>src/test/java/com/chapterCatch/CacheTest.java</li>
+<li>src/main/resources/chapterCatch/mybatis-config.xml</li>
+<li>src/main/resources/chapterCatch/mapper/StudentMapper.xml</li>
+</ul>
+</div>
+<span class="filepath">src/test/java/com/chapterCatch/CacheTest.java</span>
+<p>这段注释本身就是一份完整的知识小结，建议背诵。</p>
+<span class="badge">java</span><pre><code>/**
+ * MyBatis 缓存机制完整演示
+ *
+ * ── 一级缓存（LocalCache）───────────────────────────────────────
+ * · 作用域：同一个 SqlSession 内
+ * · 默认开启，无法关闭（只能通过 localCacheScope=STATEMENT 禁用）
+ * · 触发失效：增删改 / commit() / rollback() / close() / clearCache()
+ *
+ * ── 二级缓存（Mapper Cache）─────────────────────────────────────
+ * · 作用域：同一个 Mapper 的所有 SqlSession 共享
+ * · 默认不开启，需要：
+ *     ① 全局 cacheEnabled=true（默认就是 true）
+ *     ② Mapper XML 中加 &lt;cache/&gt; 或接口 @CacheNamespace
+ *     ③ 实体类 implements Serializable
+ *     ④ SqlSession 执行 commit() 或 close()（缓存才提交）
+ * · 触发失效：增删改 / 手动 flushCache
+ * · 互不影响：不同 Mapper 的二级缓存互相隔离
+ *
+ * ── 缓存查询流程 ────────────────────────────────────────────────
+ *   查询请求
+ *     ↓
+ *   查一级缓存（当前 SqlSession）── 命中 → 直接返回
+ *     ↓ 未命中
+ *   查二级缓存（当前 Mapper 所有 SqlSession 共享）── 命中 → 返回并写入一级
+ *     ↓ 未命中
+ *   查数据库 → 结果写入一级缓存 → （commit/close 时）写入二级缓存
+ *
+ * ── 日志中的关键字 ──────────────────────────────────────────────
+ *   "Preparing: ..."  —— 真的发了 SQL 到数据库
+ *   没有 SQL 日志      —— 走了缓存！
+ */</code></pre>
+<h2>五、运行结果</h2>
+<span class="badge">text</span><pre><code>╔════════════════════════════════════════════════════════════╗
+║ 一、一级缓存：同一个 SqlSession 中，相同查询只发 1 次 SQL ║
+╚════════════════════════════════════════════════════════════╝
+&gt;&gt;&gt; 第 1 次 selectById(1)
+==&gt;  Preparing: SELECT ... WHERE id = ?
+&gt;&gt;&gt; 第 2 次 selectById(1) —— 应该命中一级缓存，不发 SQL！
+&gt;&gt;&gt; s1 == s2 ? true
+...
+╔════════════════════════════════════════════════════════════╗
+║ 五、二级缓存：跨 SqlSession 共享（关键：close/commit 才提交）║
+╚════════════════════════════════════════════════════════════╝
+（Session2 无 SQL 日志 → 命中二级缓存 ✅）</code></pre>
+<h2>六、注意事项与常见坑</h2>
+<div class="warning">
+<div class="note-title">⚠️ student 表需要自建</div>
+<ul>
+<li>项目 <code>sql/</code> 目录目前没有 <code>student</code> 表脚本（只有 mp_student 是 MP 章节的）。</li>
+<li>建表参考：<code>id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50), age INT, email VARCHAR(100), major VARCHAR(50), score DOUBLE</code>，再插入若干测试数据。</li>
+</ul>
+</div>
+<div class="tip">
+<div class="note-title">✅ 实验顺序建议</div>
+<ul>
+<li>按测试方法编号顺序跑，一级缓存四连 → 二级缓存五连 → 综合与 key。</li>
+<li>每跑一个就填实验记录表，最后用记录表向自己复述原理。</li>
+</ul>
+</div>
+<div class="note">
+<div class="note-title">📌 测试数据的自清理设计</div>
+<ul>
+<li>场景三用 <code>rollback()</code> 还原；场景七、十在结尾用 delete/update 把测试数据复原——这是可重复实验的关键。</li>
+</ul>
+</div>
+<h2>七、小结</h2>
+<div class="tip">
+<div class="note-title">✅ 本节要点</div>
+<ul>
+<li>完整复现了 11 个缓存场景并产出实验记录表</li>
+<li>熟记两级缓存的生效条件、命中与失效规则</li>
+<li>掌握了以日志 Preparing 为准绳的缓存排查方法</li>
+<li>理解了测试数据自清理与可重复实验的设计</li>
+</ul>
+</div>
+        <hr>
+        <p class="footer">Spring Core 教学课程 · 第09章 MyBatis缓存机制 · 第9-0 专项实验</p>
+    </div>
+</body>
+</html>

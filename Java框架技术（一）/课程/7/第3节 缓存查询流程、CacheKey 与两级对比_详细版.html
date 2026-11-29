@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第3节 缓存查询流程、CacheKey 与两级对比_详细版 - 详细版 - 第09章 MyBatis缓存机制</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 10px; font-size: 26px; }
+        .subtitle { color: #7f8c8d; font-size: 14px; margin-bottom: 30px; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; font-size: 21px; }
+        h3 { color: #16a085; margin-top: 30px; font-size: 18px; }
+        h4 { color: #7f8c8d; margin-top: 20px; font-size: 16px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 18px 20px; border-radius: 5px; overflow-x: auto; line-height: 1.6; }
+        pre code { font-family: 'Consolas', 'Monaco', monospace; font-size: 13.5px; }
+        code { font-family: 'Consolas', 'Monaco', monospace; background: #eef2f5; padding: 2px 6px; border-radius: 3px; color: #c0392b; font-size: 13.5px; }
+        pre code { background: transparent; padding: 0; color: inherit; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .note-title { font-weight: bold; margin-bottom: 6px; }
+        .note .note-title { color: #2471a3; }
+        .warning .note-title { color: #9a7d0a; }
+        .tip .note-title { color: #1e7e34; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; vertical-align: top; }
+        th { background: #3498db; color: white; font-weight: 600; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 6px 0; }
+        .filepath { display: inline-block; background: #2c3e50; color: #7fe3a1; font-family: 'Consolas', 'Monaco', monospace; font-size: 12.5px; padding: 4px 10px; border-radius: 4px; margin: 12px 0 6px; word-break: break-all; }
+        .srcmap { background: #f4f7fa; border: 1px solid #d6e2ef; border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+        .srcmap ul { margin: 6px 0 0; }
+        .srcmap li { font-family: 'Consolas', 'Monaco', monospace; font-size: 13px; }
+        .badge { display: inline-block; background: #eaf3fb; color: #1a6fa8; border: 1px solid #bcd8ee; border-radius: 4px; font-size: 12px; padding: 1px 8px; margin-right: 6px; }
+        hr { border: none; border-top: 1px solid #e6e6e6; margin-top: 50px; }
+        .footer { text-align: center; color: #999; font-size: 13.5px; margin-top: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+<h1>第09章 第3 缓存查询流程、CacheKey 与两级对比 - 详细版</h1>
+<div class="subtitle">课程代码 1960229 · Java框架技术 · 配套项目：SpringSpringMVCMybatis（Spring 4.3.30.RELEASE + MyBatis 3.5.13）</div>
+<h2>一、学习目标</h2>
+<ol>
+<li>画出「一级 → 二级 → 数据库」的完整查询流程</li>
+<li>理解 CacheKey 的组成，解释为什么不同查询不共享缓存</li>
+<li>用一张对比表说清一级与二级缓存的全部差异</li>
+<li>知道生产环境对 MyBatis 缓存的取舍（默认关二级、交给 Redis 等）</li>
+</ol>
+<h2>二、核心知识点</h2>
+<h3>9.3.1 完整查询流程</h3>
+<p>每次查询按「一级 → 二级 → 数据库」顺序查找；数据库结果先写一级缓存，在 commit/close 时提升到二级缓存。</p>
+<span class="badge">text</span><pre><code>查询请求
+  ↓
+查一级缓存（当前 SqlSession）
+  ├─ 命中 → 直接返回
+  ↓ 未命中
+查二级缓存（当前 Mapper 所有 SqlSession 共享）
+  ├─ 命中 → 返回并写入一级缓存
+  ↓ 未命中
+查数据库 → 结果写入一级缓存 → （commit/close 时）写入二级缓存</code></pre>
+<h3>9.3.2 CacheKey 的组成</h3>
+<p>缓存 key = <strong>Mapper 语句 ID + SQL 语句 + 参数值 + RowBounds + BoundSql</strong>。所以：同语句同参数 → 命中；参数不同、SQL 不同 → 必然 miss。</p>
+<span class="badge">java</span><pre><code>mapper.selectById(1);    // key-A：selectById + 参数1
+mapper.selectById(1);    // key-A 完全相同 → 命中缓存 ✅
+mapper.selectById(2);    // key-B：参数变了 → miss，发 SQL
+mapper.selectByMajor("Computer");   // key-C：语句不同 → miss，发 SQL
+mapper.selectByMajor("Computer");   // key-C 相同 → 命中 ✅</code></pre>
+<h3>9.3.3 一级 vs 二级：五阶段综合演练</h3>
+<p>项目里 <code>testL1VsL2_overview</code> 用 5 个 Session 把两个缓存层的生命周期完整演了一遍：查库入一级 → close 提交二级 → 跨 Session 命中二级 → 增删改全清 → 重新查库。</p>
+<span class="badge">text</span><pre><code>阶段 1: Session1 查询   → 发 SQL，结果入一级缓存
+阶段 2: Session1.close() → 数据提交到二级缓存
+阶段 3: Session2 查询   → 一级 miss → 二级命中 ✅（无 SQL 日志）
+阶段 4: Session3 增删改 → 一级 + 二级全部清空
+阶段 5: Session4 查询   → 重新查数据库
+（最后有一步「恢复数据」，把测试改过的记录还原）</code></pre>
+<h3>9.3.4 生产环境的取舍</h3>
+<p>MyBatis 自带缓存适合教学与单机小场景；生产上通常：一级缓存保持默认（Spring 整合后 Session 生命周期很短，天然安全）；二级缓存默认关闭，把缓存交给 Redis 等集中式方案，避免多节点不一致。</p>
+<span class="badge">text</span><pre><code>建议：
+· 一级缓存：保持默认 SESSION，靠 Spring 事务管理其生命周期
+· 二级缓存：默认关闭；确需使用时注意多表失效问题
+· 分布式/多实例：用 Redis/Memcached 做二级缓存的 type 实现，或彻底交给应用层缓存
+· 监控排查：优先看日志有没有 Preparing，再查缓存配置</code></pre>
+<h2>三、对照表 / 参数说明</h2>
+<h4>一级缓存 vs 二级缓存 完整对比</h4>
+<table>
+<thead><tr><th>对比项</th><th>一级缓存</th><th>二级缓存</th></tr></thead>
+<tbody>
+<tr><td>作用域</td><td>SqlSession</td><td>Mapper（namespace）</td></tr>
+<tr><td>默认状态</td><td>开启，不可关闭</td><td>关闭，需 <code>&lt;cache/&gt;</code> 等四前提</td></tr>
+<tr><td>共享范围</td><td>当前 Session 私有</td><td>所有 Session 共享</td></tr>
+<tr><td>提交时机</td><td>查询即入缓存</td><td><code>commit()</code>/<code>close()</code> 才提交</td></tr>
+<tr><td>失效触发</td><td>增删改/commit/rollback/close/clearCache</td><td>本 Mapper 增删改 / flushCache / flushInterval</td></tr>
+<tr><td>返回对象</td><td>同一引用</td><td>readOnly=false 返回拷贝</td></tr>
+<tr><td>跨节点共享</td><td>否</td><td>默认否（需第三方实现）</td></tr>
+</tbody>
+</table>
+<h4>CacheKey 组成</h4>
+<table>
+<thead><tr><th>组成部分</th><th>变化影响</th></tr></thead>
+<tbody>
+<tr><td>Mapper 语句 ID</td><td>不同语句 key 必然不同</td></tr>
+<tr><td>SQL 语句</td><td>同 id 不同 SQL 不会互相命中</td></tr>
+<tr><td>参数值</td><td>参数变了 key 变了</td></tr>
+<tr><td>RowBounds / BoundSql</td><td>分页与绑定细节参与计算</td></tr>
+</tbody>
+</table>
+<h2>四、项目源码对照</h2>
+<div class="srcmap">
+<strong>📁 本章对应项目源码（SpringSpringMVCMybatis）</strong>
+<ul>
+<li>src/test/java/com/chapterCatch/CacheTest.java</li>
+</ul>
+</div>
+<span class="filepath">src/test/java/com/chapterCatch/CacheTest.java</span>
+<span class="badge">java</span><pre><code>// ========== 十、一级 vs 二级缓存 完整对比 ==========
+@Test
+public void testL1VsL2_overview() {
+    // 阶段 1+2: Session1 查询并关闭 → 提交二级缓存
+    SqlSession s1 = sqlSessionFactory.openSession();
+    s1.getMapper(StudentMapper.class).selectById(1);
+    s1.close();
+
+    // 阶段 3: Session2 命中二级缓存
+    SqlSession s2 = sqlSessionFactory.openSession();
+    s2.getMapper(StudentMapper.class).selectById(1);   // 无 SQL 日志
+    s2.close();
+
+    // 阶段 4: Session3 updateById + commit → 两级缓存全部清空
+    SqlSession s3 = sqlSessionFactory.openSession();
+    s3.getMapper(StudentMapper.class).updateById(update);
+    s3.commit();
+    s3.close();
+
+    // 阶段 5: Session4 重新查库
+    // 恢复数据: Session5 把测试改动还原
+}
+
+// ========== 十一、缓存 key 由哪些部分组成？==========
+@Test
+public void testCacheKey() {
+    // 缓存 Key = Mapper ID + SQL 语句 + 参数值 + RowBounds + BoundSql
+    SqlSession session = sqlSessionFactory.openSession();
+    StudentMapper mapper = session.getMapper(StudentMapper.class);
+
+    mapper.selectById(1);               // 发 SQL
+    mapper.selectById(1);               // key 相同 → 命中 ✅
+    mapper.selectById(2);               // 参数不同 → 发 SQL
+    mapper.selectByMajor("Computer");   // SQL 不同 → 发 SQL
+    mapper.selectByMajor("Computer");   // key 相同 → 命中 ✅
+
+    session.close();
+}</code></pre>
+<h2>五、运行结果</h2>
+<span class="badge">text</span><pre><code>──── 阶段 1+2: Session1 查询并关闭 ────
+==&gt;  Preparing: SELECT ... WHERE id = ?
+──── 阶段 3: Session2 命中二级缓存 ────
+（无 SQL 日志）
+──── 阶段 4: Session3 清空缓存 ────
+==&gt;  Preparing: UPDATE student SET ... WHERE id = ?
+──── 阶段 5: Session4 重新查库 ────
+==&gt;  Preparing: SELECT ... WHERE id = ?</code></pre>
+<h2>六、注意事项与常见坑</h2>
+<div class="note">
+<div class="note-title">📌 为什么二级缓存要「延迟提交」</div>
+<ul>
+<li>事务还没提交前，数据可能回滚——先放二级缓存会让别的 Session 读到「未提交的数据」。</li>
+<li>MyBatis 用 TransactionalCacheManager 暂存，commit/close 时才真正写入，保证不脏读。</li>
+</ul>
+</div>
+<div class="tip">
+<div class="note-title">✅ 排查缓存问题的三板斧</div>
+<ul>
+<li>① 看日志有没有 Preparing（没有就是命中了）；② 核对四前提（cacheEnabled / cache 标签 / Serializable / commit-close）；③ 核对 CacheKey（语句、参数是否真的一致）。</li>
+</ul>
+</div>
+<div class="warning">
+<div class="note-title">⚠️ 缓存对象被外部修改的风险</div>
+<ul>
+<li>readOnly=false 返回拷贝，但拷贝的对象改完不回写；想要「改缓存对象=改库」必须走正常增删改。</li>
+</ul>
+</div>
+<h2>七、小结</h2>
+<div class="tip">
+<div class="note-title">✅ 本节要点</div>
+<ul>
+<li>能完整画出两级缓存的查询与提交流程</li>
+<li>记得住 CacheKey 的五个组成部分</li>
+<li>用一张对比表说清一二级缓存的所有差异</li>
+<li>了解生产环境对 MyBatis 缓存的常见取舍</li>
+</ul>
+</div>
+        <hr>
+        <p class="footer">Spring Core 教学课程 · 第09章 MyBatis缓存机制 · 第9-3 节</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ssm · SSM 三层整合 - Java框架技术</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 10px; font-size: 26px; }
+        .subtitle { color: #7f8c8d; font-size: 14px; margin-bottom: 20px; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; font-size: 21px; }
+        h3 { color: #16a085; margin-top: 30px; font-size: 18px; }
+        h4 { color: #7f8c8d; margin-top: 20px; font-size: 16px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 18px 20px; border-radius: 5px; overflow-x: auto; line-height: 1.6; }
+        pre code { font-family: 'Consolas', 'Monaco', monospace; font-size: 13.5px; }
+        code { font-family: 'Consolas', 'Monaco', monospace; background: #eef2f5; padding: 2px 6px; border-radius: 3px; color: #c0392b; font-size: 13.5px; }
+        pre code { background: transparent; padding: 0; color: inherit; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .note-title { font-weight: bold; margin-bottom: 6px; }
+        .note .note-title { color: #2471a3; }
+        .warning .note-title { color: #9a7d0a; }
+        .tip .note-title { color: #1e7e34; }
+        blockquote { background: #f8f9fa; border-left: 4px solid #adb5bd; color: #495057; margin: 16px 0; padding: 10px 20px; border-radius: 0 4px 4px 0; }
+        blockquote p { margin: 4px 0; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; vertical-align: top; }
+        th { background: #3498db; color: white; font-weight: 600; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 6px 0; }
+        .filepath { display: inline-block; background: #2c3e50; color: #7fe3a1; font-family: 'Consolas', 'Monaco', monospace; font-size: 12.5px; padding: 4px 10px; border-radius: 4px; margin: 12px 0 6px; word-break: break-all; }
+        .srcmap { background: #f4f7fa; border: 1px solid #d6e2ef; border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+        .srcmap ul { margin: 6px 0 0; }
+        .srcmap li { font-family: 'Consolas', 'Monaco', monospace; font-size: 13px; }
+        .badge { display: inline-block; background: #eaf3fb; color: #1a6fa8; border: 1px solid #bcd8ee; border-radius: 4px; font-size: 12px; padding: 1px 8px; margin-right: 6px; }
+        hr { border: none; border-top: 1px solid #e6e6e6; margin-top: 50px; }
+        .footer { text-align: center; color: #999; font-size: 13.5px; margin-top: 14px; }
+        /* —— 单页目录锚点 —— */
+        html { scroll-behavior: smooth; }
+        h2, h3 { scroll-margin-top: 20px; }
+        .toc { background: #f4f7fa; border: 1px solid #d6e2ef; border-radius: 6px; padding: 16px 22px; margin: 18px 0 26px; }
+        .toc-title { font-weight: bold; color: #2471a3; margin-bottom: 8px; }
+        .toc ol { columns: 2; column-gap: 36px; margin: 0; padding-left: 22px; }
+        .toc li { margin: 3px 0; break-inside: avoid; }
+        .toc a { color: #2471a3; text-decoration: none; font-size: 14px; }
+        .toc a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+<h1>ssm · SSM 三层整合</h1>
+<div class="subtitle">课程代码 1960229 · Java框架技术 · 配套项目 <code>SpringSpringMVCMybatis</code>（MyBatis 3.5.15 + Spring 4.3.30）　<span class="badge">学习时长 6 学时</span><span class="badge">实测环境 JDK 21 / MySQL 5.5.62</span></div>
+<div class="tip"><div class="note-title">📦 模块说明</div><p>本模块把 Spring、SpringMVC、MyBatis 三者拼成一个完整应用：<strong>整合四件套</strong>（<code>applicationContext.xml</code>、<code>spring-mvc.xml</code>、<code>web.xml</code>、Mapper 扫描）、<strong>父子容器</strong>这个经典的 SSM 结构，以及 Controller → Service → Mapper → DB 的全链路代码与事务验证。</p><p>代码位于 <code>com.ssm</code>（<code>controller</code> / <code>service</code> / <code>mapper</code> / <code>entity</code>），视图在 <code>webapp/WEB-INF/views/ssm/</code>，示例表为 <code>student</code>。</p></div>
+<div class="toc"><div class="toc-title">🔖 本页目录</div><ol>
+<li><a href="#s1">一、整合思路</a></li>
+<li><a href="#s2">二、整合四件套（applicationContext.xml）</a></li>
+<li><a href="#s3">三、父子容器（SSM 经典结构）</a></li>
+<li><a href="#s4">四、三层代码对照</a></li>
+<li><a href="#s5">五、事务验证（@Transactional）</a></li>
+<li><a href="#s6">六、易错点</a></li>
+<li><a href="#s7">七、文件清单</a></li>
+<li><a href="#s8">八、先看不用 mybatis-spring 会怎样</a></li>
+<li><a href="#s9">九、整合四件套逐件拆解</a></li>
+<li><a href="#s10">十、父子容器：为什么要拆成两个</a></li>
+<li><a href="#s11">十一、一次请求走完全程（三个接口对照）</a></li>
+<li><a href="#s12">十二、完整源码</a></li>
+<li><a href="#s13">十三、从零跑起来</a></li>
+<li><a href="#s14">十四、异常速查</a></li>
+<li><a href="#s15">十五、自测</a></li>
+<li><a href="#s16">十六、动手练习</a></li>
+<li><a href="#s17">注意事项与踩坑</a></li>
+<li><a href="#s18">运行结果：整合自检（本机实测）</a></li>
+</ol></div>
+<blockquote><p>Spring + SpringMVC + MyBatis 三层整合：Controller（表现）→ Service（业务）→ Mapper（持久）→ DB</p><p>访问入口：<code>/ssm/student/list</code>（需 MySQL 可连接，表 <code>student</code> 与 mybatis06 共用）</p></blockquote>
+<h2 id="s1">一、整合思路</h2>
+<span class="badge">text</span><pre><code>浏览器
+  ↓ /ssm/*
+DispatcherServlet（子容器：spring-mvc.xml → 只扫 Controller）
+  ↓ 调用
+StudentController ──注入──&gt; StudentService（父容器：applicationContext.xml → Service + Mapper + 事务）
+  ↓ @Transactional
+StudentServiceImpl ──注入──&gt; StudentMapper（MapperScannerConfigurer 生成的代理）
+  ↓
+StudentMapper.xml 的 SQL ──&gt; MySQL（HikariCP 连接池）</code></pre>
+<p><strong>为什么需要 mybatis-spring</strong>：原生 MyBatis 的 <code>SqlSessionFactoryBuilder</code> 手动构建工厂； 整合后 <code>SqlSessionFactoryBean</code> 把工厂交给 Spring 管理，<code>SqlSessionTemplate</code> 保证线程安全， Mapper 接口直接生成代理 Bean —— 全程无 <code>SqlSession</code> 手动代码。</p>
+<h2 id="s2">二、整合四件套（applicationContext.xml）</h2>
+<table><thead><tr><th>#</th><th>Bean</th><th>作用</th></tr></thead><tbody><tr><td>①</td><td><code>HikariDataSource</code></td><td>连接池（参数来自 <code>common/db.properties</code>）</td></tr><tr><td>②</td><td><code>SqlSessionFactoryBean</code></td><td>MyBatis 工厂：加载 <code>ssm/mapper/*.xml</code>、别名包 <code>com.ssm.entity</code></td></tr><tr><td>③</td><td><code>MapperScannerConfigurer</code></td><td>扫描 <code>com.ssm.mapper</code> → 每个接口一个代理 Bean（<strong>无需实现类</strong>）</td></tr><tr><td>④</td><td><code>DataSourceTransactionManager</code> + <code>&lt;tx:annotation-driven/&gt;</code></td><td>支撑 <code>@Transactional</code>（本质是接管 SqlSession 的 commit/rollback）</td></tr></tbody></table>
+<h2 id="s3">三、父子容器（SSM 经典结构）</h2>
+<table><thead><tr><th></th><th>父容器</th><th>子容器</th></tr></thead><tbody><tr><td>加载者</td><td><code>ContextLoaderListener</code></td><td><code>DispatcherServlet</code>（ssm）</td></tr><tr><td>配置文件</td><td><code>ssm/applicationContext.xml</code></td><td><code>ssm/spring-mvc.xml</code></td></tr><tr><td>管辖 Bean</td><td>Service / Mapper / 事务 / 数据源</td><td>Controller / 视图解析器</td></tr><tr><td>生命周期</td><td>全局唯一，随 Web 容器</td><td>随 Servlet</td></tr><tr><td>可见性</td><td>看不到子容器 Bean</td><td><strong>能</strong>看到父容器 Bean（注入 Service）</td></tr></tbody></table>
+<ul><li>分工原则：子容器扫 <code>com.ssm.controller</code>，父容器扫 <code>com.ssm.service</code>—— 两个容器扫同一个包会导致 Bean 重复注册</li><li>本项目原有的 <code>/annotation/*</code>、<code>/xml/*</code> 两个 Servlet 的容器也以父容器为根，互不干扰</li></ul>
+<h2 id="s4">四、三层代码对照</h2>
+<table><thead><tr><th>层</th><th>文件</th><th>要点</th></tr></thead><tbody><tr><td>表现层</td><td><code>controller/StudentController</code></td><td>只做参数 ↔ Service 中转 + 视图跳转；<code>@Controller</code></td></tr><tr><td>业务层</td><td><code>service/StudentServiceImpl</code></td><td><code>@Service</code> + 构造器注入 Mapper + <code>@Transactional</code></td></tr><tr><td>持久层</td><td><code>mapper/StudentMapper</code> + <code>ssm/mapper/StudentMapper.xml</code></td><td>接口 + XML，namespace = 接口全限定名</td></tr><tr><td>实体</td><td><code>entity/Student</code></td><td>各层之间穿梭的数据载体</td></tr></tbody></table>
+<h2 id="s5">五、事务验证（@Transactional）</h2>
+<table><thead><tr><th>接口</th><th>现象</th></tr></thead><tbody><tr><td><code>POST /ssm/student/add</code></td><td>INSERT 生效，列表出现新数据（Flash 提示"新增成功"）</td></tr><tr><td><code>GET /ssm/student/add-fail</code></td><td>日志可见 INSERT 执行 → Service 抛 RuntimeException → <strong>回滚</strong>，列表无此数据</td></tr></tbody></table>
+<ul><li>回滚原理：异常穿过事务代理 → 代理捕获 → rollback；默认只回滚 <code>RuntimeException</code>（受检异常需 <code>rollbackFor</code>）</li><li>对比 <code>Spring/dao</code> 模块：那边是 XML 式 <code>tx:advice</code> 声明事务，本模块是注解式 <code>@Transactional</code></li></ul>
+<h2 id="s6">六、易错点</h2>
+<table><thead><tr><th>易错点</th><th>说明</th></tr></thead><tbody><tr><td>redirect 带前缀</td><td>Servlet 映射 <code>/ssm/*</code> 时，<code>redirect:</code> 必须写 <code>redirect:/ssm/student/list</code>（上下文相对，非 Servlet 相对）</td></tr><tr><td>namespace</td><td>XML 的 namespace 必须 = 接口全限定名，statement id = 方法名</td></tr><tr><td>别名冲突</td><td><code>typeAliasesPackage</code> 只指向 <code>com.ssm.entity</code>（教训见 springdao 模块：扫父包导致同名类冲突）</td></tr><tr><td>双容器重复扫描</td><td>子容器不要扫到 Service（否则事务等 AOP 可能失效）</td></tr></tbody></table>
+<h2 id="s7">七、文件清单</h2>
+<table><thead><tr><th>文件</th><th>内容</th></tr></thead><tbody><tr><td><code>com/ssm/entity/Student</code></td><td>实体（student 表）</td></tr><tr><td><code>com/ssm/mapper/StudentMapper</code></td><td>持久层接口（CRUD）</td></tr><tr><td><code>resources/ssm/mapper/StudentMapper.xml</code></td><td>SQL 映射（resultMap + useGeneratedKeys）</td></tr><tr><td><code>com/ssm/service/StudentService</code> / <code>Impl</code></td><td>业务层（@Transactional，含回滚演示）</td></tr><tr><td><code>com/ssm/controller/StudentController</code></td><td>表现层（列表/详情/增删/回滚演示）</td></tr><tr><td><code>resources/ssm/applicationContext.xml</code></td><td>父容器：整合四件套</td></tr><tr><td><code>resources/ssm/spring-mvc.xml</code></td><td>子容器：MVC 配置</td></tr><tr><td><code>web.xml</code></td><td>ContextLoaderListener + ssm DispatcherServlet</td></tr><tr><td><code>views/ssm/studentList.jsp</code> / <code>detail.jsp</code></td><td>列表页（含新增表单）/ 详情页</td></tr></tbody></table>
+<h2 id="s8">八、先看不用 mybatis-spring 会怎样</h2>
+<p>理解整合的价值，最好的办法是先写一遍「原生用法」。没有 Spring 帮忙时，Service 里查一次库要写这么多：</p>
+<span class="badge">java</span><pre><code>// 原生 MyBatis 写法（本模块没有采用，仅作对比）
+public List&lt;Student&gt; findAll() throws IOException {
+    InputStream in = Resources.getResourceAsStream("ssm/mybatis-config.xml");
+    SqlSessionFactory factory = new SqlSessionFactoryBuilder().build(in);  // ① 建工厂
+    SqlSession session = factory.openSession();                            // ② 开会话
+    try {
+        StudentMapper mapper = session.getMapper(StudentMapper.class);      // ③ 取代理
+        List&lt;Student&gt; list = mapper.selectAll();
+        session.commit();                                                   // ④ 手动提交
+        return list;
+    } catch (Exception e) {
+        session.rollback();                                                 // ⑤ 手动回滚
+        throw e;
+    } finally {
+        session.close();                                                    // ⑥ 手动关闭
+    }
+}</code></pre>
+<p>这段代码有四个问题，正好对应 SSM 整合要解决的四个问题：</p>
+<table><thead><tr><th>#</th><th>原生写法的问题</th><th>后果</th><th>整合后由谁接管</th></tr></thead><tbody><tr><td>1</td><td>每次调用都 <code>build()</code> 一个 <code>SqlSessionFactory</code></td><td>工厂是重量级对象（解析全部 XML、构建 Configuration），重复创建极慢</td><td><code>SqlSessionFactoryBean</code> —— 工厂变成单例 Bean，启动时建一次</td></tr><tr><td>2</td><td><code>openSession</code> / <code>commit</code> / <code>rollback</code> / <code>close</code> 全靠手写</td><td>漏一行就连接泄漏；嵌套调用时事务边界无法统一</td><td><code>SqlSessionTemplate</code> + <code>DataSourceTransactionManager</code></td></tr><tr><td>3</td><td><code>session.getMapper(...)</code> 每次手动取代理</td><td>业务代码与 MyBatis API 耦合</td><td><code>MapperScannerConfigurer</code> —— Mapper 直接 <code>@Autowired</code> 注入</td></tr><tr><td>4</td><td>事务写在业务方法里</td><td>一个方法里既有业务又有事务样板；没法「声明式」控制</td><td><code>@Transactional</code> 注解</td></tr></tbody></table>
+<p>整合之后，上面 15 行变成一行：</p>
+<span class="badge">java</span><pre><code>public List&lt;Student&gt; findAll() {
+    return studentMapper.selectAll();   // 事务、会话、提交、关闭 全部由 Spring 托管
+}</code></pre>
+<div class="warning"><div class="note-title">一句话记住</div><p>SSM 整合的本质，是把「工厂、会话、事务、代理」这四样生命周期管理，从<strong>业务代码</strong>里搬到<strong>Spring 容器</strong>里。</p></div>
+<h2 id="s9">九、整合四件套逐件拆解</h2>
+<p>知识点里的四件套表格给出了「是什么」，这里补上「为什么」和「不配会怎样」。</p>
+<h3>9.1 ① DataSource —— 为什么不能直接给 MyBatis 一个 URL</h3>
+<p><code>SqlSessionFactoryBean</code> 需要的是 <code>javax.sql.DataSource</code>，不是 JDBC URL。因为 MyBatis 每次执行 SQL 都要「借连接 → 执行 → 还连接」，如果每次都 <code>DriverManager.getConnection()</code>，TCP 三次握手 + MySQL 认证就要重来一遍。</p>
+<p>HikariCP 的做法是<strong>预先建好一批连接放在池里</strong>（本项目配了 <code>minimumIdle=5</code>、<code>maximumPoolSize=10</code>），借还只是内存里的对象转移。本项目四个 Web 模块（<code>/annotation/*</code>、<code>/xml/*</code>、<code>/ssm/*</code>）共用同一个父容器，也就共用同一个池——这也是它必须放在父容器的原因之一。</p>
+<div class="note"><div class="note-title">配置里的两个数字</div><p><code>minimumIdle=5</code>：池里至少保留 5 条空闲连接，避免流量来了才去建。 <code>maximumPoolSize=10</code>：并发上限。超过 10 个线程同时要连接时会排队等待，超过 <code>connectionTimeout</code>（默认 30 秒）才抛异常。</p></div>
+<h3>9.2 ② SqlSessionFactoryBean —— 工厂是怎么被"收编"的</h3>
+<p>这是一个 <code>FactoryBean</code>。Spring 容器启动、实例化 <code>id="sqlSessionFactory"</code> 这个 Bean 时，实际执行的是它的 <code>getObject()</code>，返回一个<strong>已经构建好的</strong> <code>SqlSessionFactory</code>。所以你在别处 <code>@Autowired SqlSessionFactory</code> 拿到的就是它。</p>
+<p>它做的三件事，正对应原来 <code>mybatis-config.xml</code> 里的配置：</p>
+<table><thead><tr><th>applicationContext.xml 的属性</th><th>等价于原来 mybatis-config.xml 的</th></tr></thead><tbody><tr><td><code>dataSource</code></td><td><code>&lt;environments&gt;&lt;environment&gt;&lt;dataSource&gt;</code></td></tr><tr><td><code>mapperLocations=classpath:ssm/mapper/*.xml</code></td><td><code>&lt;mappers&gt;&lt;mapper resource="..."/&gt;</code> 逐个列举</td></tr><tr><td><code>typeAliasesPackage=com.ssm.entity</code></td><td><code>&lt;typeAliases&gt;&lt;package name="..."/&gt;</code></td></tr></tbody></table>
+<p>所以<strong>本模块不再需要 <code>mybatis-config.xml</code></strong>——MyBatis 的核心配置被拆成了 Spring 的 Bean 属性。这是判断一个项目是「原生 MyBatis」还是「SSM 整合」的最快特征。</p>
+<div class="tip"><div class="note-title">mapperLocations 用了通配，这是推荐的写法</div><p>写 <code>classpath:ssm/mapper/*.xml</code> 而不是逐个列文件，新增映射文件时不用改配置。注意本模块的路径带 <code>ssm/</code> 前缀，是为了和 <code>mybatis01~06</code> 的映射文件隔离——它们同在 classpath 下。</p></div>
+<h3>9.3 ③ MapperScannerConfigurer —— 接口为什么不需要实现类</h3>
+<p><code>StudentMapper</code> 只是一个接口，没有 <code>StudentMapperImpl</code>。它凭什么能被 <code>@Autowired</code>？</p>
+<p>流程是这样的：</p>
+<ol><li><code>MapperScannerConfigurer</code> 扫描 <code>com.ssm.mapper</code> 包，发现 <code>StudentMapper</code> 接口；</li><li>为它注册一个 <code>MapperFactoryBean</code>（Bean 名默认是<strong>首字母小写的接口名</strong> <code>studentMapper</code>）；</li><li>别人 <code>@Autowired StudentMapper</code> 时，容器调用 <code>MapperFactoryBean.getObject()</code>；</li><li>它内部执行 <code>sqlSessionTemplate.getMapper(StudentMapper.class)</code>，返回一个 <strong>JDK 动态代理</strong>；</li><li>代理拦截方法调用，按「<code>接口全限定名</code> + <code>.</code> + <code>方法名</code>」去 <code>StudentMapper.xml</code> 里找同名 <code>statement</code> 并执行。</li></ol>
+<p>这解释了那条铁律：<strong>XML 的 <code>namespace</code> 必须精确等于接口全限定名，<code>id</code> 必须精确等于方法名</strong>——它们就是代理的查找键，错一个字符就是 <code>Invalid bound statement (not found)</code>。</p>
+<h3>9.4 ④ 事务 —— 从"接管 SqlSession"说起</h3>
+<p><code>DataSourceTransactionManager</code> 的原理可以概括成一句话：<strong>当事务开始时，把一个 Connection 绑定到当前线程；此后同一个线程里所有 MyBatis 操作都复用它；提交/回滚时对这一个 Connection 操作。</strong></p>
+<p>绑定的载体是 <code>TransactionSynchronizationManager</code> 的 <code>ThreadLocal</code>。这也解释了两个常见现象：</p>
+<ul><li>为什么同一个 <code>@Transactional</code> 方法里调两次 Mapper，用的还是同一个连接（其实已经不在「一级缓存」范围了，是共享会话）；</li><li>为什么事务方法内部 <code>new Thread()</code> 再查库，会拿不到同一个事务的连接（<code>ThreadLocal</code> 不跨线程）。</li></ul>
+<p>而 <code>SqlSessionTemplate</code> 会去问：当前线程有没有绑定事务？有 → 加入；没有 → 自己开一个短会话，用完即关。</p>
+<h2 id="s10">十、父子容器：为什么要拆成两个</h2>
+<h3>10.1 一个容器其实也能跑</h3>
+<p>如果只用一个 <code>DispatcherServlet</code>、一个 <code>spring-mvc.xml</code> 扫全包，SSM 也能跑起来。分开是为了三件事：</p>
+<table><thead><tr><th>目的</th><th>说明</th></tr></thead><tbody><tr><td>职责与生命周期匹配</td><td>Controller 与 Web 层相关（视图解析、拦截器）绑在 Servlet 上；Service / 数据源 / 连接池是<strong>全局资源</strong>，应随 Web 应用启停，而不是随 Servlet</td></tr><tr><td>避免重复实例</td><td>若父子都扫 <code>com.ssm</code>，<code>StudentServiceImpl</code> 会被实例化<strong>两份</strong>：一份在父容器（带事务代理），一份在子容器（不带）</td></tr><tr><td>支持多 Servlet</td><td>本项目有 3 个 <code>DispatcherServlet</code>（<code>/annotation/*</code>、<code>/xml/*</code>、<code>/ssm/*</code>）。它们各自有子容器，但<strong>共享同一个父容器</strong>——所以只有一个连接池、一份 Service</td></tr></tbody></table>
+<h3>10.2 可见性规则（只能单向看）</h3>
+<span class="badge">text</span><pre><code>ContextLoaderListener → 父容器  applicationContext.xml
+                         ↑ 可以拿到（注入 Service）
+        ┌────────────────┼────────────────┐
+   /annotation/*      /xml/*           /ssm/*      ← 三个子容器，互相看不见
+   （各自 springmvc-servlet.xml / spring-mvc.xml）</code></pre>
+<ul><li>子 → 父：<strong>可以</strong>。<code>StudentController</code> 的构造器注入 <code>StudentService</code> 能成功，就是因为父容器里的 Bean 对子容器可见。</li><li>父 → 子：<strong>不可以</strong>。<code>StudentServiceImpl</code> 里注入 <code>StudentController</code> 会直接启动失败。</li></ul>
+<h3>10.3 两个必踩的坑</h3>
+<div class="warning"><div class="note-title">坑一：两个容器扫同一个包 → 事务静默失效</div><p>把 <code>spring-mvc.xml</code> 里的扫描包从 <code>com.ssm.controller</code> 改成 <code>com.ssm</code>，项目<strong>照样启动、照样能查数据</strong>，但 <code>@Transactional</code> 可能不再生效。原因：Controller 注入到的是子容器里那份<strong>没有事务代理</strong>的 <code>StudentServiceImpl</code>。 排查方法：在 <code>StudentServiceImpl</code> 的构造器里打一行 <code>System.out.println("Service created")</code>，启动时如果打印两次，就是重复注册了。</p></div>
+<div class="warning"><div class="note-title">坑二：Service 里注入 Controller → 启动即报错</div><p>报错形如 <code>NoSuchBeanDefinitionException: No qualifying bean of type 'com.ssm.controller.StudentController'</code>。这不是配置写错，而是父子容器的可见性规则本身如此。</p></div>
+<h2 id="s11">十一、一次请求走完全程（三个接口对照）</h2>
+<p>把整条链路拆成可观察的步骤。理解了这张表，SSM 就没有"黑盒"了。</p>
+<h3>11.1 GET <code>/ssm/student/list</code> —— 查询列表</h3>
+<table><thead><tr><th>步</th><th>位置</th><th>发生了什么</th></tr></thead><tbody><tr><td>1</td><td>浏览器</td><td>发起 <code>GET /ssm/student/list</code></td></tr><tr><td>2</td><td>CharacterEncodingFilter</td><td><code>web.xml</code> 里映射了 <code>/ssm/*</code>，先把请求体转 UTF-8</td></tr><tr><td>3</td><td>DispatcherServlet(ssm)</td><td>拿 URL 到<strong>子容器</strong>里查 HandlerMapping，命中 <code>StudentController#list</code></td></tr><tr><td>4</td><td>参数绑定</td><td>方法签名是 <code>list(Model model)</code>，无参绑定，只给一个 <code>Model</code></td></tr><tr><td>5</td><td>StudentController</td><td>调 <code>studentService.findAll()</code> —— 这个 Service 来自<strong>父容器</strong></td></tr><tr><td>6</td><td>StudentServiceImpl</td><td><code>studentMapper.selectAll()</code>，<code>studentMapper</code> 是 JDK 动态代理</td></tr><tr><td>7</td><td>StudentMapper 代理</td><td>按 <code>com.ssm.mapper.StudentMapper.selectAll</code> 定位到 <code>StudentMapper.xml</code></td></tr><tr><td>8</td><td>SqlSessionTemplate</td><td>当前无事务 → 自己开一个短会话，执行 SQL，用完关闭</td></tr><tr><td>9</td><td>MySQL</td><td>执行 <code>SELECT id, name, ... FROM student ORDER BY id</code></td></tr><tr><td>10</td><td>Controller</td><td><code>model.addAttribute("students", list)</code>，返回字符串 <code>"ssm/studentList"</code></td></tr><tr><td>11</td><td>ViewResolver</td><td>前缀 <code>/WEB-INF/views/</code> + 视图名 + 后缀 <code>.jsp</code> → <code>/WEB-INF/views/ssm/studentList.jsp</code></td></tr><tr><td>12</td><td>JSP</td><td>脚本片段遍历 <code>request.getAttribute("students")</code>，输出表格</td></tr></tbody></table>
+<h3>11.2 POST <code>/ssm/student/add</code> —— 事务提交</h3>
+<p>前 4 步同上（HandlerMapping 命中 <code>add</code>）。关键差异在 5~7 步：</p>
+<table><thead><tr><th>步</th><th>发生了什么</th></tr></thead><tbody><tr><td>5</td><td>表单字段 <code>name/age/email/major/score</code> 与 <code>Student</code> 属性<strong>同名</strong>，SpringMVC 自动实例化并赋值</td></tr><tr><td>6</td><td>调 <code>studentService.addStudent(student)</code>，这就是一个 <code>@Transactional</code> 方法</td></tr><tr><td>7</td><td><strong>事务代理</strong>先开启事务（绑定 Connection 到线程），再进入真实方法</td></tr><tr><td>8</td><td><code>insert</code> 执行 → 日志出现 <code>==&gt; Preparing: INSERT INTO student(...)</code></td></tr><tr><td>9</td><td>方法正常返回 → 代理 <code>commit()</code></td></tr><tr><td>10</td><td>Controller 执行 <code>redirectAttributes.addFlashAttribute("message", ...)</code>，把提示存进 FlashMap（暂存在 session，重定向后取出即删）</td></tr><tr><td>11</td><td>返回 <code>"redirect:/ssm/student/list"</code> → 响应 302</td></tr><tr><td>12</td><td>浏览器重新 GET 列表，<code>${message}</code> 显示"新增成功：xxx"</td></tr></tbody></table>
+<h3>11.3 GET <code>/ssm/student/add-fail</code> —— 事务回滚</h3>
+<p>与上一节只差第 9 步：</p>
+<span class="badge">text</span><pre><code>studentMapper.insert(student);        // SQL 已发出，日志可见
+throw new RuntimeException("故意抛出异常 → 事务回滚");</code></pre>
+<p>异常抛出后：</p>
+<ol><li>异常穿过 <code>@Transactional</code> 代理 → 代理捕获 → <strong><code>rollback()</code></strong>；</li><li>异常继续往上抛，被 <code>StudentController.addFail()</code> 的 <code>catch</code> 接住；</li><li>Controller 把异常信息放进 Flash 提示，重定向回列表；</li><li>列表里<strong>没有</strong>这条"回滚测试"数据 → 回滚生效。</li></ol>
+<div class="note"><div class="note-title">为什么默认只回滚 RuntimeException</div><p>Spring 的事务默认规则是：<code>RuntimeException</code> 和 <code>Error</code> 回滚，<strong>受检异常（<code>Exception</code>/<code>IOException</code> 等）不回滚</strong>。这是刻意设计——受检异常通常表示"可恢复的业务分支"，不代表数据不一致。要让受检异常也回滚，写 <code>@Transactional(rollbackFor = Exception.class)</code>。</p></div>
+<h2 id="s12">十二、完整源码</h2>
+<p>以下为本模块全部源文件（未删减，注释保留）。建议对照上一节的时序表阅读：<strong>看代码时问自己"这一行处于第几步"。</strong></p>
+<div class="tip"><div class="note-title">怎么用这一节</div><p>不用从头读到尾。推荐顺序：<code>Student</code> 实体（看数据结构）→ <code>StudentMapper.xml</code>（看 SQL）→ <code>StudentMapper</code> 接口（看方法签名与 SQL 的对应）→ <code>StudentServiceImpl</code>（看事务边界）→ <code>StudentController</code>（看 URL 映射）→ 三份配置（看这些 Bean 是从哪注册的）。</p></div>
+<h3>12.1 实体层</h3>
+<span class="filepath">src/main/java/com/ssm/entity/Student.java</span><span class="badge">java</span><span class="badge">77 行</span><pre><code>package com.ssm.entity;
+
+import java.io.Serializable;
+
+/**
+ * 学生实体 —— ssm 模块独立实体（对应 student 表：id, name, age, email, major, score）
+ *
+ * 【SSM 三层中的角色】
+ *   Controller(表现层) → Service(业务层) → Mapper(持久层) → DB
+ *   实体在各层之间穿梭：Controller 收表单 → 传 Service → 传 Mapper → 落库
+ */
+public class Student implements Serializable {
+
+    private Integer id;
+    private String name;
+    private Integer age;
+    private String email;
+    private String major;
+    private Double score;
+
+    public Student() {
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Integer getAge() {
+        return age;
+    }
+
+    public void setAge(Integer age) {
+        this.age = age;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getMajor() {
+        return major;
+    }
+
+    public void setMajor(String major) {
+        this.major = major;
+    }
+
+    public Double getScore() {
+        return score;
+    }
+
+    public void setScore(Double score) {
+        this.score = score;
+    }
+
+    @Override
+    public String toString() {
+        return "Student{id=" + id + ", name='" + name + "', age=" + age
+                + ", email='" + email + "', major='" + major + "', score=" + score + "}";
+    }
+}</code></pre>
+<h3>12.2 持久层：接口 + SQL 映射</h3>
+<p>接口与 XML 是<strong>配对存在</strong>的：接口方法名 ↔ XML 的 <code>id</code>，接口全限定名 ↔ XML 的 <code>namespace</code>。</p>
+<span class="filepath">src/main/java/com/ssm/mapper/StudentMapper.java</span><span class="badge">java</span><span class="badge">29 行</span><pre><code>package com.ssm.mapper;
+
+import com.ssm.entity.Student;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
+
+/**
+ * 持久层接口 —— SSM 整合核心之一
+ *
+ * 【整合要点】
+ * 1. 这只是一个【普通接口】，不需要写实现类：
+ *    applicationContext.xml 的 MapperScannerConfigurer 扫描 com.ssm.mapper，
+ *    为每个接口生成代理对象注册进 Spring 容器（Bean 名 = 首字母小写接口名）
+ * 2. SQL 写在 resources/ssm/mapper/StudentMapper.xml（namespace = 本接口全限定名）
+ * 3. Service 层直接 @Autowired 注入使用，方法调用即 SQL 执行
+ */
+public interface StudentMapper {
+
+    List&lt;Student&gt; selectAll();
+
+    Student selectById(@Param("id") Integer id);
+
+    int insert(Student student);
+
+    int updateById(Student student);
+
+    int deleteById(@Param("id") Integer id);
+}</code></pre>
+<span class="filepath">src/main/resources/ssm/mapper/StudentMapper.xml</span><span class="badge">xml</span><span class="badge">53 行</span><pre><code>&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd"&gt;
+
+&lt;!--
+  SSM 持久层 SQL —— resources/ssm/mapper/StudentMapper.xml
+  =====================================================
+  ① namespace = 接口全限定名（com.ssm.mapper.StudentMapper），
+     MapperScannerConfigurer 生成的代理按 "namespace.statementId" 定位到这里的 SQL
+  ② 该文件由 applicationContext.xml 的 SqlSessionFactoryBean.mapperLocations 加载
+     （不需要再写 mybatis-config.xml）
+  ③ 无 &lt;cache&gt;：二级缓存默认关闭，生产慎用
+--&gt;
+&lt;mapper namespace="com.ssm.mapper.StudentMapper"&gt;
+
+    &lt;!-- 驼峰映射：数据库下划线列 ↔ 实体驼峰属性 --&gt;
+    &lt;resultMap id="StudentMap" type="com.ssm.entity.Student"&gt;
+        &lt;id     property="id"    column="id"/&gt;
+        &lt;result property="name"  column="name"/&gt;
+        &lt;result property="age"   column="age"/&gt;
+        &lt;result property="email" column="email"/&gt;
+        &lt;result property="major" column="major"/&gt;
+        &lt;result property="score" column="score"/&gt;
+    &lt;/resultMap&gt;
+
+    &lt;select id="selectAll" resultMap="StudentMap"&gt;
+        SELECT id, name, age, email, major, score FROM student ORDER BY id
+    &lt;/select&gt;
+
+    &lt;select id="selectById" parameterType="int" resultMap="StudentMap"&gt;
+        SELECT id, name, age, email, major, score FROM student WHERE id = #{id}
+    &lt;/select&gt;
+
+    &lt;!-- useGeneratedKeys：自增主键回填到实体的 id 属性（keyProperty） --&gt;
+    &lt;insert id="insert" parameterType="com.ssm.entity.Student"
+            useGeneratedKeys="true" keyProperty="id"&gt;
+        INSERT INTO student(name, age, email, major, score)
+        VALUES(#{name}, #{age}, #{email}, #{major}, #{score})
+    &lt;/insert&gt;
+
+    &lt;update id="updateById" parameterType="com.ssm.entity.Student"&gt;
+        UPDATE student
+        SET name = #{name}, age = #{age}, email = #{email},
+            major = #{major}, score = #{score}
+        WHERE id = #{id}
+    &lt;/update&gt;
+
+    &lt;delete id="deleteById" parameterType="int"&gt;
+        DELETE FROM student WHERE id = #{id}
+    &lt;/delete&gt;
+
+&lt;/mapper&gt;</code></pre>
+<h3>12.3 业务层：接口 + 实现</h3>
+<p>事务边界就在这一层。注意 <code>addStudent</code> 与 <code>addThenFail</code> 的差别——后者多了一行 <code>throw</code>，其他完全相同。</p>
+<span class="filepath">src/main/java/com/ssm/service/StudentService.java</span><span class="badge">java</span><span class="badge">29 行</span><pre><code>package com.ssm.service;
+
+import com.ssm.entity.Student;
+
+import java.util.List;
+
+/**
+ * 业务层接口 —— SSM 三层的中间层
+ *
+ * 【分层意义】Controller 只管"收参数/返视图"，Mapper 只管"SQL"，
+ * 业务规则（校验、组合多张表、事务边界）都归 Service。
+ */
+public interface StudentService {
+
+    List&lt;Student&gt; findAll();
+
+    Student findById(Integer id);
+
+    /** 正常新增（事务方法） */
+    void addStudent(Student student);
+
+    /**
+     * 事务回滚演示：插入成功后故意抛异常 → 观察数据库【没有】这条数据
+     * —— @Transactional 的 rollbackFor 默认对 RuntimeException 生效
+     */
+    void addThenFail(Student student);
+
+    void deleteById(Integer id);
+}</code></pre>
+<span class="filepath">src/main/java/com/ssm/service/StudentServiceImpl.java</span><span class="badge">java</span><span class="badge">62 行</span><pre><code>package com.ssm.service;
+
+import com.ssm.entity.Student;
+import com.ssm.mapper.StudentMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+/**
+ * 业务层实现 —— SSM 整合核心之二
+ *
+ * 【整合要点】
+ * 1. @Service —— 由 applicationContext.xml 的 component-scan 注册成 Bean
+ * 2. @Autowired 注入 Mapper 代理 —— 接口无实现类，注入的是
+ *    MapperScannerConfigurer 生成的动态代理对象
+ * 3. @Transactional —— 注解声明式事务（需配置 &lt;tx:annotation-driven/&gt;）。
+ *    对比 Spring/dao 模块的 XML 式 tx:advice：注解式按方法粒度，更直观。
+ *    原理：事务代理在方法正常返回时提交、抛 RuntimeException 时回滚。
+ */
+@Service
+public class StudentServiceImpl implements StudentService {
+
+    private final StudentMapper studentMapper;
+
+    /** 构造器注入（推荐）：字段可 final，依赖一目了然，便于单测 */
+    @Autowired
+    public StudentServiceImpl(StudentMapper studentMapper) {
+        this.studentMapper = studentMapper;
+    }
+
+    @Override
+    public List&lt;Student&gt; findAll() {
+        return studentMapper.selectAll();
+    }
+
+    @Override
+    public Student findById(Integer id) {
+        return studentMapper.selectById(id);
+    }
+
+    @Override
+    @Transactional
+    public void addStudent(Student student) {
+        studentMapper.insert(student);
+    }
+
+    @Override
+    @Transactional
+    public void addThenFail(Student student) {
+        studentMapper.insert(student);          // ① SQL 已执行（日志可见 INSERT）
+        throw new RuntimeException("故意抛出异常 → 事务回滚，上面的 INSERT 不会提交到数据库");
+        // ② 异常穿过 @Transactional 代理 → 代理捕获并 rollback
+    }
+
+    @Override
+    @Transactional
+    public void deleteById(Integer id) {
+        studentMapper.deleteById(id);
+    }
+}</code></pre>
+<h3>12.4 表现层</h3>
+<span class="filepath">src/main/java/com/ssm/controller/StudentController.java</span><span class="badge">java</span><span class="badge">81 行</span><pre><code>package com.ssm.controller;
+
+import com.ssm.entity.Student;
+import com.ssm.service.StudentService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+/**
+ * 表现层 —— SSM 整合的入口：Controller 只做"参数 ↔ Service"的中转 + 视图跳转
+ *
+ * 完整链路（一次请求）：
+ *   浏览器 → DispatcherServlet(/ssm/*) → StudentController
+ *          → StudentService(@Transactional) → StudentMapper 代理 → SQL → DB
+ *          → ModelAndView → studentList.jsp → 浏览器
+ *
+ * 【注意】本 Servlet 映射 /ssm/*，redirect 的路径必须带上 /ssm 前缀！
+ *   "redirect:/ssm/student/list" —— redirect 是【上下文相对】而非 Servlet 相对，
+ *   只写 /student/list 会跳到 /上下文/student/list（404）。
+ */
+@Controller
+@RequestMapping("/student")
+public class StudentController {
+
+    private final StudentService studentService;
+
+    @Autowired
+    public StudentController(StudentService studentService) {
+        this.studentService = studentService;
+    }
+
+    /** 学生列表（Ssm 整合首页） */
+    @GetMapping("/list")
+    public String list(Model model) {
+        model.addAttribute("students", studentService.findAll());
+        return "ssm/studentList";
+    }
+
+    /** 详情页数据（演示路径变量 → Service → 单条查询） */
+    @GetMapping("/detail/{id}")
+    public String detail(@PathVariable Integer id, Model model) {
+        model.addAttribute("student", studentService.findById(id));
+        return "ssm/detail";
+    }
+
+    /** 表单新增：表单参数 → 实体绑定 → Service 事务方法 → 落库 → 重定向回列表 */
+    @PostMapping("/add")
+    public String add(Student student, RedirectAttributes redirectAttributes) {
+        studentService.addStudent(student);
+        redirectAttributes.addFlashAttribute("message", "新增成功：" + student.getName());
+        return "redirect:/ssm/student/list";
+    }
+
+    /**
+     * 事务回滚演示：插入后 Service 抛异常 → 事务回滚 → 数据库没有这条数据。
+     * Controller 捕获异常（事务已在 Service 代理处回滚）转成提示
+     */
+    @GetMapping("/add-fail")
+    public String addFail(Student student, RedirectAttributes redirectAttributes) {
+        try {
+            studentService.addThenFail(student);
+        } catch (RuntimeException e) {
+            redirectAttributes.addFlashAttribute("message",
+                    "事务已回滚（查列表确认无此数据）：" + e.getMessage());
+        }
+        return "redirect:/ssm/student/list";
+    }
+
+    /** 删除 → 事务方法 → 重定向回列表 */
+    @GetMapping("/delete/{id}")
+    public String delete(@PathVariable Integer id, RedirectAttributes redirectAttributes) {
+        studentService.deleteById(id);
+        redirectAttributes.addFlashAttribute("message", "已删除 id=" + id);
+        return "redirect:/ssm/student/list";
+    }
+}</code></pre>
+<h3>12.5 配置文件（三份，缺一不可）</h3>
+<p>按「谁加载谁」的顺序看：<code>web.xml</code> 是总入口，它启动父容器监听器和三个 <code>DispatcherServlet</code>。</p>
+<span class="filepath">src/main/webapp/WEB-INF/web.xml</span><span class="badge">xml</span><span class="badge">124 行</span><pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+                             http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0"&gt;
+
+    &lt;welcome-file-list&gt;
+        &lt;welcome-file&gt;index.jsp&lt;/welcome-file&gt;
+    &lt;/welcome-file-list&gt;
+
+    &lt;!--
+      ============================================================
+      SSM 整合 —— 父容器监听器（Service/Mapper/事务）
+      ============================================================
+      ContextLoaderListener 启动时加载 applicationContext.xml（全局唯一），
+      之后所有 DispatcherServlet 的子容器都以它为父容器
+    --&gt;
+    &lt;context-param&gt;
+        &lt;param-name&gt;contextConfigLocation&lt;/param-name&gt;
+        &lt;param-value&gt;classpath:ssm/applicationContext.xml&lt;/param-value&gt;
+    &lt;/context-param&gt;
+    &lt;listener&gt;
+        &lt;listener-class&gt;org.springframework.web.context.ContextLoaderListener&lt;/listener-class&gt;
+    &lt;/listener&gt;
+
+    &lt;!--
+      ============================================================
+      POST 中文乱码 —— CharacterEncodingFilter（必须放在最前面）
+      ============================================================
+      GET 请求乱码由 Tomcat（server.xml URIEncoding）处理；
+      POST 请求体由本过滤器统一转 UTF-8，forceEncoding 连响应也强制
+      缺了它：POST 表单/上传接口里的中文参数会变成 ???
+    --&gt;
+    &lt;filter&gt;
+        &lt;filter-name&gt;encodingFilter&lt;/filter-name&gt;
+        &lt;filter-class&gt;org.springframework.web.filter.CharacterEncodingFilter&lt;/filter-class&gt;
+        &lt;init-param&gt;
+            &lt;param-name&gt;encoding&lt;/param-name&gt;
+            &lt;param-value&gt;UTF-8&lt;/param-value&gt;
+        &lt;/init-param&gt;
+        &lt;init-param&gt;
+            &lt;param-name&gt;forceEncoding&lt;/param-name&gt;
+            &lt;param-value&gt;true&lt;/param-value&gt;
+        &lt;/init-param&gt;
+    &lt;/filter&gt;
+    &lt;filter-mapping&gt;
+        &lt;filter-name&gt;encodingFilter&lt;/filter-name&gt;
+        &lt;url-pattern&gt;/annotation/*&lt;/url-pattern&gt;
+    &lt;/filter-mapping&gt;
+    &lt;filter-mapping&gt;
+        &lt;filter-name&gt;encodingFilter&lt;/filter-name&gt;
+        &lt;url-pattern&gt;/ssm/*&lt;/url-pattern&gt;
+    &lt;/filter-mapping&gt;
+
+    &lt;!--
+      ============================================================
+      SpringMVC 注解方式（@RestController + mvc:annotation-driven）
+      访问示例：
+        /annotation/student/hello
+        /annotation/student/list?major=CS
+        /annotation/student/detail/1
+      ============================================================
+    --&gt;
+    &lt;servlet&gt;
+        &lt;servlet-name&gt;springmvc-annotation&lt;/servlet-name&gt;
+        &lt;servlet-class&gt;org.springframework.web.servlet.DispatcherServlet&lt;/servlet-class&gt;
+        &lt;init-param&gt;
+            &lt;param-name&gt;contextConfigLocation&lt;/param-name&gt;
+            &lt;param-value&gt;classpath:springmvc/annotation/springmvc-servlet.xml&lt;/param-value&gt;
+        &lt;/init-param&gt;
+        &lt;load-on-startup&gt;1&lt;/load-on-startup&gt;
+    &lt;/servlet&gt;
+    &lt;servlet-mapping&gt;
+        &lt;servlet-name&gt;springmvc-annotation&lt;/servlet-name&gt;
+        &lt;url-pattern&gt;/annotation/*&lt;/url-pattern&gt;
+    &lt;/servlet-mapping&gt;
+
+    &lt;!--
+      ============================================================
+      SpringMVC XML 方式（Controller 接口 + BeanNameUrlHandlerMapping）
+      访问示例：
+        /xml/student/list → JSP 视图渲染
+      ============================================================
+    --&gt;
+    &lt;servlet&gt;
+        &lt;servlet-name&gt;springmvc-xml&lt;/servlet-name&gt;
+        &lt;servlet-class&gt;org.springframework.web.servlet.DispatcherServlet&lt;/servlet-class&gt;
+        &lt;init-param&gt;
+            &lt;param-name&gt;contextConfigLocation&lt;/param-name&gt;
+            &lt;param-value&gt;classpath:springmvc/xml/springmvc-servlet.xml&lt;/param-value&gt;
+        &lt;/init-param&gt;
+        &lt;load-on-startup&gt;1&lt;/load-on-startup&gt;
+    &lt;/servlet&gt;
+    &lt;servlet-mapping&gt;
+        &lt;servlet-name&gt;springmvc-xml&lt;/servlet-name&gt;
+        &lt;url-pattern&gt;/xml/*&lt;/url-pattern&gt;
+    &lt;/servlet-mapping&gt;
+
+    &lt;!--
+      ============================================================
+      SSM 整合 —— 子容器（Controller 层）
+      访问示例：
+        /ssm/student/list          → 列表页（DB 真实数据）
+        /ssm/student/add (POST)    → 新增（事务）
+        /ssm/student/add-fail      → 事务回滚演示
+        /ssm/student/delete/3      → 删除（事务）
+      ============================================================
+    --&gt;
+    &lt;servlet&gt;
+        &lt;servlet-name&gt;ssm&lt;/servlet-name&gt;
+        &lt;servlet-class&gt;org.springframework.web.servlet.DispatcherServlet&lt;/servlet-class&gt;
+        &lt;init-param&gt;
+            &lt;param-name&gt;contextConfigLocation&lt;/param-name&gt;
+            &lt;param-value&gt;classpath:ssm/spring-mvc.xml&lt;/param-value&gt;
+        &lt;/init-param&gt;
+        &lt;load-on-startup&gt;1&lt;/load-on-startup&gt;
+    &lt;/servlet&gt;
+    &lt;servlet-mapping&gt;
+        &lt;servlet-name&gt;ssm&lt;/servlet-name&gt;
+        &lt;url-pattern&gt;/ssm/*&lt;/url-pattern&gt;
+    &lt;/servlet-mapping&gt;
+
+&lt;/web-app&gt;</code></pre>
+<span class="filepath">src/main/resources/ssm/applicationContext.xml</span><span class="badge">xml</span><span class="badge">67 行</span><pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/tx
+           http://www.springframework.org/schema/tx/spring-tx.xsd"&gt;
+
+    &lt;!--
+      ============================================================
+      SSM 整合 —— 父容器（业务层 + 持久层）
+      ============================================================
+      由 web.xml 的 ContextLoaderListener 启动（全局唯一，Web 容器关闭才销毁）；
+      SpringMVC 子容器（spring-mvc.xml）可以访问父容器的 Bean，反之不行。
+
+      整合四件套（本文件核心）：
+      ① DataSource            —— HikariCP 连接池
+      ② SqlSessionFactoryBean  —— mybatis-spring 桥接：工厂交给 Spring 管理
+      ③ MapperScannerConfigurer —— 扫描 Mapper 接口 → 生成代理 Bean
+      ④ 事务管理器 + tx:annotation-driven —— 支撑 @Transactional
+    --&gt;
+
+    &lt;!-- 数据库连接参数（与 Spring/dao 模块共用同一份 db.properties） --&gt;
+    &lt;context:property-placeholder location="classpath:common/db.properties"/&gt;
+
+    &lt;!-- Service 层扫描：Controller 留给子容器（ssm/spring-mvc.xml）扫 --&gt;
+    &lt;context:component-scan base-package="com.ssm.service"/&gt;
+
+    &lt;!-- ① 连接池 --&gt;
+    &lt;bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource"&gt;
+        &lt;property name="driverClassName" value="${jdbc.driver}"/&gt;
+        &lt;property name="jdbcUrl" value="${jdbc.url}"/&gt;
+        &lt;property name="username" value="${jdbc.username}"/&gt;
+        &lt;property name="password" value="${jdbc.password}"/&gt;
+        &lt;property name="maximumPoolSize" value="10"/&gt;
+        &lt;property name="minimumIdle" value="5"/&gt;
+    &lt;/bean&gt;
+
+    &lt;!-- ② MyBatis 核心工厂：不再手写 SqlSessionFactoryBuilder.build()，
+            Spring 启动时自动构建；mapperLocations 指向本模块的 SQL 文件 --&gt;
+    &lt;bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean"&gt;
+        &lt;property name="dataSource" ref="dataSource"/&gt;
+        &lt;property name="mapperLocations" value="classpath:ssm/mapper/*.xml"/&gt;
+        &lt;property name="typeAliasesPackage" value="com.ssm.entity"/&gt;
+    &lt;/bean&gt;
+
+    &lt;!-- ③ Mapper 扫描：com.ssm.mapper 下每个接口 → 一个代理 Bean（无需实现类） --&gt;
+    &lt;bean class="org.mybatis.spring.mapper.MapperScannerConfigurer"&gt;
+        &lt;property name="basePackage" value="com.ssm.mapper"/&gt;
+        &lt;property name="sqlSessionFactoryBeanName" value="sqlSessionFactory"/&gt;
+    &lt;/bean&gt;
+
+    &lt;!-- ④ 事务：Spring 事务管理器接管 MyBatis（本质是接管 SqlSession 的提交/回滚） --&gt;
+    &lt;bean id="transactionManager"
+          class="org.springframework.jdbc.datasource.DataSourceTransactionManager"&gt;
+        &lt;property name="dataSource" ref="dataSource"/&gt;
+    &lt;/bean&gt;
+
+    &lt;!-- 开启 @Transactional 注解事务（对比 Spring/dao 模块的 XML 式 tx:advice） --&gt;
+    &lt;tx:annotation-driven transaction-manager="transactionManager"/&gt;
+
+&lt;/beans&gt;</code></pre>
+<span class="filepath">src/main/resources/ssm/spring-mvc.xml</span><span class="badge">xml</span><span class="badge">37 行</span><pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/mvc
+           http://www.springframework.org/schema/mvc/spring-mvc.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd"&gt;
+
+    &lt;!--
+      ============================================================
+      SSM 整合 —— 子容器（表现层，SpringMVC）
+      ============================================================
+      由 web.xml 中 servlet-name=ssm 的 DispatcherServlet 启动，映射 /ssm/*
+
+      【父子容器规则】
+      - 子容器（本文件）：只管 Controller（页面交互层，随请求创建销毁相关资源）
+      - 父容器（applicationContext.xml）：Service / Mapper / 事务（全局共享）
+      - 子能看到父的 Bean（注入 StudentService）✓
+      - 父看不到子的 Bean（Service 不能注入 Controller）✗
+      - 两个容器都扫同一个包会导致 Bean 重复注册 → 明确分工：子扫 controller、父扫 service
+    --&gt;
+
+    &lt;mvc:annotation-driven/&gt;
+
+    &lt;context:component-scan base-package="com.ssm.controller"/&gt;
+
+    &lt;bean class="org.springframework.web.servlet.view.InternalResourceViewResolver"&gt;
+        &lt;property name="prefix" value="/WEB-INF/views/"/&gt;
+        &lt;property name="suffix" value=".jsp"/&gt;
+    &lt;/bean&gt;
+
+&lt;/beans&gt;</code></pre>
+<h3>12.6 视图层</h3>
+<span class="filepath">src/main/webapp/WEB-INF/views/ssm/studentList.jsp</span><span class="badge">jsp</span><span class="badge">67 行</span><pre><code>&lt;%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;学生管理 - SSM 整合&lt;/title&gt;
+    &lt;style&gt;
+        table { border-collapse: collapse; width: 90%; margin-top: 10px; }
+        th, td { border: 1px solid #999; padding: 6px 12px; text-align: left; }
+        th { background: #f0f0f0; }
+        .msg { color: #070; margin: 8px 0; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;学生管理（SSM：Spring + SpringMVC + MyBatis）&lt;/h2&gt;
+&lt;p class="msg"&gt;${message}&lt;/p&gt;
+
+&lt;%-- 数据来自 DB：Controller → Service(@Transactional) → Mapper 代理 → SELECT --%&gt;
+&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;id&lt;/th&gt;&lt;th&gt;姓名&lt;/th&gt;&lt;th&gt;年龄&lt;/th&gt;&lt;th&gt;邮箱&lt;/th&gt;&lt;th&gt;专业&lt;/th&gt;&lt;th&gt;分数&lt;/th&gt;&lt;th&gt;操作&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;%
+        @SuppressWarnings("unchecked")
+        java.util.List&lt;com.ssm.entity.Student&gt; students =
+                (java.util.List&lt;com.ssm.entity.Student&gt;) request.getAttribute("students");
+        if (students == null || students.isEmpty()) {
+            out.println("&lt;tr&gt;&lt;td colspan='7'&gt;暂无数据，用下面的表单新增一条&lt;/td&gt;&lt;/tr&gt;");
+        } else {
+            String ctx = request.getContextPath();
+            for (com.ssm.entity.Student s : students) {
+                out.println("&lt;tr&gt;"
+                        + "&lt;td&gt;" + s.getId() + "&lt;/td&gt;"
+                        + "&lt;td&gt;&lt;a href='" + ctx + "/ssm/student/detail/" + s.getId() + "'&gt;"
+                        + s.getName() + "&lt;/a&gt;&lt;/td&gt;"
+                        + "&lt;td&gt;" + s.getAge() + "&lt;/td&gt;"
+                        + "&lt;td&gt;" + s.getEmail() + "&lt;/td&gt;"
+                        + "&lt;td&gt;" + s.getMajor() + "&lt;/td&gt;"
+                        + "&lt;td&gt;" + s.getScore() + "&lt;/td&gt;"
+                        + "&lt;td&gt;&lt;a href='" + ctx + "/ssm/student/delete/" + s.getId()
+                        + "' onclick=\"return confirm('确定删除？')\"&gt;删除&lt;/a&gt;&lt;/td&gt;"
+                        + "&lt;/tr&gt;");
+            }
+        }
+    %&gt;
+&lt;/table&gt;
+
+&lt;%-- 新增表单：字段名与 Student 属性同名 → 实体自动绑定 --%&gt;
+&lt;h3&gt;新增学生（POST → 事务方法 insert）&lt;/h3&gt;
+&lt;form action="${pageContext.request.contextPath}/ssm/student/add" method="post"&gt;
+    姓名 &lt;input type="text" name="name" required&gt;
+    年龄 &lt;input type="number" name="age" value="20"&gt;
+    邮箱 &lt;input type="text" name="email" value="test@test.com"&gt;
+    专业 &lt;input type="text" name="major" value="CS"&gt;
+    分数 &lt;input type="number" step="0.5" name="score" value="80"&gt;
+    &lt;button type="submit"&gt;提交&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;%-- 事务回滚演示：插入会执行但最终回滚，刷新列表确认数据没有增加 --%&gt;
+&lt;p&gt;
+    &lt;a href="${pageContext.request.contextPath}/ssm/student/add-fail?name=回滚测试&amp;age=20&amp;email=rb@test.com&amp;major=CS&amp;score=60"&gt;
+        事务回滚演示（add-fail：插入后抛异常 → 数据库不会有这条）
+    &lt;/a&gt;
+&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<span class="filepath">src/main/webapp/WEB-INF/views/ssm/detail.jsp</span><span class="badge">jsp</span><span class="badge">25 行</span><pre><code>&lt;%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;学生详情 - SSM 整合&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;%-- ${student} 单个实体：路径变量 id → Service → Mapper selectById --%&gt;
+&lt;h2&gt;学生详情&lt;/h2&gt;
+&lt;table border="1" cellpadding="6"&gt;
+    &lt;tr&gt;&lt;th&gt;id&lt;/th&gt;&lt;td&gt;${student.id}&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th&gt;姓名&lt;/th&gt;&lt;td&gt;${student.name}&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th&gt;年龄&lt;/th&gt;&lt;td&gt;${student.age}&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th&gt;邮箱&lt;/th&gt;&lt;td&gt;${student.email}&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th&gt;专业&lt;/th&gt;&lt;td&gt;${student.major}&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th&gt;分数&lt;/th&gt;&lt;td&gt;${student.score}&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;p&gt;
+    &lt;a href="${pageContext.request.contextPath}/ssm/student/list"&gt;返回列表&lt;/a&gt;
+&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<h3>12.7 建表脚本</h3>
+<span class="filepath">sql/student.sql</span><span class="badge">sql</span><span class="badge">18 行</span><pre><code>-- 学生表 —— mybatis06（缓存演示）与 ssm 模块（SSM 三层整合）使用
+-- mybatis06 的演示依赖 id=1 与 id=5 存在；ssm 的列表/增删/事务回滚演示都基于此表
+CREATE TABLE `student` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) NOT NULL,
+  `age` int(11) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `major` varchar(50) DEFAULT NULL,
+  `score` double DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `student` (`name`, `age`, `email`, `major`, `score`) VALUES
+('zhangsan', 20, 'zhangsan@test.com', 'CS', 90.0),
+('lisi', 21, 'lisi@test.com', 'Math', 85.5),
+('wangwu', 22, 'wangwu@test.com', 'CS', 78.0),
+('zhaoliu', 23, 'zhaoliu@test.com', 'English', 66.5),
+('sunqi', 24, 'sunqi@test.com', 'Physics', 59.0);</code></pre>
+<h2 id="s13">十三、从零跑起来</h2>
+<p>本模块是标准 war 工程，必须部署到 Servlet 容器。项目已内置运行方案，不需要自己装 Tomcat。</p>
+<div class="warning"><div class="note-title">版本要求：只能用 Tomcat 9</div><p>Spring 4.3.x 与 <code>javax.servlet-api 4.0.1</code> 都基于 <strong>javax.servlet</strong> 命名空间。Tomcat 10 起改用 <code>jakarta.servlet</code>，直接部署会因找不到 <code>javax.servlet.http.HttpServlet</code> 而启动失败。项目 pom 里的 <code>run</code> profile 已经锁定 Tomcat 9.0.86。</p></div>
+<h3>13.1 准备数据库</h3>
+<p><code>student</code> 表与 mybatis06 模块共用，若之前跑过 mybatis06 则已存在。否则执行：</p>
+<span class="badge">bash</span><pre><code>mysql -uroot -p &lt; E:/SpringCode/SpringSpringMVCMybatis/sql/student.sql</code></pre>
+<h3>13.2 确认数据库连接参数</h3>
+<p>四个 Web / DAO 模块共用同一份配置，改一处即可：</p>
+<span class="badge">text</span><pre><code>E:/SpringCode/SpringSpringMVCMybatis/src/main/resources/common/db.properties</code></pre>
+<div class="note"><div class="note-title">MySQL 8 与 5.7 以下驱动写法不同</div><p><code>jdbc.driver</code> 写 <code>com.mysql.cj.jdbc.Driver</code>（Connector/J 8）或 <code>com.mysql.jdbc.Driver</code>（5.1）。URL 里建议保留 <code>useUnicode=true&amp;characterEncoding=UTF-8</code>，否则中文姓名入库可能变问号。</p></div>
+<h3>13.3 一条命令启动</h3>
+<span class="badge">bash</span><pre><code>cd E:/SpringCode/SpringSpringMVCMybatis
+mvn -Prun cargo:run</code></pre>
+<p>首次运行会自动下载 Tomcat 9 到 <code>target/cargo/</code>（约 11 MB），之后走缓存。看到控制台输出 <code>Press Ctrl-C to stop</code> 即为就绪。</p>
+<div class="tip"><div class="note-title">不想用 Maven 插件</div><p>也可以 <code>mvn package</code> 打出 war，再手工丢进 Tomcat 9 的 <code>webapps/</code>。pom 部署在<strong>根上下文</strong>，所以访问路径不带项目名。</p></div>
+<h3>13.4 访问验证</h3>
+<table><thead><tr><th>用途</th><th>地址</th></tr></thead><tbody><tr><td>列表页（SSM 入口）</td><td><code>http://localhost:8080/ssm/student/list</code></td></tr><tr><td>详情页</td><td><code>http://localhost:8080/ssm/student/detail/1</code></td></tr><tr><td>新增（表单提交）</td><td>列表页内表单 → <code>POST /ssm/student/add</code></td></tr><tr><td>删除</td><td>列表页每行「删除」</td></tr><tr><td><strong>事务回滚演示</strong></td><td>列表页底部链接 → <code>/ssm/student/add-fail?name=回滚测试&amp;...</code></td></tr></tbody></table>
+<p>验证回滚的完整动作：先记下列表里的行数 → 点"事务回滚演示" → 页面提示"事务已回滚" → 列表行数<strong>没有增加</strong>。控制台里能看到 <code>INSERT</code> 语句与 <code>Rolling back</code> 的先后顺序。</p>
+<div class="note"><div class="note-title">想直接看整合有没有真的生效？</div><p>上面三条链路的完整验证需要 HTTP 请求（浏览器表单、重定向、JSP 渲染），但整合的<strong>关键部分</strong>——四件套是否注册、Mapper 是不是代理、事务有没有提交与回滚——可以脱离 Tomcat 单独验证。文末「运行结果：整合自检」就是这么跑出来的，建议对照着看。</p></div>
+<h2 id="s14">十四、异常速查</h2>
+<p>按报错信息关键词排列，从最常见的开始。</p>
+<table><thead><tr><th>报错 / 现象</th><th>根因</th><th>定位与修复</th></tr></thead><tbody><tr><td><code>Invalid bound statement (not found): com.ssm.mapper.StudentMapper.selectAll</code></td><td>XML 的 <code>namespace</code> 或 <code>id</code> 与接口对不上；或 <code>mapperLocations</code> 没扫到该文件</td><td>检查三处是否完全一致：<code>namespace</code> / 方法名 / <code>mapperLocations</code> 的路径。注意 <code>classpath:ssm/mapper/*.xml</code> 写错成 <code>classpath:mapper/*.xml</code> 就扫不到</td></tr><tr><td>列表页 404</td><td>Servlet 映射或 Controller 路径写错</td><td>本项目 URL 是 <code>/ssm</code>（Servlet 映射）+ <code>/student</code>（<code>@RequestMapping</code>）+ <code>/list</code>（<code>@GetMapping</code>），三段拼起来才是 <code>http://localhost:8080/ssm/student/list</code></td></tr><tr><td><code>redirect</code> 后跳到 404 页面</td><td><code>redirect:</code> 是<strong>上下文相对</strong>而非 Servlet 相对</td><td>必须写 <code>redirect:/ssm/student/list</code>；只写 <code>/student/list</code> 会跳到 <code>http://localhost:8080/student/list</code></td></tr><tr><td>POST 提交后中文变 <code>?????</code></td><td><code>CharacterEncodingFilter</code> 没生效或没覆盖该路径</td><td><code>web.xml</code> 中过滤器要映射到 <code>/ssm/*</code>，且 <code>forceEncoding=true</code>。GET 乱码则是 Tomcat <code>URIEncoding</code> 问题</td></tr><tr><td><code>NoSuchBeanDefinitionException: No qualifying bean of type ...StudentService</code></td><td>Service 没被扫到（父容器扫错包）</td><td><code>applicationContext.xml</code> 的 <code>component-scan</code> 必须是 <code>com.ssm.service</code></td></tr><tr><td>数据能查出来，但 <code>@Transactional</code> 不回滚</td><td>两个容器重复扫描 Service，注入了无事务代理的那份</td><td>子容器只扫 <code>com.ssm.controller</code>（见 10.3 坑一）</td></tr><tr><td><code>CannotGetJdbcConnectionException</code></td><td><code>db.properties</code> 参数错或 MySQL 未启动</td><td>先在命令行 <code>mysql -uroot -p</code> 确认能连；再核对 driver 类名与 URL</td></tr><tr><td>启动报 <code>ClassNotFoundException: javax.servlet...</code></td><td>用 Tomcat 10+ 部署了</td><td>换 Tomcat 9（见 13.3）</td></tr><tr><td>页面显示 <code>${student.name}</code> 而不是值</td><td>EL 表达式未解析（JSP 版本或 <code>isELIgnored</code>）</td><td>确认 <code>web.xml</code> 的 <code>version</code> 与 Tomcat 匹配；检查 JSP 顶部无 <code>isELIgnored="true"</code></td></tr></tbody></table>
+<h2 id="s15">十五、自测</h2>
+<p>先自己写答案，再展开对照。</p>
+<p><strong>概念题</strong></p>
+<ol><li><code>mybatis-config.xml</code> 在本模块里为什么消失了？它的三部分内容分别去了哪里？</li><li><code>StudentMapper</code> 没有实现类，为什么能 <code>@Autowired</code>？注入进来的对象的真实类型是什么？</li><li>父子容器各自的加载者是谁？为什么连接池放在父容器而不是子容器？</li><li><code>@Transactional</code> 默认对哪类异常回滚？要覆盖受检异常怎么写？</li></ol>
+<p><strong>排查题</strong></p>
+<ol><li>报错 <code>Invalid bound statement (not found)</code>，你会按什么顺序检查哪三处？</li><li>项目能启动、能查数据，但删数据时事务不回滚。最可能的原因是什么？怎么验证？</li><li>表单里输入的姓名是中文，入库后显示 <code>?????</code>。问题出在哪一层？</li></ol>
+<p><strong>代码题</strong></p>
+<ol><li>在 <code>StudentServiceImpl</code> 里新增 <code>void batchAdd(List&lt;Student&gt; list)</code>，一次插 3 条，要求"要么全成功要么全失败"。需要加什么注解？为什么不用循环调 <code>addStudent</code>？</li><li>如果要让查询也走缓存，在 <code>StudentMapper.xml</code> 里加什么？加完要提醒同事注意什么风险？</li><li>现在删除是 <code>GET /ssm/student/delete/{id}</code>。改成 POST 需要动哪几个文件？</li></ol>
+<div class="tip"><div class="note-title">参考答案要点（先自己写完再看）</div><ol><li>被拆进 <code>SqlSessionFactoryBean</code>：<code>dataSource</code> / <code>mapperLocations</code> / <code>typeAliasesPackage</code>。</li><li>由 <code>MapperScannerConfigurer</code> 注册的 <code>MapperFactoryBean</code> 生成；真实类型是 <strong>JDK 动态代理</strong>（<code>$ProxyN</code>）。</li><li>父容器由 <code>ContextLoaderListener</code> 启动，子容器由各 <code>DispatcherServlet</code> 启动；连接池是全局资源，且三个 Servlet 共享同一个父容器，放子容器会变成三份。</li><li>默认回滚 <code>RuntimeException</code> 与 <code>Error</code>；受检异常需 <code>rollbackFor = Exception.class</code>。</li><li>查 <code>namespace</code> 是否等于接口全限定名 → 查 <code>id</code> 是否等于方法名 → 查 <code>mapperLocations</code> 是否包含该 XML。</li><li>子容器重复扫描了 <code>com.ssm</code>。在 Service 构造器打印日志，启动时打印两次即为重复。</li><li>Web 层。POST 请求体未按 UTF-8 解码 → 检查 <code>CharacterEncodingFilter</code> 是否映射到 <code>/ssm/*</code>。</li><li><code>@Transactional</code>。循环调 <code>addStudent</code> 会走 9 次独立的 <code>@Transactional</code> 代理调用，各自提交，无法整体回滚（这也是"同类内部方法调用事务失效"的同一原因）。</li><li>在 <code>&lt;mapper&gt;</code> 下加 <code>&lt;cache/&gt;</code>，并让 <code>Student</code> 实现 <code>Serializable</code>。风险：跨会话读到旧数据，任何 UPDATE 才会清空缓存；多节点部署时各自持有缓存，容易不一致。</li><li>改 <code>studentList.jsp</code>（表单 + 隐藏 id）、<code>StudentController</code>（<code>@PostMapping</code>）、必要时 <code>web.xml</code> 加 <code>HiddenHttpMethodFilter</code>。</li></ol></div>
+<h2 id="s16">十六、动手练习</h2>
+<ol><li><strong>加一个"按专业查询"接口</strong>：<code>GET /ssm/student/major/{major}</code>，返回该专业学生列表。 涉及四个文件：<code>StudentMapper.java</code> 加方法 → <code>StudentMapper.xml</code> 加 <code>&lt;select&gt;</code> → <code>StudentService(Impl)</code> 加方法 → <code>StudentController</code> 加 <code>@GetMapping</code> → 新建一个 <code>majorList.jsp</code> 或用列表页复用。做完后对照第十一节，写出这次请求的完整链路。</li></ol>
+<ol><li><strong>验证事务传播</strong>：在 <code>addThenFail</code> 里把 <code>throw new RuntimeException(...)</code> 改成抛一个受检异常（方法签名要加 <code>throws</code>），重新部署后访问 <code>/ssm/student/add-fail</code>，观察数据是否还在。然后加上 <code>rollbackFor = Exception.class</code> 再试一次，解释两次结果的差异。</li></ol>
+<ol><li><strong>把连接池参数改坏</strong>：把 <code>maximumPoolSize</code> 改成 1，然后在浏览器里同时打开多个列表页标签快速刷新，观察控制台是否出现等待连接、最终超时的日志。这能直观理解连接池上限的含义。</li></ol>
+<h2 id="s17">注意事项与踩坑</h2>
+<div class="note"><div class="note-title">📌 本模块同样需要容器才能运行</div><p>SSM 是完整的 Web 应用，部署方式与 springmvc 相同。启动后访问 <code>/ssm/student/list</code> 可看到学生列表页，增删操作可用于验证 <code>@Transactional</code> 的回滚效果——完整步骤见第 13 节。</p></div>
+<div class="warning"><div class="note-title">⚠️ 父子容器的经典坑：Service 注入不进来</div><p>SpringMVC 的 <code>spring-mvc.xml</code> 只应扫描 <code>@Controller</code>，业务与持久层交给 <code>applicationContext.xml</code>。若两边都把 <code>com.ssm</code> 全包扫一遍，会产生两份 Service 实例，表现为事务不生效、或者 Controller 里的 Service 与事务代理不是同一个对象。</p></div>
+<h2 id="s18">运行结果：整合自检（本机实测）</h2>
+<div class="note"><div class="note-title">📌 这份输出是怎么来的</div><p>Web 层（Controller / JSP）必须部署到 Servlet 容器才能访问，但 <strong>SSM 整合的核心全在父容器里</strong>——数据源、SqlSessionFactory、Mapper 代理、事务管理器都由 <code>applicationContext.xml</code> 注册。所以这里直接用一个 <code>ClassPathXmlApplicationContext</code> 加载该文件，把整合效果逐项验出来，无需启动 Tomcat。</p><p>环境：JDK 21 / Spring 4.3.30 / MyBatis 3.5.15 / mybatis-spring 1.3.3 / HikariCP 4.0.3 / MySQL 5.5.62，数据库为临时库（跑完即删）。为便于阅读，保留了 <code>DataSourceTransactionManager</code> 的事务行——它们正是「事务真的生效了」的直接证据。</p></div>
+<h3>整合自检 —— SsmVerify：直接启动父容器 applicationContext.xml</h3>
+<span class="badge">text</span><pre><code>────────── ① 启动父容器 applicationContext.xml ──────────
+  Bean 定义总数          17
+
+────────── ② 整合四件套是否就位 ──────────
+  dataSource         com.zaxxer.hikari.HikariDataSource
+  sqlSessionFactory  org.apache.ibatis.session.defaults.DefaultSqlSessionFactory
+  transactionManager org.springframework.jdbc.datasource.DataSourceTransactionManager
+
+────────── ③ MapperScannerConfigurer 生成了什么 ──────────
+  Bean 名 studentMapper jdk.proxy2.$Proxy15
+  （接口没有实现类，这里拿到的是 JDK 动态代理）
+
+────────── ④ Service 是否被事务代理包裹 ──────────
+  StudentService 实际类型 jdk.proxy2.$Proxy18
+  （出现 $Proxy / CGLIB 字样 = @Transactional 代理已生效）
+
+────────── ⑤ 查询：Controller → Service → Mapper → SQL ──────────
+DEBUG selectAll - ==&gt;  Preparing: SELECT id, name, age, email, major, score FROM student ORDER BY id
+DEBUG selectAll - ==&gt; Parameters: 
+DEBUG selectAll - &lt;==      Total: 5
+  查到 5 条：
+    Student{id=1, name='zhangsan', age=20, email='zhangsan@test.com', major='CS', score=90.0}
+    Student{id=2, name='lisi', age=21, email='lisi@test.com', major='Math', score=85.5}
+    Student{id=3, name='wangwu', age=22, email='wangwu@test.com', major='CS', score=78.0}
+    Student{id=4, name='zhaoliu', age=23, email='zhaoliu@test.com', major='English', score=66.5}
+    Student{id=5, name='sunqi', age=24, email='sunqi@test.com', major='Physics', score=59.0}
+
+────────── ⑥ 正常新增（@Transactional 提交） ──────────
+DEBUG DataSourceTransactionManager - Creating new transaction with name [com.ssm.service.StudentServiceImpl.addStudent]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+DEBUG DataSourceTransactionManager - Acquired Connection [HikariProxyConnection@36627152 wrapping com.mysql.cj.jdbc.ConnectionImpl@7bfc3126] for JDBC transaction
+DEBUG DataSourceTransactionManager - Switching JDBC Connection [HikariProxyConnection@36627152 wrapping com.mysql.cj.jdbc.ConnectionImpl@7bfc3126] to manual commit
+DEBUG insert - ==&gt;  Preparing: INSERT INTO student(name, age, email, major, score) VALUES(?, ?, ?, ?, ?)
+DEBUG insert - ==&gt; Parameters: verify-add(String), 20(Integer), add@test.com(String), CS(String), 88.0(Double)
+DEBUG insert - &lt;==    Updates: 1
+DEBUG DataSourceTransactionManager - Initiating transaction commit
+DEBUG DataSourceTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@36627152 wrapping com.mysql.cj.jdbc.ConnectionImpl@7bfc3126]
+DEBUG DataSourceTransactionManager - Releasing JDBC Connection [HikariProxyConnection@36627152 wrapping com.mysql.cj.jdbc.ConnectionImpl@7bfc3126] after transaction
+  主键回填 id            6
+DEBUG selectAll - ==&gt;  Preparing: SELECT id, name, age, email, major, score FROM student ORDER BY id
+DEBUG selectAll - ==&gt; Parameters: 
+DEBUG selectAll - &lt;==      Total: 6
+  新增后总行数             6
+
+────────── ⑦ 事务回滚演示（Service 抛 RuntimeException） ──────────
+DEBUG selectAll - ==&gt;  Preparing: SELECT id, name, age, email, major, score FROM student ORDER BY id
+DEBUG selectAll - ==&gt; Parameters: 
+DEBUG selectAll - &lt;==      Total: 6
+DEBUG DataSourceTransactionManager - Creating new transaction with name [com.ssm.service.StudentServiceImpl.addThenFail]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+DEBUG DataSourceTransactionManager - Acquired Connection [HikariProxyConnection@397318359 wrapping com.mysql.cj.jdbc.ConnectionImpl@7bfc3126] for JDBC transaction
+DEBUG DataSourceTransactionManager - Switching JDBC Connection [HikariProxyConnection@397318359 wrapping com.mysql.cj.jdbc.ConnectionImpl@7bfc3126] to manual commit
+DEBUG insert - ==&gt;  Preparing: INSERT INTO student(name, age, email, major, score) VALUES(?, ?, ?, ?, ?)
+DEBUG insert - ==&gt; Parameters: verify-rollback(String), 22(Integer), rb@test.com(String), Math(String), 60.0(Double)
+DEBUG insert - &lt;==    Updates: 1
+DEBUG DataSourceTransactionManager - Initiating transaction rollback
+DEBUG DataSourceTransactionManager - Rolling back JDBC transaction on Connection [HikariProxyConnection@397318359 wrapping com.mysql.cj.jdbc.ConnectionImpl@7bfc3126]
+DEBUG DataSourceTransactionManager - Releasing JDBC Connection [HikariProxyConnection@397318359 wrapping com.mysql.cj.jdbc.ConnectionImpl@7bfc3126] after transaction
+  捕获到异常：故意抛出异常 → 事务回滚，上面的 INSERT 不会提交到数据库
+DEBUG selectAll - ==&gt;  Preparing: SELECT id, name, age, email, major, score FROM student ORDER BY id
+DEBUG selectAll - ==&gt; Parameters: 
+DEBUG selectAll - &lt;==      Total: 6
+  回滚前 / 回滚后          6 条 / 6 条
+  结论                 ✔ INSERT 已被回滚，数据库里没有 verify-rollback 这条
+
+────────── ⑧ 删除（@Transactional） ──────────
+DEBUG DataSourceTransactionManager - Creating new transaction with name [com.ssm.service.StudentServiceImpl.deleteById]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+DEBUG DataSourceTransactionManager - Acquired Connection [HikariProxyConnection@1237264838 wrapping com.mysql.cj.jdbc.ConnectionImpl@7bfc3126] for JDBC transaction
+DEBUG DataSourceTransactionManager - Switching JDBC Connection [HikariProxyConnection@1237264838 wrapping com.mysql.cj.jdbc.ConnectionImpl@7bfc3126] to manual commit
+DEBUG deleteById - ==&gt;  Preparing: DELETE FROM student WHERE id = ?
+DEBUG deleteById - ==&gt; Parameters: 6(Integer)
+DEBUG deleteById - &lt;==    Updates: 1
+DEBUG DataSourceTransactionManager - Initiating transaction commit
+DEBUG DataSourceTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@1237264838 wrapping com.mysql.cj.jdbc.ConnectionImpl@7bfc3126]
+DEBUG DataSourceTransactionManager - Releasing JDBC Connection [HikariProxyConnection@1237264838 wrapping com.mysql.cj.jdbc.ConnectionImpl@7bfc3126] after transaction
+DEBUG selectAll - ==&gt;  Preparing: SELECT id, name, age, email, major, score FROM student ORDER BY id
+DEBUG selectAll - ==&gt; Parameters: 
+DEBUG selectAll - &lt;==      Total: 5
+  删除后总行数             5
+
+验证结束。</code></pre>
+<div class="srcmap"><strong>🔗 相关模块</strong><ul><li>上一模块：springmvc SpringMVC</li><li>下一模块：无（本页是整套课程终点）</li></ul></div>
+        <hr>
+        <p class="footer">Java框架技术 · 课程代码 1960229 · ssm · SSM 三层整合</p>
+    </div>
+</body>
+</html>

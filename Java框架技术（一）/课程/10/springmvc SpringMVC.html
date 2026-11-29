@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>springmvc · SpringMVC - Java框架技术</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 10px; font-size: 26px; }
+        .subtitle { color: #7f8c8d; font-size: 14px; margin-bottom: 20px; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; font-size: 21px; }
+        h3 { color: #16a085; margin-top: 30px; font-size: 18px; }
+        h4 { color: #7f8c8d; margin-top: 20px; font-size: 16px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 18px 20px; border-radius: 5px; overflow-x: auto; line-height: 1.6; }
+        pre code { font-family: 'Consolas', 'Monaco', monospace; font-size: 13.5px; }
+        code { font-family: 'Consolas', 'Monaco', monospace; background: #eef2f5; padding: 2px 6px; border-radius: 3px; color: #c0392b; font-size: 13.5px; }
+        pre code { background: transparent; padding: 0; color: inherit; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .note-title { font-weight: bold; margin-bottom: 6px; }
+        .note .note-title { color: #2471a3; }
+        .warning .note-title { color: #9a7d0a; }
+        .tip .note-title { color: #1e7e34; }
+        blockquote { background: #f8f9fa; border-left: 4px solid #adb5bd; color: #495057; margin: 16px 0; padding: 10px 20px; border-radius: 0 4px 4px 0; }
+        blockquote p { margin: 4px 0; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; vertical-align: top; }
+        th { background: #3498db; color: white; font-weight: 600; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 6px 0; }
+        .filepath { display: inline-block; background: #2c3e50; color: #7fe3a1; font-family: 'Consolas', 'Monaco', monospace; font-size: 12.5px; padding: 4px 10px; border-radius: 4px; margin: 12px 0 6px; word-break: break-all; }
+        .srcmap { background: #f4f7fa; border: 1px solid #d6e2ef; border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+        .srcmap ul { margin: 6px 0 0; }
+        .srcmap li { font-family: 'Consolas', 'Monaco', monospace; font-size: 13px; }
+        .badge { display: inline-block; background: #eaf3fb; color: #1a6fa8; border: 1px solid #bcd8ee; border-radius: 4px; font-size: 12px; padding: 1px 8px; margin-right: 6px; }
+        hr { border: none; border-top: 1px solid #e6e6e6; margin-top: 50px; }
+        .footer { text-align: center; color: #999; font-size: 13.5px; margin-top: 14px; }
+        /* —— 单页目录锚点 —— */
+        html { scroll-behavior: smooth; }
+        h2, h3 { scroll-margin-top: 20px; }
+        .toc { background: #f4f7fa; border: 1px solid #d6e2ef; border-radius: 6px; padding: 16px 22px; margin: 18px 0 26px; }
+        .toc-title { font-weight: bold; color: #2471a3; margin-bottom: 8px; }
+        .toc ol { columns: 2; column-gap: 36px; margin: 0; padding-left: 22px; }
+        .toc li { margin: 3px 0; break-inside: avoid; }
+        .toc a { color: #2471a3; text-decoration: none; font-size: 14px; }
+        .toc a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+<h1>springmvc · SpringMVC</h1>
+<div class="subtitle">课程代码 1960229 · Java框架技术 · 配套项目 <code>SpringSpringMVCMybatis</code>（MyBatis 3.5.15 + Spring 4.3.30）　<span class="badge">学习时长 5 学时</span><span class="badge">实测环境 JDK 21 / MySQL 5.5.62</span></div>
+<div class="tip"><div class="note-title">📦 模块说明</div><p>本模块讲 SpringMVC 的完整回合：<strong>执行流程与核心组件</strong>、Controller 的注解与 XML 两种写法、<strong>接收参数的 10 种方式</strong>、页面跳转与携带数据的 7 种方式、拦截器的三个方法与执行时机、文件上传下载，以及中文乱码与静态资源处理。</p><p>代码位于 <code>com.springmvc</code>（<code>controller</code> / <code>interceptor</code> / <code>exception</code> / <code>xml</code>），视图在 <code>src/main/webapp/WEB-INF/views/</code>。</p></div>
+<div class="toc"><div class="toc-title">🔖 本页目录</div><ol>
+<li><a href="#s1">一、SpringMVC 执行流程（核心组件）</a></li>
+<li><a href="#s2">二、Controller 的两种写法（对照）</a></li>
+<li><a href="#s3">三、接收参数的 10 种方式 —— ParameterController（/annotation/param/...）</a></li>
+<li><a href="#s4">四、页面跳转与携带数据 —— PageController（/annotation/page/...）</a></li>
+<li><a href="#s5">五、拦截器 —— com.springmvc.interceptor</a></li>
+<li><a href="#s6">六、文件上传下载 —— FileController（/annotation/file/...）</a></li>
+<li><a href="#s7">七、中文乱码与静态资源</a></li>
+<li><a href="#s8">八、全局异常处理 —— com.springmvc.exception.GlobalExceptionHandler</a></li>
+<li><a href="#s9">九、模块文件清单</a></li>
+<li><a href="#s10">十、章节要点总结</a></li>
+<li><a href="#s11">完整源码</a></li>
+<li><a href="#s12">注意事项与踩坑</a></li>
+</ol></div>
+<blockquote><p>项目结构：每个知识点都有可运行的对照代码。</p><p>访问前缀说明：web.xml 中注册了两个 DispatcherServlet ——</p><p>注解方式映射 <code>/annotation/*</code>，XML 方式映射 <code>/xml/*</code>。</p></blockquote>
+<h2 id="s1">一、SpringMVC 执行流程（核心组件）</h2>
+<span class="badge">text</span><pre><code>浏览器请求
+    ↓
+DispatcherServlet（前端控制器，web.xml 注册，所有请求的统一入口）
+    ↓
+HandlerMapping   → 根据 URL 找到处理器（Handler = Controller 方法）
+    ↓
+HandlerAdapter   → 调用处理器，完成参数绑定
+    ↓
+Controller / 拦截器链 → 业务处理，返回 ModelAndView / 响应体
+    ↓
+ViewResolver     → 逻辑视图名 → JSP 物理路径
+    ↓
+View 渲染 → 响应浏览器</code></pre>
+<table><thead><tr><th>组件</th><th>注解方式</th><th>XML 方式</th></tr></thead><tbody><tr><td>HandlerMapping</td><td><code>RequestMappingHandlerMapping</code>（<code>mvc:annotation-driven</code> 注册）</td><td><code>BeanNameUrlHandlerMapping</code>（bean 名即 URL）</td></tr><tr><td>HandlerAdapter</td><td><code>RequestMappingHandlerAdapter</code>（参数绑定/@ResponseBody）</td><td><code>SimpleControllerHandlerAdapter</code></td></tr><tr><td>ViewResolver</td><td><code>InternalResourceViewResolver</code>（本模块两种方式都配了）</td><td>同左</td></tr></tbody></table>
+<h2 id="s2">二、Controller 的两种写法（对照）</h2>
+<h3>2.1 注解方式 —— <code>com.springmvc.controller.StudentController</code></h3>
+<span class="badge">java</span><pre><code>@RestController                        // = @Controller + @ResponseBody
+@RequestMapping("/student")           // 类级路径前缀
+public class StudentController {
+    @GetMapping("/list")
+    public List&lt;String&gt; list(@RequestParam(required = false) String major) { ... }
+
+    @GetMapping("/detail/{id}")
+    public String detail(@PathVariable Integer id) { ... }
+}</code></pre>
+<ul><li>方法返回值直接写入响应体（REST 风格），不走视图</li></ul>
+<h3>2.2 XML 方式 —— <code>com.springmvc.xml.StudentXmlController</code></h3>
+<span class="badge">java</span><pre><code>// 不写任何注解，实现 Controller 接口
+public class StudentXmlController implements Controller {
+    @Override
+    public ModelAndView handleRequest(HttpServletRequest req, HttpServletResponse resp) {
+        return new ModelAndView("studentList", "students", students); // 逻辑视图名 + 数据
+    }
+}</code></pre>
+<span class="badge">xml</span><pre><code>&lt;!-- resources/springmvc/xml/springmvc-servlet.xml 三要素 --&gt;
+&lt;bean class="org.springframework.web.servlet.handler.BeanNameUrlHandlerMapping"/&gt;
+&lt;bean name="/student/list" class="com.springmvc.xml.StudentXmlController"/&gt;  &lt;!-- bean 名即 URL --&gt;
+&lt;bean class="org.springframework.web.servlet.view.InternalResourceViewResolver"&gt;
+    &lt;property name="prefix" value="/WEB-INF/views/"/&gt;
+    &lt;property name="suffix" value=".jsp"/&gt;
+&lt;/bean&gt;</code></pre>
+<h3>2.3 两种方式对比</h3>
+<table><thead><tr><th>维度</th><th>注解方式</th><th>XML 方式</th></tr></thead><tbody><tr><td>URL 定义位置</td><td>类/方法上的 <code>@RequestMapping</code></td><td>XML 中 <code>&lt;bean name="..."&gt;</code></td></tr><tr><td>类要求</td><td>普通类 + <code>@RestController</code></td><td>实现 <code>Controller</code> 接口</td></tr><tr><td>返回值</td><td><code>@ResponseBody</code> 响应体</td><td><code>ModelAndView</code> → JSP</td></tr><tr><td>适用</td><td>现代 RESTful 开发（主流）</td><td>理解框架底层机制、遗留代码</td></tr></tbody></table>
+<h2 id="s3">三、接收参数的 10 种方式 —— <code>ParameterController</code>（<code>/annotation/param/...</code>）</h2>
+<table><thead><tr><th>#</th><th>方式</th><th>写法</th><th>要点</th></tr></thead><tbody><tr><td>1</td><td><code>@RequestParam</code></td><td><code>@RequestParam(defaultValue="18") Integer age</code></td><td>查询参数；<code>required=false</code> 可空</td></tr><tr><td>2</td><td><code>@PathVariable</code></td><td><code>@GetMapping("/path/{id}")</code></td><td>REST 路径变量，<code>{}</code> 名与参数名一致</td></tr><tr><td>3</td><td>数组</td><td><code>@RequestParam String[] hobby</code></td><td>同名参数出现多次</td></tr><tr><td>4</td><td>List</td><td><code>@RequestParam List&lt;Integer&gt; ids</code></td><td><code>ids=1,2,3</code> 逗号自动拆分</td></tr><tr><td>5</td><td>实体绑定</td><td><code>public String form(Student s)</code></td><td><strong>无注解</strong>，参数名==属性名 → setter 注入</td></tr><tr><td>6</td><td><code>@RequestBody</code></td><td><code>@PostMapping("/json")</code></td><td>JSON → 实体；需 Jackson；<code>Content-Type: application/json</code></td></tr><tr><td>7</td><td><code>@RequestHeader</code></td><td><code>@RequestHeader("User-Agent")</code></td><td>取请求头</td></tr><tr><td>8</td><td><code>@CookieValue</code></td><td><code>@CookieValue(value="JSESSIONID", required=false)</code></td><td>取 Cookie</td></tr><tr><td>9</td><td>原生 API</td><td><code>HttpServletRequest request, HttpSession session</code></td><td>直接声明即可自动传入</td></tr><tr><td>10</td><td>Map</td><td><code>@RequestParam Map&lt;String,String&gt; params</code></td><td>一次收全部参数；<strong>必须加 @RequestParam</strong> 否则被当 Model</td></tr></tbody></table>
+<p><strong>绑定总规则</strong>：参数名 == 属性名 → 自动注入，类型自动转换（String → Integer/Double...）。 （日期参数绑定 <code>@DateTimeFormat</code> 见 <code>AdvanceController</code>——四大补充知识点统一演示类）</p>
+<h2 id="s4">四、页面跳转与携带数据 —— <code>PageController</code>（<code>/annotation/page/...</code>）</h2>
+<h3>4.1 跳转的三种写法（返回字符串）</h3>
+<table><thead><tr><th>写法</th><th>含义</th><th>请求次数</th><th>request 域数据</th></tr></thead><tbody><tr><td><code>"page/show"</code></td><td>逻辑视图名（默认转发到 JSP）</td><td>1 次</td><td>保留</td></tr><tr><td><code>"forward:/page/model"</code></td><td>转发到另一个 Handler</td><td>1 次，URL 不变</td><td>保留</td></tr><tr><td><code>"redirect:/page/model?nm=x"</code></td><td>重定向</td><td>2 次，URL 变</td><td><strong>丢失</strong>（只能靠 URL 参数）</td></tr></tbody></table>
+<h3>4.2 携带数据的 7 种方式</h3>
+<table><thead><tr><th>#</th><th>方式</th><th>特点</th></tr></thead><tbody><tr><td>①</td><td><code>ModelAndView</code></td><td>返回值自带模型：<code>mv.addObject(...)</code></td></tr><tr><td>②</td><td><code>Model</code>（最常用）</td><td>方法参数：<code>model.addAttribute(...)</code></td></tr><tr><td>③</td><td><code>ModelMap</code></td><td>同 Model，底层 LinkedHashMap</td></tr><tr><td>④</td><td><code>Map&lt;String,Object&gt;</code></td><td>隐式模型，效果同 Model</td></tr><tr><td>⑤</td><td><code>@ModelAttribute</code> 方法级</td><td>公共参数：本 Controller <strong>所有</strong>请求执行前先调用</td></tr><tr><td>⑥</td><td><code>HttpSession</code></td><td>会话级，跨多次请求存活</td></tr><tr><td>⑦</td><td><code>RedirectAttributes</code></td><td>重定向专用：<code>addAttribute</code>（拼 URL）/ <code>addFlashAttribute</code>（Flash 属性存 session，到达后自动入模型并清除）</td></tr></tbody></table>
+<p><strong>Flash 属性</strong>完美解决"重定向不能带对象"——经典场景：表单提交成功后重定向到列表页并显示提示，刷新不重复提交。</p>
+<h3>4.3 JSP 取值（<code>WEB-INF/views/page/show.jsp</code>）</h3>
+<table><thead><tr><th>EL 表达式</th><th>取的内容</th></tr></thead><tbody><tr><td><code>${name}</code></td><td>模型数据（request 域）</td></tr><tr><td><code>${param.nm}</code></td><td>URL 参数</td></tr><tr><td><code>${sessionScope.loginUser}</code></td><td>会话数据</td></tr></tbody></table>
+<h2 id="s5">五、拦截器 —— <code>com.springmvc.interceptor</code></h2>
+<h3>5.1 三个方法与执行时机</h3>
+<table><thead><tr><th>方法</th><th>时机</th><th>返回值/作用</th></tr></thead><tbody><tr><td><code>preHandle</code></td><td>Handler <strong>执行前</strong></td><td><code>true</code> 放行 / <code>false</code> 中断（后续拦截器和 Handler 都不执行）</td></tr><tr><td><code>postHandle</code></td><td>Handler 后、<strong>视图渲染前</strong></td><td>可修改 ModelAndView（改数据最后机会）</td></tr><tr><td><code>afterCompletion</code></td><td>渲染<strong>完成后</strong></td><td>无论有无异常都执行（类似 finally），适合清理/记日志</td></tr></tbody></table>
+<p><strong>多拦截器顺序（洋葱模型）</strong>： <code>pre1 → pre2 → Handler → post2 → post1 → 渲染 → after2 → after1</code> （postHandle/afterCompletion 与 preHandle 顺序<strong>相反</strong>）</p>
+<h3>5.2 注册（<code>springmvc-servlet.xml</code>）</h3>
+<span class="badge">xml</span><pre><code>&lt;mvc:interceptors&gt;
+    &lt;mvc:interceptor&gt;
+        &lt;mvc:mapping path="/student/**"/&gt;          &lt;!-- Ant 风格路径 --&gt;
+        &lt;mvc:exclude-mapping path="/student/open"/&gt;&lt;!-- 排除路径 --&gt;
+        &lt;bean class="com.springmvc.interceptor.LoginInterceptor"/&gt;
+    &lt;/mvc:interceptor&gt;
+&lt;/mvc:interceptors&gt;</code></pre>
+<ul><li>多个拦截器<strong>按声明顺序</strong>执行</li><li><code>MappedInterceptor</code> 对 XML 方式的 <code>BeanNameUrlHandlerMapping</code> 同样生效</li></ul>
+<h3>5.3 本模块的两个实现</h3>
+<table><thead><tr><th>类</th><th>演示点</th></tr></thead><tbody><tr><td><code>TimeInterceptor</code></td><td><code>preHandle</code> 存开始时间 → <code>afterCompletion</code> 算耗时（三个方法完整走一遍）</td></tr><tr><td><code>LoginInterceptor</code></td><td>未登录 <code>preHandle</code> 返回 <code>false</code> + <code>sendRedirect</code> 拦截；登录后放行（与 <code>/page/session</code> 联动）</td></tr></tbody></table>
+<h3>5.4 拦截器 vs 过滤器</h3>
+<table><thead><tr><th></th><th>拦截器</th><th>过滤器</th></tr></thead><tbody><tr><td>规范</td><td>SpringMVC 机制</td><td>Servlet 规范</td></tr><tr><td>执行位置</td><td>DispatcherServlet 之后</td><td>最外层，所有请求（含静态资源）</td></tr><tr><td>能拿到</td><td>Handler 信息、Spring Bean</td><td>仅 ServletRequest/Response</td></tr></tbody></table>
+<h2 id="s6">六、文件上传下载 —— <code>FileController</code>（<code>/annotation/file/...</code>）</h2>
+<h3>6.1 上传四件套</h3>
+<span class="badge">xml</span><pre><code>&lt;!-- ① 配置：Bean 名必须叫 multipartResolver（DispatcherServlet 按名查找） --&gt;
+&lt;bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver"&gt;
+    &lt;property name="defaultEncoding" value="UTF-8"/&gt;  &lt;!-- 中文文件名乱码 --&gt;
+    &lt;property name="maxUploadSize" value="10485760"/&gt; &lt;!-- 最大 10MB --&gt;
+&lt;/bean&gt;</code></pre>
+<span class="badge">jsp</span><pre><code>&lt;!-- ② 表单：post + multipart/form-data 缺一不可 --&gt;
+&lt;form method="post" enctype="multipart/form-data"&gt;
+    &lt;input type="file" name="file"&gt;</code></pre>
+<span class="badge">java</span><pre><code>// ③ 控制器：MultipartFile 接收（依赖 commons-fileupload）
+// ④ 保存：file.transferTo(...) 落盘；时间戳前缀防同名覆盖</code></pre>
+<p><code>MultipartFile</code> 常用 API：<code>getOriginalFilename()</code> / <code>getSize()</code> / <code>isEmpty()</code> / <code>transferTo()</code></p>
+<h3>6.2 下载要点</h3>
+<table><thead><tr><th>要点</th><th>代码</th></tr></thead><tbody><tr><td>触发"另存为"</td><td><code>Content-Disposition: attachment; filename*=UTF-8''名字</code></td></tr><tr><td>中文文件名</td><td><code>URLEncoder.encode(name, UTF-8)</code> + 空格换 <code>%20</code></td></tr><tr><td>响应方式</td><td><code>ResponseEntity&lt;byte[]&gt;</code>（响应头 + 响应体一起返回）</td></tr><tr><td><strong>安全：防路径穿越</strong></td><td><code>resolve(name).normalize()</code> 后校验 <code>startsWith(STORAGE)</code>，拒绝 <code>../</code></td></tr></tbody></table>
+<h2 id="s7">七、中文乱码与静态资源</h2>
+<h3>7.1 POST 中文乱码 —— <code>CharacterEncodingFilter</code>（web.xml）</h3>
+<span class="badge">xml</span><pre><code>&lt;filter&gt;
+    &lt;filter-name&gt;encodingFilter&lt;/filter-name&gt;
+    &lt;filter-class&gt;org.springframework.web.filter.CharacterEncodingFilter&lt;/filter-class&gt;
+    &lt;init-param&gt;
+        &lt;param-name&gt;encoding&lt;/param-name&gt;&lt;param-value&gt;UTF-8&lt;/param-value&gt;
+    &lt;/init-param&gt;
+    &lt;init-param&gt;
+        &lt;param-name&gt;forceEncoding&lt;/param-name&gt;&lt;param-value&gt;true&lt;/param-value&gt;
+    &lt;/init-param&gt;
+&lt;/filter&gt;</code></pre>
+<table><thead><tr><th>乱码来源</th><th>解决</th></tr></thead><tbody><tr><td>GET 参数</td><td>Tomcat <code>server.xml</code> 的 <code>URIEncoding="UTF-8"</code></td></tr><tr><td>POST 请求体</td><td>本过滤器（<code>forceEncoding=true</code> 连响应也强制）</td></tr><tr><td>上传文件名</td><td><code>multipartResolver</code> 的 <code>defaultEncoding=UTF-8</code></td></tr><tr><td>JSP 页面</td><td><code>&lt;%@ page pageEncoding="UTF-8" %&gt;</code></td></tr></tbody></table>
+<h3>7.2 静态资源 —— <code>&lt;mvc:resources&gt;</code></h3>
+<span class="badge">xml</span><pre><code>&lt;mvc:resources mapping="/static/**" location="/static/"/&gt;</code></pre>
+<ul><li>DispatcherServlet 映射 <code>/</code> 时会拦截 css/js/图片请求 → 配此标签放行</li><li>本模块映射的是 <code>/annotation/*</code>、<code>/xml/*</code>（不挡静态资源），但原理必须掌握</li></ul>
+<h2 id="s8">八、全局异常处理 —— <code>com.springmvc.exception.GlobalExceptionHandler</code></h2>
+<table><thead><tr><th>注解</th><th>作用</th></tr></thead><tbody><tr><td><code>@ControllerAdvice</code></td><td>全局增强，对<strong>所有 Controller</strong> 生效（需被组件扫描到）</td></tr><tr><td><code>@ExceptionHandler(XxxException.class)</code></td><td>按异常类型精确匹配，<strong>越具体的异常优先</strong>；Controller 内也可写（仅本类生效）</td></tr></tbody></table>
+<p>本模块实现（演示接口统一在 <code>AdvanceController</code>，见 <code>/annotation/extra/...</code>）：</p>
+<table><thead><tr><th>Handler</th><th>演示</th></tr></thead><tbody><tr><td><code>ArithmeticException</code></td><td>访问 <code>/annotation/extra/arith/10/0</code> → 友好错误页（不再是 500 白页）</td></tr><tr><td><code>NullPointerException</code></td><td>访问 <code>/annotation/extra/null</code></td></tr><tr><td><code>MaxUploadSizeExceededException</code></td><td>上传超 10MB → 友好提示</td></tr><tr><td><code>Exception</code> 兜底</td><td>其余所有异常</td></tr></tbody></table>
+<span class="badge">java</span><pre><code>@Controller
+@ControllerAdvice
+public class GlobalExceptionHandler {
+    @ExceptionHandler(ArithmeticException.class)
+    public ModelAndView arithmeticException(ArithmeticException ex) {
+        return errorPage("算术异常", ex);   // → /WEB-INF/views/error/error.jsp
+    }
+}</code></pre>
+<h2 id="s9">九、模块文件清单</h2>
+<table><thead><tr><th>文件</th><th>覆盖知识点</th></tr></thead><tbody><tr><td><code>web.xml</code></td><td>两个 DispatcherServlet 注册与映射</td></tr><tr><td><code>controller/StudentController</code></td><td>注解方式入门（@RestController）</td></tr><tr><td><code>xml/StudentXmlController</code> + <code>springmvc/xml/springmvc-servlet.xml</code></td><td>XML 方式三要素</td></tr><tr><td><code>controller/ParameterController</code></td><td>接收参数 10 种方式</td></tr><tr><td><code>controller/PageController</code> + <code>views/page/show.jsp</code></td><td>跳转 + 携带数据 7 种方式</td></tr><tr><td><code>interceptor/TimeInterceptor</code> / <code>LoginInterceptor</code></td><td>拦截器全流程 + 拦截中断</td></tr><tr><td><code>controller/FileController</code> + <code>views/file/upload.jsp</code></td><td>上传下载 + MultipartResolver</td></tr><tr><td><code>controller/AdvanceController</code></td><td>四大补充知识点统一演示（乱码/异常/静态资源/日期绑定）</td></tr><tr><td><code>exception/GlobalExceptionHandler</code> + <code>views/error/error.jsp</code></td><td>全局异常处理</td></tr><tr><td><code>web.xml</code> 的 CharacterEncodingFilter + <code>static/css/demo.css</code></td><td>POST 乱码 + 静态资源</td></tr><tr><td><code>annotation/springmvc-servlet.xml</code></td><td>annotation-driven / 组件扫描 / 视图解析器 / 拦截器 / MultipartResolver / mvc:resources</td></tr></tbody></table>
+<h2 id="s10">十、章节要点总结</h2>
+<table><thead><tr><th>#</th><th>知识点</th><th>关键词</th></tr></thead><tbody><tr><td>1</td><td>执行流程</td><td>DispatcherServlet → HandlerMapping → Handler → ViewResolver</td></tr><tr><td>2</td><td>两种 Controller</td><td>@RestController vs Controller 接口 + <code>&lt;bean name&gt;</code></td></tr><tr><td>3</td><td>参数绑定 10 式</td><td>@RequestParam / @PathVariable / 实体 / @RequestBody / 原生 API</td></tr><tr><td>4</td><td>跳转与数据</td><td>Model 系 / forward / redirect / Flash 属性</td></tr><tr><td>5</td><td>拦截器</td><td>preHandle 三返回值 / 洋葱模型 / <code>&lt;mvc:interceptors&gt;</code></td></tr><tr><td>6</td><td>上传下载</td><td>multipartResolver / MultipartFile / attachment / 防路径穿越</td></tr><tr><td>7</td><td>中文乱码</td><td>CharacterEncodingFilter / defaultEncoding / pageEncoding</td></tr><tr><td>8</td><td>静态资源</td><td><code>&lt;mvc:resources&gt;</code> / DispatcherServlet 映射 / 的连带问题</td></tr><tr><td>9</td><td>全局异常</td><td>@ControllerAdvice / @ExceptionHandler 按类型精确匹配</td></tr></tbody></table>
+<h2 id="s11">完整源码</h2>
+<div class="note"><div class="note-title">📌 关于本节</div><p>以下为本模块源文件的<strong>完整内容</strong>（未删减、注释保留），直接从配套项目 <code>SpringSpringMVCMybatis</code> 同步，与上面的讲解逐段对应。想动手改代码时，按文件路径找到对应文件即可。</p></div>
+<h3>实体类</h3>
+<span class="filepath">src/main/java/com/springmvc/entity/Student.java</span><span class="badge">java</span><span class="badge">76 行</span><pre><code>package com.springmvc.entity;
+
+import java.io.Serializable;
+
+/**
+ * 学生实体 —— springmvc 模块独立实体（模块自治原则）
+ *
+ * 【知识点】SpringMVC 实体参数绑定规则：
+ * 请求参数名 == 属性名 → 自动调用 setter 注入（要求有无参构造器 + 标准 setter）
+ *   POST /param/form?name=x&amp;age=20 → new Student() + setName("x") + setAge(20)
+ */
+public class Student implements Serializable {
+
+    private Integer id;
+    private String name;
+    private Integer age;
+    private String major;
+    private Double score;
+
+    public Student() {
+    }
+
+    public Student(Integer id, String name, Integer age, String major, Double score) {
+        this.id = id;
+        this.name = name;
+        this.age = age;
+        this.major = major;
+        this.score = score;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Integer getAge() {
+        return age;
+    }
+
+    public void setAge(Integer age) {
+        this.age = age;
+    }
+
+    public String getMajor() {
+        return major;
+    }
+
+    public void setMajor(String major) {
+        this.major = major;
+    }
+
+    public Double getScore() {
+        return score;
+    }
+
+    public void setScore(Double score) {
+        this.score = score;
+    }
+
+    @Override
+    public String toString() {
+        return "Student{id=" + id + ", name='" + name + "', age=" + age
+                + ", major='" + major + "', score=" + score + "}";
+    }
+}</code></pre>
+<h3>Controller（注解方式）</h3>
+<span class="filepath">src/main/java/com/springmvc/controller/ParameterController.java</span><span class="badge">java</span><span class="badge">134 行</span><pre><code>package com.springmvc.controller;
+
+import com.springmvc.entity.Student;
+import org.springframework.web.bind.annotation.CookieValue;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * SpringMVC 接收参数的 N 种方式 —— springmvc 模块（注解方式）
+ *
+ * ============================================================
+ * 【参数绑定知识点总览】
+ * ============================================================
+ * | # | 方式                | 典型请求                                   |
+ * |---|---------------------|--------------------------------------------|
+ * | 1 | @RequestParam       | /param/query?name=x&amp;age=18                 |
+ * | 2 | @PathVariable       | /param/path/1/zhangsan                     |
+ * | 3 | 数组参数             | /param/array?hobby=a&amp;hobby=b               |
+ * | 4 | List 参数           | /param/list?ids=1,2,3                      |
+ * | 5 | 实体自动绑定         | POST 表单 → 同名 setter 注入                |
+ * | 6 | @RequestBody        | POST JSON → 实体                           |
+ * | 7 | @RequestHeader      | 请求头 User-Agent                          |
+ * | 8 | @CookieValue        | Cookie JSESSIONID                          |
+ * | 9 | 原生 Servlet API     | HttpServletRequest / HttpSession           |
+ * | 10| Map 接收             | /param/map?k1=v1&amp;k2=v2（k1..k2..a 任意的键） |
+ *
+ * 【绑定规则】参数名 == 属性名 → 自动注入；类型自动转换（String → Integer/Double...）
+ */
+@RestController
+@RequestMapping("/param")
+public class ParameterController {
+
+    /**
+     * 1. @RequestParam —— 查询参数
+     * - name 必传（缺了报 400）
+     * - age 有 defaultValue，不传也不报错
+     * - major 可空
+     */
+    @GetMapping("/query")
+    public String query(@RequestParam String name,
+                        @RequestParam(defaultValue = "18") Integer age,
+                        @RequestParam(required = false) String major) {
+        return "1) @RequestParam -&gt; name=" + name + ", age=" + age + ", major=" + major;
+    }
+
+    /**
+     * 2. @PathVariable —— 路径变量（REST 风格 URL）
+     * {} 占位符名字必须和方法参数名一致
+     */
+    @GetMapping("/path/{id}/{name}")
+    public String path(@PathVariable Integer id, @PathVariable String name) {
+        return "2) @PathVariable -&gt; id=" + id + ", name=" + name;
+    }
+
+    /**
+     * 3. 数组参数 —— 同名参数出现多次自动绑成数组
+     */
+    @GetMapping("/array")
+    public String array(@RequestParam String[] hobby) {
+        return "3) 数组参数 -&gt; hobby=" + Arrays.toString(hobby);
+    }
+
+    /**
+     * 4. List 参数 —— 逗号分隔自动拆分（@RequestParam 不可省，否则按实体绑定处理）
+     */
+    @GetMapping("/list")
+    public String list(@RequestParam List&lt;Integer&gt; ids) {
+        return "4) List 参数 -&gt; ids=" + ids;
+    }
+
+    /**
+     * 5. 实体自动绑定 —— 不写任何注解
+     * POST 表单（application/x-www-form-urlencoded）字段名与属性同名 → setter 注入
+     */
+    @PostMapping("/form")
+    public String form(Student student) {
+        return "5) 实体绑定 -&gt; " + student;
+    }
+
+    /**
+     * 6. @RequestBody —— 请求体 JSON → 实体
+     * 需要 Jackson 依赖（mvc:annotation-driven 自动注册 MappingJackson2HttpMessageConverter）
+     * Content-Type 必须是 application/json
+     */
+    @PostMapping("/json")
+    public String json(@RequestBody Student student) {
+        return "6) @RequestBody -&gt; " + student;
+    }
+
+    /**
+     * 7. @RequestHeader + 8. @CookieValue —— 请求头 / Cookie
+     * JSESSIONID 设 required=false：无 Cookie 访问不报错
+     */
+    @GetMapping("/header")
+    public String header(@RequestHeader("User-Agent") String userAgent,
+                         @CookieValue(value = "JSESSIONID", required = false) String jsessionid) {
+        return "7) User-Agent=" + userAgent.substring(0, Math.min(40, userAgent.length()))
+                + "\n8) JSESSIONID=" + jsessionid;
+    }
+
+    /**
+     * 9. 原生 Servlet API —— 直接声明即可，SpringMVC 自动传入
+     */
+    @GetMapping("/servlet")
+    public String servlet(HttpServletRequest request, HttpSession session) {
+        String name = request.getParameter("name");
+        session.setAttribute("lastUser", name);
+        return "9) 原生 API -&gt; name=" + name
+                + ", session.lastUser=" + session.getAttribute("lastUser");
+    }
+
+    /**
+     * 10. Map 接收 —— 一次性拿到所有请求参数（适合参数不确定的场景）
+     * 注意：Map 前必须加 @RequestParam，否则会被当作 Model（数据模型）
+     */
+    @PostMapping("/map")
+    public String map(@RequestParam Map&lt;String, String&gt; params) {
+        return "10) Map 参数 -&gt; " + params;
+    }
+
+    // 补充：日期参数绑定 @DateTimeFormat 见 AdvanceController（四大补充知识点统一演示类）
+}</code></pre>
+<span class="filepath">src/main/java/com/springmvc/controller/PageController.java</span><span class="badge">java</span><span class="badge">161 行</span><pre><code>package com.springmvc.controller;
+
+import com.springmvc.entity.Student;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.ui.ModelMap;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.SessionAttributes;
+import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+
+/**
+ * SpringMVC 页面跳转 + 携带参数 —— springmvc 模块（注解方式）
+ *
+ * ============================================================
+ * 【知识点总览】跳转的两大类、携带数据的 6 种方式
+ * ============================================================
+ * 一、跳转方式（返回值字符串的写法）
+ *    ① 返回 "逻辑视图名"     → 视图解析器转发到 JSP（默认，一次请求）
+ *    ② "forward:/其他路径"   → 转发到另一个 Handler（request 域数据保留）
+ *    ③ "redirect:/其他路径"  → 重定向（浏览器二次请求，request 域数据丢失！）
+ *
+ * 二、携带数据的方式
+ *    ① ModelAndView  —— 返回值自带模型
+ *    ② Model         —— 方法参数，最常用
+ *    ③ ModelMap      —— 同 Model，底层 LinkedHashMap
+ *    ④ Map           —— 同 Model（隐式模型）
+ *    ⑤ @ModelAttribute —— 方法级：本类所有请求共享的公共参数
+ *    ⑥ HttpSession   —— 会话级共享
+ *    ⑦ RedirectAttributes —— 重定向专用（URL 参数 / Flash 属性跨请求存活）
+ */
+@Controller
+@RequestMapping("/page")
+@SessionAttributes("sessionUser")
+public class PageController {
+
+    /**
+     * ⑤ @ModelAttribute 方法级用法 —— 公共参数
+     * 本 Controller 的【所有】请求进入任何方法前都会先执行它
+     * 页面所有跳转结果都能看到 siteName
+     */
+    @ModelAttribute
+    public void commonParams(Model model) {
+        model.addAttribute("siteName", "SpringMVC 教学演示站");
+    }
+
+    /**
+     * ① ModelAndView —— 模型和视图一起返回
+     */
+    @GetMapping("/modelAndView")
+    public ModelAndView modelAndView() {
+        ModelAndView mv = new ModelAndView("page/show");
+        mv.addObject("message", "方式① ModelAndView");
+        mv.addObject("name", "zhangsan");
+        mv.addObject("age", 20);
+        return mv;
+    }
+
+    /**
+     * ② Model —— 方法参数方式（最常用），返回逻辑视图名
+     * via/nm 可选参数：用于演示 forward/redirect 后 URL 参数的存活情况
+     */
+    @GetMapping("/model")
+    public String model(Model model,
+                        @RequestParam(required = false) String nm,
+                        @RequestParam(required = false) String via) {
+        model.addAttribute("message", "方式② Model（跳转来源: " + via + "）");
+        model.addAttribute("name", nm);
+        model.addAttribute("age", 22);
+        return "page/show";
+    }
+
+    /**
+     * ③ ModelMap —— 与 Model 等价
+     */
+    @GetMapping("/modelMap")
+    public String modelMap(ModelMap modelMap) {
+        modelMap.addAttribute("message", "方式③ ModelMap");
+        modelMap.addAttribute("name", "lisi");
+        modelMap.addAttribute("age", 21);
+        return "page/show";
+    }
+
+    /**
+     * ④ Map&lt;String, Object&gt; —— 隐式模型，同样会放进 request 域
+     */
+    @GetMapping("/map")
+    public String map(Map&lt;String, Object&gt; map) {
+        map.put("message", "方式④ Map");
+        map.put("name", "wangwu");
+        map.put("age", 23);
+        return "page/show";
+    }
+
+    /**
+     * 实体 + Model：表单参数绑定到 Student，再放进模型带到页面
+     */
+    @GetMapping("/entity")
+    public String entity(Student student, Model model) {
+        model.addAttribute("message", "实体绑定进模型（GET 参数同名注入）");
+        model.addAttribute("student", student);
+        return "page/show";
+    }
+
+    /**
+     * ⑥ HttpSession —— 会话级数据，跨多次请求存活
+     */
+    @GetMapping("/session")
+    public String session(HttpSession session, Model model) {
+        session.setAttribute("loginUser", "zhangsan");
+        model.addAttribute("message", "方式⑥ HttpSession（loginUser 已写入会话）");
+        return "page/show";
+    }
+
+    /**
+     * ② forward —— 转发到另一个 Handler
+     * 一次请求内部跳转，URL 不变；?nm=... 作为 URL 参数传给目标方法
+     */
+    @GetMapping("/forward")
+    public String forward() {
+        return "forward:/annotation/page/model?nm=forwardUser&amp;via=forward";
+    }
+
+    /**
+     * ③ redirect —— 重定向
+     * 浏览器发起新请求，原 request 域数据全部丢失，只能靠 URL 参数传递
+     */
+    @GetMapping("/redirect")
+    public String redirect() {
+        return "redirect:/annotation/page/model?nm=redirectUser&amp;via=redirect";
+    }
+
+    /**
+     * ⑦ RedirectAttributes.addFlashAttribute —— Flash 属性
+     * 数据存入 session，redirect 到达目标后【自动】移入模型并从 session 清除
+     * → 完美解决"重定向不能带对象"的问题（经典：保存成功提示后跳列表页）
+     */
+    @GetMapping("/flash")
+    public String flash(RedirectAttributes redirectAttributes) {
+        redirectAttributes.addFlashAttribute("message", "方式⑦ Flash 属性：跨重定向存活");
+        redirectAttributes.addFlashAttribute("student",
+                new Student(1, "flashStu", 20, "CS", 95.0));
+        redirectAttributes.addAttribute("nm", "urlParam");
+        return "redirect:/annotation/page/show";
+    }
+
+    /**
+     * 目标页：仅返回视图，展示各方式放入的数据
+     * （Flash 属性到达后自动进入 request 域，页面直接 ${} 取）
+     */
+    @GetMapping("/show")
+    public String show() {
+        return "page/show";
+    }
+}</code></pre>
+<span class="filepath">src/main/java/com/springmvc/controller/FileController.java</span><span class="badge">java</span><span class="badge">125 行</span><pre><code>package com.springmvc.controller;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+
+/**
+ * SpringMVC 文件上传 / 下载 —— springmvc 模块（注解方式）
+ *
+ * ============================================================
+ * 【上传知识点】
+ * ============================================================
+ * 1. 表单必须声明 enctype="multipart/form-data" + method="post"
+ * 2. 前提：容器里注册了名为 multipartResolver 的 MultipartResolver
+ *    （见 springmvc-servlet.xml，CommonsMultipartResolver + commons-fileupload）
+ * 3. 控制器用 MultipartFile 接收，常用 API：
+ *    - getOriginalFilename() 原始文件名   - getSize() 字节数
+ *    - isEmpty() 是否为空                 - transferTo(File/File) 保存到磁盘
+ * 4. 保存文件名加时间戳前缀，防止同名覆盖；中文文件名乱码靠 defaultEncoding=UTF-8
+ *
+ * 【下载知识点】
+ * 1. 响应头 Content-Disposition: attachment; filename*=UTF-8''xxx → 浏览器触发"另存为"
+ * 2. 中文文件名必须 URL 编码（URLEncoder + 空格 %20）
+ * 3. ResponseEntity&lt;byte[]&gt;：响应头 + 响应体一起返回
+ * 4. 安全：resolve 后 normalize 并校验必须仍在目录内，防 ../路径穿越攻击
+ */
+@Controller
+@RequestMapping("/file")
+public class FileController {
+
+    /** 上传文件保存目录：用户主目录/springmvc-upload（与应用目录解耦，重复部署不丢文件） */
+    private static final Path STORAGE =
+            Paths.get(System.getProperty("user.home"), "springmvc-upload");
+
+    static {
+        try {
+            Files.createDirectories(STORAGE);
+        } catch (IOException e) {
+            throw new ExceptionInInitializerError(e);
+        }
+    }
+
+    /**
+     * 上传页 + 已上传文件列表
+     */
+    @GetMapping("/list")
+    public String list(Model model) throws IOException {
+        List&lt;String&gt; names = new ArrayList&lt;&gt;();
+        if (Files.isDirectory(STORAGE)) {
+            try (Stream&lt;Path&gt; files = Files.list(STORAGE)) {
+                files.forEach(p -&gt; names.add(p.getFileName().toString()));
+            }
+        }
+        model.addAttribute("files", names);
+        return "file/upload";
+    }
+
+    /**
+     * 上传 —— @RequestParam("file") 对应表单 &lt;input type="file" name="file"&gt;
+     * 文件较大时 MultipartFile 也可直接放方法参数列表（name 与 input 的 name 一致时可省注解）
+     */
+    @PostMapping("/upload")
+    public String upload(@RequestParam("file") MultipartFile file,
+                         RedirectAttributes redirectAttributes) throws IOException {
+        // 上传后用 redirect 展示列表（flash 提示跨重定向，见 PageController 方式⑦）
+        if (file == null || file.isEmpty()) {
+            redirectAttributes.addFlashAttribute("message", "上传失败：请先选择文件");
+            return "redirect:/annotation/file/list";
+        }
+
+        String originalName = file.getOriginalFilename();
+        String savedName = System.currentTimeMillis() + "_" + originalName; // 时间戳防同名覆盖
+        file.transferTo(STORAGE.resolve(savedName).toFile());
+
+        redirectAttributes.addFlashAttribute("message",
+                "上传成功：" + originalName + " → " + savedName
+                        + "（" + file.getSize() + " 字节）");
+        return "redirect:/annotation/file/list";
+    }
+
+    /**
+     * 下载 —— ?name=xxx 返回 ResponseEntity&lt;byte[]&gt;
+     * Content-Disposition 的 attachment 通知浏览器下载而不是打开
+     */
+    @GetMapping("/download")
+    public ResponseEntity&lt;byte[]&gt; download(@RequestParam String name) throws IOException {
+        // 防"路径穿越"：../ 把请求引到存储目录之外
+        Path path = STORAGE.resolve(name).normalize();
+        if (!path.startsWith(STORAGE) || !Files.exists(path)) {
+            return ResponseEntity.notFound().build();
+        }
+
+        byte[] body = Files.readAllBytes(path);
+
+        // 中文文件名 URL 编码；空格要换成 %20（URLEncoder 把空格转成了 +）
+        String encoded = URLEncoder.encode(name, StandardCharsets.UTF_8).replace("+", "%20");
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+        headers.add(HttpHeaders.CONTENT_DISPOSITION,
+                "attachment; filename*=UTF-8''" + encoded);
+        headers.setContentLength(body.length);
+
+        return new ResponseEntity&lt;&gt;(body, headers, HttpStatus.OK);
+    }
+}</code></pre>
+<span class="filepath">src/main/java/com/springmvc/controller/AdvanceController.java</span><span class="badge">java</span><span class="badge">97 行</span><pre><code>package com.springmvc.controller;
+
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+/**
+ * SpringMVC 补充知识点统一演示类 —— 一个控制类覆盖 4 大知识点
+ *
+ * ================================================================
+ * | 知识点          | 演示接口                                    | 配置/机制位置            |
+ * |-----------------|---------------------------------------------|--------------------------|
+ * | 一 POST 中文乱码 | POST /extra/encoding?name=张三              | web.xml 编码过滤器        |
+ * | 二 全局异常处理  | GET  /extra/arith/10/0    /extra/null       | GlobalExceptionHandler  |
+ * | 三 静态资源访问  | GET  /extra/static-info（另直接开 /static/…）| mvc:resources 配置        |
+ * | 四 日期参数绑定  | GET  /extra/date?birthday=2000-08-15        | @DateTimeFormat 注解      |
+ * ================================================================
+ */
+@RestController
+@RequestMapping("/extra")
+public class AdvanceController {
+
+    /* ==================== 一、POST 中文乱码 ==================== */
+
+    /**
+     * 【原理】
+     * - GET 参数乱码：由 Tomcat 的 URIEncoding 解决
+     * - POST 请求体乱码：必须靠 web.xml 的 CharacterEncodingFilter 统一 UTF-8
+     *   （forceEncoding=true 连响应也一并强制），缺了它中文变成 ???
+     *
+     * 【实验】
+     * 正常访问 → 中文正常；把 web.xml 里 encodingFilter 注释掉重新部署 → 再 POST 中文
+     * 观察乱码，体会过滤器的作用
+     */
+    @PostMapping("/encoding")
+    public String encoding(@RequestParam String name) {
+        return "一) POST 中文参数: [" + name + "] —— 显示正常说明 CharacterEncodingFilter 生效";
+    }
+
+    /* ==================== 二、全局异常处理 ==================== */
+
+    /**
+     * 【原理】Controller 抛出的异常由 GlobalExceptionHandler（@ControllerAdvice）
+     * 按异常类型精确捕获 → 统一跳转友好错误页 error/error.jsp，而不是 500 白页。
+     * 越具体的异常优先匹配：ArithmeticException 先于兜底的 Exception。
+     *
+     * 【演示】b = 0 时抛出除零异常 → 看到错误页
+     */
+    @GetMapping("/arith/{a}/{b}")
+    public String arith(@PathVariable Integer a, @PathVariable Integer b) {
+        return "二) " + a + " / " + b + " = " + (a / b);
+    }
+
+    /** 空指针异常 → 被 @ExceptionHandler(NullPointerException.class) 精确捕获 */
+    @GetMapping("/null")
+    public String nullPointer() {
+        String s = null;
+        return "二) " + s.length();
+    }
+
+    /* ==================== 三、静态资源访问 ==================== */
+
+    /**
+     * 【原理】生产项目 DispatcherServlet 通常映射 "/"，会拦截所有请求
+     * （包括 css/js/图片）→ 必须配：
+     *   &lt;mvc:resources mapping="/static/**" location="/static/"/&gt;
+     * 告诉 SpringMVC 这些路径直接放行，不进 Controller。
+     *
+     * 【演示】本接口只返回说明；真正的效果是浏览器直接访问
+     *   /static/css/demo.css 能看到文件内容（不被 404）
+     */
+    @GetMapping("/static-info")
+    public String staticInfo() {
+        return "三) 静态资源: &lt;mvc:resources mapping='/static/**' location='/static/'/&gt;"
+                + " —— 直接访问 /static/css/demo.css 即可";
+    }
+
+    /* ==================== 四、日期参数绑定 ==================== */
+
+    /**
+     * 【原理】@DateTimeFormat(pattern) 让 SpringMVC 把 "2000-08-15" 自动转成 Date；
+     * 缺了该注解会抛出类型转换异常（String 不能直接绑到 Date 上）。
+     * 同族注解：@NumberFormat（数字格式化），都由 mvc:annotation-driven 注册的转换服务支持
+     */
+    @GetMapping("/date")
+    public String date(@RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") Date birthday) {
+        return "四) 日期绑定: birthday="
+                + new SimpleDateFormat("yyyy年MM月dd日").format(birthday);
+    }
+}</code></pre>
+<span class="filepath">src/main/java/com/springmvc/controller/StudentController.java</span><span class="badge">java</span><span class="badge">73 行</span><pre><code>package com.springmvc.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * SpringMVC Controller 示例 —— springmvc 模块（重建中）
+ *
+ * ==========================================
+ * 【核心知识点】
+ * ==========================================
+ *
+ * 1. @RestController = @Controller + @ResponseBody
+ *    方法返回值直接写入响应体（JSON/字符串），不再走视图解析器
+ *
+ * 2. @RequestMapping("/student")
+ *    类级别路径前缀：本类所有方法的 URL 都以 /student 开头
+ *
+ * 3. 常用参数绑定注解：
+ *    @RequestParam  → ?name=xxx 查询参数
+ *    @PathVariable   → /detail/{id} 路径变量
+ *    （实体绑定 → POST 表单/JSON，待 Service 层重建后补充）
+ *
+ * 4. 当前为纯内存 Mock 数据，Service/Mapper 层重建后替换为数据库查询
+ */
+@RestController
+@RequestMapping("/student")
+public class StudentController {
+
+    /**
+     * GET /student/hello —— 最简单的入门接口
+     */
+    @GetMapping("/hello")
+    public String hello() {
+        return "SpringMVC Controller is running";
+    }
+
+    /**
+     * GET /student/list?major=CS —— @RequestParam 查询参数绑定
+     * major 可不传（required=false，默认 null 返回全部）
+     */
+    @GetMapping("/list")
+    public List&lt;String&gt; list(@RequestParam(required = false) String major) {
+        List&lt;String&gt; all = new ArrayList&lt;&gt;();
+        all.add("zhangsan / CS / 90.0");
+        all.add("lisi / Math / 85.5");
+        all.add("wangwu / CS / 78.0");
+        if (major == null || major.isEmpty()) {
+            return all;
+        }
+        List&lt;String&gt; filtered = new ArrayList&lt;&gt;();
+        for (String s : all) {
+            if (s.contains(major)) {
+                filtered.add(s);
+            }
+        }
+        return filtered;
+    }
+
+    /**
+     * GET /student/detail/{id} —— @PathVariable 路径变量绑定
+     */
+    @GetMapping("/detail/{id}")
+    public String detail(@PathVariable Integer id) {
+        return "student id = " + id + "（Service 层重建后返回完整学生信息）";
+    }
+}</code></pre>
+<h3>Controller（XML 方式）</h3>
+<span class="filepath">src/main/java/com/springmvc/xml/StudentXmlController.java</span><span class="badge">java</span><span class="badge">46 行</span><pre><code>package com.springmvc.xml;
+
+import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.mvc.Controller;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * SpringMVC Controller —— XML 方式（springmvc 模块）
+ *
+ * ==========================================
+ * 【与注解方式的对比】（注解版见 com.springmvc.controller.StudentController）
+ * ==========================================
+ *
+ * | 维度         | 注解方式                        | XML 方式（本类）                          |
+ * |--------------|--------------------------------|------------------------------------------|
+ * | URL 定义位置 | 类/方法上的 @RequestMapping     | XML 中 &lt;bean name="/student/list"/&gt;      |
+ * | 实现要求     | 普通类 + 注解                   | 实现 org.springframework.web.servlet.mvc.Controller 接口 |
+ * | 返回值       | @ResponseBody 直接写响应体      | ModelAndView（逻辑视图名 + 数据）         |
+ * | 视图渲染     | 无（RESTful 风格）              | InternalResourceViewResolver → JSP       |
+ * | HandlerMapping| RequestMappingHandlerMapping   | BeanNameUrlHandlerMapping（bean 名即 URL）|
+ *
+ * XML 方式三要素（对应 resources/springmvc/xml/springmvc-servlet.xml）：
+ *   ① BeanNameUrlHandlerMapping —— 用 bean 的 name 当访问路径
+ *   ② 本类注册为 &lt;bean name="/student/list"/&gt;
+ *   ③ InternalResourceViewResolver —— 逻辑视图名拼接 prefix/suffix 找到 JSP
+ */
+public class StudentXmlController implements Controller {
+
+    @Override
+    public ModelAndView handleRequest(HttpServletRequest request, HttpServletResponse response) {
+        // Mock 数据（Service/Mapper 层重建后替换为数据库查询）
+        List&lt;String&gt; students = new ArrayList&lt;&gt;();
+        students.add("zhangsan / CS / 90.0");
+        students.add("lisi / Math / 85.5");
+        students.add("wangwu / CS / 78.0");
+
+        // "studentList" 是逻辑视图名
+        // → InternalResourceViewResolver 拼成 /WEB-INF/views/studentList.jsp
+        // 第二、三个参数：把 students 集合放入模型，JSP 中用 ${students} 取出
+        return new ModelAndView("studentList", "students", students);
+    }
+}</code></pre>
+<h3>拦截器</h3>
+<span class="filepath">src/main/java/com/springmvc/interceptor/LoginInterceptor.java</span><span class="badge">java</span><span class="badge">43 行</span><pre><code>package com.springmvc.interceptor;
+
+import org.springframework.web.servlet.handler.HandlerInterceptorAdapter;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+/**
+ * 自定义拦截器② —— 登录检查（演示 preHandle 返回 false 中断请求）
+ *
+ * 【业务规则】/student/** 下的接口需要 session 中有 loginUser 才能访问
+ *
+ * 【演示流程】
+ *   ① 直接访问 /annotation/student/hello → 未登录 → 被拦截，重定向到登录演示页
+ *   ② 先访问   /annotation/page/session  → PageController 把 loginUser 写入 session
+ *   ③ 再访问   /annotation/student/hello  → 放行，控制台看到正常执行
+ *
+ * 【知识点】preHandle 返回 false 后：
+ *   - 后续拦截器与 Handler 不再执行
+ *   - 但已执行过 preHandle 的拦截器，其 afterCompletion 仍会执行
+ *   - 需要自己对 response 做出响应（这里用 sendRedirect 重定向）
+ */
+public class LoginInterceptor extends HandlerInterceptorAdapter {
+
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response,
+                             Object handler) throws Exception {
+        HttpSession session = request.getSession();
+        Object loginUser = session.getAttribute("loginUser");
+
+        if (loginUser != null) {
+            System.out.println("[LoginInterceptor] 已登录(user=" + loginUser + ")，放行");
+            return true;
+        }
+
+        System.out.println("[LoginInterceptor] 未登录，拦截请求: "
+                + request.getRequestURI() + " → 重定向到登录演示页");
+        // contextPath = 部署上下文（如 /spring_springmvc_mybatis）
+        response.sendRedirect(request.getContextPath() + "/annotation/page/session");
+        return false; // 中断：Handler 不会执行
+    }
+}</code></pre>
+<span class="filepath">src/main/java/com/springmvc/interceptor/TimeInterceptor.java</span><span class="badge">java</span><span class="badge">65 行</span><pre><code>package com.springmvc.interceptor;
+
+import org.springframework.web.servlet.HandlerInterceptor;
+import org.springframework.web.servlet.ModelAndView;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+/**
+ * 自定义拦截器① —— 耗时统计（演示放行全流程）
+ *
+ * ============================================================
+ * 【拦截器核心知识点】
+ * ============================================================
+ * 1. 实现 HandlerInterceptor 接口（Spring 5 起三个方法都有默认实现，按需覆盖）
+ *
+ * 2. 三个方法的执行时机（一次请求）：
+ *
+ *    preHandle          → Handler(Controller) 执行【前】
+ *      返回 true  → 放行，继续下一个拦截器/Handler
+ *      返回 false → 中断，后续拦截器和 Handler 都不执行
+ *    postHandle         → Handler 执行【后】、视图渲染【前】（可修改 ModelAndView）
+ *    afterCompletion    → 视图渲染【完成后】（无论是否异常都执行，适合清理资源）
+ *
+ *    完整顺序：pre1 → pre2 → Handler → post2 → post1 → 渲染 → after2 → after1
+ *    【注意】postHandle/afterCompletion 的顺序与 preHandle 相反（洋葱模型）
+ *
+ * 3. 拦截器 vs 过滤器（Servlet Filter）：
+ *    - 拦截器是 SpringMVC 机制，可以拿到 Handler 信息、注入 Spring Bean
+ *    - 过滤器是 Servlet 规范，在 DispatcherServlet 之前执行，作用范围更大
+ *
+ * 4. 注册方式见 springmvc-servlet.xml 的 &lt;mvc:interceptors&gt;（按声明顺序执行）
+ */
+public class TimeInterceptor implements HandlerInterceptor {
+
+    private static final String START_TIME = "TimeInterceptor.startTime";
+
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response,
+                             Object handler) {
+        long start = System.currentTimeMillis();
+        request.setAttribute(START_TIME, start);
+        System.out.println("[TimeInterceptor] 1.preHandle  → Handler 执行前: "
+                + request.getRequestURI());
+        // 返回 false 的效果见 LoginInterceptor；这里返回 true 放行
+        return true;
+    }
+
+    @Override
+    public void postHandle(HttpServletRequest request, HttpServletResponse response,
+                           Object handler, ModelAndView modelAndView) {
+        System.out.println("[TimeInterceptor] 2.postHandle → Handler 后、渲染前，"
+                + "逻辑视图名=" + (modelAndView != null ? modelAndView.getViewName() : "无(REST)"));
+        // 此处可以修改/补充模型数据，页面渲染前最后一次机会
+    }
+
+    @Override
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response,
+                                Object handler, Exception ex) {
+        long cost = System.currentTimeMillis() - (Long) request.getAttribute(START_TIME);
+        System.out.println("[TimeInterceptor] 3.afterCompletion → 渲染完成，本次请求耗时 "
+                + cost + " ms" + (ex != null ? "，发生异常: " + ex.getMessage() : "，无异常"));
+        // ex 非空时可记录日志；本方法无论如何都会执行（类似 finally）
+    }
+}</code></pre>
+<h3>全局异常处理</h3>
+<span class="filepath">src/main/java/com/springmvc/exception/GlobalExceptionHandler.java</span><span class="badge">java</span><span class="badge">64 行</span><pre><code>package com.springmvc.exception;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.servlet.ModelAndView;
+
+/**
+ * 全局异常处理 —— springmvc 模块
+ *
+ * ============================================================
+ * 【知识点】
+ * ============================================================
+ * 1. @ControllerAdvice —— 全局增强：声明后对【所有 Controller】生效
+ *    （必须被组件扫描到，见 springmvc-servlet.xml 的 component-scan）
+ *
+ * 2. @ExceptionHandler(异常类) —— 按异常类型精确匹配处理：
+ *    - 优先匹配最具体的异常（ArithmeticException 先于 Exception）
+ *    - 一个 Controller 里也可写 @ExceptionHandler（只对本类生效，范围小于 @ControllerAdvice）
+ *
+ * 3. 好处：业务代码只管抛异常，不用每个方法 try-catch；
+ *    统一返回友好错误页 / JSON，避免用户看到 500 白页和堆栈
+ */
+@Controller
+@ControllerAdvice
+public class GlobalExceptionHandler {
+
+    /** 算术异常演示：/extra/arith/10/0（见 AdvanceController 统一演示类） */
+    @ExceptionHandler(ArithmeticException.class)
+    public ModelAndView arithmeticException(ArithmeticException ex) {
+        return errorPage("算术异常", ex);
+    }
+
+    /** 空指针异常演示：/extra/null */
+    @ExceptionHandler(NullPointerException.class)
+    public ModelAndView nullPointerException(NullPointerException ex) {
+        return errorPage("空指针异常", ex);
+    }
+
+    /** 上传文件超限（见 multipartResolver.maxUploadSize=10MB）→ 友好提示而不是报错页 */
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ModelAndView maxUploadException(MaxUploadSizeExceededException ex) {
+        ModelAndView mv = new ModelAndView("error/error");
+        mv.addObject("exClass", "上传文件过大");
+        mv.addObject("exMessage", "单个文件不能超过 10MB（multipartResolver.maxUploadSize）");
+        return mv;
+    }
+
+    /** 兜底：其余所有异常 */
+    @ExceptionHandler(Exception.class)
+    public ModelAndView allException(Exception ex) {
+        return errorPage("其他异常", ex);
+    }
+
+    /** 统一的错误页视图 */
+    private ModelAndView errorPage(String title, Exception ex) {
+        ModelAndView mv = new ModelAndView("error/error");
+        mv.addObject("exClass", title);
+        mv.addObject("exMessage", ex.getMessage());
+        return mv;
+    }
+}</code></pre>
+<h3>子容器配置（两种方式的 Servlet 各自一份）</h3>
+<span class="filepath">src/main/resources/springmvc/annotation/springmvc-servlet.xml</span><span class="badge">xml</span><span class="badge">102 行</span><pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/mvc
+           http://www.springframework.org/schema/mvc/spring-mvc.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd"&gt;
+
+    &lt;!--
+      SpringMVC 注解方式配置
+      =====================================================
+      ① &lt;mvc:annotation-driven&gt;：开启注解驱动
+         - 注册 RequestMappingHandlerMapping（处理 @RequestMapping）
+         - 注册 RequestMappingHandlerAdapter（参数绑定、@ResponseBody 转 JSON 等）
+      ② &lt;context:component-scan&gt;：扫描 @RestController 所在包
+    --&gt;
+    &lt;!--
+      【@ResponseBody/@RestController 中文乱码】
+      StringHttpMessageConverter 默认 charset=ISO-8859-1，
+      CharacterEncodingFilter 管不到它（转换器自己编码写出字节）→ 中文变 ?
+      解决：在 annotation-driven 里注册 UTF-8 的 StringHttpMessageConverter
+    --&gt;
+    &lt;mvc:annotation-driven&gt;
+        &lt;mvc:message-converters&gt;
+            &lt;bean class="org.springframework.http.converter.StringHttpMessageConverter"&gt;
+                &lt;property name="supportedMediaTypes"&gt;
+                    &lt;list&gt;
+                        &lt;value&gt;text/plain;charset=UTF-8&lt;/value&gt;
+                        &lt;value&gt;text/html;charset=UTF-8&lt;/value&gt;
+                        &lt;value&gt;application/json;charset=UTF-8&lt;/value&gt;
+                    &lt;/list&gt;
+                &lt;/property&gt;
+            &lt;/bean&gt;
+        &lt;/mvc:message-converters&gt;
+    &lt;/mvc:annotation-driven&gt;
+
+    &lt;context:component-scan base-package="com.springmvc.controller"/&gt;
+    &lt;!-- 全局异常处理类：@ControllerAdvice 也要被扫描到才生效 --&gt;
+    &lt;context:component-scan base-package="com.springmvc.exception"/&gt;
+
+    &lt;!--
+      静态资源访问 —— &lt;mvc:resources&gt;
+      =====================================================
+      DispatcherServlet 若映射了 /（本项目是 /annotation/*，影响不到静态资源，
+      但生产项目通常映射 /，必须配这个，否则 css/js/图片 404）
+      mapping → URL 虚拟路径；location → 实际位置（webapp 根/磁盘目录均可）
+    --&gt;
+    &lt;mvc:resources mapping="/static/**" location="/static/"/&gt;
+
+    &lt;!--
+      拦截器注册 —— &lt;mvc:interceptors&gt;
+      =====================================================
+      ① &lt;mvc:mapping&gt;         → 拦截哪些路径（Ant 风格 /**）
+      ② &lt;mvc:exclude-mapping&gt; → 排除哪些路径
+      ③ &lt;bean&gt;                → 拦截器实现类
+      ④ 多个拦截器【按声明顺序执行】preHandle，postHandle/afterCompletion 逆序
+    --&gt;
+    &lt;mvc:interceptors&gt;
+
+        &lt;!-- 拦截器①：耗时统计 —— 拦截 /page/** 下所有页面跳转（放行演示） --&gt;
+        &lt;mvc:interceptor&gt;
+            &lt;mvc:mapping path="/page/**"/&gt;
+            &lt;bean class="com.springmvc.interceptor.TimeInterceptor"/&gt;
+        &lt;/mvc:interceptor&gt;
+
+        &lt;!-- 拦截器②：登录检查 —— 只拦 /student/**，
+             preHandle 返回 false 中断请求（未登录重定向到 /annotation/page/session） --&gt;
+        &lt;mvc:interceptor&gt;
+            &lt;mvc:mapping path="/student/**"/&gt;
+            &lt;bean class="com.springmvc.interceptor.LoginInterceptor"/&gt;
+        &lt;/mvc:interceptor&gt;
+
+    &lt;/mvc:interceptors&gt;
+
+    &lt;!--
+      文件上传 —— MultipartResolver
+      =====================================================
+      ① Bean 名【必须】叫 multipartResolver（DispatcherServlet 按这个名字查找）
+      ② defaultEncoding   → 解决上传中文文件名乱码
+      ③ maxUploadSize      → 单次请求最大 10MB（超出抛 MaxUploadSizeExceededException）
+      ④ maxInMemorySize    → 超过 1MB 的文件写临时目录，不占内存
+    --&gt;
+    &lt;bean id="multipartResolver"
+          class="org.springframework.web.multipart.commons.CommonsMultipartResolver"&gt;
+        &lt;property name="defaultEncoding" value="UTF-8"/&gt;
+        &lt;property name="maxUploadSize" value="10485760"/&gt;
+        &lt;property name="maxInMemorySize" value="1048576"/&gt;
+    &lt;/bean&gt;
+
+    &lt;!-- 视图解析器：@Controller 返回的逻辑视图名 → JSP 路径
+         page/show → /WEB-INF/views/page/show.jsp（与 XML 方式配置原理相同） --&gt;
+    &lt;bean class="org.springframework.web.servlet.view.InternalResourceViewResolver"&gt;
+        &lt;property name="prefix" value="/WEB-INF/views/"/&gt;
+        &lt;property name="suffix" value=".jsp"/&gt;
+    &lt;/bean&gt;
+
+&lt;/beans&gt;</code></pre>
+<span class="filepath">src/main/resources/springmvc/xml/springmvc-servlet.xml</span><span class="badge">xml</span><span class="badge">40 行</span><pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/mvc
+           http://www.springframework.org/schema/mvc/spring-mvc.xsd"&gt;
+
+    &lt;!--
+      SpringMVC XML 方式配置（三要素）
+      =====================================================
+
+      ① HandlerMapping：BeanNameUrlHandlerMapping
+         —— 控制器 bean 的 name 就是访问 URL（以 / 开头才生效）
+    --&gt;
+    &lt;bean class="org.springframework.web.servlet.handler.BeanNameUrlHandlerMapping"/&gt;
+
+    &lt;!-- ② 控制器：XML 方式的控制器不写任何注解，
+            URL 完全由这里的 name 决定 → /xml/student/list --&gt;
+    &lt;bean name="/student/list" class="com.springmvc.xml.StudentXmlController"/&gt;
+
+    &lt;!-- ③ 视图解析器：把 ModelAndView 里的逻辑视图名拼成 JSP 路径
+            studentList → prefix + "studentList" + suffix → /WEB-INF/views/studentList.jsp --&gt;
+    &lt;bean class="org.springframework.web.servlet.view.InternalResourceViewResolver"&gt;
+        &lt;property name="prefix" value="/WEB-INF/views/"/&gt;
+        &lt;property name="suffix" value=".jsp"/&gt;
+    &lt;/bean&gt;
+
+    &lt;!-- ④ 拦截器：XML 方式的 Controller 同样会被拦截
+         （MappedInterceptor 会被所有 HandlerMapping 识别，包括上面的 BeanNameUrlHandlerMapping） --&gt;
+    &lt;mvc:interceptors&gt;
+        &lt;mvc:interceptor&gt;
+            &lt;mvc:mapping path="/student/**"/&gt;
+            &lt;bean class="com.springmvc.interceptor.TimeInterceptor"/&gt;
+        &lt;/mvc:interceptor&gt;
+    &lt;/mvc:interceptors&gt;
+
+&lt;/beans&gt;</code></pre>
+<h2 id="s12">注意事项与踩坑</h2>
+<div class="note"><div class="note-title">📌 本模块是 Web 应用，需要部署后才能访问</div><p>springmvc 没有可独立运行的 <code>main</code> 方法——它是一个标准的 war 工程，依赖 Servlet 容器。查看效果的方式：</p><ol><li>用 Tomcat 8/9 部署（<code>web.xml</code> 已配好 <code>DispatcherServlet</code>）；</li><li>启动后按知识点文档里的路径访问，例如 <code>/annotation/param/...</code>、<code>/annotation/page/...</code>、<code>/annotation/file/...</code>；</li><li>拦截器的效果可以在控制台日志里观察 <code>preHandle</code> / <code>postHandle</code> / <code>afterCompletion</code> 的打印顺序。</li></ol><p>因此本页不提供「运行结果」一节。</p></div>
+<div class="srcmap"><strong>🔗 相关模块</strong><ul><li>上一模块：mybatis07 MyBatis-Plus 快速开发</li><li>下一模块：ssm SSM 三层整合 —— Controller → Service → Mapper → DB</li></ul></div>
+        <hr>
+        <p class="footer">Java框架技术 · 课程代码 1960229 · springmvc · SpringMVC</p>
+    </div>
+</body>
+</html>

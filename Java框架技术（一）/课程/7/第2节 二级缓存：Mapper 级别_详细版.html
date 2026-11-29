@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第2节 二级缓存：Mapper 级别_详细版 - 详细版 - 第09章 MyBatis缓存机制</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 10px; font-size: 26px; }
+        .subtitle { color: #7f8c8d; font-size: 14px; margin-bottom: 30px; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; font-size: 21px; }
+        h3 { color: #16a085; margin-top: 30px; font-size: 18px; }
+        h4 { color: #7f8c8d; margin-top: 20px; font-size: 16px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 18px 20px; border-radius: 5px; overflow-x: auto; line-height: 1.6; }
+        pre code { font-family: 'Consolas', 'Monaco', monospace; font-size: 13.5px; }
+        code { font-family: 'Consolas', 'Monaco', monospace; background: #eef2f5; padding: 2px 6px; border-radius: 3px; color: #c0392b; font-size: 13.5px; }
+        pre code { background: transparent; padding: 0; color: inherit; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .note-title { font-weight: bold; margin-bottom: 6px; }
+        .note .note-title { color: #2471a3; }
+        .warning .note-title { color: #9a7d0a; }
+        .tip .note-title { color: #1e7e34; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; vertical-align: top; }
+        th { background: #3498db; color: white; font-weight: 600; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 6px 0; }
+        .filepath { display: inline-block; background: #2c3e50; color: #7fe3a1; font-family: 'Consolas', 'Monaco', monospace; font-size: 12.5px; padding: 4px 10px; border-radius: 4px; margin: 12px 0 6px; word-break: break-all; }
+        .srcmap { background: #f4f7fa; border: 1px solid #d6e2ef; border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+        .srcmap ul { margin: 6px 0 0; }
+        .srcmap li { font-family: 'Consolas', 'Monaco', monospace; font-size: 13px; }
+        .badge { display: inline-block; background: #eaf3fb; color: #1a6fa8; border: 1px solid #bcd8ee; border-radius: 4px; font-size: 12px; padding: 1px 8px; margin-right: 6px; }
+        hr { border: none; border-top: 1px solid #e6e6e6; margin-top: 50px; }
+        .footer { text-align: center; color: #999; font-size: 13.5px; margin-top: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+<h1>第09章 第2 二级缓存：Mapper 级别 - 详细版</h1>
+<div class="subtitle">课程代码 1960229 · Java框架技术 · 配套项目：SpringSpringMVCMybatis（Spring 4.3.30.RELEASE + MyBatis 3.5.13）</div>
+<h2>一、学习目标</h2>
+<ol>
+<li>掌握二级缓存生效的四个前提条件</li>
+<li>会用 <code>&lt;cache/&gt;</code> 及其属性（eviction/size/flushInterval/readOnly）</li>
+<li>理解「commit/close 才提交到二级缓存」与「增删改清空二级缓存」两个关键行为</li>
+<li>会用 <code>useCache</code>/<code>flushCache</code> 对单条语句做细粒度控制</li>
+</ol>
+<h2>二、核心知识点</h2>
+<h3>9.2.1 开启二级缓存的四个前提</h3>
+<p>① 全局 <code>cacheEnabled=true</code>（默认就是 true）；② Mapper XML 加 <code>&lt;cache/&gt;</code> 或接口加 <code>@CacheNamespace</code>；③ 实体类 <code>implements Serializable</code>；④ <strong>SqlSession 执行过 commit() 或 close()</strong>，缓存数据才会提交到二级。</p>
+<span class="badge">xml</span><pre><code>&lt;mapper namespace="com.chapterCatch.mapper.StudentMapper"&gt;
+
+    &lt;!-- 一行开启二级缓存，属性均可省略 --&gt;
+    &lt;cache eviction="LRU" size="1024" flushInterval="60000" readOnly="false"/&gt;
+
+    &lt;select id="selectById" resultMap="StudentMap" useCache="true"&gt;
+        SELECT id, name, age, email, major, score FROM student WHERE id = #{id}
+    &lt;/select&gt;
+&lt;/mapper&gt;</code></pre>
+<h3>9.2.2 cache 标签属性</h3>
+<p><code>eviction</code> 回收策略（LRU/FIFO/SOFT/WEAK）；<code>size</code> 缓存对象上限；<code>flushInterval</code> 自动清空间隔（毫秒）；<code>readOnly</code> true 返回缓存对象本身（快）而 false 返回拷贝（安全）；<code>type</code> 可换第三方缓存实现。</p>
+<span class="badge">xml</span><pre><code>&lt;cache
+    eviction="LRU"            &lt;!-- 回收策略：LRU / FIFO / SOFT / WEAK --&gt;
+    size="1024"               &lt;!-- 最多缓存对象数 --&gt;
+    flushInterval="60000"     &lt;!-- 自动清空间隔（毫秒），不写=不自动清空 --&gt;
+    readOnly="false"          &lt;!-- false=返回拷贝（安全）；true=返回本身（快） --&gt;
+    type=""/&gt;                 &lt;!-- 自定义缓存实现类，默认 PerpetualCache --&gt;</code></pre>
+<h3>9.2.3 跨 SqlSession 共享：close/commit 才提交</h3>
+<p>这是二级缓存最容易被考住的一点：Session1 查完<strong>不关不提交</strong>，数据只在一级缓存里；<code>close()</code> 或 <code>commit()</code> 之后才写入二级缓存，别的 Session 才能命中。</p>
+<span class="badge">java</span><pre><code>// 正面案例：Session1 关闭后，Session2 命中二级缓存
+SqlSession session1 = sqlSessionFactory.openSession();
+session1.getMapper(StudentMapper.class).selectById(1);
+session1.close();                          // ← 数据提交到二级缓存
+
+SqlSession session2 = sqlSessionFactory.openSession();
+session2.getMapper(StudentMapper.class).selectById(1);   // 没有 SQL 日志 → 命中 ✅
+session2.close();
+
+// 反面案例：不 close/commit → 二级缓存里没有数据
+SqlSession s1 = sqlSessionFactory.openSession();
+s1.getMapper(StudentMapper.class).selectById(1);
+// ⚠️ 没有 close()/commit()，数据未提交到二级
+s1.close();   // 若把 close 换成什么都不做，下一个 Session 必须重新查库</code></pre>
+<h3>9.2.4 增删改清空本 Mapper 的二级缓存</h3>
+<p>任何 insert/update/delete（默认 <code>flushCache=true</code>）都会清空<strong>本 Mapper</strong> 的二级缓存，保证下次查询拿到最新数据。</p>
+<span class="badge">java</span><pre><code>// 1. Session1 查 id=1 并关闭 → 写入二级缓存
+// 2. Session2 查 id=1 → 命中二级缓存 ✅
+// 3. Session3 执行 insert 并 commit → 二级缓存被清空！
+// 4. Session4 再查 id=1 → 重新查数据库</code></pre>
+<h3>9.2.5 语句级控制：useCache 与 flushCache</h3>
+<p><code>useCache="false"</code>：该查询结果不进二级缓存（如实时性要求高的查询）；<code>flushCache</code> 默认 select 为 false、增删改为 true，可显式覆盖。</p>
+<span class="badge">xml</span><pre><code>&lt;!-- selectAll 明确不使用二级缓存：每次都查数据库 --&gt;
+&lt;select id="selectAll" resultMap="StudentMap" useCache="false"&gt;
+    SELECT id, name, age, email, major, score FROM student
+&lt;/select&gt;
+
+&lt;!-- 增删改默认 flushCache="true"：执行前清空本 Mapper 二级缓存 --&gt;
+&lt;update id="updateById" parameterType="com.chapterCatch.entity.Student"
+        flushCache="true"&gt;
+    UPDATE student SET name=#{name}, age=#{age}, email=#{email},
+                       major=#{major}, score=#{score}
+    WHERE id = #{id}
+&lt;/update&gt;</code></pre>
+<h3>9.2.6 Mapper 之间的隔离</h3>
+<p>二级缓存按 <strong>namespace（Mapper）</strong>隔离：不同 Mapper 各有一份缓存，互不影响。注意这同时意味着——<strong>多表查询与单表缓存混用时可能读到旧数据</strong>（跨 namespace 不会互相清空）。</p>
+<span class="badge">java</span><pre><code>// StudentMapper 的 selectByMajor 有自己的缓存 key
+SqlSession s1 = sqlSessionFactory.openSession();
+s1.getMapper(StudentMapper.class).selectByMajor("Computer");
+s1.close();
+
+SqlSession s2 = sqlSessionFactory.openSession();
+s2.getMapper(StudentMapper.class).selectByMajor("Computer");   // 命中二级缓存
+s2.close();</code></pre>
+<h2>三、对照表 / 参数说明</h2>
+<h4>二级缓存生效四前提</h4>
+<table>
+<thead><tr><th>#</th><th>条件</th><th>本项目对应</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>全局 <code>cacheEnabled=true</code></td><td>mybatis-config.xml 中显式配置（默认值也是 true）</td></tr>
+<tr><td>2</td><td><code>&lt;cache/&gt;</code> 或 <code>@CacheNamespace</code></td><td>StudentMapper.xml 中 <code>&lt;cache eviction="LRU" .../&gt;</code></td></tr>
+<tr><td>3</td><td>实体实现 <code>Serializable</code></td><td><code>Student implements Serializable</code></td></tr>
+<tr><td>4</td><td>SqlSession <code>commit()</code>/<code>close()</code></td><td>测试中先 close 再开新 Session 验证</td></tr>
+</tbody>
+</table>
+<h4>eviction 回收策略</h4>
+<table>
+<thead><tr><th>策略</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><code>LRU</code></td><td>最少使用淘汰（默认，最常用）</td></tr>
+<tr><td><code>FIFO</code></td><td>先进先出</td></tr>
+<tr><td><code>SOFT</code></td><td>基于 JVM 软引用，内存不足时回收</td></tr>
+<tr><td><code>WEAK</code></td><td>基于 JVM 弱引用，更激进回收</td></tr>
+</tbody>
+</table>
+<h2>四、项目源码对照</h2>
+<div class="srcmap">
+<strong>📁 本章对应项目源码（SpringSpringMVCMybatis）</strong>
+<ul>
+<li>src/main/resources/chapterCatch/mapper/StudentMapper.xml</li>
+<li>src/test/java/com/chapterCatch/CacheTest.java</li>
+<li>src/main/java/com/chapterCatch/entity/Student.java</li>
+</ul>
+</div>
+<span class="filepath">src/main/resources/chapterCatch/mapper/StudentMapper.xml</span>
+<p><code>&lt;cache/&gt;</code> 注释块是项目的原始教学注释，四个前提写得非常清楚。</p>
+<span class="badge">xml</span><pre><code>&lt;mapper namespace="com.chapterCatch.mapper.StudentMapper"&gt;
+
+    &lt;cache eviction="LRU" size="1024" flushInterval="60000" readOnly="false"/&gt;
+
+    &lt;resultMap id="StudentMap" type="com.chapterCatch.entity.Student"&gt;
+        &lt;id     column="id"     property="id"/&gt;
+        &lt;result column="name"   property="name"/&gt;
+        &lt;result column="age"    property="age"/&gt;
+        &lt;result column="email"  property="email"/&gt;
+        &lt;result column="major"  property="major"/&gt;
+        &lt;result column="score"  property="score"/&gt;
+    &lt;/resultMap&gt;
+
+    &lt;select id="selectById" resultMap="StudentMap" useCache="true"&gt;
+        SELECT id, name, age, email, major, score FROM student WHERE id = #{id}
+    &lt;/select&gt;
+
+    &lt;select id="selectByMajor" resultMap="StudentMap" useCache="true"&gt;
+        SELECT id, name, age, email, major, score FROM student WHERE major = #{major}
+    &lt;/select&gt;
+
+    &lt;!-- useCache=false：不进二级缓存，每次都查库 --&gt;
+    &lt;select id="selectAll" resultMap="StudentMap" useCache="false"&gt;
+        SELECT id, name, age, email, major, score FROM student
+    &lt;/select&gt;
+
+    &lt;insert id="insert" parameterType="com.chapterCatch.entity.Student" flushCache="true"&gt;
+        INSERT INTO student (name, age, email, major, score)
+        VALUES (#{name}, #{age}, #{email}, #{major}, #{score})
+    &lt;/insert&gt;
+
+    &lt;update id="updateById" parameterType="com.chapterCatch.entity.Student" flushCache="true"&gt;
+        UPDATE student SET name=#{name}, age=#{age}, email=#{email},
+                           major=#{major}, score=#{score}
+        WHERE id = #{id}
+    &lt;/update&gt;
+
+    &lt;delete id="deleteById" flushCache="true"&gt;
+        DELETE FROM student WHERE id = #{id}
+    &lt;/delete&gt;
+
+&lt;/mapper&gt;</code></pre>
+<span class="filepath">src/test/java/com/chapterCatch/CacheTest.java</span>
+<span class="badge">java</span><pre><code>// ========== 五、跨 SqlSession 共享（关键：close/commit 才提交）==========
+@Test
+public void testL2Cache_basic() {
+    SqlSession session1 = sqlSessionFactory.openSession();
+    session1.getMapper(StudentMapper.class).selectById(1);
+    session1.close();                       // 提交到二级缓存
+
+    SqlSession session2 = sqlSessionFactory.openSession();
+    session2.getMapper(StudentMapper.class).selectById(1);   // 命中 ✅
+    session2.close();
+}
+
+// ========== 六、不 close/commit → 不会提交到二级缓存 ==========
+@Test
+public void testL2Cache_notCommitNoCache() {
+    SqlSession session1 = sqlSessionFactory.openSession();
+    session1.getMapper(StudentMapper.class).selectById(1);
+    // ⚠️ 没有提交动作，一级缓存数据没提交到二级
+    // （session1.close() 在测试末尾才执行，演示顺序已保证 Session2 先查）
+
+    SqlSession session2 = sqlSessionFactory.openSession();
+    session2.getMapper(StudentMapper.class).selectById(1);   // 重新查库
+    session2.close();
+    session1.close();
+}
+
+// ========== 七、增删改清空本 Mapper 的二级缓存 ==========
+@Test
+public void testL2Cache_invalidateByUpdate() {
+    // 1. 查并关闭 → 写入二级缓存
+    // 2. 再查 → 命中
+    // 3. insert + commit → 二级缓存清空
+    // 4. 再查 → 重新查库
+    // 5. 清理测试数据
+}
+
+// ========== 八、不同 Mapper 的二级缓存互不影响 ==========
+@Test
+public void testL2Cache_differentMapperIsolation() { /* 同 Mapper 同条件 → 命中 */ }
+
+// ========== 九、useCache="false"：某些查询不放入二级缓存 ==========
+@Test
+public void testL2Cache_useCacheFalse() {
+    // selectAll 连查两次，两次都有 SQL 日志（不走二级缓存）
+}</code></pre>
+<h2>五、运行结果</h2>
+<span class="badge">text</span><pre><code>&gt;&gt;&gt; ===== Session1：查询后关闭（数据提交到二级缓存）=====
+==&gt;  Preparing: SELECT ... WHERE id = ?
+    Session1 关闭，缓存数据提交到二级缓存
+
+&gt;&gt;&gt; ===== Session2：相同 Mapper，应该命中二级缓存！====
+    如果没看到 SQL 日志 → 命中二级缓存 ✅
+
+&gt;&gt;&gt; ===== 九、useCache="false" =====
+Session1 / Session2 各自都出现 Preparing → 不走二级缓存</code></pre>
+<h2>六、注意事项与常见坑</h2>
+<div class="warning">
+<div class="note-title">⚠️ readOnly=false 才安全</div>
+<ul>
+<li><code>readOnly=true</code> 返回缓存对象本身，多个 Session 共享同一实例，谁改了谁污染；教学与生产环境建议 <code>readOnly=false</code>（每次返回序列化拷贝），代价是多一次拷贝开销。</li>
+</ul>
+</div>
+<div class="warning">
+<div class="note-title">⚠️ 多表查询慎用二级缓存</div>
+<ul>
+<li>二级缓存按 namespace 隔离：A Mapper 缓存了关联查询结果，B Mapper 改了表，A 的缓存不会失效。</li>
+<li>要在多表场景用二级缓存，需把相关语句放进同一个 namespace，或改用第三方集中式缓存。</li>
+</ul>
+</div>
+<div class="note">
+<div class="note-title">📌 二级缓存的存储时机</div>
+<ul>
+<li>查询结果先写一级缓存；<code>commit()</code>/<code>close()</code> 时经 <code>TransactionalCacheManager</code> 提交到二级缓存——这就是「事务性缓存」的含义。</li>
+</ul>
+</div>
+<h2>七、小结</h2>
+<div class="tip">
+<div class="note-title">✅ 本节要点</div>
+<ul>
+<li>记得住二级缓存生效的四个前提</li>
+<li>会用 cache 标签属性调优回收策略与只读行为</li>
+<li>说得清「commit/close 才提交」与「增删改清空」两个关键行为</li>
+<li>会用 useCache/flushCache 做语句级缓存控制</li>
+</ul>
+</div>
+        <hr>
+        <p class="footer">Spring Core 教学课程 · 第09章 MyBatis缓存机制 · 第9-2 节</p>
+    </div>
+</body>
+</html>

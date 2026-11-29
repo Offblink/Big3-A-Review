@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="JXoL0ewRqVkQ8k7zLQ6kWF">
+<head data-page-node-id="MtEiaNzHkEN0iZQCYyHr2H">
+    <meta charset="UTF-8" data-page-node-id="FcI3hPqNvj1deV4AeTWZ5Y">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="hHCHEf5GnaeKMNtXOAEQpQ">
+    <title>第1节 一级缓存：SqlSession 级别_详细版 - 详细版 - 第09章 MyBatis缓存机制</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 10px; font-size: 26px; }
+        .subtitle { color: #7f8c8d; font-size: 14px; margin-bottom: 30px; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; font-size: 21px; }
+        h3 { color: #16a085; margin-top: 30px; font-size: 18px; }
+        h4 { color: #7f8c8d; margin-top: 20px; font-size: 16px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 18px 20px; border-radius: 5px; overflow-x: auto; line-height: 1.6; }
+        pre code { font-family: 'Consolas', 'Monaco', monospace; font-size: 13.5px; }
+        code { font-family: 'Consolas', 'Monaco', monospace; background: #eef2f5; padding: 2px 6px; border-radius: 3px; color: #c0392b; font-size: 13.5px; }
+        pre code { background: transparent; padding: 0; color: inherit; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .note-title { font-weight: bold; margin-bottom: 6px; }
+        .note .note-title { color: #2471a3; }
+        .warning .note-title { color: #9a7d0a; }
+        .tip .note-title { color: #1e7e34; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; vertical-align: top; }
+        th { background: #3498db; color: white; font-weight: 600; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 6px 0; }
+        .filepath { display: inline-block; background: #2c3e50; color: #7fe3a1; font-family: 'Consolas', 'Monaco', monospace; font-size: 12.5px; padding: 4px 10px; border-radius: 4px; margin: 12px 0 6px; word-break: break-all; }
+        .srcmap { background: #f4f7fa; border: 1px solid #d6e2ef; border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+        .srcmap ul { margin: 6px 0 0; }
+        .srcmap li { font-family: 'Consolas', 'Monaco', monospace; font-size: 13px; }
+        .badge { display: inline-block; background: #eaf3fb; color: #1a6fa8; border: 1px solid #bcd8ee; border-radius: 4px; font-size: 12px; padding: 1px 8px; margin-right: 6px; }
+        hr { border: none; border-top: 1px solid #e6e6e6; margin-top: 50px; }
+        .footer { text-align: center; color: #999; font-size: 13.5px; margin-top: 14px; }
+    </style>
+</head>
+<body data-page-node-id="dLmqHiCRrS9fEFmvQRBWEh">
+    <div class="container" data-page-node-id="FWywjIE4ocWqE1kfORgpVT">
+<h1 data-page-node-id="SoAeXwvraDFqh54vUZl1wZ">第09章 第1 一级缓存：SqlSession 级别 - 详细版</h1>
+<div class="subtitle" data-page-node-id="QrDxZwSmE38l8WPWxYlcDH">课程代码 1960229 · Java框架技术 · 配套项目：SpringSpringMVCMybatis（Spring 4.3.30.RELEASE + MyBatis 3.5.13）</div>
+<h2 data-page-node-id="ANAFq8Uq6k9CrxQe6nIT49">一、学习目标</h2>
+<ol data-page-node-id="B1XGlqXhLr9Tw0vs4nPeGc">
+<li data-page-node-id="loTB3khpPnfVKdCdAtgI5H">理解一级缓存的作用域：同一个 <code data-page-node-id="krqGzsvtmuC8ThWRgBsYxb">SqlSession</code> 内</li>
+<li data-page-node-id="lYHWUJ3Xco5kEMPcXsiw5w">掌握一级缓存的命中条件与自动失效触发点</li>
+<li data-page-node-id="7gq75iIkIFNYq8yVczjs4X">会用 <code data-page-node-id="sYE7AH4Xyn1NmBObtVIM61">clearCache()</code> 手动清空，知道 <code data-page-node-id="aAvSBTZX0GP23tEf0lQQIQ">localCacheScope</code> 的两种取值</li>
+<li data-page-node-id="eDMzHoZy5elaUjzDTYcjuv">能通过日志判断「真的发了 SQL」还是「走了缓存」</li>
+</ol>
+<h2 data-page-node-id="bBoga2t3vOhWwpv8zfL6ys">二、核心知识点</h2>
+<h3 data-page-node-id="lbhixpgMHLDVSg5aVSxpJa">9.1.1 一级缓存是什么</h3>
+<p data-page-node-id="6vXSBysjGjNxyaYcorgt1l">一级缓存（<code data-page-node-id="cdVIVDPmjgiBOCjO1MGywi">LocalCache</code>）是 <strong data-page-node-id="4cmyeHlWAeG3q5GxfOd8XI">SqlSession 级别</strong>的缓存，默认开启、无法关闭。同一个 SqlSession 内，相同的查询（SQL + 参数完全一致）第二次直接从内存返回，<strong data-page-node-id="DoMH3UCA3Fz2McVuhY5JpS">返回的是同一个对象引用</strong>，不再访问数据库。</p>
+<span class="badge" data-page-node-id="nJLSfeizbJcsGzAdEEZFtV">java</span><pre data-page-node-id="VD53SWtWtuneG9tlrlNYBm"><code data-page-node-id="O2UR4fI0c3VDdDgVetUixD">SqlSession sqlSession = sqlSessionFactory.openSession();
+StudentMapper mapper = sqlSession.getMapper(StudentMapper.class);
+
+Student s1 = mapper.selectById(1);   // 发 SQL，结果进一级缓存
+Student s2 = mapper.selectById(1);   // 命中一级缓存，不发 SQL
+Student s3 = mapper.selectById(2);   // id 不同 → 缓存 key 不同 → 发 SQL
+
+System.out.println(s1 == s2);        // true！一级缓存直接返回同一个对象引用</code></pre>
+<h3 data-page-node-id="HLCL4O0ZBtrrvg7Tk4488l">9.1.2 一级缓存什么时候失效</h3>
+<p data-page-node-id="ETc83ohrQETaoqHVnu3CIy">以下任一操作都会<strong data-page-node-id="b8EGHiepF5LdFbRyMkeEXR">清空当前 SqlSession 的一级缓存</strong>：① 执行增删改（insert/update/delete）；② 调用 <code data-page-node-id="l5BU2Cq5IMy6OjlISnPmXu">commit()</code>；③ 调用 <code data-page-node-id="K4XZNpxmCeVYA1Ni1cRHTp">rollback()</code>；④ 调用 <code data-page-node-id="OdhAGsszfKps09blPFO9oK">close()</code>；⑤ 调用 <code data-page-node-id="WwTKXsEDa6dYf8ilj3nbon">clearCache()</code>。</p>
+<span class="badge" data-page-node-id="RDKNrA1L5N6LF4FnKGBmE8">java</span><pre data-page-node-id="Xka323OKynq72AJd0hgdg7"><code data-page-node-id="DI0xhO9uRqHTV9zY5BHTmm">SqlSession sqlSession = sqlSessionFactory.openSession();
+StudentMapper mapper = sqlSession.getMapper(StudentMapper.class);
+
+mapper.selectById(1);                // 进缓存
+
+mapper.updateById(update);           // 增删改 → 一级缓存被清空！
+mapper.selectById(1);                // 缓存已空 → 重新查数据库
+
+// 手动清空：清空后再查会重新查库，查完又进缓存
+sqlSession.clearCache();
+mapper.selectById(1);
+mapper.selectById(1);                // 这次又命中缓存了</code></pre>
+<h3 data-page-node-id="5JcU75Ie7gNfjTAXpEsgQw">9.1.3 不同 SqlSession 之间不共享</h3>
+<p data-page-node-id="zRjuwgjNX7pp4FSGgUqINu">一级缓存是每个 SqlSession <strong data-page-node-id="ckbsvPqPvgQM1dVeCdeJqp">私有</strong>的。两个 Session 各查一次 id=1，数据库会被访问两次——这也是二级缓存存在的意义。</p>
+<span class="badge" data-page-node-id="taHpwDEbaZk5mKyS95GZ7A">java</span><pre data-page-node-id="CVz4JGOeA7owCjHUHGIxCf"><code data-page-node-id="W3acP69c2e9EHC5JZXMo2q">SqlSession session1 = sqlSessionFactory.openSession();
+SqlSession session2 = sqlSessionFactory.openSession();
+
+StudentMapper m1 = session1.getMapper(StudentMapper.class);
+StudentMapper m2 = session2.getMapper(StudentMapper.class);
+
+m1.selectById(1);   // Session1 发 SQL
+m2.selectById(1);   // Session2 一级缓存不共享 → 必须再发 SQL</code></pre>
+<h3 data-page-node-id="Olu517ZJBlJlEBt5EJJXFg">9.1.4 localCacheScope：唯一能「关掉」一级缓存的方式</h3>
+<p data-page-node-id="t3Vqv6lxJXPsmktDtDsh8T">全局设置 <code data-page-node-id="lPRFw9Kp2BpJd0o1ZPcFjl">localCacheScope</code>：<code data-page-node-id="tFdCQSsoseGMJXny1y1Jvt">SESSION</code>（默认）表示缓存作用于整个 SqlSession；设为 <code data-page-node-id="F7wVehUoXqLrCA89qoj6hk">STATEMENT</code> 则一级缓存只在单条语句内生效，效果等同禁用。</p>
+<span class="badge" data-page-node-id="vHqmD6zHx4bICG3J5MsckE">xml</span><pre data-page-node-id="HpGvgCWe0ngTnPeMCVjemj"><code data-page-node-id="hqfA45P8rwaaOEnJQbiOqD">&lt;settings&gt;
+    &lt;setting name="logImpl" value="LOG4J"/&gt;
+    &lt;setting name="mapUnderscoreToCamelCase" value="true"/&gt;
+
+    &lt;!-- 一级缓存作用域：SESSION（默认，整个 SqlSession 生效）
+                        STATEMENT（禁用一级缓存，每次都查数据库） --&gt;
+    &lt;setting name="localCacheScope" value="SESSION"/&gt;
+
+    &lt;!-- 二级缓存总开关（默认 true） --&gt;
+    &lt;setting name="cacheEnabled" value="true"/&gt;
+&lt;/settings&gt;</code></pre>
+<h3 data-page-node-id="PveX3OYQavBYjoaCY13A08">9.1.5 怎么从日志判断命中了缓存</h3>
+<p data-page-node-id="uHRSDI4AOKDPFmeGJPFb3i">看 LOG4J 日志最直接：出现 <code data-page-node-id="2HYfxqorvWBTdxQHEqMDUY">==&gt; Preparing: ...</code> 说明真的发了 SQL；<strong data-page-node-id="FczHpRT8aFvrATep3lzEF9">没有 SQL 日志</strong>说明走了缓存。把两条日志的执行次数对比，缓存效果一目了然。</p>
+<span class="badge" data-page-node-id="JZ1UqctrAdsyrf8Ci3tHlw">text</span><pre data-page-node-id="NnWKqORw60AtcTvlNJYwf3"><code data-page-node-id="a2DZ6nY8xBEiOPhOOaPHoU">&gt;&gt;&gt; 第 1 次 selectById(1)
+==&gt;  Preparing: SELECT id, name, age, email, major, score FROM student WHERE id = ?
+==&gt;  Parameters: 1(Integer)
+
+&gt;&gt;&gt; 第 2 次 selectById(1) —— 应该命中一级缓存，不发 SQL！
+（没有任何 SQL 日志）</code></pre>
+<h2 data-page-node-id="sL2mEvFXdGVvub1akr1vME">三、对照表 / 参数说明</h2>
+<h4 data-page-node-id="pOjcxJiaTbrBzxCVWCp96U">一级缓存速查</h4>
+<table data-page-node-id="qPohih2Gbfkt9xVhvFKbMT">
+<thead data-page-node-id="dqWlkOY3cmX5cvKCRNjzkj"><tr data-page-node-id="LIMJt8PLHGHgPwejrd802i"><th data-page-node-id="0tSFVNkE8i0HXQbHGMdrlO">项目</th><th data-page-node-id="5M3g4aQXPDZhFUvw090Tkj">说明</th></tr></thead>
+<tbody data-page-node-id="yGNS82p8bCBEOLlzjX8jzy">
+<tr data-page-node-id="DB9eNzyIkg2TMBCTyArdy4"><td data-page-node-id="52nw2r7dFEJ86wv0ZWFoAM">作用域</td><td data-page-node-id="j4uuc0u9wuA5Xksp6sH6lS">同一个 <code data-page-node-id="gDujExumLmo9QrdDxgHC6D">SqlSession</code> 内</td></tr>
+<tr data-page-node-id="14ygALzlTcXjONOnicX45L"><td data-page-node-id="qQkNKBYAGg68qvtVH9KZLH">默认状态</td><td data-page-node-id="GqZnEUbxylszTYkJd7VKyc">开启，无法关闭（只能用 <code data-page-node-id="NO8kuEq7BPXVOVp7LseKAZ">localCacheScope=STATEMENT</code> 禁用）</td></tr>
+<tr data-page-node-id="e6vh0PHxg8l0h1Sl7jv0Wp"><td data-page-node-id="u1BdTILvgHJyEHeCTWhFQI">命中条件</td><td data-page-node-id="JLrcIDx9UM4UwMSvUHIor0">同一 Session + 同一 Mapper 语句 + 相同参数（CacheKey 相同）</td></tr>
+<tr data-page-node-id="vwOowicl91DzoDA08OVlY1"><td data-page-node-id="IEwJarrrqXzp0kOrWoNLx2">失效触发</td><td data-page-node-id="iQQ2iAZz0ZKSmjf7MePqF8">增删改 / <code data-page-node-id="o97Z61cJ7z6tBjeSbfq31x">commit()</code> / <code data-page-node-id="gWGJpRTIPAB9XleIuMjhCC">rollback()</code> / <code data-page-node-id="nTlKCuxtTv7Otp4dhdBxtV">close()</code> / <code data-page-node-id="g9kphJCPGLLEkw0ZnhFah0">clearCache()</code></td></tr>
+<tr data-page-node-id="SLMlYl05FuVmmNEkaNA4mX"><td data-page-node-id="IRNwJsZNGppXZ9Nb9djEjQ">返回对象</td><td data-page-node-id="uh5W33Muj5O1ZxQUdnNzES">同一个引用（<code data-page-node-id="dNEBCpy1u4KIcGU38aTv0J">s1 == s2</code> 为 true）</td></tr>
+</tbody>
+</table>
+<h2 data-page-node-id="G9emj2d6fbyhxrHU2xdZD6">四、项目源码对照</h2>
+<div class="srcmap" data-page-node-id="2GHbgq0KQUXi6iDj4gGZui">
+<strong data-page-node-id="sBVfBc6cqt9uqJqrP1fsKT">📁 本章对应项目源码（SpringSpringMVCMybatis）</strong>
+<ul data-page-node-id="4GqYtCYeGKDmWWOjpFLdVh">
+<li data-page-node-id="r3PgAOpAolzvdwtr0oO8SO">src/test/java/com/chapterCatch/CacheTest.java</li>
+<li data-page-node-id="0TrZXvFP0HO0RwT5fbMH6q">src/main/resources/chapterCatch/mybatis-config.xml</li>
+</ul>
+</div>
+<span class="filepath" data-page-node-id="sqn6QVHW263OPDzmqXTUIy">src/test/java/com/chapterCatch/CacheTest.java</span>
+<p data-page-node-id="UIV4aD4DdgTJMuApGwEqb2">每个测试都把预期现象写在输出横幅里，跑完对照日志即可自查。</p>
+<span class="badge" data-page-node-id="fXfgnhDxPPPIO7PeSREoiE">java</span><pre data-page-node-id="Zsj6apjZkpldKYFJxgKsio"><code data-page-node-id="JKkXj6TQiX7mjP5JN6wR1q">// ========== 一、同一个 SqlSession 中，相同查询只发 1 次 SQL ==========
+@Test
+public void testL1Cache_sameSqlSession() {
+    SqlSession sqlSession = sqlSessionFactory.openSession();
+    StudentMapper mapper = sqlSession.getMapper(StudentMapper.class);
+
+    Student s1 = mapper.selectById(1);      // 发 SQL
+    Student s2 = mapper.selectById(1);      // 命中一级缓存
+    Student s3 = mapper.selectById(2);      // key 不同，发 SQL
+
+    System.out.println("s1 == s2 ? " + (s1 == s2));   // true
+    sqlSession.close();
+}
+
+// ========== 二、不同 SqlSession 之间不共享缓存 ==========
+@Test
+public void testL1Cache_differentSqlSession() {
+    SqlSession session1 = sqlSessionFactory.openSession();
+    SqlSession session2 = sqlSessionFactory.openSession();
+    session1.getMapper(StudentMapper.class).selectById(1);  // 发 SQL
+    session2.getMapper(StudentMapper.class).selectById(1);  // 也要发 SQL
+    session1.close();
+    session2.close();
+}
+
+// ========== 三、增删改会清空当前 SqlSession 的一级缓存 ==========
+@Test
+public void testL1Cache_invalidateByUpdate() {
+    SqlSession sqlSession = sqlSessionFactory.openSession();
+    StudentMapper mapper = sqlSession.getMapper(StudentMapper.class);
+
+    mapper.selectById(1);                   // 进缓存
+    mapper.updateById(update);              // 清空一级缓存
+    mapper.selectById(1);                   // 重新查库
+
+    sqlSession.rollback();                  // 回滚，不污染测试数据
+    sqlSession.close();
+}
+
+// ========== 四、手动 clearCache() / close() / commit() ==========
+@Test
+public void testL1Cache_clearCache() {
+    SqlSession sqlSession = sqlSessionFactory.openSession();
+    StudentMapper mapper = sqlSession.getMapper(StudentMapper.class);
+
+    mapper.selectById(1);                   // 1. 进缓存
+    sqlSession.clearCache();                // 2. 手动清空
+    mapper.selectById(1);                   // 3. 重新查库
+    mapper.selectById(1);                   // 4. 又命中缓存
+    sqlSession.close();
+}</code></pre>
+<span class="filepath" data-page-node-id="Lg6bnvO9sgciIII9i1N8hQ">src/main/resources/chapterCatch/mybatis-config.xml</span>
+<span class="badge" data-page-node-id="a2NL64UGUbve8LDSKsXsNE">xml</span><pre data-page-node-id="vYTuOGewwkBTDTSC5H3iqV"><code data-page-node-id="rJ9zFDVixuHwYVNLVEwQwt">&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd"&gt;
+
+&lt;configuration&gt;
+
+    &lt;properties resource="common/db.properties"/&gt;
+
+    &lt;settings&gt;
+        &lt;setting name="logImpl" value="LOG4J"/&gt;
+        &lt;setting name="mapUnderscoreToCamelCase" value="true"/&gt;
+        &lt;!-- localCacheScope：SESSION（默认） / STATEMENT（禁用一级缓存） --&gt;
+        &lt;setting name="localCacheScope" value="SESSION"/&gt;
+        &lt;!-- cacheEnabled：二级缓存总开关（默认 true） --&gt;
+        &lt;setting name="cacheEnabled" value="true"/&gt;
+    &lt;/settings&gt;
+
+    &lt;environments default="development"&gt;
+        &lt;environment id="development"&gt;
+            &lt;transactionManager type="JDBC"/&gt;
+            &lt;dataSource type="POOLED"&gt;
+                &lt;property name="driver" value="${jdbc.driver}"/&gt;
+                &lt;property name="url" value="${jdbc.url}"/&gt;
+                &lt;property name="username" value="${jdbc.username}"/&gt;
+                &lt;property name="password" value="${jdbc.password}"/&gt;
+            &lt;/dataSource&gt;
+        &lt;/environment&gt;
+    &lt;/environments&gt;
+
+    &lt;mappers&gt;
+        &lt;mapper resource="chapterCatch/mapper/StudentMapper.xml"/&gt;
+    &lt;/mappers&gt;
+
+&lt;/configuration&gt;</code></pre>
+<h2 data-page-node-id="c6Ku4zWsIc1RSJwhXrGGUr">五、运行结果</h2>
+<span class="badge" data-page-node-id="pi20Ta42VO32gPRdcSPnm6">text</span><pre data-page-node-id="yEIhOFL5l9W5QyeD9a855d"><code data-page-node-id="ztnhOqtCW8UNm8qYXyfcMz">&gt;&gt;&gt; 第 1 次 selectById(1)
+==&gt;  Preparing: SELECT id, name, ... FROM student WHERE id = ?
+==&gt;  Parameters: 1(Integer)
+    结果: Zhang San
+
+&gt;&gt;&gt; 第 2 次 selectById(1) —— 应该命中一级缓存，不发 SQL！
+    结果: Zhang San
+
+&gt;&gt;&gt; s1 == s2 ? true（同一个对象！一级缓存直接返回引用）</code></pre>
+<h2 data-page-node-id="BtSdmxl1OFdy8KR1feeLck">六、注意事项与常见坑</h2>
+<div class="note" data-page-node-id="5oqsD3nAL1KSJXnqpWDTRU">
+<div class="note-title" data-page-node-id="JnfvVhJbH7f8DcImo4LbKN">📌 一级缓存为什么关不掉</div>
+<ul data-page-node-id="zrOvknXdRTOflwMB7JIGZA">
+<li data-page-node-id="o3pxxh6ebFBeohUkBZJwzg">它是 MyBatis 执行器的基础结构（防止循环引用/重复查询），MyBatis 只提供 <code data-page-node-id="Av9Ro3qRL47blqaobBXUPb">localCacheScope=STATEMENT</code> 把它的作用范围压缩到单条语句，实质等于禁用。</li>
+</ul>
+</div>
+<div class="warning" data-page-node-id="whkqHUs38CjDoyVVFx5aia">
+<div class="note-title" data-page-node-id="u0ODRIheXYeFZsFRaFJGmS">⚠️ update 后的「脏读缓存」陷阱</div>
+<ul data-page-node-id="qbEQf2r1NfeFmG34rE6AgY">
+<li data-page-node-id="1J1uQ56Io2o51eWJns3v5P">同事务内先查后改，MyBatis 会自动清缓存，所以不会读到旧值；但跨 SqlSession 的场景（Session1 查完没关，Session2 改了库），Session1 的一级缓存里还是旧数据。</li>
+<li data-page-node-id="aUvLsJNP65vphL27XQkCaA">这就是 Spring 整合 MyBatis 后每条语句（或每个事务）一个 SqlSession、以及引入二级缓存的动机。</li>
+</ul>
+</div>
+<div class="tip" data-page-node-id="NpHetGtHxwY3PqBLoMVB5d">
+<div class="note-title" data-page-node-id="m0xXQAVbsGD0tmKjhxCEdz">✅ 测试不污染数据的惯用法</div>
+<ul data-page-node-id="fkNqGswxyAFAHPmYw6xVFT">
+<li data-page-node-id="okt2pYAMckBZ81901HS475">项目测试里用 <code data-page-node-id="0BlzArKC4QUtlHN5kI8K75">sqlSession.rollback()</code> 撤销 update，验证完缓存行为后数据保持原样。</li>
+</ul>
+</div>
+<h2 data-page-node-id="4K2mDbAbWMap6BLQ4EXvRr">七、小结</h2>
+<div class="tip" data-page-node-id="KwvADJ4uJOBtKuUsJkaico">
+<div class="note-title" data-page-node-id="d7u4MyPcXjcACbHjK7eELh">✅ 本节要点</div>
+<ul data-page-node-id="cw3CGfn2Iiuvl4GrtqLvbS">
+<li data-page-node-id="xpwGQPCXxgInkpnwPpu6AV">说得清一级缓存的作用域、命中条件与默认开启状态</li>
+<li data-page-node-id="5VBP7FartoGuAWuDd9BdvX">记得住 5 个自动失效触发点和 1 个手动清空方法</li>
+<li data-page-node-id="7htE0JGwK6TPBBiQHskGvW">会用 localCacheScope=STATEMENT 禁用一级缓存</li>
+<li data-page-node-id="4LE6FXKiurdiSTzLwn6cWX">能通过有无 SQL 日志判断缓存是否命中</li>
+</ul>
+</div>
+        <hr data-page-node-id="5rEolmTCCwDHIOuRhnamix">
+        <p class="footer" data-page-node-id="NUGwrj91swuwfAyWPnfML9">Spring Core 教学课程 · 第09章 MyBatis缓存机制 · 第9-1 节</p>
+    </div>
+</body>
+</html>
