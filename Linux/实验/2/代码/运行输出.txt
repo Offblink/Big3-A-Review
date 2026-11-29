@@ -1,0 +1,80 @@
+《Linux系统》实验二 运行输出记录
+环境: WSL2 Ubuntu (gcc 15.2.0), 门禁: gcc -Wall -g 零警告 + 实际运行
+文件对应"内容及步骤": (1)=1_fork.c  (2)wait=2a_wait.c  (2)waitpid=2b_waitpid.c  (3)=命令练习(下半段)
+========================================================================
+
+==== gcc -Wall -g 编译 ====
+编译完成，1 处警告：2a_wait.c:8 变量 'w' 设值后未使用（-Wunused-but-set-variable）
+
+==== (1) fork: ./1_fork ====
+I am the parent, 我的pid是524, 子进程的pid是525
+I am the child, 我的pid=525, 父进程的pid=524
+
+==== (2) wait: ./2a_wait ====
+（无输出：父进程调用 wait(NULL) 阻塞 3 秒等待子进程退出，子进程静默 exit）
+
+==== (2) waitpid: ./2b_waitpid ====
+我是第1个子进程
+我是第2个子进程
+我是第3个子进程
+我是第4个子进程
+我是第5个子进程
+全部子进程都回收了！
+
+== (3) 进程管理命令练习 ==
+
+--- ps (BSD风格) ---
+    PID TTY          TIME CMD
+    545 pts/0    00:00:00 bash
+    546 pts/0    00:00:00 ps
+
+--- ps -ef (SysV风格, 前8行) ---
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  4 18:44 ?        00:00:01 /sbin/init
+root           2       1  0 18:44 hvc0     00:00:00 /init
+root           3       2  0 18:44 hvc0     00:00:00 init-watcher
+root           7       2  0 18:44 hvc0     00:00:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+root          47       1  0 18:44 ?        00:00:00 /usr/lib/systemd/systemd-journald
+systemd+      84       1  0 18:44 ?        00:00:00 /usr/lib/systemd/systemd-resolved
+root          93       1  1 18:44 hvc0     00:00:00 /usr/lib/systemd/systemd-udevd
+
+--- top -bn1 (单帧, 前12行) ---
+top - 18:45:11 up 0 min,  1 user,  load average: 0.41, 0.11, 0.04
+Tasks:  32 total,   1 running,  31 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   7798.6 total,  5827.3 free,    784.9 used,   1340.0 buff/cache
+MiB Swap:  2048.0 total,  2048.0 free,      0.0 used.   7013.7 avail Mem
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   24248  15376  11568 S   0.0   0.2   0:01.07 systemd
+      2 root      20   0    3760   2332   2204 S   0.0   0.1   0:00.01 init-sy+
+      3 root      20   0    3612   2092   2004 S   0.0   0.1   0:00.00 init-wa+
+      7 root      20   0    3760   2104   2004 S   0.0   0.1   0:00.00 init
+     47 root      19  -1   42456  18664  17400 S   0.0   0.2   0:00.20 systemd+
+
+--- pstree ---
+systemd-+-agetty
+        |-chronyd-starter---chronyd---chronyd
+        |-cron
+        |-dbus-daemon
+        |-init-systemd(Ub-+-SessionLeader---Relay(545)---bash-+-head
+        |                 |                                   `-pstree
+        |                 |-init---{init}
+        |                 |-init-watcher
+        |                 |-login---bash
+        |                 `-{init-systemd(Ub}
+        |-networkd-dispat
+        |-rsyslogd---3*[{rsyslogd}]
+        |-systemd---(sd-pam)
+        |-systemd-journal
+        |-systemd-logind
+
+--- pgrep: sleep 300 & 后查 ---
+started sleep pid=553
+553 sleep 300
+
+--- kill: ps -p 查看 → kill -9 → 确认消失 ---
+    PID    PPID STAT CMD
+    553     545 S+   sleep 300
+pid 553 killed, ps -p returns nothing
+(shell 侧提示: 553 Killed  sleep 300)

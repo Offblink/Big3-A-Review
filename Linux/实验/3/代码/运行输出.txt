@@ -1,0 +1,34 @@
+《Linux系统》实验三 运行输出记录
+环境: WSL2 Ubuntu (gcc 15.2.0), 门禁: gcc -Wall -g 零警告 + 实际运行
+文件对应"内容及步骤": (1)管道通信=1_pipe.c  (2)Socket通信=2_server.c + 2_client.c
+========================================================================
+
+==== gcc -Wall -g 编译 ====
+编译完成，零警告
+
+==== (1) 管道通信: ./1_pipe ====
+Please input a string (input 'exit' to quit):
+P2: "helloworld" (length 10) -> Pipe2
+Pipe2: Even length string: helloworld
+P2: "abc" (length 3) -> Pipe3
+P2: "linux" (length 5) -> Pipe3
+P2: "1234567" (length 7) -> Pipe3
+Pipe3: Odd length string: abc
+Pipe3: Odd length string: linux
+Pipe3: Odd length string: 1234567
+P1: all children exited, program exit
+
+==== (2) Socket 通信: ./2_server + ./2_client ====
+Server listening on port 3333 ...
+Server: Server can calculate. Please enter (e.g. *,3,5; q to quit):
+Client: send "*,3,5"
+The answer is : 15
+Client: send "+,10,20"
+The answer is : 30
+Client: send "-,7,3"
+The answer is : 4
+Client: send "/,10,4"
+The answer is : 2.5
+Client: send "q"
+Client: quit, close connection
+(server stopped)
