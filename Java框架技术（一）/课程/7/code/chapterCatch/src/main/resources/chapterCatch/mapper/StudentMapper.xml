@@ -1,0 +1,42 @@
+<mapper namespace="com.chapterCatch.mapper.StudentMapper">
+
+    <cache eviction="LRU" size="1024" flushInterval="60000" readOnly="false"/>
+
+    <resultMap id="StudentMap" type="com.chapterCatch.entity.Student">
+        <id     column="id"     property="id"/>
+        <result column="name"   property="name"/>
+        <result column="age"    property="age"/>
+        <result column="email"  property="email"/>
+        <result column="major"  property="major"/>
+        <result column="score"  property="score"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="StudentMap" useCache="true">
+        SELECT id, name, age, email, major, score FROM student WHERE id = #{id}
+    </select>
+
+    <select id="selectByMajor" resultMap="StudentMap" useCache="true">
+        SELECT id, name, age, email, major, score FROM student WHERE major = #{major}
+    </select>
+
+    <!-- useCache=false：不进二级缓存，每次都查库 -->
+    <select id="selectAll" resultMap="StudentMap" useCache="false">
+        SELECT id, name, age, email, major, score FROM student
+    </select>
+
+    <insert id="insert" parameterType="com.chapterCatch.entity.Student" flushCache="true">
+        INSERT INTO student (name, age, email, major, score)
+        VALUES (#{name}, #{age}, #{email}, #{major}, #{score})
+    </insert>
+
+    <update id="updateById" parameterType="com.chapterCatch.entity.Student" flushCache="true">
+        UPDATE student SET name=#{name}, age=#{age}, email=#{email},
+                           major=#{major}, score=#{score}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" flushCache="true">
+        DELETE FROM student WHERE id = #{id}
+    </delete>
+
+</mapper>

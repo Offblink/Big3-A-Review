@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- ============ Wheel: 被引用的 Bean ============ -->
+
+    <bean id="wheelSingleton" class="com.Spring.Ioc.xml.Wheel">
+        <property name="type" value="米其林"/>
+        <property name="size" value="17"/>
+    </bean>
+
+    <bean id="wheelPrototype" class="com.Spring.Ioc.xml.Wheel" scope="prototype">
+        <property name="type" value="固特异"/>
+        <property name="size" value="18"/>
+    </bean>
+
+    <!-- ============ 1. 无参构造 + Setter 注入值类型 ============ -->
+
+    <bean id="carBySetter" class="com.Spring.Ioc.xml.Car">
+        <property name="brand" value="比亚迪"/>
+        <property name="model" value="秦PLUS"/>
+        <property name="price" value="128000"/>
+    </bean>
+
+    <!-- ============ 2. 构造器注入值类型 ============ -->
+
+    <bean id="carByConstructor" class="com.Spring.Ioc.xml.Car">
+        <constructor-arg value="特斯拉"/>
+        <constructor-arg value="Model 3"/>
+        <constructor-arg value="259900"/>
+    </bean>
+
+    <!-- ============ 3. Setter + ref 注入引用类型 ============ -->
+
+    <bean id="carWithWheelRef" class="com.Spring.Ioc.xml.Car">
+        <property name="brand" value="宝马"/>
+        <property name="model" value="3系"/>
+        <property name="price" value="320000"/>
+        <property name="wheel" ref="wheelSingleton"/>
+    </bean>
+
+    <!-- ============ 4. 内部 Bean (inner bean) ============ -->
+
+    <bean id="carWithInnerWheel" class="com.Spring.Ioc.xml.Car">
+        <property name="brand" value="奔驰"/>
+        <property name="model" value="C级"/>
+        <property name="price" value="350000"/>
+        <property name="wheel">
+            <bean class="com.Spring.Ioc.xml.Wheel">
+                <property name="type" value="马牌"/>
+                <property name="size" value="19"/>
+            </bean>
+        </property>
+    </bean>
+
+    <!-- ============ 5. 构造器 + index + ref ============ -->
+
+    <bean id="carFullConstructor" class="com.Spring.Ioc.xml.Car">
+        <constructor-arg index="0" value="奥迪"/>
+        <constructor-arg index="1" value="A4L"/>
+        <constructor-arg index="2" value="300000"/>
+        <constructor-arg index="3" ref="wheelPrototype"/>
+    </bean>
+
+    <!-- ============ 6. 集合属性注入 ============ -->
+
+    <bean id="personRich" class="com.Spring.Ioc.xml.Person">
+        <property name="name" value="张三"/>
+        <property name="age" value="25"/>
+
+        <property name="hobbies">
+            <list>
+                <value>游泳</value>
+                <value>编程</value>
+                <value>读书</value>
+            </list>
+        </property>
+
+        <property name="skills">
+            <set>
+                <value>Java</value>
+                <value>Spring</value>
+                <value>MyBatis</value>
+            </set>
+        </property>
+
+        <property name="scores">
+            <map>
+                <entry key="语文" value="85.5"/>
+                <entry key="数学" value="92.0"/>
+            </map>
+        </property>
+
+        <property name="healthInfo">
+            <props>
+                <prop key="height">175cm</prop>
+                <prop key="weight">70kg</prop>
+            </props>
+        </property>
+    </bean>
+
+    <!-- ============ 7. Bean 生命周期 ============ -->
+
+    <bean id="carLifecycle" class="com.Spring.Ioc.xml.Car"
+          init-method="customInit"
+          destroy-method="customDestroy">
+        <constructor-arg value="保时捷"/>
+        <constructor-arg value="911"/>
+        <constructor-arg value="1500000"/>
+    </bean>
+
+</beans>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.chapter05.Chapter05EmpMapper">
+
+    <!-- ========== ResultMap  Emp的dept对象结构 ========== -->
+
+    <resultMap id="empWithDeptMap" type="com.entity.Emp">
+        <id property="empno" column="empno"/>
+        <result property="ename" column="ename"/>
+        <result property="job" column="job"/>
+        <result property="mgr" column="mgr"/>
+        <result property="hiredate" column="hiredate"/>
+        <result property="sal" column="sal"/>
+        <result property="comm" column="comm"/>
+        <result property="deptno" column="emp_deptno"/>
+        <!--此时的书写为association代表是一个对象    one2Many的many一方
+        association: 一个对象  one2one ,  one2Many的many
+        collection:一个集合  one2many的one的一方 ,many2many 的书写
+        -->
+        <association property="dept" javaType="com.entity.Dept">
+            <id property="deptno" column="deptno"/>
+            <result property="dname" column="dname"/>
+            <result property="loc" column="loc"/>
+        </association>
+    </resultMap>
+
+    <resultMap id="empWithSkillsMap" type="com.entity.Emp">
+        <id property="empno" column="empno"/>
+        <result property="ename" column="ename"/>
+        <result property="job" column="job"/>
+        <result property="mgr" column="mgr"/>
+        <result property="hiredate" column="hiredate"/>
+        <result property="sal" column="sal"/>
+        <result property="comm" column="comm"/>
+        <result property="deptno" column="deptno"/>
+        <collection property="skills" ofType="com.entity.Skill">
+            <id property="id" column="skill_id"/>
+            <result property="name" column="skill_name"/>
+            <result property="description" column="skill_desc"/>
+        </collection>
+    </resultMap>
+
+    <!-- ========== 一对一（XML方式）========== -->
+    <select id="one2oneByXml" parameterType="int" resultMap="empWithDeptMap">
+        SELECT e.empno, e.ename, e.job, e.sal, e.mgr, e.hiredate, e.comm,
+               e.deptno AS emp_deptno,
+               d.deptno, d.dname, d.loc
+        FROM emp e
+        LEFT JOIN dept d ON e.deptno = d.deptno
+        WHERE e.empno = #{empno}
+    </select>
+
+    <!-- ========== 多对一（XML方式）========== -->
+    <select id="many2oneByXml" resultMap="empWithDeptMap">
+        SELECT e.empno, e.ename, e.job, e.sal, e.mgr, e.hiredate, e.comm,
+               e.deptno AS emp_deptno,
+               d.deptno, d.dname, d.loc
+        FROM emp e
+        LEFT JOIN dept d ON e.deptno = d.deptno
+        ORDER BY e.empno
+    </select>
+
+    <!-- ========== 多对多（XML方式）========== -->
+    <select id="many2manyByXml" parameterType="int" resultMap="empWithSkillsMap">
+        SELECT DISTINCT e.empno, e.ename, e.job, e.sal, e.deptno,
+               s.id AS skill_id, s.name AS skill_name, s.description AS skill_desc
+        FROM emp e
+        LEFT JOIN emp_skill es ON e.empno = es.empno
+        LEFT JOIN skill s ON es.skill_id = s.id
+        WHERE e.empno = #{empno}
+    </select>
+
+</mapper>

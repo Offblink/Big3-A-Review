@@ -1,13 +1,13 @@
 # Java 框架技术（一）期末：老师原话 → 知识点 → 课程代码逐行对照
 
-> **材料根目录**：`C:\Users\37549\Desktop\JFT1\期末\课程`
+> **材料根目录**：本文件同级的 `课程/`（课件 HTML 与随课 `.rar` 原件仍保留在各章目录里）。
 > **整理日期**：2026-11-18
-> **行号口径**：一律指“该文件自身的物理行”，可直接用编辑器跳转。
+> **行号口径**：一律指仓库里**真实源文件**的物理行。每个「代码落点」下的文件名是链接：GitHub 上按 `#L起-L止` 高亮，本地编辑器按同一行号跳转。
 >
 > **路径口径**：
-> - `课程/N/code/文件名`：课程包里真实存在的文件，直接打开。
-> - `课程/N/xxx.rar → 内部路径`：先解压该 rar，再按内部路径找。
-> - `课程/N/xxx.html → 完整源码 → 项目路径`：源码在 HTML 的“完整源码”章节里，行号指该代码块自身的行号（HTML 没有内嵌行号，用编辑器粘贴后跳转即可）。
+> - `课程/N/code/…`：真实源文件，按章节存放。`8/9/10/11` 下是从课件 HTML「完整源码」抽出的标准 `src/` 工程树；`5/6` 下由随课 `.rar` 解出；`1/3/4/7` 是课程包原有文件。
+> - md 里的代码块只是**摘录**，全文以链接指向的文件为准；两者不一致时以文件为准。
+> - `课程/8/code/Spring` 的 `Ioc` 包是「课件完整源码 + 课堂批注」合并版：课堂版把 `@Autowired + @Qualifier` 换成了 `@Resource(name = …)`，此处保留课件写法为有效代码，课堂写法以注释保留。
 >
 > **合并口径**：同一个知识点的选择题、填空题、简答题已经合并到同一节，节内用「题型」标注老师原话。
 > **重要**：老师的话里有 7 处与课程材料对不上（或材料根本没讲），集中在第 0.1 节列出，避免你把通用答案当成课件原文背。
@@ -79,7 +79,7 @@
 
 **代码落点 1：注解声明 Bean + Setter 注入**
 
-`课程/8/Spring.rar → Spring/Ioc/Annotation/Car.java`　**L8–L9、L26–L46**
+源码：[`Car.java`](<课程/8/code/Spring/src/main/java/com/Spring/Ioc/Annotation/Car.java#L10-L19>)　**L10–L19、L36–L67**
 
 ```java
 @Component("carBySetter")
@@ -112,7 +112,7 @@ public class Car {
 
 **代码落点 2：`@Primary`、`@Scope`、`@Value` 字段注入**
 
-`课程/8/Spring.rar → Spring/Ioc/Annotation/Wheel.java`　**L8–L17**
+源码：[`Wheel.java`](<课程/8/code/Spring/src/main/java/com/Spring/Ioc/Annotation/Wheel.java#L8-L17>)　**L8–L17**
 
 ```java
 @Component("wheelSingleton")
@@ -129,7 +129,7 @@ public class Wheel {
 
 **代码落点 3：注解配置类（替代 XML 根标签与 component-scan）**
 
-`课程/8/Spring.rar → Spring/Ioc/Annotation/SpringAnnotationConfig.java`　**L17–L34**
+源码：[`SpringAnnotationConfig.java`](<课程/8/code/Spring/src/main/java/com/Spring/Ioc/Annotation/SpringAnnotationConfig.java#L17-L34>)　**L17–L34**
 
 ```java
 @Configuration
@@ -175,7 +175,7 @@ public class SpringAnnotationConfig {
 
 **代码落点 1：XML 的 setter 注入与构造器注入**
 
-`课程/8/springioc Spring IoC与依赖注入.html → 完整源码 → src/main/resources/springioc/ioc-beans.xml`　**L20–L43**
+源码：[`ioc-beans.xml`](<课程/8/code/Spring/src/main/resources/springioc/ioc-beans.xml#L20-L43>)　**L20–L43**
 
 ```xml
     <!-- ============ 1. 无参构造 + Setter 注入值类型 ============ -->
@@ -206,7 +206,7 @@ public class SpringAnnotationConfig {
 
 **代码落点 2：Car 的三个构造器与 setter（被上面的 XML 调用）**
 
-`课程/8/Spring.rar → Spring/Ioc/xml/Car.java`　**L10–L27**
+源码：[`Car.java`](<课程/8/code/Spring/src/main/java/com/Spring/Ioc/xml/Car.java#L11-L28>)　**L11–L28**
 
 ```java
     public Car() {
@@ -229,7 +229,7 @@ public class SpringAnnotationConfig {
     }
 ```
 
-`课程/8/Spring.rar → Spring/Ioc/xml/Car.java`　**L29–L43**
+源码：[`Car.java`](<课程/8/code/Spring/src/main/java/com/Spring/Ioc/xml/Car.java#L30-L44>)　**L30–L44**
 
 ```java
     public void setBrand(String brand) {
@@ -302,7 +302,7 @@ public class SpringAnnotationConfig {
 
 **代码落点：`@Autowired` + `@Qualifier` 按名字注入**
 
-`课程/8/Spring.rar → Spring/Ioc/Annotation/Person.java`　**L84–L87**
+源码：[`Person.java`](<课程/8/code/Spring/src/main/java/com/Spring/Ioc/Annotation/Person.java#L84-L87>)　**L84–L87**
 
 ```java
     @Autowired
@@ -349,7 +349,7 @@ public class SpringAnnotationConfig {
 
 **代码落点 1：XML 写法（`init-method` / `destroy-method`）**
 
-`课程/8/springioc Spring IoC与依赖注入.html → 完整源码 → src/main/resources/springioc/ioc-beans.xml`　**L105–L113**
+源码：[`ioc-beans.xml`](<课程/8/code/Spring/src/main/resources/springioc/ioc-beans.xml#L105-L113>)　**L105–L113**
 
 ```xml
     <!-- ============ 7. Bean 生命周期 ============ -->
@@ -365,7 +365,7 @@ public class SpringAnnotationConfig {
 
 **代码落点 2：XML 里被调用的初始化/销毁方法**
 
-`课程/8/Spring.rar → Spring/Ioc/xml/Car.java`　**L45–L51**
+源码：[`Car.java`](<课程/8/code/Spring/src/main/java/com/Spring/Ioc/xml/Car.java#L46-L52>)　**L46–L52**
 
 ```java
     public void customInit() {
@@ -379,7 +379,7 @@ public class SpringAnnotationConfig {
 
 **代码落点 3：注解写法（`@PostConstruct` / `@PreDestroy`）**
 
-`课程/8/Spring.rar → Spring/Ioc/Annotation/Person.java`　**L89–L97**
+源码：[`Person.java`](<课程/8/code/Spring/src/main/java/com/Spring/Ioc/Annotation/Person.java#L89-L97>)　**L89–L97**
 
 ```java
     @PostConstruct
@@ -395,7 +395,7 @@ public class SpringAnnotationConfig {
 
 **代码落点 4：销毁必须 `close()`**
 
-`课程/8/springioc Spring IoC与依赖注入.html → 完整源码 → src/test/java/com/Spring/Ioc/xml/SpringXmlIoCTest.java`　**L101–L105**
+源码：[`SpringXmlIoCTest.java`](<课程/8/code/Spring/src/test/java/com/Spring/Ioc/xml/SpringXmlIoCTest.java#L101-L105>)　**L101–L105**
 
 ```java
         System.out.println("\n===== 8. Bean 生命周期 (init-method / destroy-method) =====");
@@ -444,7 +444,7 @@ public class SpringAnnotationConfig {
 
 **代码落点 1：注解版五通知（同一类里看全）**
 
-`课程/9/springaop Spring AOP面向切面编程.html → 完整源码 → src/main/java/com/Spring/Aop/Annotation/LogAspect.java`　**L16–L75**
+源码：[`LogAspect.java`](<课程/9/code/springaop/src/main/java/com/Spring/Aop/Annotation/LogAspect.java#L16-L75>)　**L16–L75**
 
 ```java
 @Aspect
@@ -511,7 +511,7 @@ public class LogAspect {
 
 **代码落点 2：XML 版五通知（切面类退化成普通 POJO）**
 
-`课程/9/springaop Spring AOP面向切面编程.html → 完整源码 → src/main/resources/springaop/aop-xml.xml`　**L15–L39**
+源码：[`aop-xml.xml`](<课程/9/code/springaop/src/main/resources/springaop/aop-xml.xml#L15-L39>)　**L15–L39**
 
 ```xml
     <aop:config>
@@ -566,7 +566,7 @@ public class LogAspect {
 
 **代码落点 1：开启自动代理**
 
-`课程/9/springaop Spring AOP面向切面编程.html → 完整源码 → src/main/java/com/Spring/Aop/Annotation/AopAnnotationConfig.java`　**L7–L10**
+源码：[`AopAnnotationConfig.java`](<课程/9/code/springaop/src/main/java/com/Spring/Aop/Annotation/AopAnnotationConfig.java#L7-L10>)　**L7–L10**
 
 ```java
 @Configuration
@@ -577,7 +577,7 @@ public class AopAnnotationConfig {
 
 **代码落点 2：命名切点（空方法只作名字用）**
 
-`课程/9/springaop Spring AOP面向切面编程.html → 完整源码 → src/main/java/com/Spring/Aop/Annotation/LogAspect.java`　**L20–L22**
+源码：[`LogAspect.java`](<课程/9/code/springaop/src/main/java/com/Spring/Aop/Annotation/LogAspect.java#L20-L22>)　**L20–L22**
 
 ```java
     @Pointcut("execution(* com.Spring.Aop.Annotation.UserService.*(..))")
@@ -587,7 +587,7 @@ public class AopAnnotationConfig {
 
 **代码落点 3：目标类实现了接口，所以走 JDK 代理**
 
-`课程/9/springaop Spring AOP面向切面编程.html → 完整源码 → src/main/java/com/Spring/Aop/Annotation/UserServiceImpl.java`　**L5–L11**
+源码：[`UserServiceImpl.java`](<课程/9/code/springaop/src/main/java/com/Spring/Aop/Annotation/UserServiceImpl.java#L5-L11>)　**L5–L11**
 
 ```java
 @Component("userService")
@@ -599,7 +599,7 @@ public class UserServiceImpl implements UserService {
     }
 ```
 
-`课程/9/springaop Spring AOP面向切面编程.html → 完整源码 → src/main/java/com/Spring/Aop/Annotation/UserService.java`　**L1–L12**
+源码：[`UserService.java`](<课程/9/code/springaop/src/main/java/com/Spring/Aop/Annotation/UserService.java#L1-L12>)　**L1–L12**
 
 ```java
 package com.Spring.Aop.Annotation;
@@ -646,7 +646,7 @@ public interface UserService {
 
 **代码落点 1：事务管理器 + 开启注解事务（XML）**
 
-`课程/11/ssm SSM三层整合.html → 完整源码 → src/main/resources/ssm/applicationContext.xml`　**L58–L65**
+源码：[`applicationContext.xml`](<课程/11/code/ssm/src/main/resources/ssm/applicationContext.xml#L58-L65>)　**L58–L65**
 
 ```xml
     <!-- ④ 事务：Spring 事务管理器接管 MyBatis（本质是接管 SqlSession 的提交/回滚） -->
@@ -661,7 +661,7 @@ public interface UserService {
 
 **代码落点 2：`@Transactional` 标在方法上（提交与回滚的对照）**
 
-`课程/11/ssm SSM三层整合.html → 完整源码 → src/main/java/com/ssm/service/StudentServiceImpl.java`　**L22–L55**
+源码：[`StudentServiceImpl.java`](<课程/11/code/ssm/src/main/java/com/ssm/service/StudentServiceImpl.java#L22-L55>)　**L22–L55**
 
 ```java
 @Service
@@ -702,7 +702,7 @@ public class StudentServiceImpl implements StudentService {
 
 **代码落点 3：注解配置类开启事务（`@EnableTransactionManagement`）**
 
-`课程/8/Spring.rar → Spring/dao/annotation/DaoAnnotationConfig.java`　**L19–L23**
+源码：[`DaoAnnotationConfig.java`](<课程/8/code/Spring/src/main/java/com/Spring/dao/annotation/DaoAnnotationConfig.java#L19-L23>)　**L19–L23**
 
 ```java
 @Configuration
@@ -712,7 +712,7 @@ public class StudentServiceImpl implements StudentService {
 public class DaoAnnotationConfig {
 ```
 
-`课程/8/Spring.rar → Spring/dao/annotation/DaoAnnotationConfig.java`　**L61–L64**
+源码：[`DaoAnnotationConfig.java`](<课程/8/code/Spring/src/main/java/com/Spring/dao/annotation/DaoAnnotationConfig.java#L61-L64>)　**L61–L64**
 
 ```java
     @Bean
@@ -723,7 +723,7 @@ public class DaoAnnotationConfig {
 
 **代码落点 4：隔离级别 + 回滚规则 + 传播行为写在注解上**
 
-`课程/8/Spring.rar → Spring/dao/annotation/UserServiceImpl.java`　**L29–L37**
+源码：[`UserServiceImpl.java`](<课程/8/code/Spring/src/main/java/com/Spring/dao/annotation/UserServiceImpl.java#L29-L37>)　**L29–L37**
 
 ```java
     @Override
@@ -759,7 +759,7 @@ public class DaoAnnotationConfig {
 
 **代码落点 1：注解式转账（带隔离级别与 rollbackFor）**
 
-`课程/8/Spring.rar → Spring/dao/annotation/UserServiceImpl.java`　**L35–L60**
+源码：[`UserServiceImpl.java`](<课程/8/code/Spring/src/main/java/com/Spring/dao/annotation/UserServiceImpl.java#L35-L60>)　**L35–L60**
 
 ```java
     @Override
@@ -792,7 +792,7 @@ public class DaoAnnotationConfig {
 
 **代码落点 2：XML 式转账（类上无事务注解，事务应在 XML 中声明；该 XML 未随课件提供）**
 
-`课程/8/Spring.rar → Spring/dao/xml/UserServiceImpl.java`　**L29–L53**
+源码：[`UserServiceImpl.java`](<课程/8/code/Spring/src/main/java/com/Spring/dao/xml/UserServiceImpl.java#L29-L53>)　**L29–L53**
 
 ```java
     @Override
@@ -849,7 +849,7 @@ public class DaoAnnotationConfig {
 
 **代码落点 1：全局配置（顺序不能乱）**
 
-`课程/1/code/mybatis-config.xml`　**L6–L39**
+源码：[`mybatis-config.xml`](<课程/1/code/mybatis-config.xml#L6-L39>)　**L6–L39**
 
 ```xml
 <configuration>
@@ -890,7 +890,7 @@ public class DaoAnnotationConfig {
 
 **代码落点 2：核心对象的创建与使用**
 
-`课程/1/code/UserMapperTest.java`　**L17–L33**
+源码：[`UserMapperTest.java`](<课程/1/code/UserMapperTest.java#L17-L33>)　**L17–L33**
 
 ```java
 public class UserMapperTest { //创建一个测试类
@@ -914,7 +914,7 @@ public class UserMapperTest { //创建一个测试类
 
 **代码落点 3：Mapper XML 的 CRUD 标签**
 
-`课程/1/code/UserMapper.xml`　**L20–L44**
+源码：[`UserMapper.xml`](<课程/1/code/UserMapper.xml#L20-L44>)　**L20–L44**
 
 ```xml
     <!-- 根据ID查询用户 -->
@@ -969,7 +969,7 @@ public class UserMapperTest { //创建一个测试类
 
 **代码落点 1：注解式 CRUD + `${}` 注入风险写法**
 
-`课程/3/code/UserMapperAnnotation.java`　**L24–L62**
+源码：[`UserMapperAnnotation.java`](<课程/3/code/UserMapperAnnotation.java#L24-L62>)　**L24–L62**
 
 ```java
     @Select("SELECT * FROM user")
@@ -1015,7 +1015,7 @@ public class UserMapperTest { //创建一个测试类
 
 **代码落点 2：测试里的结论注释（老师原话）**
 
-`课程/3/code/UserMapperAnnotationTest.java`　**L111–L131**
+源码：[`UserMapperAnnotationTest.java`](<课程/3/code/UserMapperAnnotationTest.java#L111-L131>)　**L111–L131**
 
 ```java
     //根据用户名模糊查询 #{} 和 ${} 的区别
@@ -1043,7 +1043,7 @@ public class UserMapperTest { //创建一个测试类
 
 **代码落点 3：注解 Mapper 的注册（`class` 单个 / `package` 批量）**
 
-`课程/3/code/mybatis-config-annotation.xml`　**L34–L41**
+源码：[`mybatis-config-annotation.xml`](<课程/3/code/mybatis-config-annotation.xml#L34-L41>)　**L34–L41**
 
 ```xml
     <!-- 注册 Mapper（注解方式） -->
@@ -1082,7 +1082,7 @@ public class UserMapperTest { //创建一个测试类
 
 **代码落点 1：`resultType` + SQL 别名（列名不一致的解法一）**
 
-`课程/4/code/4-1/UserMapper (2).xml`　**L64–L71**
+源码：[`UserMapper (2).xml`](<课程/4/code/4-1/UserMapper (2).xml#L64-L71>)　**L64–L71**
 
 ```xml
     <!-- 查询所有用户（别名：selectAll） -->
@@ -1097,7 +1097,7 @@ public class UserMapperTest { //创建一个测试类
 
 **代码落点 2：`resultMap` + VO（解法二，自由度更高）**
 
-`课程/4/code/4-1/UserMapper (2).xml`　**L73–L92**
+源码：[`UserMapper (2).xml`](<课程/4/code/4-1/UserMapper (2).xml#L73-L92>)　**L73–L92**
 
 ```xml
     <!--
@@ -1124,7 +1124,7 @@ public class UserMapperTest { //创建一个测试类
 
 **代码落点 3：VO 类（属性名 P1/P2/P3 与列名完全无关）**
 
-`课程/4/code/4-1/Vo.java`　**L3–L16**
+源码：[`Vo.java`](<课程/4/code/4-1/Vo.java#L3-L16>)　**L3–L16**
 
 ```java
 public class Vo { //创建一个VO类 用于封装查询结果
@@ -1145,7 +1145,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 4：标准 `resultMap`（下划线列 → 驼峰属性）**
 
-`课程/4/code/4-2/UserMapper (3).xml`　**L20–L27**
+源码：[`UserMapper (3).xml`](<课程/4/code/4-2/UserMapper (3).xml#L20-L27>)　**L20–L27**
 
 ```xml
     <resultMap id="userResultMap" type="com.entity.User">
@@ -1160,7 +1160,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 5：注解版 `@Results` / `@ResultMap`（含跨 XML 引用）**
 
-`课程/4/code/4-2/UserMapper.java`　**L30–L73**
+源码：[`UserMapper.java`](<课程/4/code/4-2/UserMapper.java#L30-L73>)　**L30–L73**
 
 ```java
     /**
@@ -1236,7 +1236,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 1：`<if>` + `<where>`、`<set>`**
 
-`课程/4/code/4-2/UserMapper (3).xml`　**L46–L85**
+源码：[`UserMapper (3).xml`](<课程/4/code/4-2/UserMapper (3).xml#L46-L85>)　**L46–L85**
 
 ```xml
     <!--
@@ -1283,7 +1283,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 2：`<choose>` 与 `<foreach>`（IN 查询 / 批量插入）**
 
-`课程/4/code/4-2/UserMapper (3).xml`　**L87–L146**
+源码：[`UserMapper (3).xml`](<课程/4/code/4-2/UserMapper (3).xml#L87-L146>)　**L87–L146**
 
 ```xml
     <!--
@@ -1350,7 +1350,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 3：`<trim>` 与 `<sql>/<include>`**
 
-`课程/4/code/4-2/UserMapper (3).xml`　**L148–L199**
+源码：[`UserMapper (3).xml`](<课程/4/code/4-2/UserMapper (3).xml#L148-L199>)　**L148–L199**
 
 ```xml
     <!--
@@ -1432,7 +1432,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 1：多对一（嵌套结果）**
 
-`课程/5/code/chapter05.rar → chapter05mapper/mapper/Chapter05EmpMapper.xml`　**L8–L28**
+源码：[`Chapter05EmpMapper.xml`](<课程/5/code/chapter05mapper/mapper/Chapter05EmpMapper.xml#L8-L28>)　**L8–L28**
 
 ```xml
     <!-- ========== ResultMap  Emp的dept对象结构 ========== -->
@@ -1460,7 +1460,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 2：一对多（嵌套结果）**
 
-`课程/5/code/chapter05.rar → chapter05mapper/mapper/Chapter05DeptMapper.xml`　**L8–L36**
+源码：[`Chapter05DeptMapper.xml`](<课程/5/code/chapter05mapper/mapper/Chapter05DeptMapper.xml#L8-L36>)　**L8–L36**
 
 ```xml
     <!-- ========== ResultMap ========== -->
@@ -1496,7 +1496,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 3：一对一 / 多对一的 SQL**
 
-`课程/5/code/chapter05.rar → chapter05mapper/mapper/Chapter05EmpMapper.xml`　**L46–L64**
+源码：[`Chapter05EmpMapper.xml`](<课程/5/code/chapter05mapper/mapper/Chapter05EmpMapper.xml#L46-L64>)　**L46–L64**
 
 ```xml
     <!-- ========== 一对一（XML方式）========== -->
@@ -1522,7 +1522,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 4：注解版 `@One`（一对一/多对一，写法相同）**
 
-`课程/5/code/chapter05.rar → chapter05Java/Chapter05EmpMapper.java`　**L13–L28**
+源码：[`Chapter05EmpMapper.java`](<课程/5/code/chapter05Java/Chapter05EmpMapper.java#L13-L28>)　**L13–L28**
 
 ```java
     Emp one2oneByXml(Integer empno);
@@ -1545,7 +1545,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 5：注解版 `@Many`（一对多）**
 
-`课程/5/code/chapter05.rar → chapter05Java/Chapter05DeptMapper.java`　**L15–L25**
+源码：[`Chapter05DeptMapper.java`](<课程/5/code/chapter05Java/Chapter05DeptMapper.java#L15-L25>)　**L15–L25**
 
 ```java
     Dept one2manyByXml(Integer deptno);
@@ -1563,7 +1563,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 6：延迟加载开关**
 
-`课程/5/code/chapter05.rar → chapter05mapper/mybatis-config.xml`　**L10–L15**
+源码：[`mybatis-config.xml`](<课程/5/code/chapter05mapper/mybatis-config.xml#L10-L15>)　**L10–L15**
 
 ```xml
     <settings>
@@ -1603,7 +1603,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 1：两级缓存的定义与失效（课件注释，直接可背）**
 
-`课程/7/code/CacheTest.java`　**L15–L45**
+源码：[`CacheTest.java`](<课程/7/code/CacheTest.java#L15-L45>)　**L15–L45**
 
 ```java
 /**
@@ -1641,7 +1641,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 2：一级缓存命中（同一 SqlSession，`s1 == s2`）**
 
-`课程/7/code/CacheTest.java`　**L61–L85**
+源码：[`CacheTest.java`](<课程/7/code/CacheTest.java#L61-L85>)　**L61–L85**
 
 ```java
     @Test
@@ -1673,7 +1673,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 3：二级缓存跨 SqlSession（close 才提交）**
 
-`课程/7/code/CacheTest.java`　**L166–L185**
+源码：[`CacheTest.java`](<课程/7/code/CacheTest.java#L166-L185>)　**L166–L185**
 
 ```java
     @Test
@@ -1700,7 +1700,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 4：`<cache/>` 与语句级开关**
 
-`课程/7/第2节 二级缓存：Mapper 级别_详细版.html → 完整源码 → src/main/resources/chapterCatch/mapper/StudentMapper.xml`　**L1–L25**
+源码：[`StudentMapper.xml`](<课程/7/code/chapterCatch/src/main/resources/chapterCatch/mapper/StudentMapper.xml#L1-L25>)　**L1–L25**
 
 ```xml
 <mapper namespace="com.chapterCatch.mapper.StudentMapper">
@@ -1763,7 +1763,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **代码落点 1：实体上的五个注解**
 
-`课程/6/code/chaperMybatisPlus.rar → chaperMybatisPlus/entity/Student.java`　**L30–L93**
+源码：[`Student.java`](<课程/6/code/chaperMybatisPlus/entity/Student.java#L30-L93>)　**L30–L93**
 
 ```java
 @TableName("mp_student")  //指定表名 标准的映射关系
@@ -1834,7 +1834,7 @@ public class Student implements Serializable { //创建一个模型类
 
 **代码落点 2：BaseMapper 零 SQL**
 
-`课程/6/code/chaperMybatisPlus.rar → chaperMybatisPlus/mapper/StudentMapper.java`　**L40–L42**
+源码：[`StudentMapper.java`](<课程/6/code/chaperMybatisPlus/mapper/StudentMapper.java#L40-L42>)　**L40–L42**
 
 ```java
 public interface StudentMapper extends BaseMapper<Student> {
@@ -1844,7 +1844,7 @@ public interface StudentMapper extends BaseMapper<Student> {
 
 **代码落点 3：插件链（分页/防全表/乐观锁）**
 
-`课程/6/code/chaperMybatisPlus.rar → chaperMybatisPlus/config/MybatisPlusConfig.java`　**L23–L30**
+源码：[`MybatisPlusConfig.java`](<课程/6/code/chaperMybatisPlus/config/MybatisPlusConfig.java#L23-L30>)　**L23–L30**
 
 ```java
     public static MybatisPlusInterceptor buildInterceptor() {
@@ -1857,7 +1857,7 @@ public interface StudentMapper extends BaseMapper<Student> {
         interceptor.addInnerInterceptor(new BlockAttackInnerInterceptor()); // 防止全表更新删除
 ```
 
-`课程/6/code/chaperMybatisPlus.rar → chaperMybatisPlus/config/MybatisPlusConfig.java`　**L91–L93**
+源码：[`MybatisPlusConfig.java`](<课程/6/code/chaperMybatisPlus/config/MybatisPlusConfig.java#L91-L93>)　**L91–L93**
 
 ```java
         interceptor.addInnerInterceptor(new OptimisticLockerInnerInterceptor());
@@ -1886,7 +1886,7 @@ public interface StudentMapper extends BaseMapper<Student> {
 
 **代码落点：`@TableLogic` 字段与注释**
 
-`课程/6/code/chaperMybatisPlus.rar → chaperMybatisPlus/entity/Student.java`　**L74–L80**
+源码：[`Student.java`](<课程/6/code/chaperMybatisPlus/entity/Student.java#L74-L80>)　**L74–L80**
 
 ```java
     /**
@@ -1923,7 +1923,7 @@ public interface StudentMapper extends BaseMapper<Student> {
 
 **代码落点 1：`@Version` 字段**
 
-`课程/6/code/chaperMybatisPlus.rar → chaperMybatisPlus/entity/Student.java`　**L66–L72**
+源码：[`Student.java`](<课程/6/code/chaperMybatisPlus/entity/Student.java#L66-L72>)　**L66–L72**
 
 ```java
     /**
@@ -1937,7 +1937,7 @@ public interface StudentMapper extends BaseMapper<Student> {
 
 **代码落点 2：插件注册 + 两种锁的对照注释（课件原话）**
 
-`课程/6/code/chaperMybatisPlus.rar → chaperMybatisPlus/config/MybatisPlusConfig.java`　**L40–L91**
+源码：[`MybatisPlusConfig.java`](<课程/6/code/chaperMybatisPlus/config/MybatisPlusConfig.java#L40-L91>)　**L40–L91**
 
 ```java
         // 【锁的两大流派对比】
@@ -2013,11 +2013,11 @@ public interface StudentMapper extends BaseMapper<Student> {
 
 **代码落点 1：分页插件**
 
-见第 15 节 `MybatisPlusConfig.java` L23–L30（`PaginationInnerInterceptor(DbType.MYSQL)` + `setMaxLimit(500)`）。
+见第 15 节 [`MybatisPlusConfig.java`](<课程/6/code/chaperMybatisPlus/config/MybatisPlusConfig.java#L23-L30>) L23–L30（`PaginationInnerInterceptor(DbType.MYSQL)` + `setMaxLimit(500)`）。
 
 **代码落点 2：自动填充处理器**
 
-`课程/6/code/chaperMybatisPlus.rar → chaperMybatisPlus/config/MyMetaObjectHandler.java`　**L21–L46**
+源码：[`MyMetaObjectHandler.java`](<课程/6/code/chaperMybatisPlus/config/MyMetaObjectHandler.java#L21-L46>)　**L21–L46**
 
 ```java
 public class MyMetaObjectHandler implements MetaObjectHandler {
@@ -2050,7 +2050,7 @@ public class MyMetaObjectHandler implements MetaObjectHandler {
 
 **代码落点 3：填充注解字段**
 
-见第 15 节 `Student.java` L82–L93（`@TableField(fill=...)`，不重复贴）。
+见第 15 节 [`Student.java`](<课程/6/code/chaperMybatisPlus/entity/Student.java#L82-L93>) L82–L93（`@TableField(fill=...)`，不重复贴）。
 
 **得分点**
 
@@ -2088,7 +2088,7 @@ public class MyMetaObjectHandler implements MetaObjectHandler {
 
 **代码落点 1：DispatcherServlet 注册**
 
-`课程/11/ssm SSM三层整合.html → 完整源码 → src/main/webapp/WEB-INF/web.xml`　**L65–L77**
+源码：[`web.xml`](<课程/11/code/ssm/src/main/webapp/WEB-INF/web.xml#L65-L77>)　**L65–L77**
 
 ```xml
     <servlet>
@@ -2108,7 +2108,7 @@ public class MyMetaObjectHandler implements MetaObjectHandler {
 
 **代码落点 2：XML 方式的三要素（HandlerMapping + Controller + ViewResolver）**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/resources/springmvc/xml/springmvc-servlet.xml`　**L18–L29**
+源码：[`springmvc-servlet.xml`](<课程/10/code/springmvc/src/main/resources/springmvc/xml/springmvc-servlet.xml#L18-L29>)　**L18–L29**
 
 ```xml
     <bean class="org.springframework.web.servlet.handler.BeanNameUrlHandlerMapping"/>
@@ -2127,7 +2127,7 @@ public class MyMetaObjectHandler implements MetaObjectHandler {
 
 **代码落点 3：注解方式由 `annotation-driven` 自动注册前两个组件**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/resources/springmvc/annotation/springmvc-servlet.xml`　**L14–L21**
+源码：[`springmvc-servlet.xml`](<课程/10/code/springmvc/src/main/resources/springmvc/annotation/springmvc-servlet.xml#L14-L21>)　**L14–L21**
 
 ```xml
     <!--
@@ -2165,7 +2165,7 @@ public class MyMetaObjectHandler implements MetaObjectHandler {
 
 **代码落点 1：`@RestController` + `@RequestMapping` + 返回 List/String**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/java/com/springmvc/controller/StudentController.java`　**L32–L72**
+源码：[`StudentController.java`](<课程/10/code/springmvc/src/main/java/com/springmvc/controller/StudentController.java#L32-L72>)　**L32–L72**
 
 ```java
 @RestController
@@ -2213,7 +2213,7 @@ public class StudentController {
 
 **代码落点 2：JSON 消息转换器（含 UTF-8）**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/resources/springmvc/annotation/springmvc-servlet.xml`　**L22–L40**
+源码：[`springmvc-servlet.xml`](<课程/10/code/springmvc/src/main/resources/springmvc/annotation/springmvc-servlet.xml#L22-L40>)　**L22–L40**
 
 ```xml
     <!--
@@ -2263,7 +2263,7 @@ public class StudentController {
 
 **代码落点 1：`@RequestParam` 与 `@PathVariable`（路径传参）**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/java/com/springmvc/controller/ParameterController.java`　**L51–L65**
+源码：[`ParameterController.java`](<课程/10/code/springmvc/src/main/java/com/springmvc/controller/ParameterController.java#L51-L65>)　**L51–L65**
 
 ```java
     @GetMapping("/query")
@@ -2285,7 +2285,7 @@ public class StudentController {
 
 **代码落点 2：实体绑定与 `@RequestBody`（JSON）**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/java/com/springmvc/controller/ParameterController.java`　**L83–L100**
+源码：[`ParameterController.java`](<课程/10/code/springmvc/src/main/java/com/springmvc/controller/ParameterController.java#L83-L100>)　**L83–L100**
 
 ```java
     /**
@@ -2310,7 +2310,7 @@ public class StudentController {
 
 **代码落点 3：原生 API 与 Map 接收**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/java/com/springmvc/controller/ParameterController.java`　**L116–L131**
+源码：[`ParameterController.java`](<课程/10/code/springmvc/src/main/java/com/springmvc/controller/ParameterController.java#L116-L131>)　**L116–L131**
 
 ```java
     @GetMapping("/servlet")
@@ -2354,7 +2354,7 @@ public class StudentController {
 
 **代码落点 1：ModelAndView 与 Model**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/java/com/springmvc/controller/PageController.java`　**L56–L77**
+源码：[`PageController.java`](<课程/10/code/springmvc/src/main/java/com/springmvc/controller/PageController.java#L56-L77>)　**L56–L77**
 
 ```java
     @GetMapping("/modelAndView")
@@ -2383,7 +2383,7 @@ public class StudentController {
 
 **代码落点 2：Flash 属性跨重定向**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/java/com/springmvc/controller/PageController.java`　**L144–L151**
+源码：[`PageController.java`](<课程/10/code/springmvc/src/main/java/com/springmvc/controller/PageController.java#L144-L151>)　**L144–L151**
 
 ```java
     @GetMapping("/flash")
@@ -2398,7 +2398,7 @@ public class StudentController {
 
 **代码落点 3：前后缀配置**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/resources/springmvc/annotation/springmvc-servlet.xml`　**L95–L100**
+源码：[`springmvc-servlet.xml`](<课程/10/code/springmvc/src/main/resources/springmvc/annotation/springmvc-servlet.xml#L95-L100>)　**L95–L100**
 
 ```xml
     <!-- 视图解析器：@Controller 返回的逻辑视图名 → JSP 路径
@@ -2439,7 +2439,7 @@ public class StudentController {
 
 **代码落点 1：三个方法的完整实现**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/java/com/springmvc/interceptor/TimeInterceptor.java`　**L34–L64**
+源码：[`TimeInterceptor.java`](<课程/10/code/springmvc/src/main/java/com/springmvc/interceptor/TimeInterceptor.java#L34-L64>)　**L34–L64**
 
 ```java
 public class TimeInterceptor implements HandlerInterceptor {
@@ -2477,7 +2477,7 @@ public class TimeInterceptor implements HandlerInterceptor {
 
 **代码落点 2：`preHandle` 返回 false 中断**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/java/com/springmvc/interceptor/LoginInterceptor.java`　**L24–L42**
+源码：[`LoginInterceptor.java`](<课程/10/code/springmvc/src/main/java/com/springmvc/interceptor/LoginInterceptor.java#L24-L42>)　**L24–L42**
 
 ```java
 public class LoginInterceptor extends HandlerInterceptorAdapter {
@@ -2503,7 +2503,7 @@ public class LoginInterceptor extends HandlerInterceptorAdapter {
 
 **代码落点 3：注册（mapping / exclude-mapping / 顺序）**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/resources/springmvc/annotation/springmvc-servlet.xml`　**L63–L78**
+源码：[`springmvc-servlet.xml`](<课程/10/code/springmvc/src/main/resources/springmvc/annotation/springmvc-servlet.xml#L63-L78>)　**L63–L78**
 
 ```xml
     <mvc:interceptors>
@@ -2526,7 +2526,7 @@ public class LoginInterceptor extends HandlerInterceptorAdapter {
 
 **代码落点 4：过滤器的对照写法（`CharacterEncodingFilter`）**
 
-`课程/11/ssm SSM三层整合.html → 完整源码 → src/main/webapp/WEB-INF/web.xml`　**L35–L54**
+源码：[`web.xml`](<课程/11/code/ssm/src/main/webapp/WEB-INF/web.xml#L35-L54>)　**L35–L54**
 
 ```xml
     <filter>
@@ -2572,7 +2572,7 @@ public class LoginInterceptor extends HandlerInterceptorAdapter {
 
 **代码落点 1：全局异常处理器**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/java/com/springmvc/exception/GlobalExceptionHandler.java`　**L26–L63**
+源码：[`GlobalExceptionHandler.java`](<课程/10/code/springmvc/src/main/java/com/springmvc/exception/GlobalExceptionHandler.java#L26-L63>)　**L26–L63**
 
 ```java
 @Controller
@@ -2617,7 +2617,7 @@ public class GlobalExceptionHandler {
 
 **代码落点 2：被捕获的异常从哪来（除零 / 空指针）**
 
-`课程/10/springmvc SpringMVC.html → 完整源码 → src/main/java/com/springmvc/controller/AdvanceController.java`　**L56–L66**
+源码：[`AdvanceController.java`](<课程/10/code/springmvc/src/main/java/com/springmvc/controller/AdvanceController.java#L56-L66>)　**L56–L66**
 
 ```java
     @GetMapping("/arith/{a}/{b}")
@@ -2663,7 +2663,7 @@ public class GlobalExceptionHandler {
 
 **代码落点 1：父容器四件套**
 
-`课程/11/ssm SSM三层整合.html → 完整源码 → src/main/resources/ssm/applicationContext.xml`　**L28–L65**
+源码：[`applicationContext.xml`](<课程/11/code/ssm/src/main/resources/ssm/applicationContext.xml#L28-L65>)　**L28–L65**
 
 ```xml
     <!-- 数据库连接参数（与 Spring/dao 模块共用同一份 db.properties） -->
@@ -2708,7 +2708,7 @@ public class GlobalExceptionHandler {
 
 **代码落点 2：子容器只扫 Controller + 视图解析器**
 
-`课程/11/ssm SSM三层整合.html → 完整源码 → src/main/resources/ssm/spring-mvc.xml`　**L28–L35**
+源码：[`spring-mvc.xml`](<课程/11/code/ssm/src/main/resources/ssm/spring-mvc.xml#L28-L35>)　**L28–L35**
 
 ```xml
     <mvc:annotation-driven/>
@@ -2723,7 +2723,7 @@ public class GlobalExceptionHandler {
 
 **代码落点 3：父容器由监听器启动**
 
-`课程/11/ssm SSM三层整合.html → 完整源码 → src/main/webapp/WEB-INF/web.xml`　**L19–L25**
+源码：[`web.xml`](<课程/11/code/ssm/src/main/webapp/WEB-INF/web.xml#L19-L25>)　**L19–L25**
 
 ```xml
     <context-param>
@@ -2737,7 +2737,7 @@ public class GlobalExceptionHandler {
 
 **代码落点 4：持久层 namespace = 接口全限定名（铁律）**
 
-`课程/11/ssm SSM三层整合.html → 完整源码 → src/main/resources/ssm/mapper/StudentMapper.xml`　**L15–L41**
+源码：[`StudentMapper.xml`](<课程/11/code/ssm/src/main/resources/ssm/mapper/StudentMapper.xml#L15-L41>)　**L15–L41**
 
 ```xml
 <mapper namespace="com.ssm.mapper.StudentMapper">
@@ -2771,7 +2771,7 @@ public class GlobalExceptionHandler {
 
 **代码落点 5：Controller 构造器注入 Service（子取父）**
 
-`课程/11/ssm SSM三层整合.html → 完整源码 → src/main/java/com/ssm/controller/StudentController.java`　**L26–L35**
+源码：[`StudentController.java`](<课程/11/code/ssm/src/main/java/com/ssm/controller/StudentController.java#L26-L35>)　**L26–L35**
 
 ```java
 @Controller
