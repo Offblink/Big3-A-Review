@@ -138,3 +138,21 @@ Markdown 里的截图用的是相对路径（同一份资料旁的 `images/` / `
 - Release 里就一个单文件 exe，下载双击即用，不装运行库、不弹广告、不联网。
 
 只是趁这个机会小小推广一下，需要可以直接私信我喔~
+
+## Spore 系列（我做的截图搜题工具）
+
+做题时最烦的是「截图 → 切窗口 → 复制 → 问 AI → 再切回来」。Spore（孢子）把这套动作压成一次框选：
+桌面/扩展上按 `Alt+S` 框一道题（手机上点悬浮球），屏幕右缘弹出抽屉，**先快答、再联网核实**，答完弹提醒。
+这个仓库的 `Spore-题目汇总/` 就是它平时搜出来的题。
+
+| 端 | 仓库 | 说明 |
+|---|---|---|
+| 桌面（Windows） | [Spore-GUI](https://github.com/Offblink/Spore-GUI) | Release 解压即用；默认单机，数据全在本机 SQLite，不装 MySQL/JDK；可选连云端同步 |
+| 手机（Android） | [Spore-Mobile](https://github.com/Offblink/Spore-Mobile) | 悬浮球 + 半屏抽屉，和桌面同一套答题流程 |
+| 浏览器扩展（Edge/Chromium MV3） | [Spore](https://github.com/Offblink/Spore) | 零构建，装着即用；`Alt+S` 框选、`Alt+Z` 收放抽屉 |
+| 后端（可选，自建） | [Spore-Cloud](https://github.com/Offblink/Spore-Cloud) | Spring Cloud 微服务（Eureka + Gateway + 用户/内容服务），协议与桌面单体逐字段一致 |
+| 宣传片 | [Spore-Promo](https://github.com/Offblink/Spore-Promo) | Remotion 源码 + 真实界面素材，成片 87s |
+
+- **大模型 API Key 自备**：不绑我的账号，填自己的 Key 就能用，模型可以换；
+- **数据是你自己的**：桌面端默认单机，就一个 SQLite 文件；想跨设备再自建云端同步；
+- **全开源**：三端加后端都是 public 仓库，想改哪端改哪端。
