@@ -8,7 +8,7 @@
 |---|---|---|
 | `计算机网络/` | 计算机网络技术 | `期末复习/`、`思考题/` 各含 Word 原卷 + Markdown 解析/答案；`重点习题解答.docx` |
 | `Java框架技术（一）/` | Java 框架技术 | 考点与知识点整理：老师原话 → 知识点 → 课程代码对照（Markdown）；`课程/` 各节课件 HTML + 截图，`课程/N/code/` 是按章节放的真实源码树（8–11 从课件「完整源码」抽出、5/6 由随课 rar 解出，md 里的代码块直接链接过去）；`参考照片/` 答疑截图 |
-| `Linux/` | Linux 系统 | 期末模拟测试（PPT + 题目 + 参考答案，选择题带选项详解）、课堂测验（试卷 + 答案，Word 答卷里带简化答案）、`命令速查.md`（df/du/pmap/pgrep/inode/lsof/特殊目录/vi 末行模式）、`实验/`（指导书 + 三次实验 docx 与代码、运行输出）、`参考图片/` 命令速查截图（find/gdb/grep/ls/tar/vi） |
+| `Linux/` | Linux 系统 | 期末模拟测试（PPT + 题目 + 参考答案，选择题带选项详解）、课堂测验（试卷 + 答案，Word 答卷里带简化答案）、`命令速查.md`（df/du/pmap/pgrep/inode/lsof/ss/特殊目录/vi 末行模式）、`实验/`（指导书 + 三次实验 docx 与代码、运行输出）、`参考图片/` 命令速查截图（find/gdb/grep/ls/tar/vi） |
 | `opencv/` | 图像处理与机器视觉 | 期末复习大纲（Word）、`参考图片/` 题型分布与答疑截图 |
 | `Spore-题目汇总/` | 各科搜题记录 | 按科目分卷的题目截图 + 解答（Markdown，含 `images/`） |
 | `Deepseek-会话汇总/` | 各科答疑会话 | DeepSeek 置顶会话导出，**主要是平时作业的题目与解析**（Linux、操作系统的作业都在这里），按科目分目录（Linux/操作系统/计算机网络/质保），配图在共享 `images/` |
@@ -45,7 +45,7 @@
 |---|---|---|
 | `Linux/期末模拟测试/`（PPT + 题目 + 参考答案） | ⬜ 未审核 | |
 | `Linux/课堂测验/`（试卷 + 答案，Word 答卷含简化答案） | ✅ 已审核 | 2026-11-25 |
-| `Linux/命令速查.md`（df/du/pmap/pgrep/inode/lsof/特殊目录/vi 末行模式） | ⬜ 未审核 | |
+| `Linux/命令速查.md`（df/du/pmap/pgrep/inode/lsof/ss/特殊目录/vi 末行模式） | ⬜ 未审核 | |
 | `Deepseek-会话汇总/Linux/线程安全与可重入分析-Linux.md` | ⬜ 未审核 | |
 | `Deepseek-会话汇总/Linux/命令正误分析-Linux.md` | ⬜ 未审核 | |
 | `Deepseek-会话汇总/Linux/Atoi函数练习题解答-Linux.md` | ⬜ 未审核 | |
