@@ -12,7 +12,7 @@
 
 6.68
 
-![deepseek-1794810015305_4536390128538408817.webp](../images/线程安全与可重入分析-Linux-1.webp)
+![deepseek-1794810015305_4536390128538408817.webp](../../images/线程安全与可重入分析-Linux-1.webp)
 
 **DeepSeek**
 
@@ -503,7 +503,7 @@ printf("%s\n", str1); // 输出的不是 "APPLE"，而是 "BANANA"
 
 71 72 73
 
-![deepseek-1794817017620_3968455151856455603.webp](../images/线程安全与可重入分析-Linux-2.webp)
+![deepseek-1794817017620_3968455151856455603.webp](../../images/线程安全与可重入分析-Linux-2.webp)
 
 **DeepSeek**
 
@@ -1088,9 +1088,9 @@ int main() {
 
 左边接左边，右边接右边，7.2
 
-![deepseek-1794818753981_3883932289953614973.webp](../images/线程安全与可重入分析-Linux-3.webp)
+![deepseek-1794818753981_3883932289953614973.webp](../../images/线程安全与可重入分析-Linux-3.webp)
 
-![deepseek-1794818783981_9069368660474011241.webp](../images/线程安全与可重入分析-Linux-4.webp)
+![deepseek-1794818783981_9069368660474011241.webp](../../images/线程安全与可重入分析-Linux-4.webp)
 
 **DeepSeek**
 
@@ -1379,7 +1379,7 @@ write(fd, (void*)&a[2], 4);
 
 7.5
 
-![deepseek-1794819934493_6263363612756666371.webp](../images/线程安全与可重入分析-Linux-5.webp)
+![deepseek-1794819934493_6263363612756666371.webp](../../images/线程安全与可重入分析-Linux-5.webp)
 
 **DeepSeek**
 
@@ -1504,7 +1504,7 @@ msg=12345678
 
 7.6 7.7
 
-![deepseek-1794820010588_1156069257422210610.webp](../images/线程安全与可重入分析-Linux-6.webp)
+![deepseek-1794820010588_1156069257422210610.webp](../../images/线程安全与可重入分析-Linux-6.webp)
 
 **DeepSeek**
 

@@ -10,7 +10,7 @@
 
 **我**
 
-![deepseek-1790481661974_6501596479110711535.webp](../images/命令正误分析-Linux-1.webp)
+![deepseek-1790481661974_6501596479110711535.webp](../../images/命令正误分析-Linux-1.webp)
 
 **DeepSeek**
 
@@ -123,7 +123,7 @@
 
 **我**
 
-![deepseek-1790483210379_5359254543110401397.webp](../images/命令正误分析-Linux-2.webp)
+![deepseek-1790483210379_5359254543110401397.webp](../../images/命令正误分析-Linux-2.webp)
 
 **DeepSeek**
 
@@ -776,7 +776,7 @@ result=$(echo "$result * $i" | bc)
 
 13就可以
 
-![deepseek-1790523766381_3123151783685487985.webp](../images/命令正误分析-Linux-3.webp)
+![deepseek-1790523766381_3123151783685487985.webp](../../images/命令正误分析-Linux-3.webp)
 
 **DeepSeek**
 

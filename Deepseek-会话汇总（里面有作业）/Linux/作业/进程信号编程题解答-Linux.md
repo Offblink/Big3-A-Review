@@ -10,7 +10,7 @@
 
 **我**
 
-![deepseek-1793788160762_5772729990815545226.webp](../images/进程信号编程题解答-Linux-1.webp)
+![deepseek-1793788160762_5772729990815545226.webp](../../images/进程信号编程题解答-Linux-1.webp)
 
 **DeepSeek**
 
@@ -448,7 +448,7 @@ int main() {
 
 **我**
 
-![deepseek-1793789290122_5926053483518974359.webp](../images/进程信号编程题解答-Linux-2.webp)
+![deepseek-1793789290122_5926053483518974359.webp](../../images/进程信号编程题解答-Linux-2.webp)
 
 **DeepSeek**
 

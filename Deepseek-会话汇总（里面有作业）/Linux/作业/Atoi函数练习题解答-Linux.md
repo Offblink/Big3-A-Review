@@ -12,9 +12,9 @@
 
 两张图是相连的，请解答
 
-![deepseek-1790554946989_5007315315583918821.webp](../images/Atoi函数练习题解答-Linux-1.webp)
+![deepseek-1790554946989_5007315315583918821.webp](../../images/Atoi函数练习题解答-Linux-1.webp)
 
-![deepseek-1790554956215_5033054543755405026.webp](../images/Atoi函数练习题解答-Linux-2.webp)
+![deepseek-1790554956215_5033054543755405026.webp](../../images/Atoi函数练习题解答-Linux-2.webp)
 
 **DeepSeek**
 
@@ -314,7 +314,7 @@ This response is AI-generated, for reference only.
 
 **我**
 
-![deepseek-1790556908603_8813268910521166287.webp](../images/Atoi函数练习题解答-Linux-3.webp)
+![deepseek-1790556908603_8813268910521166287.webp](../../images/Atoi函数练习题解答-Linux-3.webp)
 
 **DeepSeek**
 
@@ -520,7 +520,7 @@ This response is AI-generated, for reference only.
 
 **我**
 
-![deepseek-1790557825778_614406950646429087.webp](../images/Atoi函数练习题解答-Linux-4.webp)
+![deepseek-1790557825778_614406950646429087.webp](../../images/Atoi函数练习题解答-Linux-4.webp)
 
 **DeepSeek**
 
@@ -643,7 +643,7 @@ PHONE=10086
 
 **我**
 
-![deepseek-1790557985682_8788587033525674504.webp](../images/Atoi函数练习题解答-Linux-5.webp)
+![deepseek-1790557985682_8788587033525674504.webp](../../images/Atoi函数练习题解答-Linux-5.webp)
 
 **DeepSeek**
 

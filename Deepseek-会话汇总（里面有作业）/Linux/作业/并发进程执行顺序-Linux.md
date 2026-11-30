@@ -10,7 +10,7 @@
 
 **我**
 
-![deepseek-1793782393052_557925123062478280.webp](../images/并发进程执行顺序-Linux-1.webp)
+![deepseek-1793782393052_557925123062478280.webp](../../images/并发进程执行顺序-Linux-1.webp)
 
 **DeepSeek**
 
@@ -128,9 +128,9 @@ C_{n+m+k}^{n} \times C_{m+k}^{m} \times C_{k}^{k}
 
 5.43
 
-![deepseek-1793783403841_430002163793098546.webp](../images/并发进程执行顺序-Linux-2.webp)
+![deepseek-1793783403841_430002163793098546.webp](../../images/并发进程执行顺序-Linux-2.webp)
 
-![deepseek-1793783429691_6188849518827602779.webp](../images/并发进程执行顺序-Linux-3.webp)
+![deepseek-1793783429691_6188849518827602779.webp](../../images/并发进程执行顺序-Linux-3.webp)
 
 **DeepSeek**
 
