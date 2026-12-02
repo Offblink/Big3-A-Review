@@ -1,16 +1,17 @@
 # Java 框架技术（一）期末：老师原话 → 知识点 → 课程代码逐行对照
 
 > **材料根目录**：本文件同级的 `课程/`（课件 HTML 与随课 `.rar` 原件仍保留在各章目录里）。
-> **整理日期**：2026-11-18
+> **整理日期**：2026-11-18 初稿；2026-12-02 按《软件考试安排与课程设计提交说明》录音增补（题型、命题清单、AI 规范、AccountService 等）。
 > **行号口径**：一律指仓库里**真实源文件**的物理行。每个「代码落点」下的文件名是链接：GitHub 上按 `#L起-L止` 高亮，本地编辑器按同一行号跳转。
 >
 > **路径口径**：
 > - `课程/N/code/…`：真实源文件，按章节存放。`8/9/10/11` 下是从课件 HTML「完整源码」抽出的标准 `src/` 工程树；`5/6` 下由随课 `.rar` 解出；`1/3/4/7` 是课程包原有文件。
+> - 2026-12-02 已把老师完整工程 `SpringSpringMVCMybatis` 中缺失的实体、Mapper 接口、MP 测试与事务代码补进 `1–7` 各章；`课程/11/code/transaction-demo/` 是从该工程 `com.chapter07` 抽出的转账事务最小树。
 > - md 里的代码块只是**摘录**，全文以链接指向的文件为准；两者不一致时以文件为准。
 > - `课程/8/code/Spring` 的 `Ioc` 包是「课件完整源码 + 课堂批注」合并版：课堂版把 `@Autowired + @Qualifier` 换成了 `@Resource(name = …)`，此处保留课件写法为有效代码，课堂写法以注释保留。
 >
 > **合并口径**：同一个知识点的选择题、填空题、简答题已经合并到同一节，节内用「题型」标注老师原话。
-> **重要**：老师的话里有 7 处与课程材料对不上（或材料根本没讲），集中在第 0.1 节列出，避免你把通用答案当成课件原文背。
+> **重要**：老师两次录音里与课程材料对不上（或材料根本没讲）的点，集中在第 0.1 节；2026-12-02 新录音的题型、命题清单与转写纠错见第 0.2 节。
 
 ---
 
@@ -25,14 +26,14 @@
 | 5 | AOP 与通知 | 通知 aop；AOP；aop，四大类（选择/多选/填空） | 第 9 章 |
 | 6 | 切点表达式与代理 | AOP 的底层怎么实现（选择） | 第 9 章 |
 | 7 | 声明式事务 | 声明式事务；事务：类上、方法上（隔离行为、回滚）（选择/多选） | 第 11 章 + 缺口 |
-| 8 | 转账事务案例 | spring 事务：账户转账、accountService（简答） | 第 8 章 dao 模块（等价物） |
+| 8 | 转账事务案例 | spring 事务：账户转账、accountService（简答） | 第 8 章 + `课程/11/code/transaction-demo/` |
 | 9 | MyBatis 核心与标签 | mb：标签（填空） | 第 1 章 |
 | 10 | Mapper 两种开发 + `#{}` / `${}` | `$ #`（选择） | 第 1、3 章 |
 | 11 | resultType 与 resultMap | 自定义返回结果集：resultType 和 map（填空/简答） | 第 4 章 |
 | 12 | 动态 SQL | 动态标签 of Mybatis（多选/填空） | 第 4 章 |
 | 13 | 关联映射 | 动态 sql：多对一，一对多；mb-empmapper 查询 多对一/一对多（填空/简答） | 第 5 章 |
-| 14 | 缓存 | 缓存：分级、和谁绑定（多选） | 第 7 章 |
-| 15 | MyBatis-Plus 组件与注解 | mp：四大组件 注解（选择） | 第 6 章 |
+| 14 | 缓存 | 缓存：分级、和谁绑定（多选） | 第 7 章（只有一级/二级） |
+| 15 | MyBatis-Plus 组件与注解 | mp：四大组件 注解（选择） | 第 6 章 + Wrapper 补丁 |
 | 16 | 逻辑删除 | 逻辑删除（选择） | 第 6 章 |
 | 17 | 乐观锁 / 悲观锁 | mp 乐观/悲观锁（填空） | 第 6 章 |
 | 18 | 分页与自动填充 | （隐含在“mp 四大组件”） | 第 6 章 |
@@ -44,6 +45,8 @@
 | 24 | 全局异常 | 全局异常（异常类）（填空） | 第 10 章 |
 | 25 | SSM 三层整合 | （简答/综合） | 第 11 章 |
 | 26 | 调 bug | 简答题：调 bug（简答） | 全课程“常见坑”汇总 |
+| 27 | AI 编程规范 | AI 生成代码能否直接用；使用规范（选择/判断） | 实验指导书 + 第 27 节 |
+| 28 | 简答改错 | resultMap 一对多 / SQL 注入 / 事务代码找错（简答） | 第 28 节 |
 
 ---
 
@@ -53,13 +56,103 @@
 
 | 老师原话 | 材料情况 | 处理 |
 |---|---|---|
-| **自动装配：3 种** | 第 8 章只讲 `@Autowired` + `@Qualifier`，**没有** `autowire="byName/byType/constructor"` 的 XML 示例 | 按 Spring 规范答 3 种：`byName`、`byType`、`constructor`；注解等价物见第 3 节 |
+| **自动装配：3 种** | 第 8 章只讲 `@Autowired` + `@Qualifier`，**没有** `autowire="byName/byType/constructor"` 的 XML 示例 | 按 Spring 规范答 3 种：`byName`、`byType`、`constructor`；注解等价物见 3.1/3.3 |
+| **DI 注解三种** | 课件只系统讲 `@Autowired`/`@Qualifier`，`@Resource` 只出现在课堂批注 | 补 3.3：`@Autowired`（Spring，按类型）、`@Qualifier`（Spring，按名字）、`@Resource`（JSR-250，按名字）；`@Inject`（JSR-330）作扩展 |
 | **声明式事务（XML 式）** | 第 11 章只给注解式 `@Transactional`；第 8 章 dao 模块只**提到**“XML 式 `tx:advice`”，源码压缩包里没有该 XML | 定义按标准答，代码只引注解式与配置类，明确标注 XML 式无源码 |
-| **spring 事务：账户转账、accountService** | 课件没有 `AccountService`，最接近的是 `UserServiceImpl.transferPoints()`（积分转账） | 答题用“两个账户一扣一加”模板，代码引 `transferPoints`，类名按老师说的 `AccountService` 写 |
-| **mp：四大组件** | 课件原话是“实体类**五大**注解”“BaseMapper **四大天王**”，没有“四大组件”这一术语 | 两种可能口径都给出：实体四注解 / BaseMapper 四方法（见第 15 节） |
-| **AOP 四大类** | 课件明确是“**五种**通知” | 两种可能口径都给出：四大核心概念 / 四类非环绕通知（见第 5 节） |
-| **MVC 参数绑定与数据传递：4 种** | 课件写的是“接收参数 **10** 种、携带数据 **7** 种” | 4 种按考试口径收窄为：`@RequestParam`、`@PathVariable`、实体绑定、`@RequestBody`；完整 10 种见表 |
+| **spring 事务：账户转账、accountService** | **已补**：老师完整工程 `SpringSpringMVCMybatis` 的 `com.chapter07` 有真实 `AccountService`/`AccountServiceImpl`，已抽到 `课程/11/code/transaction-demo/` | 见 8.1/8.2；注意它是 `Map` 模拟账户，不是数据库，真正回滚语义要落到 `DataSourceTransactionManager` |
+| **mp：四大组件** | 课件没有“四大组件”术语；新录音举例 `BaseMapper`、`QueryWrapper`，并强调 Lambda 写法 | 按“`BaseMapper` / `IService`+`ServiceImpl` / `Wrapper` / 分页插件”准备；若选项是注解，按实体五注解。见 15.1 |
+| **AOP 四大类** | 课件明确是“**五种**通知”；新录音又给“切点、切面、通知、织入”四概念 | 两套都准备：四大核心概念（5.1）+ 四类六表现通知（5.2） |
+| **MVC 参数绑定与数据传递：4 种** | 课件写的是“接收参数 **10** 种、携带数据 **7** 种” | 4 种按考试口径收窄为：`@RequestParam`、`@PathVariable`、实体绑定、`@RequestBody`；另补“路径/单值/对象/嵌套对象”口径见 21.1 |
 | **mp 悲观锁** | 只有 `MybatisPlusConfig.java` 的注释讲 `SELECT ... FOR UPDATE`，没有可运行代码 | 定义 + 该注释为证（见第 17 节） |
+| **`<selectKey>` / insert 内查询** | 课件只讲 `useGeneratedKeys`，全文没有 `<selectKey>` | 按标准答主键回填两种写法；课程等价代码见 9.2 |
+| **Bean 生命周期“七个”** | 课件拆成 11 步；老师口述“七个” | 按 7 个阶段合并记忆，11 步细节见 4.2；构造器 → 属性/参数注入 → 初始化 顺序必背 |
+| **MyBatis 缓存“三级”** | 老师口误；MyBatis 只有一级、二级 | 答两级，并明确“没有三级缓存”；见 14 |
+| **AI 编程规范** | 课件正文没有专节；依据《AI 赋能版实验指导书》《实验报告评分标准》补 | 见 27：逐行校验、禁止整段复制、保留记录、隐私合规、编译≠可用 |
+| **SpringMVC 返回值注解 / Map 转 JSON** | 散落在第 10 章 | 收成问答见 20.1/20.2：`@RequestMapping` 家族 vs `@ResponseBody`/`@RestController`；Map 由 Jackson 序列化 |
+| **两个拦截器同一路径的顺序** | 课件有洋葱模型，但没单独讲“同一 URL 被两个拦截器命中” | 见 23.1：pre 正序、post/after 逆序；`preHandle=false` 的精确分支 |
+| **简答“给你错代码改错”** | 课件没有专门的改错题章节 | 见 28：resultMap 一对多、SQL 注入、事务三套模板 |
+
+---
+
+## 0.2 2026-12-02 考试说明会：题型、命题清单、转写纠错
+
+### 0.2.1 先纠转写错误（原稿音译错，按右列读）
+
+| 原稿 | 正确 | 原稿 | 正确 |
+|---|---|---|---|
+| 打鱼 | 答疑 | by time | `byType` |
+| my name | `byName` | AOT | AOP |
+| IT resource | `@Resource` | 凹凸状 | `@Autowired` |
+| translational | `@Transactional` | spring MAC / M,V,C | SpringMVC |
+| compliment | `@Component` | my babies | MyBatis |
+| my biggest Plus | MyBatis-Plus | 杰森 | JSON |
+| table five | `@TableField` | 逻辑锁 | 乐观锁 |
+| 三级缓存 | 二级缓存（MyBatis 没有三级） | switch / if | `<choose>` / `<if>` |
+| poor / cost | `preHandle` / `postHandle` | for handler / after handler | `postHandle` / `afterCompletion` |
+| 渲染 | `ViewResolver` | 植入 | 织入（Weaving） |
+| 历史好 | （第 10 题）拦截器 | 白给 | 送分题 |
+
+### 0.2.2 题型与分值
+
+- **5 类题，各 20 分**：单选 20 + 多选 20 + 填空 20 + 判断 20 + 简答 20 = 100，占期末总评 **50%**；课程报告占 **25%**。
+- **题量**：单选 10、多选 10、填空 10、判断 10、简答 2。
+- 多选通常 **3 个正确**（极少 1 个或 4 个）；判断不留空，放弃也有基础分。
+
+### 0.2.3 命题清单（按题号对到本文）
+
+| 题型 | # | 考点 | 本文落点 |
+|---|---|---|---|
+| 单选 | 1 | 组件注解四大分类：`@Component`/`@Controller`/`@Service`/`@Repository` | 3.3 |
+| 单选 | 2 | 依赖注入概念，`byType` vs `byName` | 3.1/3.3 |
+| 单选 | 3 | AOP 通知四类六表现，重点 `@Around`、`@AfterReturning`、`@AfterThrowing` | 5.2 |
+| 单选 | 4 | 声明式事务：隔离级别、传播行为、回滚；默认 `REQUIRED` | 7 |
+| 单选 | 5 | `#{}` 与 `${}` 的区别（必考） | 10 |
+| 单选 | 6 | MyBatis-Plus 四大核心组件，尤其 Lambda 写法 | 15.1 |
+| 单选 | 7 | MP 注解：表名、主键、更新字段、逻辑删除、自动填充 | 15/16/18 |
+| 单选 | 8 | SpringMVC 四大组件 + 工作原理/执行顺序 | 19 |
+| 单选 | 9 | 拦截器三个方法与参数 | 23 |
+| 单选 | 10 | AI 生成代码能否直接用；AI 编程规范 | 27 |
+| 多选 | 1 | IoC 与 DI | 1/3 |
+| 多选 | 2 | 依赖注入注解三种：`@Autowired`/`@Qualifier`/`@Resource` | 3.3 |
+| 多选 | 3 | AOP 四大概念：切面、切点、通知、织入 | 5.1 |
+| 多选 | 4 | `@Transactional` 写在类上 vs 方法上 | 7 |
+| 多选 | 5 | SpringMVC 参数绑定 10 种 / 常用 7 种 / 收窄 4 种 | 21 |
+| 多选 | 6 | MyBatis 动态标签及功能 | 12 |
+| 多选 | 7 | SpringMVC 注解控制类 + 核心配置文件 | 19/20 |
+| 多选 | 8 | Bean 生命周期“七个” + 构造/注入/初始化顺序 | 4.2 |
+| 多选 | 9 | 拦截器与过滤器的区别及执行时机 | 23 |
+| 多选 | 10 | MyBatis 缓存分级与数据清除 | 14 |
+| 填空 | 1 | 切点声明（`@Pointcut` / `<aop:pointcut>`） | 6.1 |
+| 填空 | 2 | SpringMVC 返回值/映射注解 | 20.1 |
+| 填空 | 3 | insert 内 `<selectKey>` 回填主键 | 9.2 |
+| 填空 | 4 | `switch` 与 `if`：`<choose>` 与 `<if>` | 12.1 |
+| 填空 | 5 | 路径传参：声明与获取 | 21.2 |
+| 填空 | 6 | 全局异常：`@ControllerAdvice` + `@ExceptionHandler` | 24 |
+| 填空 | 7 | 视图解析器前缀/后缀一般声明什么 | 22.1 |
+| 填空 | 8 | 返回 `Map` 能否转 JSON | 20.2 |
+| 填空 | 9 | 乐观锁/悲观锁插件声明（拼写不能错） | 17.1 |
+| 填空 | 10 | 同一 URL 被两个拦截器拦截的顺序 | 23.1 |
+| 判断 | 1–10 | 范围与上面重叠；不会也别空 | 全文 |
+| 简答 | 1 | resultMap 一对多 XML，或防 SQL 注入；给错代码改错 | 13/28 |
+| 简答 | 2 | `AccountService` 转账：为什么回滚、怎么触发 | 8/28 |
+
+### 0.2.4 代码补漏：`Java框架一.zip` vs `课程/`
+
+`Java框架一.zip` 是老师整个教学包（还含 `And01` 安卓、`AIAssistant_back` 等无关项目）。下面的 Java 框架源文件原 `课程/` 缺失，已从压缩包内完整工程 `SpringSpringMVCMybatis` 补入：
+
+| 章 | 原缺文件 | 补入位置 |
+|---|---|---|
+| 1 | `UserMapper.java`、`User.java`、`BaseUserMapper.java` | `1/code/` |
+| 2 | `UserMapper.java`、`User.java`、`BaseUserMapper.java` | `2/code/` |
+| 3 | `User.java` | `3/code/` |
+| 4 | `4-1/UserMapper.java`、`4-1/User.java`、`4-2/User.java` | `4/code/` |
+| 5 | `Emp.java`、`Dept.java`、`Skill.java`（关联映射实体） | `5/code/entity/` |
+| 6 | `StudentTest.java`、`StudentARTest.java`（Wrapper/Lambda/分页/AR 示例） | `6/code/src/test/java/com/chaperMybatisPlus/` |
+| 7 | `Student.java`、`StudentMapper.java`、`mybatis-config.xml`、`log4j.properties` | `7/code/chapterCatch/src/main/...` |
+| 11 | `AccountService.java`、`AccountServiceImpl.java`、`TransactionConfig.java`、`InsufficientBalanceException.java`、`TransactionTest.java` | `11/code/transaction-demo/` |
+
+- 未合并：`target/`、`.idea/`、`*.class`、重复的 `UserMapper (1..5)` 旧版本、安卓/AI 助手项目。
+- 所有新增链接已按真实文件行号校验；代码块是摘录，全文以链接为准。
 
 ---
 
@@ -273,7 +366,7 @@ public class SpringAnnotationConfig {
 | **byType** | `<bean autowire="byType">` | 按属性类型找唯一 Bean；多个则报错 | `@Autowired`（默认按类型） |
 | **constructor** | `<bean autowire="constructor">` | 按构造器参数类型装配 | 构造器上的 `@Autowired` |
 
-> 课件第 8 章**没有** XML `autowire` 示例（见 0.2）。考试若问“3 种”，写 `byName / byType / constructor`；若问“注解怎么自动装配”，写 `@Autowired` 按类型 + `@Qualifier` 按名字 + `@Resource` 按名字（JSR-250）。
+> 课件第 8 章**没有** XML `autowire` 示例（见 0.1）。考试若问“3 种”，写 `byName / byType / constructor`；若问“注解怎么自动装配”，写 `@Autowired` 按类型 + `@Qualifier` 按名字 + `@Resource` 按名字（JSR-250）。
 
 ### 3.2 注解全集（课件第 8 章速查表 + 第 9/10/11 章补充）
 
@@ -315,6 +408,42 @@ public class SpringAnnotationConfig {
 
 - 多选“自动装配 3 种”只写 3 个英文单词，别写“字段注入/setter 注入/构造器注入”（那是 DI 的 3 种方式，不是 autowire 的 3 种）。
 - 问“Spring 常用注解”，按“注册 Bean / 注入 / 配置 / 事务 / AOP / MVC / 异常”分组写，比流水账好得分。
+
+### 3.3 组件注解四大分类 + 依赖注入三注解（新录音明确）
+
+**组件注解四大分类**（本质都是 `@Component`，只是语义分层，单选第 1 题）：
+
+| 注解 | 所在层 | 作用 | 课程证据 |
+|---|---|---|---|
+| `@Component` | 通用 | 把任意类注册成 Bean | `Car.java` L10 |
+| `@Controller` | 表现层 | 标注 Controller；配合视图解析器 | `StudentController.java` L32（`@RestController` 内含） |
+| `@Service` | 业务层 | 标注 Service，语义清晰 | `StudentServiceImpl.java` L22 |
+| `@Repository` | 持久层 | 标注 DAO/Mapper；额外把持久层异常转换成 Spring 的 `DataAccessException` | 课件速查表（无独立示例） |
+
+- 四者本质相同：后三个都是 `@Component` 的派生注解，只用于分层和 AOP 切点匹配。
+- 别把 `@RestController` 混进“四大组件注解”：它是 `@Controller + @ResponseBody` 的组合注解，属于 MVC。
+
+**依赖注入三注解**（多选第 2 题）：
+
+| 注解 | 来源 | 默认匹配 | 是否带名称 | 说明 |
+|---|---|---|---|---|
+| `@Autowired` | Spring | **byType** | 不带；可配 `@Qualifier("id")` | 同类型多个会报 `NoUniqueBeanDefinitionException`；`required=false` 可空 |
+| `@Qualifier` | Spring | **byName** | **带** `value` | 不能单独完成注入，必须和 `@Autowired`/构造器参数配合 |
+| `@Resource` | JSR-250（`javax.annotation`） | 默认 **byName**（字段名/`name`），找不到再 byType | **带** `name` | 第三方标准注解，不依赖 Spring；课堂批注用过 `@Resource(name = "wheelSingleton")` |
+| `@Inject` | JSR-330（`javax.inject`） | **byType** | 配 `@Named("id")` | 需要额外依赖；考试见到知道是按类型即可 |
+
+**答“哪个带名称”**：`@Resource(name=…)` 和 `@Qualifier("id")` 带名称；`@Autowired` 本身不带名称（默认按类型），`@Inject` 要配 `@Named`。
+
+**代码落点：`@Autowired` + `@Qualifier` 按名字注入**
+
+源码：[`Person.java`](<课程/8/code/Spring/src/main/java/com/Spring/Ioc/Annotation/Person.java#L84-L87>)　**L84–L87**
+
+```java
+    @Autowired
+    public void setHealthInfo(@Qualifier("healthInfo") Properties healthInfo) {
+        this.healthInfo = healthInfo;
+    }
+```
 
 ---
 
@@ -411,6 +540,24 @@ public class SpringAnnotationConfig {
 - `@PostConstruct` / `@PreDestroy` 属 JSR-250，缺 `javax.annotation-api` 时**静默不执行**，不报错。
 - 生命周期顺序题：初始化内部是 `@PostConstruct` → `afterPropertiesSet()` → `init-method`，别写反。
 
+### 4.2 新录音“七个阶段”与构造/注入/初始化顺序
+
+老师口述“生命周期一共有七个”；课件第 8 章拆成 11 步。**考试按 7 段合并记，细节仍按 11 步展开**：
+
+| 阶段 | 做什么 | 对应课件步骤 |
+|---|---|---|
+| 1. 实例化 | 调构造器（反射 `new`） | ① |
+| 2. 属性注入 | setter / `@Value` / `@Autowired` / 构造器参数 | ② |
+| 3. Aware 回调 | `BeanNameAware` → `BeanFactoryAware` → `ApplicationContextAware` | ③④⑤ |
+| 4. 初始化前 | `BeanPostProcessor.postProcessBeforeInitialization()` | ⑥ |
+| 5. 初始化 | `@PostConstruct` → `afterPropertiesSet()` → `init-method` | ⑦ |
+| 6. 初始化后 | `postProcessAfterInitialization()`，AOP 代理在这里生成 | ⑧ |
+| 7. 使用 / 销毁 | 使用 → `@PreDestroy` → `destroy()` → `destroy-method` → `ctx.close()` | ⑨⑩⑪ |
+
+**填空必背顺序**：`构造方法 → 属性/参数注入（setter）→ 初始化方法`。不是“构造 → 初始化 → setter”；setter 注入发生在初始化之前。
+
+**代码落点**：见本节 `ioc-beans.xml` L105–L113、`Car.java` L46–L52、`Person.java` L89–L97、`SpringXmlIoCTest.java` L101–L105。
+
 ---
 
 # 二、AOP
@@ -423,12 +570,16 @@ public class SpringAnnotationConfig {
 
 - **AOP（Aspect Oriented Programming，面向切面编程）**：把日志、事务、权限等**横切关注点**从业务方法中抽出来，运行期通过动态代理“织入”到方法调用前后。
 - **AOP 的前提是 IoC**：对象必须由 Spring 创建，Spring 才能把它替换成代理。
-- 四大核心概念（“四大类”口径一）：
-  1. **切面 Aspect**：`LogAspect` 类（`@Aspect`）。
-  2. **连接点 JoinPoint**：可被拦截的点；Spring AOP 只支持**方法级**。
-  3. **切点 Pointcut**：`execution(...)` 表达式，选中哪些方法。
-  4. **通知 Advice**：拦截后做什么（Before/Around/…）。
-  - 另有：目标对象 Target、代理对象 Proxy、织入 Weaving。
+
+### 5.1 四大核心概念（新录音口径）
+
+- 四大核心概念（**多选第 3 题按这个背**）：
+  1. **切面 Aspect**：`LogAspect` 类（`@Aspect`），横切逻辑的模块化。
+  2. **切点 Pointcut**：`execution(...)` 表达式，选中哪些方法。
+  3. **通知 Advice**：拦截后做什么（Before/Around/…）。
+  4. **织入 Weaving**：把切面接到目标对象上的过程；Spring 用运行期动态代理完成。
+- 课件补充口径（也对）：切面 Aspect、**连接点 JoinPoint**、切点 Pointcut、通知 Advice；另有目标对象 Target、代理对象 Proxy、织入 Weaving。
+- 连接点 vs 切点：连接点是**所有可被拦截的方法**，切点是**表达式真正选中的那些方法**（子集）。
 - 五类通知（“四大类”口径二：除 `@Around` 外的四类；但标准答案是**五种**）：
 
 | 通知 | 注解 | XML 标签 | 时机/特点 |
@@ -441,6 +592,13 @@ public class SpringAnnotationConfig {
 
 - **执行顺序（单切面、正常返回）**：`@Before → @Around 进入 → 目标方法 → @Around 退出 → @After → @AfterReturning`。
 - 异常时：`@Before → @Around 进入 → 目标方法抛异常 → @Around 异常 → @After → @AfterThrowing`（没有 `@AfterReturning`）。
+
+### 5.2 通知“四类六表现”（新录音口径）
+
+- **四类**：前置、后置、环绕、异常。
+- **六表现**：`before`；`afterReturning`、`afterThrowing`、`after`（finally）；`around` 进入、`around` 退出。
+- 重点看 `@Around`（能改参数/返回值、控制是否执行目标方法）和 `@AfterReturning` / `@AfterThrowing`（拿返回值/异常）。
+- 注：课件标准写法是“五类通知”（上表），老师口述的“四类六表现”是另一种数法；单选按“前置/后置/环绕/异常”选，多选/填看见 `@After`、`@AfterReturning`、`@AfterThrowing` 都要选。
 
 **代码落点 1：注解版五通知（同一类里看全）**
 
@@ -622,6 +780,35 @@ public interface UserService {
 - 切点写错包名，通知**一个都不执行**，且不报错——先看 `execution` 全限定名。
 - `@Aspect` 不加 `@Component` 是“哑切面”：不报错，也不生效。
 
+### 6.1 填空：切点声明（照模板写）
+
+**注解式**（课程 `LogAspect.java` L20–L22）：
+
+```java
+@Pointcut("execution(* com.Spring.Aop.Annotation.UserService.*(..))")
+public void servicePointcut() {
+}
+```
+
+**XML 式**（课程 `aop-xml.xml` L18–L19）：
+
+```xml
+<aop:pointcut id="servicePointcut"
+              expression="execution(* com.Spring.Aop.xml.UserService.*(..))"/>
+```
+
+拆开看 `execution(* com.xxx.UserService.*(..))`：
+
+| 部分 | 含义 |
+|---|---|
+| 第一个 `*` | 任意返回值 |
+| `com.xxx.UserService` | 目标类的全限定名 |
+| `.*` | 类中任意方法 |
+| `(..)` | 任意个数、任意类型参数 |
+
+- `@Pointcut` 方法必须 `public void`、无参数、方法体为空；其他通知用 `@Before("servicePointcut()")` 引用。
+- 其他写法：`@annotation(com.xxx.Log)` 按注解匹配；`within(com.xxx.service..*)` 按包匹配。
+
 ---
 
 # 三、事务
@@ -643,6 +830,18 @@ public interface UserService {
 - **隔离级别**（`isolation`）：`DEFAULT`（跟数据库）、`READ_UNCOMMITTED`、`READ_COMMITTED`、`REPEATABLE_READ`、`SERIALIZABLE`。越高越安全、并发越低。
 - **传播行为**（`propagation`）：默认 `REQUIRED`（有事务就加入，没有就新建）；另有 `REQUIRES_NEW`、`NESTED`、`SUPPORTS`、`NOT_SUPPORTED`、`MANDATORY`、`NEVER`。
 - `readOnly = true`：只读优化，不能写。
+
+**传播行为常用四个 + 默认（新录音重点）**：
+
+| 传播行为 | 含义 | 场景 |
+|---|---|---|
+| `REQUIRED`（**默认**） | 有事务就加入，没有就新建 | 绝大多数增删改 |
+| `REQUIRES_NEW` | 挂起当前事务，另开一个独立事务 | 日志/审计，主事务回滚不影响它 |
+| `NESTED` | 嵌套事务（保存点），外层回滚会带上它 | 部分失败可单独回滚 |
+| `SUPPORTS` | 有事务就加入，没有就非事务执行 | 查询 |
+| `NEVER` | **永远不要事务**；当前有事务就抛异常 | 明确不允许事务的场景 |
+
+- 回答“默认是哪个”写 `REQUIRED`；回答“永远没有事务”写 `NEVER`。
 
 **代码落点 1：事务管理器 + 开启注解事务（XML）**
 
@@ -755,7 +954,60 @@ public class DaoAnnotationConfig {
 3. 任一步失败/余额不足抛 `RuntimeException` → 代理捕获 → **整个方法回滚**，扣款与入账都不生效。
 4. 受检异常要回滚必须写 `rollbackFor = Exception.class`；查询方法可加 `readOnly = true`。
 
-> **材料说明**：课件没有 `AccountService`，最近的是第 8 章 dao 模块的**积分转账** `transferPoints`（转出账户 `_sub`、转入账户 `_add`，金额 >1000 故意抛异常验证回滚）。答题时把“积分”换成“金额”、类名换成 `AccountService` 即可，结构完全一致。
+> **材料说明**：老师完整工程 `SpringSpringMVCMybatis` 的 `com.chapter07` 里就有 `AccountService` / `AccountServiceImpl`，已抽到 `课程/11/code/transaction-demo/`。它用 `Map` 模拟账户（不是数据库），考试按“落库版”答，但代码结构可以直接引用。第 8 章 dao 模块还有一份**积分转账** `transferPoints`（转出 `_sub`、转入 `_add`，金额 >1000 故意抛异常验证回滚），可作为数据库版等价代码。
+
+**代码落点 0：老师完整工程里的 `AccountService.transfer`（真实源码）**
+
+源码：[`AccountServiceImpl.java`](<课程/11/code/transaction-demo/src/main/java/com/chapter07/service/impl/AccountServiceImpl.java#L44-L82>)　**L44–L82**
+
+```java
+    @Override
+    @Transactional(timeout = 30, rollbackFor = Exception.class)
+    public void transfer(Long fromUserId, Long toUserId, BigDecimal amount) {
+        logger.info("[转账] 开始转账: from={}, to={}, amount={}", fromUserId, toUserId, amount);
+
+        BigDecimal fromBalance = accountStore.get(fromUserId);
+        if (fromBalance == null) {
+            throw new IllegalArgumentException("转出账户不存在: " + fromUserId);
+        }
+
+        BigDecimal toBalance = accountStore.get(toUserId);
+        if (toBalance == null) {
+            throw new IllegalArgumentException("转入账户不存在: " + toUserId);
+        }
+
+        if (fromBalance.compareTo(amount) < 0) {
+            throw new InsufficientBalanceException("余额不足，当前余额: " + fromBalance + ", 需要: " + amount);
+        }
+
+        accountStore.put(fromUserId, fromBalance.subtract(amount));
+
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        accountStore.put(toUserId, toBalance.add(amount));
+    }
+```
+
+源码：[`TransactionConfig.java`](<课程/11/code/transaction-demo/src/main/java/com/chapter07/config/TransactionConfig.java#L26-L43>)　**L26–L43**（`@EnableTransactionManagement` + `DataSourceTransactionManager`）
+
+```java
+@Configuration
+@EnableTransactionManagement(order = 5) // 事务优先级设置为5，低于AOP切面
+@ComponentScan(basePackages = "com.chapter07")
+public class TransactionConfig {
+
+    @Bean
+    public PlatformTransactionManager transactionManager(DataSource dataSource) {
+        DataSourceTransactionManager transactionManager = new DataSourceTransactionManager();
+        transactionManager.setDataSource(dataSource);
+        transactionManager.setDefaultTimeout(30); // 默认超时时间30秒
+        return transactionManager;
+    }
+```
 
 **代码落点 1：注解式转账（带隔离级别与 rollbackFor）**
 
@@ -827,6 +1079,14 @@ public class DaoAnnotationConfig {
 - 转账必须**同一个事务**：两个 `update` 都要在同一 `@Transactional` 方法内；不要在两个 Service 方法里分别提交。
 - `try/catch` 吞掉异常 = 不回滚；要么继续抛，要么手动 `TransactionAspectSupport.currentTransactionStatus().setRollbackOnly()`。
 - `@Transactional` 默认对 `public` 方法生效；同类自调用不走代理。
+
+### 8.3 简答：事务为什么回滚、怎么被触发
+
+1. **入口**：`@Transactional` 标在 `public` 方法 `transfer` 上；`TransactionConfig` 的 `@EnableTransactionManagement` + `DataSourceTransactionManager` 让 Spring 为 `AccountService` 生成事务代理。
+2. **开启**：调用方拿到的是代理对象；进入 `transfer` 前，事务拦截器通过 `PlatformTransactionManager.getTransaction()` 开启事务，把同一个 `Connection` 绑到 `ThreadLocal`。
+3. **回滚**：方法内抛 `InsufficientBalanceException`（`extends RuntimeException`）或任何 `Exception`（`rollbackFor = Exception.class`）→ 异常穿出方法边界 → 代理捕获 → `rollback`；正常返回则 `commit`。
+4. **触发条件**：异常必须抛出代理边界，不能被 `catch` 吞掉；方法必须 `public`；不能同类自调用（`this.transfer` 不走代理）；数据源/事务管理器必须是同一个。
+5. **课件版注意**：`AccountServiceImpl` 用 `Map` 模拟账户，Spring 事务只能回滚数据库 `Connection`，**回滚不了已经 `put` 进 Map 的值**；考试问“为什么回滚”时按“落库版”回答，并指出 Map 版只演示流程。
 
 ---
 
@@ -948,6 +1208,44 @@ public class UserMapperTest { //创建一个测试类
 
 - 填空“MyBatis 标签”按“**配置标签 + 映射标签 + 动态标签**”三层写，别只写 `<select>`。
 - `<mappers>` 注册两种方式：`<mapper resource="...xml"/>` 单文件；`<package name="包名"/>` 批量扫接口（XML 必须**同包同名**）。
+
+### 9.2 填空：insert 里“再查一次” → `<selectKey>` / `useGeneratedKeys`
+
+老师原话“查询跟 insert 能连用吗？在插入中设置一个查找标签，插入一条数据返回这条数据的组件”，指的是**主键回填**，不是把 `<select>` 和 `<insert>` 两个顶层标签叠加。
+
+**写法 1：`<selectKey>`（标准答案）**
+
+```xml
+<insert id="addUser" parameterType="com.entity.User">
+    <selectKey keyProperty="id" order="AFTER" resultType="int">
+        SELECT LAST_INSERT_ID()
+    </selectKey>
+    INSERT INTO user(username, password, email)
+    VALUES(#{username}, #{password}, #{email})
+</insert>
+```
+
+| 属性 | 作用 |
+|---|---|
+| `keyProperty="id"` | 把查到的值写回参数对象的 `id` 属性 |
+| `order="AFTER"` | 先 INSERT，再取 `LAST_INSERT_ID()`；MySQL 自增用这个 |
+| `order="BEFORE"` | 先查序列，再 INSERT；Oracle 序列用这个 |
+| `resultType="int"` | 主键类型 |
+
+**写法 2：`useGeneratedKeys`（课程代码，推荐）**
+
+源码：[`UserMapper.xml`](<课程/1/code/UserMapper.xml#L25-L30>)　**L25–L30**
+
+```xml
+    <insert id="addUser" parameterType="com.entity.User"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user(username, password, email)
+        VALUES(#{username}, #{password}, #{email})
+    </insert>
+```
+
+- `useGeneratedKeys="true"`：让 JDBC 返回自增主键；`keyProperty="id"`：回填到实体。
+- 两者选一个即可；考试问“插入中套查询标签”写 `<selectKey>`，问“自增主键回填”写 `useGeneratedKeys`。
 
 ---
 
@@ -1414,6 +1712,19 @@ public class Vo { //创建一个VO类 用于封装查询结果
 - `<foreach collection="list">` 的默认名是 `list`（List 参数）或 `array`（数组）；用 `@Param("ids")` 后必须写 `ids`。
 - 注解方式写动态 SQL 要 `<script>...</script>` 包住，且双引号要转义——复杂 SQL 一律用 XML。
 
+### 12.1 填空：`switch` 与 `if` → `<choose>` 与 `<if>`
+
+- `<if test="...">`：**独立条件**，满足就拼进去，多个 `<if>` 可以同时生效（像多个并列 if）。
+- `<choose>/<when>/<otherwise>`：**互斥分支**，只命中第一个为真的 `<when>`，后面全部跳过，`<otherwise>` 兜底（像 `switch` / `if–else if–else`）。
+- MyBatis **没有 `<switch>` 标签**；老师说的“switch 和 if 不一样”就是“只选一个 vs 可多选”。
+- 课程代码：`UserMapper (3).xml` L87–L110（`<choose>`）、L46–L60（`<if>`）。
+
+| Java | MyBatis |
+|---|---|
+| `if (cond) { ... }` | `<if test="cond">...</if>` |
+| `switch/case/default` | `<choose><when test="...">...</when><otherwise>...</otherwise></choose>` |
+| `for` 循环 | `<foreach>` |
+
 ---
 
 ## 13. 关联映射：多对一 / 一对多（简答 emp）
@@ -1587,6 +1898,8 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **题型**：多选题“缓存：分级、和谁绑定”
 
+> **老师新录音口误“一级、二级、三级”**：MyBatis **没有三级缓存**，只有一级（SqlSession）和二级（Mapper namespace）。答题写两级，并主动说明“没有三级”，反而显得清楚。
+
 **定义**
 
 | | 一级缓存 | 二级缓存 |
@@ -1744,12 +2057,13 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 **题型**：选择题“mp：四大组件 注解”
 
-**说明**：课件没有“四大组件”这个术语。它实际讲了两组“四/五”：
+**说明**：课件没有写“四大组件”这个术语；**新录音**老师明确举例 `BaseMapper`、`QueryWrapper`，并强调 Lambda。因此按两组口径准备：
 
-- **实体五大注解**：`@TableName`、`@TableId`、`@TableField`、`@TableLogic`、`@Version`。
-- **BaseMapper 四大天王（最常用四方法）**：`insert`、`selectById`、`updateById`、`deleteById`。
+- **组件口径（新录音）**：`BaseMapper`、`IService`+`ServiceImpl`、`Wrapper`（`QueryWrapper`/`LambdaQueryWrapper`）、`Page`+分页插件。详见 15.1。
+- **注解口径（课件）**：实体五注解 `@TableName`、`@TableId`、`@TableField`、`@TableLogic`、`@Version`。
+- **BaseMapper 四方法**：`insert`、`selectById`、`updateById`、`deleteById`。
 
-**考试怎么选**：如果选项是**注解**，选 `@TableName` / `@TableId` / `@TableField` / `@TableLogic`（第五个是 `@Version`）；如果选项是**方法**，选 `insert` / `selectById` / `updateById` / `deleteById`。课件没有把 Wrapper、分页插件、GlobalConfig 统称为“四大组件”，不要硬凑这四个词。
+**考试怎么选**：如果选项是**组件/方法**，按 15.1 的四个组件选；如果选项是**注解**，选 `@TableName` / `@TableId` / `@TableField` / `@TableLogic`（第五个是 `@Version`）。
 
 **定义**
 
@@ -1870,6 +2184,47 @@ public interface StudentMapper extends BaseMapper<Student> {
 - 包名是 `chaperMybatisPlus`（少一个 `t`），照抄项目拼写，别自动“纠正”。
 - `@TableLogic` 与 `@Version` 都需要**插件/配置**配合；只加注解不生效。
 - `BaseMapper` 只能做**单表**；多表要自己写 XML/注解 SQL。
+
+### 15.1 新录音“四大核心组件” + Lambda 写法（单选第 6 题）
+
+老师新录音明确举例 `BaseMapper`、`QueryWrapper`，并强调 **Lambda 表达式写法**。按“组件”而不是“注解”准备：
+
+| # | 组件 | 作用 | 课程落点 |
+|---|---|---|---|
+| 1 | `BaseMapper<T>` | 单表 CRUD 17 个方法，不写 SQL/XML | `StudentMapper.java` L40–L42 |
+| 2 | `IService<T>` / `ServiceImpl<M,T>` | Service 层 CRUD、批量、`saveOrUpdate` | 课件提到（本项目未单独写 Service） |
+| 3 | `Wrapper`（`QueryWrapper` / `LambdaQueryWrapper` / `UpdateWrapper`） | 条件构造器 | `StudentTest.java` L176–L259 |
+| 4 | `Page<T>` + `PaginationInnerInterceptor` | 物理分页 | `StudentTest.java` L283–L300；`MybatisPlusConfig.java` L23–L30 |
+
+- 如果题目问“四大组件”而选项是**注解**，改用实体五注解：`@TableName`、`@TableId`、`@TableField`、`@TableLogic`、`@Version`。
+- 如果选项混着“BaseMapper、QueryWrapper、Page、IService”，选这四个。
+
+**Lambda 写法（背模板）**
+
+源码：[`StudentTest.java`](<课程/6/code/src/test/java/com/chaperMybatisPlus/StudentTest.java#L176-L300>)　**L176–L300**
+
+```java
+// 1) Lambda 条件查询：用 getter 方法引用，不写数据库列名
+LambdaQueryWrapper<Student> qw = new LambdaQueryWrapper<>();
+qw.eq(Student::getMajor, "Software")
+  .ge(Student::getScore, 80)
+  .likeRight(Student::getName, "Li")
+  .orderByAsc(Student::getAge);
+List<Student> list = studentMapper.selectList(qw);
+
+// 2) Lambda 条件更新
+LambdaUpdateWrapper<Student> uw = new LambdaUpdateWrapper<>();
+uw.eq(Student::getMajor, "AI").lt(Student::getScore, 90);
+studentMapper.update(entity, uw);
+
+// 3) 分页：Page + selectPage + PaginationInnerInterceptor
+Page<Student> page = new Page<>(2, 6);
+IPage<Student> result = studentMapper.selectPage(page, qw);
+```
+
+- `Student::getMajor` 是方法引用：编译期就能检查字段名，避免 `"major"` 写错；`QueryWrapper` 的字符串版写的是**数据库列名**，`LambdaQueryWrapper` 写的是**实体 getter**。
+- 常用条件：`eq`、`ne`、`gt`、`ge`、`lt`、`le`、`like`、`likeLeft`、`likeRight`、`in`、`between`、`isNull`、`orderByAsc/Desc`。
+- 分页三件套：`Page` 对象 + `selectPage` + `PaginationInnerInterceptor`；缺插件就变内存分页/全量。
 
 ---
 
@@ -1999,6 +2354,28 @@ public interface StudentMapper extends BaseMapper<Student> {
 - 乐观锁必须**先查后改**（要带旧 `version`）；直接 `new Student()` 只设 id 和 version 会更新 0 行。
 - 悲观锁 `FOR UPDATE` 必须在**事务内**，否则锁立刻释放；长事务会拖垮吞吐。
 - `@Version` 只对 `updateById` / `update(entity, wrapper)` 生效，自己写的 SQL 不管。
+
+### 17.1 填空：乐观锁/悲观锁插件声明（拼写不能错）
+
+**乐观锁三件套**：
+
+```java
+// 1. 实体字段
+@Version
+private Integer version;
+
+// 2. 插件注册
+MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
+interceptor.addInnerInterceptor(new OptimisticLockerInnerInterceptor());
+
+// 3. 业务：先查后改，updateById 自动带 version 条件
+Student s = studentMapper.selectById(3L);
+s.setScore(66.0);
+studentMapper.updateById(s);
+```
+
+- 拼写：`OptimisticLockerInnerInterceptor`（Optimistic + Locker + Inner + Interceptor），不是 `OptimisticLockInterceptor`。
+- 悲观锁没有 MP 插件：手写 `SELECT ... FROM student WHERE id = #{id} FOR UPDATE`，且必须在事务里。
 
 ---
 
@@ -2145,6 +2522,26 @@ public class MyMetaObjectHandler implements MetaObjectHandler {
 - 四大核心按顺序写：`DispatcherServlet → HandlerMapping → HandlerAdapter → ViewResolver`。
 - “如何定义”：`DispatcherServlet` 在 `web.xml` 注册；注解方式由 `<mvc:annotation-driven>` 自动注册 `RequestMappingHandlerMapping`/`RequestMappingHandlerAdapter`，XML 方式显式配 `BeanNameUrlHandlerMapping`，`HandlerAdapter` 由 `DispatcherServlet` 默认注册；`ViewResolver` 显式配 `prefix/suffix`。
 
+### 19.1 多选：SpringMVC 注解控制类 + 核心配置文件
+
+**注解控制类**：
+
+- `@Controller`：普通控制器，返回逻辑视图名。
+- `@RestController`：`@Controller + @ResponseBody`，返回 JSON/字符串。
+- `@RequestMapping` / `@GetMapping` / `@PostMapping`：URL 映射。
+- `@RequestParam` / `@PathVariable` / `@RequestBody`：参数绑定。
+- `@ControllerAdvice` + `@ExceptionHandler`：全局异常。
+
+**核心配置文件（两个）**：
+
+| 文件 | 关键配置 |
+|---|---|
+| `web.xml` | `ContextLoaderListener`（父容器）、`DispatcherServlet`（子容器 + `contextConfigLocation`）、`CharacterEncodingFilter`、`<url-pattern>` |
+| `springmvc-servlet.xml` | `<mvc:annotation-driven>`、`<context:component-scan>`、`InternalResourceViewResolver`、`<mvc:interceptors>`、`MultipartResolver`、`<mvc:resources>` |
+
+- 注解方式：`web.xml` 注册 `DispatcherServlet` → `springmvc-servlet.xml` 开 `annotation-driven` + 扫包 + 视图解析器。
+- XML 方式：`BeanNameUrlHandlerMapping` + `<bean name="/url">` + `InternalResourceViewResolver`。
+
 ---
 
 ## 20. Controller 两种写法与返回 JSON
@@ -2242,6 +2639,31 @@ public class StudentController {
 - 填空写：`@ResponseBody`（或 `@RestController`）+ `<mvc:annotation-driven>` + Jackson。
 - 追问“为什么返回字符串不是跳页面”：因为 `@ResponseBody` 把返回值交给 `HttpMessageConverter` 写响应体，不经过 `ViewResolver`。
 
+### 20.1 填空：SpringMVC 返回值/映射注解
+
+| 注解 | 作用 | 备注 |
+|---|---|---|
+| `@RequestMapping` | 通用 URL 映射，可写 `method = RequestMethod.GET/POST` | 默认常用 |
+| `@GetMapping` | 只接受 GET | `@RequestMapping(method=GET)` 的简写 |
+| `@PostMapping` | 只接受 POST | 表单/JSON 提交 |
+| `@PutMapping` / `@DeleteMapping` / `@PatchMapping` | 对应 REST 方法 | 了解 |
+| `@ResponseBody` | 返回值写入响应体（JSON/字符串），不走视图 | 标方法/类 |
+| `@RestController` | `@Controller + @ResponseBody` | 标类，所有方法都返回响应体 |
+
+- 只要方法返回值要当 JSON/字符串直接返回，就必须有 `@ResponseBody`（或类上有 `@RestController`）。
+- 要跳 JSP，就不能加 `@ResponseBody`，返回逻辑视图名交给 `ViewResolver`。
+
+### 20.2 填空：返回 `Map` 能转 JSON 吗？
+
+**能。** 条件：
+
+1. 方法/类上有 `@ResponseBody` 或 `@RestController`（否则 `Map` 会被当成 Model，不会序列化）。
+2. `<mvc:annotation-driven>` 注册了 Jackson 的 `MappingJackson2HttpMessageConverter`，且项目有 Jackson 依赖。
+3. 返回类型不是 `String`；`String` 会走 `StringHttpMessageConverter`，返回原字符串。
+
+- `Map<String,Object>` 的 key 会变成 JSON 的字段名；`List<Map<...>>` 变成 JSON 数组。
+- 这和 DAO 层 `resultType="map"` 不是一回事：后者是 MyBatis 把查询结果装进 Map，前者是 SpringMVC 把 Map 序列化成 JSON。
+
 ---
 
 ## 21. 参数绑定与路径传参（4 种核心 + 10 种全表）
@@ -2338,6 +2760,38 @@ public class StudentController {
 - `Map` 参数前**必须**加 `@RequestParam`，否则被当成 Model。
 - `@RequestBody` 只适用于 `application/json`，表单用实体绑定。
 
+### 21.1 新录音口径：路径 / 单值 / 对象 / 嵌套对象
+
+老师把 10 种收窄成 4 种，多选按这四类写：
+
+| 口径 | 对应写法 | 例子 |
+|---|---|---|
+| **路径** | `@PathVariable` | `/student/detail/1` |
+| **单值** | `@RequestParam` / `@RequestHeader` / `@CookieValue` | `?name=x&age=18` |
+| **对象** | 实体自动绑定（不写注解） | POST 表单字段名 = 属性名 |
+| **嵌套对象** | 实体里再含对象/集合，用 `属性名.字段` 传 | `student.address.city=北京` |
+
+- 嵌套对象要求嵌套属性有 getter/setter，且表单字段名写成 `address.city`；不是 `@RequestBody` 的 JSON 嵌套。
+- 多选若给 10 种，按完整表选；若问“常用 4 种”，按上表。
+
+### 21.2 填空：路径传参的声明与获取
+
+**声明 URL**（`{}` 占位）：
+
+```java
+@GetMapping("/path/{id}/{name}")
+public String path(@PathVariable Integer id, @PathVariable String name) {
+    return "id=" + id + ", name=" + name;
+}
+```
+
+**获取**：
+
+- `{}` 名字与参数名一致时，`@PathVariable` 可不写 value。
+- 不一致时必须写 `@PathVariable("id") Integer userId`。
+- 路径变量默认必传；类型自动转换（String → Integer），转换失败报 400。
+- 课程代码：[`ParameterController.java`](<课程/10/code/springmvc/src/main/java/com/springmvc/controller/ParameterController.java#L58-L65>) L58–L65。
+
 ---
 
 ## 22. 数据传递与 ModelAndView 前后缀
@@ -2414,6 +2868,14 @@ public class StudentController {
 - 填空：`InternalResourceViewResolver`，`prefix` + 视图名 + `suffix`；例子写 `page/show → /WEB-INF/views/page/show.jsp`。
 - 重定向带数据：URL 参数（`addAttribute`）或 Flash 属性（`addFlashAttribute`，存 session，到达后取出即删）。
 
+### 22.1 填空：前缀/后缀一般声明什么
+
+- **prefix**：视图文件所在的**目录**，通常以 `/` 结尾，如 `/WEB-INF/views/`。
+- **suffix**：视图文件的**扩展名**，如 `.jsp`、`.html`。
+- 组合规则：`prefix + 逻辑视图名 + suffix`；逻辑视图名不带扩展名、不带目录前缀。
+- 例：`page/show` + `prefix=/WEB-INF/views/` + `suffix=.jsp` → `/WEB-INF/views/page/show.jsp`。
+- 为什么放 `/WEB-INF/`：浏览器不能直接访问，必须经过 Controller 转发，保证权限/数据装配。
+
 ---
 
 ## 23. 拦截器：三个方法、工作顺序、与过滤器的区别
@@ -2426,6 +2888,18 @@ public class StudentController {
   1. `preHandle(request, response, handler)`：Handler 执行**前**；返回 `true` 放行，`false` 中断（后续拦截器与 Handler 都不执行）。
   2. `postHandle(request, response, handler, modelAndView)`：Handler 执行**后**、视图渲染**前**；可修改 `ModelAndView`。
   3. `afterCompletion(request, response, handler, ex)`：渲染**完成后**；无论是否异常都执行（类似 finally），适合清理/记日志。
+
+**三个方法的参数（填空就写这一行）**：
+
+| 方法 | 参数 | 返回值 |
+|---|---|---|
+| `preHandle` | `HttpServletRequest request, HttpServletResponse response, Object handler` | `boolean`（true 放行 / false 中断） |
+| `postHandle` | `request, response, Object handler, ModelAndView modelAndView` | `void` |
+| `afterCompletion` | `request, response, Object handler, Exception ex` | `void` |
+
+- `handler` 是实际处理请求的 Controller 方法（`HandlerMethod`），可从中取方法名/注解。
+- `ex` 为 `null` 表示没有异常；有异常时可用于记录。
+
 - **多拦截器顺序（洋葱模型）**：`pre1 → pre2 → Handler → post2 → post1 → 渲染 → after2 → after1`。
 - **注册**：`<mvc:interceptors>` + `<mvc:mapping path>` + `<mvc:exclude-mapping path>`；按声明顺序执行。
 - **拦截器 vs 过滤器**：
@@ -2553,9 +3027,23 @@ public class LoginInterceptor extends HandlerInterceptorAdapter {
 
 **易错点**
 
-- `postHandle` 在异常时**不执行**；`afterCompletion` 一定执行。
-- `preHandle` 返回 `false` 后，已经执行过 `preHandle` 的拦截器的 `afterCompletion` **仍会**执行。
+- `postHandle` 在异常时**不执行**；`afterCompletion` 在请求进入 Handler 后一定执行（`preHandle=false` 的分支见下一条）。
+- `preHandle` 返回 `false` 后，**返回过 `true` 的那几层**的 `afterCompletion` 会执行；返回 `false` 的这个拦截器自己的 `afterCompletion` **不会**执行。
 - 拦截器拿不到静态资源请求（取决于 mapping）；过滤器能。
+
+### 23.1 填空：同一 URL 被两个拦截器拦截的顺序
+
+按注册顺序 A、B（`<mvc:interceptors>` 里先声明的先执行）：
+
+```text
+preHandle A → preHandle B → Handler → postHandle B → postHandle A
+→ 视图渲染 → afterCompletion B → afterCompletion A
+```
+
+- **pre 正序、post/after 逆序**（洋葱模型）。
+- 若 B 的 `preHandle` 返回 `false`：Handler 不执行，`postHandle` 都不执行；A 的 `afterCompletion` 执行（A 返回过 `true`），B 的 `afterCompletion` 不执行（B 没放行）。
+- 若 A 的 `preHandle` 返回 `false`：B 根本不执行，A 的 `afterCompletion` 也不执行（A 自己没放行）。
+- 结论口诀：**谁放行，谁收尾；后放行，先收尾。**
 
 ---
 
@@ -2827,27 +3315,170 @@ public class StudentController {
 
 ---
 
+# 八、考试专项：AI 规范与简答改错
+
+## 27. AI 编程规范（单选/判断“送分题”）
+
+**题型**：单选第 10 题“AI 生成代码编译成功，能直接使用吗？”；判断/多选也可能考“使用 AI 的规范做法”。
+
+### 27.1 一句话结论
+
+**编译通过 ≠ 可以直接使用。** AI 生成的代码必须经过人工审查、测试、集成验证；AI 是辅助，人负最终责任。
+
+### 27.2 规范做法（按《AI 赋能版实验指导书》/评分标准背）
+
+| # | 规范 | 反面做法 |
+|---|---|---|
+| 1 | 允许 AI 生成基础配置、通用代码片段、接口模板、报错分析 | 让 AI 生成整个项目直接交 |
+| 2 | **逐行人工校验**生成代码 | 看都不看直接粘贴 |
+| 3 | 检查版本兼容（Spring/MyBatis/MP/MySQL 驱动版本） | 依赖冲突、重复引入 |
+| 4 | 检查 SQL：表名/字段名与真实库一致，禁止 `${}` 拼接用户输入 | SQL 注入、字段拼错 |
+| 5 | 检查映射：`resultMap` 覆盖全部字段、驼峰转换生效 | 查询结果全 null |
+| 6 | 检查代码规范：命名、缩进、注释、无用导入、冗余代码 | 能跑就行 |
+| 7 | 保留 AI 交互记录、提示词、生成结果、人工修改痕迹 | 无法说明代码来源 |
+| 8 | 隐私合规：不上传密钥、口令、个人信息、未公开代码 | 把 `db.properties` 贴进对话 |
+| 9 | 验证链：编译 → 单元测试（JUnit）→ 日志（`Preparing/Parameters`）→ 接口测试（ApiFox）→ 集成运行 | 只看“编译成功” |
+| 10 | 学术诚信：不抄袭、不伪造运行结果 | 直接复制他人项目 |
+
+### 27.3 拿到 AI 代码后的 6 步审查
+
+1. **依赖**：`pom.xml` 有没有重复/冲突（如同时引 MyBatis 与 MyBatis-Plus）。
+2. **配置**：`mybatis-config.xml`、`springmvc-servlet.xml`、`web.xml` 的 namespace/path/扫描包对不对。
+3. **SQL**：表名、列名、`#{}`/`${}`、`resultMap` 字段一一对应。
+4. **事务**：`@Transactional` 是否在 public 方法、异常是否抛出、是否同类自调用。
+5. **测试**：写一个最小 JUnit/接口调用，看日志和返回值，不只看编译。
+6. **清理**：删无用导入、调试输出、硬编码口令。
+
+### 27.4 判断题模板
+
+- “AI 生成的代码只要编译通过就可以直接上线/提交。” → **错**。
+- “使用 AI 生成代码后应逐行审查并保留修改记录。” → **对**。
+- “可以把数据库密码发给 AI 让它生成配置。” → **错**。
+- “AI 可以帮助定位报错，但最终方案要自己验证。” → **对**。
+
+---
+
+## 28. 简答改错题：resultMap 一对多 / SQL 注入 / 事务
+
+**题型**：简答第 1 题（resultMap 一对多 或 防 SQL 注入，给一段有错的源码让你改）；第 2 题（`AccountService` 转账，为什么回滚/怎么触发）。
+
+### 28.1 resultMap 一对多（EmpMapper）
+
+**正确模板**（课程 `Chapter05DeptMapper.xml` L8–L36）：
+
+```xml
+<resultMap id="deptWithEmpsMap" type="com.entity.Dept">
+    <id property="deptno" column="deptno"/>
+    <result property="dname" column="dname"/>
+    <result property="loc" column="loc"/>
+
+    <collection property="emps" ofType="com.entity.Emp">
+        <id property="empno" column="empno"/>
+        <result property="ename" column="ename"/>
+        <result property="deptno" column="emp_deptno"/>
+    </collection>
+</resultMap>
+
+<select id="one2manyByXml" parameterType="int" resultMap="deptWithEmpsMap">
+    SELECT d.deptno, d.dname, d.loc,
+           e.empno, e.ename, e.deptno AS emp_deptno
+    FROM dept d
+    LEFT JOIN emp e ON d.deptno = e.deptno
+    WHERE d.deptno = #{deptno}
+    ORDER BY e.empno
+</select>
+```
+
+**高频错误（看到就改）**：
+
+| 错误 | 正确 | 原因 |
+|---|---|---|
+| 用 `<association>` 映射 `List<Emp>` | 用 `<collection>` | 一个对象 vs 一个集合 |
+| `<collection javaType="Emp">` | `<collection ofType="Emp">` | `javaType` 是属性类型，`ofType` 是集合元素类型 |
+| `SELECT *` 两个表都有 `deptno` | `e.deptno AS emp_deptno` | 同名列被覆盖，映射串列 |
+| 同时写 `resultType` 和 `resultMap` | 只保留 `resultMap` | 二者互斥 |
+| `namespace`/`id` 与方法名不一致 | 对齐接口全限定名/方法名 | `Invalid bound statement` |
+| 只查主表不 JOIN | `LEFT JOIN emp` | 一对多需要从表数据 |
+
+### 28.2 防 SQL 注入（`${}` → `#{}`）
+
+**错误代码**：
+
+```xml
+<select id="findByUsername" resultType="com.entity.User">
+    SELECT * FROM user WHERE username LIKE '%${username}%'
+</select>
+```
+
+**改法**：
+
+```xml
+<select id="findByUsername" resultType="com.entity.User">
+    SELECT * FROM user WHERE username LIKE CONCAT('%', #{username}, '%')
+</select>
+```
+
+**说明原因**：
+
+- `${}` 是字符串直接拼接，用户输入 `' OR 1=1 --` 会改变 SQL 语义。
+- `#{}` 生成 `?` 占位符，用 `PreparedStatement` 设参，参数只当值，不当 SQL。
+- 表名/列名/`ORDER BY` 不能用 `?` 的位置，如果必须动态，用**白名单**校验，不能直接拼用户输入。
+- 注解版同理：`@Select("... LIKE '%${value}%'")` → `@Select("... LIKE CONCAT('%', #{value}, '%')")`。
+
+### 28.3 事务代码改错（`AccountService`）
+
+按下面清单逐条查：
+
+| 检查点 | 错误表现 | 正确做法 |
+|---|---|---|
+| 注解位置 | 标在 private/同类自调用方法 | 标在 **public** 方法，且从代理对象调用 |
+| 异常类型 | 抛受检异常但没配 `rollbackFor` | `@Transactional(rollbackFor = Exception.class)` |
+| 异常被吞 | `try/catch` 后不抛 | 继续抛，或 `setRollbackOnly()` |
+| 传播行为 | 内层用了 `REQUIRES_NEW` 导致独立提交 | 默认 `REQUIRED`，同一事务 |
+| 数据源 | 事务管理器与实际连接池不是同一个 | 同一个 `DataSource` |
+| 多表操作 | 两个 `update` 分在两个 Service 方法 | 放在同一个 `@Transactional` 方法 |
+| 只读 | 查询方法没加 `readOnly` | `@Transactional(readOnly = true)` |
+
+**答“为什么回滚 / 怎么触发”**：见 8.3。核心句：**异常穿出 `@Transactional` 代理边界 → 事务拦截器捕获 → `rollback`；正常返回 → `commit`**。
+
+### 28.4 改错题答题格式（4 步拿满）
+
+1. **指出错误**：第几行/哪个标签/哪个注解错了。
+2. **说明原因**：为什么错（类型不匹配、注入风险、事务失效……）。
+3. **给出改法**：贴改正后的关键代码，不必重抄全文。
+4. **验证**：说清怎么证明改对了（日志 `Preparing/Parameters`、JUnit 断言、接口返回、断点）。
+
+---
+
 ## 附：考前 10 分钟只看这些
 
 | 主题 | 一句话 |
 |---|---|
 | IoC/DI | IoC 是目标（控制权给容器），DI 是手段（注入依赖） |
+| 组件注解四分类 | `@Component` / `@Controller` / `@Service` / `@Repository`，本质都是 `@Component` |
+| DI 三注解 | `@Autowired` 按类型；`@Qualifier` 按名字；`@Resource` 按名字（JSR-250） |
 | 自动装配 3 种 | `byName` / `byType` / `constructor` |
-| Bean 生命周期 | 构造 → setter 注入 → 初始化（`@PostConstruct`→`afterPropertiesSet`→`init-method`）→ 使用 → 销毁 |
-| AOP 五通知 | Before / AfterReturning / AfterThrowing / After / Around |
-| 事务 | 类上默认、方法上覆盖；默认回滚 `RuntimeException/Error`；受检异常 `rollbackFor` |
+| Bean 生命周期 | 构造 → setter 注入 → 初始化（`@PostConstruct`→`afterPropertiesSet`→`init-method`）→ 使用 → 销毁；7 段/11 步见 4.2 |
+| AOP 四大概念 | 切面 / 切点 / 通知 / 织入（课件另算连接点） |
+| AOP 通知 | Before / AfterReturning / AfterThrowing / After / Around；四类六表现见 5.2 |
+| 事务 | 类上默认、方法上覆盖；默认回滚 `RuntimeException/Error`；受检异常 `rollbackFor`；默认传播 `REQUIRED` |
 | `#{}` vs `${}` | 预编译防注入 vs 字符串拼接有注入风险 |
 | resultType vs resultMap | 自动映射（列名要对）vs 手动映射（任意列/关联）；互斥 |
 | 动态 SQL | `if/where/set/choose/foreach/trim/sql+include` |
+| `selectKey` | insert 内查主键：`order=AFTER` + `LAST_INSERT_ID()`；或 `useGeneratedKeys` |
 | 多对一 / 一对多 | `association javaType/@One` vs `collection ofType/@Many` |
-| 缓存 | 一级绑 SqlSession；二级绑 Mapper namespace；二级要 `close/commit` 才提交 |
+| 缓存 | 一级绑 SqlSession；二级绑 Mapper namespace；二级要 `close/commit` 才提交；没有三级 |
+| MP 四大组件 | `BaseMapper` / `IService`+`ServiceImpl` / `Wrapper` / `Page`+分页插件 |
+| MP Lambda | `LambdaQueryWrapper` + `Student::getMajor`，类型安全；分页 `Page`+`selectPage` |
 | MP 注解 | `@TableName/@TableId/@TableField/@TableLogic/@Version` |
 | 逻辑删除 | 删改写 UPDATE，查自动加 `deleted=0` |
 | 乐观锁 | `@Version` + `WHERE version=旧值`；悲观锁 `FOR UPDATE` |
 | MVC 四核心 | `DispatcherServlet → HandlerMapping → HandlerAdapter → ViewResolver` |
-| JSON | `@ResponseBody`/`@RestController` + `annotation-driven` + Jackson |
+| JSON | `@ResponseBody`/`@RestController` + `annotation-driven` + Jackson；Map 也能转 |
 | 路径传参 | `@PathVariable`，`{}` 名 = 参数名 |
-| ModelAndView | `prefix + 视图名 + suffix` |
-| 拦截器 | `preHandle/postHandle/afterCompletion`；pre 正序、post/after 逆序 |
+| ModelAndView | `prefix`（目录）+ 视图名 + `suffix`（扩展名） |
+| 拦截器 | `preHandle/postHandle/afterCompletion`；pre 正序、post/after 逆序；同一 URL 见 23.1 |
 | 全局异常 | `@ControllerAdvice` + `@ExceptionHandler`，具体优先 |
+| AI 编程 | 编译成功 ≠ 能用；逐行审查、测试、保留记录、不上传密钥 |
+| 简答改错 | 指出错误 → 说明原因 → 给改法 → 说验证（28） |
 | SSM | 四件套 + 父子容器单向可见 |

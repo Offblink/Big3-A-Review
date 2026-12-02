@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+
+    <properties resource="common/db.properties"/>
+
+    <settings>
+        <setting name="logImpl" value="LOG4J"/>
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+
+        <!--
+            ╔══════════════════════════════════════════════════════════╗
+            ║  MyBatis 缓存相关 settings                               ║
+            ╠══════════════════════════════════════════════════════════╣
+            ║ localCacheScope    —— 一级缓存作用域                     ║
+            ║   · SESSION（默认）: 同一个 SqlSession 中缓存生效        ║
+            ║   · STATEMENT      : 禁用一级缓存（每次都查数据库）       ║
+            ║                                                          ║
+            ║ cacheEnabled       —— 二级缓存总开关（默认 true）        ║
+            ║   设为 false 则所有 Mapper 的二级缓存都不生效             ║
+            ╚══════════════════════════════════════════════════════════╝
+        -->
+        <setting name="localCacheScope" value="SESSION"/>
+        <setting name="cacheEnabled" value="true"/>
+    </settings>
+
+    <environments default="development">
+        <environment id="development">
+            <transactionManager type="JDBC"/>
+            <dataSource type="POOLED">
+                <property name="driver" value="${jdbc.driver}"/>
+                <property name="url" value="${jdbc.url}"/>
+                <property name="username" value="${jdbc.username}"/>
+                <property name="password" value="${jdbc.password}"/>
+            </dataSource>
+        </environment>
+    </environments>
+
+    <mappers>
+        <mapper resource="chapterCatch/mapper/StudentMapper.xml"/>
+    </mappers>
+
+</configuration>
