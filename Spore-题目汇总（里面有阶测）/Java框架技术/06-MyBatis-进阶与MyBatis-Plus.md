@@ -14,6 +14,11 @@
 
 **解析**：MyBatis-Plus的核心设计理念是只做增强不做改变，完全兼容MyBatis的全部功能。
 
+- A ✅ 只做增强不做改变，兼容 MyBatis 全部功能——这正是 MP 的定位，在 MyBatis 之上叠加能力而不改其用法。
+- B ❌ MP 保留并支持自定义 SQL（Mapper XML/注解），"不再支持"与事实相反。
+- C ❌ 代码生成器只是 MP 附带的一个模块，MP 还提供 BaseMapper、Wrapper、分页插件等大量能力。
+- D ❌ MP 不重写 ORM，底层仍是 MyBatis，"彻底替换、重写全部 ORM"是过度描述。
+
 ## 5. 第5题 BaseMapper的sel
 
 ![题目](../images/20261010-102438.jpg)
@@ -46,6 +51,11 @@
 
 **解析**：MyBatis-Plus默认使用IdType.ASSIGN_ID，即雪花算法生成分布式唯一ID。
 
+- A ❌ IdType.INPUT 表示主键由用户手动赋值，不是 MP 的默认策略。
+- B ❌ IdType.AUTO 依赖数据库自增，需要显式声明，非默认。
+- C ✅ 默认 IdType.ASSIGN_ID，由雪花算法生成 19 位分布式唯一 ID。
+- D ❌ IdType.UUID 生成 32 位 UUID 字符串，可用但不是默认。
+
 ## 20. 第20题 @TableLogic注解的
 
 ![题目](../images/20261010-102757.jpg)
@@ -53,6 +63,11 @@
 **解答**：C（标记逻辑删除字段，删除变为UPDATE）
 
 **解析**：@TableLogic用于标记逻辑删除字段，执行删除操作时底层SQL会变为UPDATE语句。
+
+- A ❌ 字段加密靠 TypeHandler 等实现，@TableLogic 与加密无关。
+- B ❌ 自动填充创建时间由 @TableField(fill = FieldFill.INSERT) 配合 MetaObjectHandler 完成。
+- C ✅ @TableLogic 标记逻辑删除字段，delete 被改写为 UPDATE 置删除标记。
+- D ❌ 乐观锁版本控制由 @Version + OptimisticLockerInnerInterceptor 实现。
 
 ## 21. 第21题 MP逻辑删除自动过滤
 
@@ -78,6 +93,11 @@
 
 **解析**：MyBatis-Plus 的 IService 接口中批量插入集合的标准方法为 saveBatch()。
 
+- A ❌ IService 里没有 addAll() 方法，那是 List 等集合类的 API。
+- B ❌ save(T) 只保存单个实体，传入集合用不上。
+- C ❌ insertBatch() 不是 IService 提供的标准方法名。
+- D ✅ saveBatch(Collection) 才是 IService 中集合批量插入的方法。
+
 ## 26. 第26题 MyBatis二级缓存作用域
 
 ![题目](../images/20261010-102958.jpg)
@@ -85,6 +105,11 @@
 **解答**：C（namespace（mapper映射文件）级别）
 
 **解析**：MyBatis二级缓存以namespace（mapper映射文件）为单位进行缓存，默认关闭。
+
+- A ❌ SqlSession 级别是一级缓存的作用域，二级缓存跨 SqlSession 共享。
+- B ❌ 二级缓存不是按单张表划分，缓存 key 由语句与参数构成。
+- C ✅ 二级缓存以 namespace（同一个 mapper 映射文件）为单位共享。
+- D ❌ 缓存不按单个方法划分，同一 namespace 下的语句共用缓存区域。
 
 ## 27. 第27题 @Version注解配合哪个
 
@@ -94,6 +119,11 @@
 
 **解析**：MyBatis-Plus中，@Version注解需配合OptimisticLockerInnerInterceptor插件才能生效。
 
+- A ✅ OptimisticLockerInnerInterceptor 解析 @Version 字段，UPDATE 时附加 version 条件并自增。
+- B ❌ SqlExplainInterceptor 用于分析执行计划、拦截全表更新删除，与版本号无关。
+- C ❌ BlockAttackInnerInterceptor 拦截无 where 的全表 update/delete。
+- D ❌ PaginationInnerInterceptor 是分页插件，不处理乐观锁。
+
 ## 29. 第29题 QueryWrapper l
 
 ![题目](../images/20261010-103109.jpg)
@@ -101,6 +131,11 @@
 **解答**：A
 
 **解析**：like方法默认进行全模糊匹配，会在参数两侧自动添加百分号。
+
+- A ✅ like() 默认两侧加 %，生成 ename LIKE '%张%' 全模糊匹配。
+- B ❌ '张%' 是右模糊，要用 likeRight()，不是 like() 的默认行为。
+- C ❌ like 生成的是 LIKE 而不是等值 =。
+- D ❌ '%张' 是左模糊（likeLeft），不是 like() 的默认结果。
 
 ## 31. 第31题 实体类中数据库不存在的字段注
 
@@ -110,6 +145,11 @@
 
 **解析**：MyBatis-Plus中，@TableField(exist = false)用于标识实体类中非数据库表字段的属性。
 
+- A ❌ @Transient 是 JPA 的注解，MP 不识别，属性仍会被当作表字段。
+- B ❌ @TableId(value="") 是主键映射注解，不能用来排除普通属性。
+- C ✅ @TableField(exist = false) 告诉 MP 该属性表里不存在，增删改查时忽略。
+- D ❌ @TableLogic 标记逻辑删除字段，与"表里没有该字段"无关。
+
 ## 33. 第34题 MyBatis一级缓存失效操
 
 ![题目](../images/20261010-103439.jpg)
@@ -117,6 +157,11 @@
 **解答**：A（不会）
 
 **解析**：相同参数再次执行同一 select 会命中一级缓存，不会使其失效。
+
+- A ✅ 相同参数再次执行同一 select 直接命中一级缓存返回，正属于【不会】失效。
+- B ❌ 同一 SqlSession 执行 insert 属于写操作，会清空一级缓存。
+- C ❌ 同一 SqlSession 执行 update 同样触发缓存清空。
+- D ❌ sqlSession.clearCache() 就是手动清空一级缓存，必然失效。
 
 ## 35. 第36题 QueryWrapper的g
 
@@ -134,6 +179,11 @@
 
 **解析**：MyBatis的resultMap中，<id>元素专门用于映射数据库主键字段。
 
+- A ✅ `<id>` 的唯一职责就是映射主键列，MyBatis 用它识别行标识，一级缓存与嵌套映射都依赖它
+- B ❌ `<key>` 不是 resultMap 的子元素；与主键取值相关的是 insert 里的 `<selectKey>`
+- C ❌ `<primary>` 不存在，resultMap 的合法子元素只有 constructor / id / result / association / collection / discriminator
+- D ❌ `<result>` 映射普通列；主键若用 `<result>` 写，MyBatis 认不到主键，缓存与关联会出问题
+
 ## 42. 第43题 MyBatis 一级缓存的作
 
 ![题目](../images/20261010-103622.jpg)
@@ -141,6 +191,11 @@
 **解答**：D（SqlSession 级别）
 
 **解析**：一级缓存基于 SqlSession 实现，随会话关闭而失效，不同 SqlSession 相互隔离。
+
+- A ❌ "应用全局"更接近二级缓存跨会话共享的效果，不是一级缓存。
+- B ❌ namespace（mapper）级别是二级缓存的作用域。
+- C ❌ "数据库会话"说法含糊，一级缓存绑定的是 SqlSession 对象而非物理连接。
+- D ✅ 一级缓存随 SqlSession 创建、随其 close/commit 失效，作用域即 SqlSession 级别。
 
 ## 43. 第44题 MP分页查询是否需配置插件
 
@@ -174,6 +229,11 @@
 
 **解析**：使用Lambda语法引用实体方法替代字符串列名，实现编译期类型校验，避免字段名拼写错误。
 
+- A ❌ 两者最终拼出的 SQL 相同，执行速度没有优势。
+- B ❌ 两者都走同一套 MP 方言机制，支持数据库范围一致。
+- C ❌ Lambda 形式反而依赖实体类（方法引用取自实体 getter），不是不需要。
+- D ✅ 用方法引用替代列名字符串，编译期即可校验、避免列名写错。
+
 ## 50. 第51题 Page对象获取总记录数的方
 
 ![题目](../images/20261010-103754.jpg)
@@ -181,6 +241,11 @@
 **解答**：C（getTotal()）
 
 **解析**：Page对象的getTotal()方法用于获取总记录数，getRecords()获取当前页数据。
+
+- A ❌ getSize() 返回每页条数 pageSize。
+- B ❌ getPages() 返回总页数。
+- C ✅ getTotal() 返回满足条件的总记录数。
+- D ❌ getRecords() 返回当前页的实体列表。
 
 ## 52. 第53题 MP的updateById默
 
@@ -206,6 +271,11 @@
 
 **解析**：resultMap中，`<association>`用于处理一对一关联映射，`<collection>`处理一对多。
 
+- A ❌ `<one>` 不是 resultMap 的合法子元素，DTD 里没有（注解版才是 @One）。
+- B ❌ `<collection>` 处理一对多，不是一对一。
+- C ❌ `<join>` 同样是编造的标签，DTD 中没有。
+- D ✅ `<association>` 专门用于一对一关联映射。
+
 **追问 1**：`<one>` 在 MyBatis 里**不存在**，是个纯干扰项 —— 出题人故意用它来碰瓷注解版的 `@One`。
 
 依据：
@@ -226,6 +296,11 @@
 
 **解析**：@TableName用于将实体类与数据库表名建立映射关系。
 
+- A ❌ 声明主键生成策略是 @TableId(type = IdType.XXX) 的职责。
+- B ✅ @TableName 把实体类与数据库表名绑定，如 @TableName("t_user")。
+- C ❌ 字段驼峰映射由 @TableField 或全局 mapUnderscoreToCamelCase 控制。
+- D ❌ 数据源由 Spring 的 DataSource 配置声明，与这个注解无关。
+
 ## 57. 第58题 查询列名与实体属性一致时的映
 
 ![题目](../images/20261010-104007.jpg)
@@ -234,6 +309,11 @@
 
 **解析**：结果列名与实体类属性名完全一致时，MyBatis 使用 resultType 即可自动映射，无需手动配置。
 
+- A ✅ 列名与属性名完全一致时 resultType 自动映射就能完成，最简洁。
+- B ❌ association 用于嵌套对象关联映射，这里没有关联对象。
+- C ❌ 自动映射靠反射调用 setter，不需要"必须手写 setter"。
+- D ❌ 逐列写 resultMap 是列名与属性名不一致才需要的笨办法。
+
 ## 58. 第59题 MP分页查询需注入的拦截器配
 
 ![题目](../images/20261010-104017.jpg)
@@ -241,6 +321,11 @@
 **解答**：A（PaginationInnerInterceptor）
 
 **解析**：MyBatis-Plus分页查询必须配置PaginationInnerInterceptor拦截器并注册为Bean，否则分页失效。
+
+- A ✅ 必须把 PaginationInnerInterceptor 加进 MybatisPlusInterceptor 并注册为 Bean，分页才生效。
+- B ❌ DataSourceProxy 是分布式事务代理数据源，与分页无关。
+- C ❌ 不做任何配置时 Page 查询不会自动分页，分页失效。
+- D ❌ MP 没有 @EnablePagination 注解，分页靠拦截器而非开关注解。
 
 ---
 
