@@ -610,7 +610,7 @@ if not cap.isOpened():
 
 **解答**：错误
 
-**解析**：在 Python 的 ctypes 中，cap.get() 遇到无效属性名时并不会返回 None，而是抛出 AttributeError。说明该说法错误。
+**解析**：`cv2.VideoCapture.get(propId)` 只收整型属性 id：合法但设备不支持的属性返回 `0.0`（旧版可能 `-1`），**从不返回 `None`**，也不抛异常；只有在 Python 层写错属性名（`cv2.CAP_FOO` 这种不存在的名字）才会 `AttributeError`——那是名字不存在，不是「无效属性」。所以「获取无效属性时返回 None」为假。（原解析称「ctypes 中会抛 AttributeError」，机制写错了，2026-12-05 更正。）
 
 ### 47. 第1题 二值图像连续腐蚀等价结构元素 ⭐
 
