@@ -31,17 +31,17 @@
 
 ![题目](../images/20261010-102445.jpg)
 
-**解答**：错
+**解答**：对（√）
 
-**解析**：@TableField(exist = false) 表示该属性不是数据库表中的字段，但并非不映射任何字段，说法错误。
+**解析**：`@TableField(exist = false)` 的语义就是「该属性在表里不存在」——MyBatis-Plus 生成 SQL 时跳过它（不进 select 列、不进 insert/update），常见用途是临时字段或关联对象。题干与之一致，判对。（原记录判「错」，理由是「并非不映射任何字段」，把注解语义说反了；2026-12-05 更正。）
 
 ## 17. 第17题 MyBatis二级缓存是否默
 
 ![题目](../images/20261010-102704.jpg)
 
-**解答**：×
+**解答**：错（×）
 
-**解析**：二级缓存默认开启但需配置<cache>标签才生效，且跨SqlSession需提交事务。
+**解析**：`cacheEnabled` 默认 `true` 只是**总开关**，二级缓存还必须在对应 mapper 里声明 `<cache/>` 才生效；否则每个 `SqlSession` 各查各的（那是默认开启的一级缓存）。另外写入后要 `commit` / `close` 才会把结果放进二级缓存。题干「默认开启、无需任何配置即可跨 SqlSession 生效」为假。
 
 ## 18. 第18题 MyBatis-Plus默认
 
@@ -219,7 +219,7 @@
 
 **解答**：错
 
-**解析**：MyBatis 默认关闭该映射，需配置 mapUnderscoreToCamelCase 为 true 才生效。
+**解析**：`mapUnderscoreToCamelCase` 在原生 MyBatis 里默认 `false`，列 `user_name` 映射不到 `userName`，必须显式开 `<setting name="mapUnderscoreToCamelCase" value="true"/>`——本课四份 `mybatis-config.xml` 都手写了这一行，正说明默认没开。课上说的「MyBatis 支持驼峰」指的是**它有这个开关**，与本题的「**默认**就支持」不是一回事；另注意 MyBatis-Plus 的默认值是 `true`，MP 项目里不写也生效，但题干问的是 MyBatis。（答案维持「错」，2026-12-05 口径说明）
 
 ## 48. 第49题 LambdaQueryWra
 
@@ -259,9 +259,9 @@
 
 ![题目](../images/20261010-103841.jpg)
 
-**解答**：错
+**解答**：对（√）
 
-**解析**：继承ServiceImpl后，通过注入Mapper可获得通用Service方法，但方法调用需符合其定义。
+**解析**：`ServiceImpl<M, T>` 实现了 `IService<T>`，`saveOrUpdate`、`getOne`、`saveBatch`、`updateById` 等通用方法都在 `IService` 里，自定义 Service 继承 `ServiceImpl` 后可直接调用，不需要自己写实现。（原记录判「错」，理由「方法调用需符合其定义」不构成否认；2026-12-05 更正。）
 
 ## 54. 第55题 resultMap中处理一对 ⭐
 
