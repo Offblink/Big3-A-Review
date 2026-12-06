@@ -1,6 +1,6 @@
 # Spring AOP 与事务
 
-> 篇目 3/8 · 上一篇：[Spring IoC / Bean](01-Spring-IoC与Bean.md) · 下一篇：[MyBatis](03-MyBatis.md) · [返回索引](README.md)
+> 篇目 3/7 · 上一篇：[Spring IoC / Bean](01-Spring-IoC与Bean.md) · 下一篇：[MyBatis](03-MyBatis.md) · [返回索引](README.md)
 > 范围：§5–8（AOP 概念与通知、切点与代理、声明式事务、转账案例）。正文自原 `Java考点-知识点整理.md` 原样拆出，仅修正相对路径。
 
 ---
@@ -33,8 +33,8 @@
 | 最终 | `@After` | `<aop:after>` | 无论正常/异常都执行（类似 finally） |
 | 环绕 | `@Around` | `<aop:around>` | 最强：可改参数/返回值、捕获异常、控制是否执行目标方法 |
 
-- **执行顺序（单切面、正常返回）**：`@Before → @Around 进入 → 目标方法 → @Around 退出 → @After → @AfterReturning`。
-- 异常时：`@Before → @Around 进入 → 目标方法抛异常 → @Around 异常 → @After → @AfterThrowing`（没有 `@AfterReturning`）。
+- **执行顺序（单切面、正常返回）**：`@Around 进入 → @Before → 目标方法 → @AfterReturning → @After → @Around 退出`。
+- 异常时：`@Around 进入 → @Before → 目标方法抛异常 → @AfterThrowing → @After → @Around 异常退出`（没有 `@AfterReturning`）。
 
 ### 5.2 通知“四类六表现”（新录音口径）
 

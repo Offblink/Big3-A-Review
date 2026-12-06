@@ -1,6 +1,6 @@
 # SpringMVC
 
-> 篇目 6/8 · 上一篇：[MyBatis-Plus](04-MyBatis-Plus.md) · 下一篇：[SSM 整合与调错](06-SSM整合与调错.md) · [返回索引](README.md)
+> 篇目 6/7 · 上一篇：[MyBatis-Plus](04-MyBatis-Plus.md) · 下一篇：[SSM 整合与简答改错](06-SSM整合与简答改错.md) · [返回索引](README.md)
 > 范围：§19–24（四大核心与流程、Controller/JSON、参数绑定、ModelAndView、拦截器、全局异常）。正文自原 `Java考点-知识点整理.md` 原样拆出，仅修正相对路径。
 
 ---
@@ -696,4 +696,4 @@ public class GlobalExceptionHandler {
 
 ---
 
-> 上一篇：[MyBatis-Plus](04-MyBatis-Plus.md) · 下一篇：[SSM 整合与调错](06-SSM整合与调错.md) · [返回索引](README.md)
+> 上一篇：[MyBatis-Plus](04-MyBatis-Plus.md) · 下一篇：[SSM 整合与简答改错](06-SSM整合与简答改错.md) · [返回索引](README.md)

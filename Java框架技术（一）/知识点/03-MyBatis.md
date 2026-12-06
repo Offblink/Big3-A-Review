@@ -1,6 +1,6 @@
 # MyBatis
 
-> 篇目 4/8 · 上一篇：[Spring AOP 与事务](02-Spring-AOP与事务.md) · 下一篇：[MyBatis-Plus](04-MyBatis-Plus.md) · [返回索引](README.md)
+> 篇目 4/7 · 上一篇：[Spring AOP 与事务](02-Spring-AOP与事务.md) · 下一篇：[MyBatis-Plus](04-MyBatis-Plus.md) · [返回索引](README.md)
 > 范围：§9–14（核心对象与全局配置、Mapper 两种开发与 `#{}`/`${}`、resultMap、动态 SQL、关联映射、缓存）。正文自原 `Java考点-知识点整理.md` 原样拆出，仅修正相对路径。
 
 ---

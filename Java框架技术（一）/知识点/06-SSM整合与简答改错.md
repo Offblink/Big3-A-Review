@@ -1,13 +1,13 @@
-# SSM 整合与调错
+# SSM 整合与简答改错
 
-> 篇目 7/8 · 上一篇：[SpringMVC](05-SpringMVC.md) · 下一篇：[考试专项：AI 规范与简答改错](07-考试专项-AI规范与改错.md) · [返回索引](README.md)
-> 范围：§25–26（三层整合与父子容器、调 bug 方法与高频错误）。正文自原 `Java考点-知识点整理.md` 原样拆出，仅修正相对路径。
+> 篇目 7/7 · 上一篇：[SpringMVC](05-SpringMVC.md) · 下一篇：（已是最后一篇） · [返回索引](README.md)
+> 范围：§25–26（三层整合与父子容器、简答改错模板）。正文自原 `Java考点-知识点整理.md` 原样拆出，仅修正相对路径。
 
 ---
 
 ## 25. SSM 三层整合（父子容器 + 四件套）
 
-**题型**：综合/简答；也是“调 bug”题的背景
+**题型**：综合/简答（SSM 整合）
 
 **定义**
 
@@ -156,37 +156,80 @@ public class StudentController {
 
 ---
 
-## 26. 简答“调 bug”：方法 + 高频错误对照
+## 26. 简答第 1 题：MyBatis 源码改错（resultMap 一对多 / 防 SQL 注入，二选一）
 
-**题型**：简答题“调 bug”
+**题型**：简答第 1 题二选一——resultMap 一对多，或防 SQL 注入（给一段有错的源码让你改）。第 2 题是 `AccountService` 转账（为什么回滚/怎么触发），在 [02-Spring-AOP与事务.md](02-Spring-AOP与事务.md#L385-L531) §8 里，本文不重复。
 
-**答题框架（4 步，老师要的是过程不是背答案）**
+### 26.1 resultMap 一对多（EmpMapper）
 
-1. **看现象/日志**：先定位第一处异常（`Caused by`），不要从最后一屏开始猜。
-2. **缩范围**：二分注释/最小复现；确认是配置、映射、参数还是事务问题。
-3. **验证假设**：改一个变量、跑一次；用日志（`Preparing/Parameters`）证明 SQL 是否发出、参数是什么。
-4. **回归**：修复后重跑同类用例，确认没有把别的功能带崩。
+**正确模板**（课程 `Chapter05DeptMapper.xml` L8–L36）：
 
-**高频 bug 对照表（都来自课件“常见坑”）**
+```xml
+<resultMap id="deptWithEmpsMap" type="com.entity.Dept">
+    <id property="deptno" column="deptno"/>
+    <result property="dname" column="dname"/>
+    <result property="loc" column="loc"/>
 
-| 现象 | 根因 | 修复 | 课程证据 |
-|---|---|---|---|
-| `Invalid bound statement (not found)` | XML `namespace` ≠ 接口全限定名，或 `id` ≠ 方法名；Mapper 没注册 | 对齐 namespace/id；`<mapper resource>` 或 `<package>` 注册 | 第 25 节 L15；第 9 节 `<mappers>` |
-| 查询结果字段全是 `null` | 列名与属性名不一致，没开驼峰/没起别名 | `mapUnderscoreToCamelCase=true` 或 SQL 别名或 `resultMap` | 第 11 节 |
-| 参数绑定报错/取不到 | 多参数没 `@Param`；`${}` 没加引号；`@RequestParam` 必传缺参 | 加 `@Param`、改 `#{}`、`required=false` | 第 10、21 节 |
-| 事务不回滚 | 异常被 catch；受检异常；同类自调用；父子容器重复扫描 | 继续抛/`rollbackFor`/走代理/只扫 controller | 第 7、25 节 |
-| 拦截器不生效 | 没注册；mapping 写错；类没被扫描 | `<mvc:interceptors>` + 正确 path | 第 23 节 |
-| 全局异常不生效 | `@ControllerAdvice` 类没被组件扫描 | 加 `<context:component-scan>` | 第 24 节；`springmvc-servlet.xml` L44 |
-| 返回 JSON 500/乱码 | 缺 Jackson；没 `@ResponseBody`；转换器 ISO-8859-1 | 加依赖/注解/UTF-8 转换器 | 第 20 节 |
-| 逻辑删除“删了还能查到” | 只加字段没加 `@TableLogic`；自定义 SQL 没过 MP | 加注解；自定义 SQL 手动过滤 | 第 16 节 |
-| 乐观锁更新 0 行 | 没带旧 `version`；没注册插件 | 先查后改；注册 `OptimisticLockerInnerInterceptor` | 第 17 节 |
-| 二级缓存不命中 | 没 `<cache/>`；实体没序列化；没 `close/commit` | 四个前提逐条查 | 第 14 节 |
+    <collection property="emps" ofType="com.entity.Emp">
+        <id property="empno" column="empno"/>
+        <result property="ename" column="ename"/>
+        <result property="deptno" column="emp_deptno"/>
+    </collection>
+</resultMap>
 
-**得分点**
+<select id="one2manyByXml" parameterType="int" resultMap="deptWithEmpsMap">
+    SELECT d.deptno, d.dname, d.loc,
+           e.empno, e.ename, e.deptno AS emp_deptno
+    FROM dept d
+    LEFT JOIN emp e ON d.deptno = e.deptno
+    WHERE d.deptno = #{deptno}
+    ORDER BY e.empno
+</select>
+```
 
-- 简答不要只写“加日志”。按“**现象 → 定位 → 假设 → 验证 → 回归**”写，并给一个具体例子（如 `Invalid bound statement` 查 namespace）。
-- 能说出“用日志看 `Preparing/Parameters` 判断 SQL 是否发出”，比空谈“调试”高分。
+**高频错误（看到就改）**：
+
+| 错误 | 正确 | 原因 |
+|---|---|---|
+| 用 `<association>` 映射 `List<Emp>` | 用 `<collection>` | 一个对象 vs 一个集合 |
+| `<collection javaType="Emp">` | `<collection ofType="Emp">` | `javaType` 是属性类型，`ofType` 是集合元素类型 |
+| `SELECT *` 两个表都有 `deptno` | `e.deptno AS emp_deptno` | 同名列被覆盖，映射串列 |
+| 同时写 `resultType` 和 `resultMap` | 只保留 `resultMap` | 二者互斥 |
+| `namespace`/`id` 与方法名不一致 | 对齐接口全限定名/方法名 | `Invalid bound statement` |
+| 只查主表不 JOIN | `LEFT JOIN emp` | 一对多需要从表数据 |
+
+### 26.2 防 SQL 注入（`${}` → `#{}`）
+
+**错误代码**：
+
+```xml
+<select id="findByUsername" resultType="com.entity.User">
+    SELECT * FROM user WHERE username LIKE '%${username}%'
+</select>
+```
+
+**改法**：
+
+```xml
+<select id="findByUsername" resultType="com.entity.User">
+    SELECT * FROM user WHERE username LIKE CONCAT('%', #{username}, '%')
+</select>
+```
+
+**说明原因**：
+
+- `${}` 是字符串直接拼接，用户输入 `' OR 1=1 --` 会改变 SQL 语义。
+- `#{}` 生成 `?` 占位符，用 `PreparedStatement` 设参，参数只当值，不当 SQL。
+- 表名/列名/`ORDER BY` 不能用 `?` 的位置，如果必须动态，用**白名单**校验，不能直接拼用户输入。
+- 注解版同理：`@Select("... LIKE '%${value}%'")` → `@Select("... LIKE CONCAT('%', #{value}, '%')")`。
+
+### 26.3 答题格式（4 步拿满）
+
+1. **指出错误**：第几行/哪个标签/哪个注解错了。
+2. **说明原因**：为什么错（类型不匹配、注入风险、事务失效……）。
+3. **给出改法**：贴改正后的关键代码，不必重抄全文。
+4. **验证**：说清怎么证明改对了（日志 `Preparing/Parameters`、JUnit 断言、接口返回、断点）。
 
 ---
 
-> 上一篇：[SpringMVC](05-SpringMVC.md) · 下一篇：[考试专项：AI 规范与简答改错](07-考试专项-AI规范与改错.md) · [返回索引](README.md)
+> 上一篇：[SpringMVC](05-SpringMVC.md) · 下一篇：（已是最后一篇） · [返回索引](README.md)

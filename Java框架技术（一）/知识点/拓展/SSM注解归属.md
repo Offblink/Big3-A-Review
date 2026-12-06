@@ -240,4 +240,4 @@ public interface EmpMapper {                       // MyBatis：代理由 Mapper
 
 ---
 
-> 相关：`../01-Spring-IoC与Bean.md`（组件注解与三类 DI）、`../03-MyBatis.md`（Mapper 两种开发与 `#{}`/`${}`）、`../05-SpringMVC.md`（参数绑定与全局异常）、`../06-SSM整合与调错.md`（父子容器 + 四件套）；逐题口径见 `../../自用笔记.md` 第 5 章。
+> 相关：`../01-Spring-IoC与Bean.md`（组件注解与三类 DI）、`../03-MyBatis.md`（Mapper 两种开发与 `#{}`/`${}`）、`../05-SpringMVC.md`（参数绑定与全局异常）、`../06-SSM整合与简答改错.md`（父子容器 + 四件套）；逐题口径见 `../../自用笔记.md` 第 5 章。

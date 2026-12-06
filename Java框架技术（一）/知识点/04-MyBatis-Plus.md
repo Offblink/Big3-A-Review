@@ -1,6 +1,6 @@
 # MyBatis-Plus
 
-> 篇目 5/8 · 上一篇：[MyBatis](03-MyBatis.md) · 下一篇：[SpringMVC](05-SpringMVC.md) · [返回索引](README.md)
+> 篇目 5/7 · 上一篇：[MyBatis](03-MyBatis.md) · 下一篇：[SpringMVC](05-SpringMVC.md) · [返回索引](README.md)
 > 范围：§15–18（核心组件与注解、逻辑删除、乐观/悲观锁、分页与自动填充）。正文自原 `Java考点-知识点整理.md` 原样拆出，仅修正相对路径。
 
 ---
