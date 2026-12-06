@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "doc": "01-Spring-IoC与Bean.md",
+  "annotations": [
+    {
+      "id": "amxa2h19n9v9l4k",
+      "block_line": 29,
+      "offset": 24,
+      "quote": "public void setBrand(String brand) {",
+      "prefix": "\n\n    @Value(\"比亚迪\")\n    ",
+      "suffix": "\n        this.brand = br",
+      "color": "yellow",
+      "note": "value不是用来声明属性的吗？\n为什么可以写在方法上？\n\n答：注入在setter上，正所谓setter注入。",
+      "created": 1796454242.9894161
+    },
+    {
+      "id": "amxa2jldsxq6ofm",
+      "block_line": 57,
+      "offset": 31,
+      "quote": "@Primary",
+      "prefix": "onent(\"wheelSingleton\")\n",
+      "suffix": "\n@Scope(\"singleton\")\npub",
+      "color": "yellow",
+      "note": "什么意思？\n\n答：让组件扫描优先选择。",
+      "created": 1796454362.3691094
+    },
+    {
+      "id": "amxa2ko7fqsmatv",
+      "block_line": 74,
+      "offset": 229,
+      "quote": "@Bean(name = \"wheelPrototype\")",
+      "prefix": "g] 构造器被调用\");\n    }\n\n    ",
+      "suffix": "\n    @Scope(\"prototype\")",
+      "color": "yellow",
+      "note": "为什么bean放在方法上？不是实体上吗？\n\n答：bean专门用于配置类的工厂方法上。",
+      "created": 1796454412.6866138
+    },
+    {
+      "id": "amxa83ps7hbpyk4",
+      "block_line": 24,
+      "offset": 2,
+      "quote": "@Component(\"carBySetter\")",
+      "prefix": "\n\n",
+      "suffix": "\npublic class Car {\n\n\n",
+      "color": "yellow",
+      "note": "通用组件",
+      "created": 1796463699.273977
+    },
+    {
+      "id": "amxa88ydx6almq9",
+      "block_line": 103,
+      "offset": 1,
+      "quote": "2. Bean 的构造与属性注入（XML / 注解两套写法）",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "这一点在考点中有所涉及吗？没有我觉得可以删了",
+      "created": 1796463943.7044
+    },
+    {
+      "id": "amxa8agvlh37ndj",
+      "block_line": 216,
+      "offset": 9,
+      "quote": "没有 XML autowire 示例",
+      "prefix": "\n\n课件第 8 章",
+      "suffix": "（见 0.1）。考试若问“3 种”，写 byNa",
+      "color": "yellow",
+      "note": "但是要考😭",
+      "created": 1796464014.3255208
+    },
+    {
+      "id": "amxa8dljhxc6cq4",
+      "block_line": 220,
+      "offset": 1224,
+      "quote": "@PathVariable",
+      "prefix": "3/L39\n\n\n@RequestParam / ",
+      "suffix": " / @RequestBody / @Reque",
+      "color": "yellow",
+      "note": "路径传参",
+      "created": 1796464160.3371634
+    },
+    {
+      "id": "amxa8g21xgl8x4i",
+      "block_line": 305,
+      "offset": 7,
+      "quote": "构造",
+      "prefix": "\n\n实例化：调",
+      "suffix": "器（反射 new）。\n属性注入：调 setter",
+      "color": "yellow",
+      "note": "",
+      "created": 1796464275.0463912
+    },
+    {
+      "id": "amxa8g60284tdhk",
+      "block_line": 305,
+      "offset": 22,
+      "quote": "注入",
+      "prefix": "\n\n实例化：调构造器（反射 new）。\n属性",
+      "suffix": "：调 setter / @Value / @Au",
+      "color": "yellow",
+      "note": "",
+      "created": 1796464280.1672962
+    },
+    {
+      "id": "amxa8g7x4htt7zs",
+      "block_line": 305,
+      "offset": 86,
+      "quote": "初始化",
+      "prefix": "tter/setter”里的 setter）。\n",
+      "suffix": "：@PostConstruct → Initia",
+      "color": "yellow",
+      "note": "",
+      "created": 1796464282.6531234
+    },
+    {
+      "id": "amxa8g9pzdch85d",
+      "block_line": 305,
+      "offset": 160,
+      "quote": "销毁",
+      "prefix": "iesSet() → init-method。\n",
+      "suffix": "：@PreDestroy → Disposabl",
+      "color": "yellow",
+      "note": "",
+      "created": 1796464284.9854603
+    },
+    {
+      "id": "amxa8h4mftjtqkk",
+      "block_line": 312,
+      "offset": 226,
+      "quote": "@PostConstruct",
+      "prefix": "eInitialization()\n⑦ 初始化：",
+      "suffix": " → afterPropertiesSet() ",
+      "color": "yellow",
+      "note": "",
+      "created": 1796464325.0331638
+    },
+    {
+      "id": "amxa8h7no68mnax",
+      "block_line": 312,
+      "offset": 366,
+      "quote": "@PreDestroy",
+      "prefix": "这里生成\n⑨ Bean 就绪，被使用\n⑩ 销毁：",
+      "suffix": " → destroy() → destroy-m",
+      "color": "yellow",
+      "note": "",
+      "created": 1796464328.966052
+    },
+    {
+      "id": "amxa8ipadqru7py",
+      "block_line": 390,
+      "offset": 1,
+      "quote": "4.2 新录音“七个阶段”与构造/注入/初始化顺序",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796464398.4709616
+    },
+    {
+      "id": "amxa8its98ueore",
+      "block_line": 394,
+      "offset": 95,
+      "quote": "3. Aware 回调",
+      "prefix": " @Autowired / 构造器参数\n②\n\n\n",
+      "suffix": "\nBeanNameAware → BeanFac",
+      "color": "yellow",
+      "note": "",
+      "created": 1796464404.2984016
+    }
+  ]
+}
