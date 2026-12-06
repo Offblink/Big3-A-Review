@@ -2,6 +2,8 @@
 
 大三上学期期末复习 + 平时作业资料，自用整理。
 
+> **划线笔记说明**：MDPad 最近更新后，Markdown 文档同目录下会出现 `<文档名>.mdpad.json`，记录该文档的划线/笔记，不改 Markdown 正文。想查看划线请用 [MDPad](https://github.com/Offblink/MDPad) 打开对应的 md；用 GitHub 网页或其他编辑器只能看到正文，看不到划线。
+
 ## 目录
 
 | 目录 | 科目 | 内容 |
