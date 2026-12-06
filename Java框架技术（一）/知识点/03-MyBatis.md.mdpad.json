@@ -208,7 +208,7 @@
       "prefix": "取的是参数对象的 getUsername()。\n",
       "suffix": "\n注解方式多参数必须 @Param(\"名字\")，",
       "color": "green",
-      "note": "",
+      "note": "其实concat的百分号也得加，也就#{}不加罢了",
       "created": 1796520272.3302372
     },
     {
@@ -318,7 +318,7 @@
       "prefix": "olumn=\"email\"/>\n        ",
       "suffix": "\n        <result propert",
       "color": "yellow",
-      "note": "是左边转为右边吗？",
+      "note": "是左边转为右边吗？\n\n答：是右边转左边。",
       "created": 1796520809.0100803
     },
     {

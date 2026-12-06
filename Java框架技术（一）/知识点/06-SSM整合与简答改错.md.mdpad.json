@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "doc": "06-SSM整合与简答改错.md",
+  "annotations": [
+    {
+      "id": "amxbylsuoeoaehw",
+      "block_line": 14,
+      "offset": 403,
+      "quote": "Service/Mapper/事务/数据源",
+      "prefix": "pplicationContext.xml，管 ",
+      "suffix": "，全局唯一。\n子容器：每个 Dispatcher",
+      "color": "green",
+      "note": "",
+      "created": 1796568679.2499776
+    },
+    {
+      "id": "amxbylv6srba0b5",
+      "block_line": 14,
+      "offset": 479,
+      "quote": "Controller/视图解析器/拦截器",
+      "prefix": " 加载自己的 spring-mvc.xml，管 ",
+      "suffix": "。\n可见性单向：子能看到父（Controller",
+      "color": "green",
+      "note": "",
+      "created": 1796568682.2782867
+    },
+    {
+      "id": "amxbymopcnnii30",
+      "block_line": 30,
+      "offset": 1241,
+      "quote": "MapperScannerConfigurer",
+      "prefix": "g.mybatis.spring.mapper.",
+      "suffix": "\">\n        <property nam",
+      "color": "green",
+      "note": "",
+      "created": 1796568720.5314593
+    },
+    {
+      "id": "amxbynw8c4bj5mx",
+      "block_line": 86,
+      "offset": 12,
+      "quote": "监听器",
+      "prefix": "\n代码落点 3：父容器由",
+      "suffix": "启动\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796568776.9408906
+    },
+    {
+      "id": "amxbyq844gsd5ki",
+      "block_line": 192,
+      "offset": 116,
+      "quote": "ofType=\"Emp\"",
+      "prefix": "Type=\"Emp\">\n<collection ",
+      "suffix": ">\njavaType 是属性类型，ofType ",
+      "color": "green",
+      "note": "",
+      "created": 1796568885.654277
+    },
+    {
+      "id": "amxbyqcl1vz8r42",
+      "block_line": 192,
+      "offset": 48,
+      "quote": "<collection>",
+      "prefix": "ciation> 映射 List<Emp>\n用 ",
+      "suffix": "\n一个对象 vs 一个集合\n\n\n<collect",
+      "color": "green",
+      "note": "",
+      "created": 1796568891.4505193
+    },
+    {
+      "id": "amxbyr04k04a5rx",
+      "block_line": 167,
+      "offset": 574,
+      "quote": "e.deptno AS emp_deptno",
+      "prefix": "      e.empno, e.ename, ",
+      "suffix": "\n    FROM dept d\n    LEF",
+      "color": "yellow",
+      "note": "第三点：起别名防止字段名冲突",
+      "created": 1796568921.9609246
+    },
+    {
+      "id": "amxbytaxv04xmgy",
+      "block_line": 205,
+      "offset": 98,
+      "quote": "LIKE '%${username}%'",
+      "prefix": "ROM user WHERE username ",
+      "suffix": "\n</select>\n\n\n",
+      "color": "green",
+      "note": "1. like才这么改\n2. 如果反过来，别忘了加单引号",
+      "created": 1796569029.2845097
+    },
+    {
+      "id": "amxbyu5cdmh8nut",
+      "block_line": 213,
+      "offset": 98,
+      "quote": "LIKE CONCAT('%', #{username}, '%')",
+      "prefix": "ROM user WHERE username ",
+      "suffix": "\n</select>\n\n\n",
+      "color": "green",
+      "note": "也别忘了给百分号加单引号",
+      "created": 1796569068.6862476
+    }
+  ]
+}
