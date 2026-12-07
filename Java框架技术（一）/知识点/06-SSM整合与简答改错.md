@@ -156,7 +156,7 @@ public class StudentController {
 
 ---
 
-## 26. 简答第 1 题：MyBatis 源码改错（resultMap 一对多 / 防 SQL 注入，二选一）
+## 📝 26. 简答第 1 题：MyBatis 源码改错（resultMap 一对多 / 防 SQL 注入，二选一）
 
 **题型**：简答第 1 题二选一——resultMap 一对多，或防 SQL 注入（给一段有错的源码让你改）。第 2 题是 `AccountService` 转账（为什么回滚/怎么触发），在 [02-Spring-AOP与事务.md](02-Spring-AOP与事务.md#L385-L531) §8 里，本文不重复。
 

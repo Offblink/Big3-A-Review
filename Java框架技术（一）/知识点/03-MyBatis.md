@@ -122,7 +122,7 @@ public class UserMapperTest { //创建一个测试类
 - 填空“MyBatis 标签”按“**配置标签 + 映射标签 + 动态标签**”三层写，别只写 `<select>`。
 - `<mappers>` 注册两种方式：`<mapper resource="...xml"/>` 单文件；`<package name="包名"/>` 批量扫接口（XML 必须**同包同名**）。
 
-### 9.2 填空：insert 里“再查一次” → `<selectKey>` / `useGeneratedKeys`
+### 🧩 9.2 填空：insert 里“再查一次” → `<selectKey>` / `useGeneratedKeys`
 
 老师原话“查询跟 insert 能连用吗？在插入中设置一个查找标签，插入一条数据返回这条数据的组件”，指的是**主键回填**，不是把 `<select>` 和 `<insert>` 两个顶层标签叠加。
 
@@ -625,7 +625,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 - `<foreach collection="list">` 的默认名是 `list`（List 参数）或 `array`（数组）；用 `@Param("ids")` 后必须写 `ids`。
 - 注解方式写动态 SQL 要 `<script>...</script>` 包住，且双引号要转义——复杂 SQL 一律用 XML。
 
-### 12.1 填空：`switch` 与 `if` → `<choose>` 与 `<if>`
+### 🧩 12.1 填空：`switch` 与 `if` → `<choose>` 与 `<if>`
 
 - `<if test="...">`：**独立条件**，满足就拼进去，多个 `<if>` 可以同时生效（像多个并列 if）。
 - `<choose>/<when>/<otherwise>`：**互斥分支**，只命中第一个为真的 `<when>`，后面全部跳过，`<otherwise>` 兜底（像 `switch` / `if–else if–else`）。
@@ -640,7 +640,7 @@ public class Vo { //创建一个VO类 用于封装查询结果
 
 ---
 
-## 13. 关联映射：多对一 / 一对多（简答 emp）
+## 📝 13. 关联映射：多对一 / 一对多（简答 emp）
 
 **题型**：填空题“动态 sql：多对一，一对多”；简答题“mb-empmapper 查询 多对一/一对多”
 

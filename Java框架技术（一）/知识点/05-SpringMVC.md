@@ -206,7 +206,7 @@ public class StudentController {
 - 填空写：`@ResponseBody`（或 `@RestController`）+ `<mvc:annotation-driven>` + Jackson。
 - 追问“为什么返回字符串不是跳页面”：因为 `@ResponseBody` 把返回值交给 `HttpMessageConverter` 写响应体，不经过 `ViewResolver`。
 
-### 20.1 填空：SpringMVC 返回值/映射注解
+### 🧩 20.1 填空：SpringMVC 返回值/映射注解
 
 | 注解 | 作用 | 备注 |
 |---|---|---|
@@ -220,7 +220,7 @@ public class StudentController {
 - 只要方法返回值要当 JSON/字符串直接返回，就必须有 `@ResponseBody`（或类上有 `@RestController`）。
 - 要跳 JSP，就不能加 `@ResponseBody`，返回逻辑视图名交给 `ViewResolver`。
 
-### 20.2 填空：返回 `Map` 能转 JSON 吗？
+### 🧩 20.2 填空：返回 `Map` 能转 JSON 吗？
 
 **能。** 条件：
 
@@ -341,7 +341,7 @@ public class StudentController {
 - 嵌套对象要求嵌套属性有 getter/setter，且表单字段名写成 `address.city`；不是 `@RequestBody` 的 JSON 嵌套。
 - 多选若给 10 种，按完整表选；若问“常用 4 种”，按上表。
 
-### 21.2 填空：路径传参的声明与获取
+### 🧩 21.2 填空：路径传参的声明与获取
 
 **声明 URL**（`{}` 占位）：
 
@@ -435,7 +435,7 @@ public String path(@PathVariable Integer id, @PathVariable String name) {
 - 填空：`InternalResourceViewResolver`，`prefix` + 视图名 + `suffix`；例子写 `page/show → /WEB-INF/views/page/show.jsp`。
 - 重定向带数据：URL 参数（`addAttribute`）或 Flash 属性（`addFlashAttribute`，存 session，到达后取出即删）。
 
-### 22.1 填空：前缀/后缀一般声明什么
+### 🧩 22.1 填空：前缀/后缀一般声明什么
 
 - **prefix**：视图文件所在的**目录**，通常以 `/` 结尾，如 `/WEB-INF/views/`。
 - **suffix**：视图文件的**扩展名**，如 `.jsp`、`.html`。
@@ -598,7 +598,7 @@ public class LoginInterceptor extends HandlerInterceptorAdapter {
 - `preHandle` 返回 `false` 后，**返回过 `true` 的那几层**的 `afterCompletion` 会执行；返回 `false` 的这个拦截器自己的 `afterCompletion` **不会**执行。
 - 拦截器拿不到静态资源请求（取决于 mapping）；过滤器能。
 
-### 23.1 填空：同一 URL 被两个拦截器拦截的顺序
+### 🧩 23.1 填空：同一 URL 被两个拦截器拦截的顺序
 
 按注册顺序 A、B（`<mvc:interceptors>` 里先声明的先执行）：
 
@@ -614,7 +614,7 @@ preHandle A → preHandle B → Handler → postHandle B → postHandle A
 
 ---
 
-## 24. 全局异常处理
+## 🧩 24. 全局异常处理
 
 **题型**：填空题“全局异常（异常类）”
 

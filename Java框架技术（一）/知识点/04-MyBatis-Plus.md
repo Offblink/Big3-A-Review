@@ -307,7 +307,7 @@ IPage<Student> result = studentMapper.selectPage(page, qw);
 - 悲观锁 `FOR UPDATE` 必须在**事务内**，否则锁立刻释放；长事务会拖垮吞吐。
 - `@Version` 只对 `updateById` / `update(entity, wrapper)` 生效，自己写的 SQL 不管。
 
-### 17.1 填空：乐观锁/悲观锁插件声明（拼写不能错）
+### 🧩 17.1 填空：乐观锁/悲观锁插件声明（拼写不能错）
 
 **乐观锁三件套**：
 

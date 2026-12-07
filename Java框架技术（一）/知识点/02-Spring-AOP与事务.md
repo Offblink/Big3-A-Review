@@ -223,7 +223,7 @@ public interface UserService {
 - 切点写错包名，通知**一个都不执行**，且不报错——先看 `execution` 全限定名。
 - `@Aspect` 不加 `@Component` 是“哑切面”：不报错，也不生效。
 
-### 6.1 填空：切点声明（照模板写）
+### 🧩 6.1 填空：切点声明（照模板写）
 
 **注解式**（课程 `LogAspect.java` L20–L22）：
 
@@ -519,7 +519,7 @@ public class TransactionConfig {
 - `try/catch` 吞掉异常 = 不回滚；要么继续抛，要么手动 `TransactionAspectSupport.currentTransactionStatus().setRollbackOnly()`。
 - `@Transactional` 默认对 `public` 方法生效；同类自调用不走代理。
 
-### 8.3 简答：事务为什么回滚、怎么被触发
+### 📝 8.3 简答：事务为什么回滚、怎么被触发
 
 1. **入口**：`@Transactional` 标在 `public` 方法 `transfer` 上；`TransactionConfig` 的 `@EnableTransactionManagement` + `DataSourceTransactionManager` 让 Spring 为 `AccountService` 生成事务代理。
 2. **开启**：调用方拿到的是代理对象；进入 `transfer` 前，事务拦截器通过 `PlatformTransactionManager.getTransaction()` 开启事务，把同一个 `Connection` 绑到 `ThreadLocal`。
