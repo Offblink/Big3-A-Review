@@ -397,6 +397,61 @@
       "color": "green",
       "note": "隔离级别（大约）可以不写",
       "created": 1796468172.8238893
+    },
+    {
+      "id": "amxd84658mh4lub",
+      "block_line": 245,
+      "offset": 76,
+      "quote": "任意个数、任意类型参数",
+      "prefix": "全限定名\n\n\n.*\n类中任意方法\n\n\n(..)\n",
+      "suffix": "\n\n\n\n",
+      "color": "green",
+      "note": "",
+      "created": 1796645119.005507
+    },
+    {
+      "id": "amxd848atoxlfxk",
+      "block_line": 245,
+      "offset": 62,
+      "quote": "类中任意方法",
+      "prefix": "erService\n目标类的全限定名\n\n\n.*\n",
+      "suffix": "\n\n\n(..)\n任意个数、任意类型参数\n\n\n\n",
+      "color": "green",
+      "note": "",
+      "created": 1796645121.7975652
+    },
+    {
+      "id": "amxd85gkgg2lwma",
+      "block_line": 252,
+      "offset": 2,
+      "quote": "@Pointcut 方法必须 public void、无参数、方法体为空；其他通知用 @Before(\"servicePointcut()\") 引用。",
+      "prefix": "\n\n",
+      "suffix": "\n其他写法：@annotation(com.xx",
+      "color": "green",
+      "note": "",
+      "created": 1796645179.170112
+    },
+    {
+      "id": "amxd8yxzrzi5s5q",
+      "block_line": 524,
+      "offset": 276,
+      "quote": "回滚",
+      "prefix": "nection 绑到 ThreadLocal。\n",
+      "suffix": "：方法内抛 InsufficientBalanc",
+      "color": "blue",
+      "note": "",
+      "created": 1796646554.7774217
+    },
+    {
+      "id": "amxd8z2pnzix6nu",
+      "block_line": 524,
+      "offset": 425,
+      "quote": "触发条件",
+      "prefix": " rollback；正常返回则 commit。\n",
+      "suffix": "：异常必须抛出代理边界，不能被 catch 吞掉",
+      "color": "blue",
+      "note": "",
+      "created": 1796646560.8939965
     }
   ]
 }

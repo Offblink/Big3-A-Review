@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "doc": "04-SpringMVC.md",
+  "annotations": [
+    {
+      "id": "amxd3xmr7qtmd6p",
+      "block_line": 17,
+      "offset": 1,
+      "quote": "61. 第4题 @PathVariable",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "green",
+      "note": "",
+      "created": 1796638095.4761226
+    },
+    {
+      "id": "amxd3yjl7mlm14l",
+      "block_line": 44,
+      "offset": 1,
+      "quote": "解析：ViewResolver负责将控制器返回的逻辑视图名映射为具体的物理视图对象。",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "假如不想返回到页面（比如API），那就使用responseBody",
+      "created": 1796638138.0289004
+    },
+    {
+      "id": "amxd49kmt558vtq",
+      "block_line": 77,
+      "offset": 1,
+      "quote": "75. 第20题 SpringMVC接收JSO",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "我们将请求分为三种：JSON、REST和RPC",
+      "created": 1796638652.5999005
+    },
+    {
+      "id": "amxd4azmdkhok3v",
+      "block_line": 124,
+      "offset": 1,
+      "quote": "87. 第34题 SpringMVC默认集成J ⭐",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "用于（反）序列化",
+      "created": 1796638718.6825068
+    },
+    {
+      "id": "amxd4c89x4xaa9e",
+      "block_line": 146,
+      "offset": 25,
+      "quote": "JSP",
+      "prefix": "解析：Spring MVC的视图解析器可配置支持",
+      "suffix": "、Thymeleaf等多种模板引擎，说法错误。\n",
+      "color": "yellow",
+      "note": "最为垃圾，我觉得，反正前后端不分离，我不喜欢，人家boot都用Thymeleaf😕",
+      "created": 1796638776.5523431
+    },
+    {
+      "id": "amxd4dgoiug2u1v",
+      "block_line": 148,
+      "offset": 1,
+      "quote": "97. 第45题 DispatcherServ",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "如果你非要深究的话，注解也是可以的（但是单有注解不行，此题答案不变）",
+      "created": 1796638834.1006107
+    },
+    {
+      "id": "amxd4e65xm7lkh5",
+      "block_line": 162,
+      "offset": 26,
+      "quote": "默认被当作视图名称，交给视图解析器处理。",
+      "prefix": "析：在@Controller类中，方法返回字符串",
+      "suffix": "\n",
+      "color": "green",
+      "note": "",
+      "created": 1796638867.1260247
+    },
+    {
+      "id": "amxd4emsr2i04mk",
+      "block_line": 177,
+      "offset": 2,
+      "quote": "A ❌ 「进入 afterCompletion」表述不完整：该拦截器自身未通过 preHandle，其 afterCompletion 不会执行，请求也不是正常进入后续流程。",
+      "prefix": "\n\n",
+      "suffix": "\nB ❌ 返回 false 不会抛出 404 异",
+      "color": "green",
+      "note": "",
+      "created": 1796638888.6849349
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "doc": "05-MyBatis-基础与动态SQL.md",
+  "annotations": [
+    {
+      "id": "amxd4g2v0r1xe94",
+      "block_line": 9,
+      "offset": 2,
+      "quote": ". 第2题 动态SQL中where元素的",
+      "prefix": "\n2",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "有这玩意，谁还写1=1呀",
+      "created": 1796638956.160817
+    },
+    {
+      "id": "amxd4gmzqnbkw9f",
+      "block_line": 35,
+      "offset": 1,
+      "quote": "4. 第4题 MyBatis内置数据源默认",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796638982.2487638
+    },
+    {
+      "id": "amxd4hbjj84pp51",
+      "block_line": 56,
+      "offset": 1,
+      "quote": "8. 第8题 MyBatis内置事务管理器",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796639014.0659728
+    },
+    {
+      "id": "amxd4i7tzr0n0lu",
+      "block_line": 83,
+      "offset": 31,
+      "quote": "map（映射）+ Underscore（源：下划线列名 user_name）+ To（到）+ CamelCase（目标：驼峰属性 userName）",
+      "prefix": "神人起的 A 名字？」——这串词是自解释的拼装：",
+      "suffix": "，连起来就是「把下划线式列名映射成驼峰式属性名」",
+      "color": "green",
+      "note": "",
+      "created": 1796639055.9180973
+    },
+    {
+      "id": "amxd4isa8u7kjyx",
+      "block_line": 128,
+      "offset": 19,
+      "quote": "无法参数化",
+      "prefix": "\n解答：D（动态表名、列名、排序字段等",
+      "suffix": "的部分）\n",
+      "color": "green",
+      "note": "",
+      "created": 1796639082.4183316
+    },
+    {
+      "id": "amxd4kcgj9qhh6h",
+      "block_line": 192,
+      "offset": 81,
+      "quote": "B ✅ <set>：自动加 SET 并去掉最后一个多余逗号，专职包裹 UPDATE 的字段列表",
+      "prefix": "，还得手写 update t set，功能残缺\n",
+      "suffix": "\nC ❌ <if>：只按条件决定某段 SQL 拼",
+      "color": "green",
+      "note": "",
+      "created": 1796639155.2213128
+    },
+    {
+      "id": "amxd4lhju86154l",
+      "block_line": 251,
+      "offset": 12,
+      "quote": "半自动ORM框架",
+      "prefix": "\n解析：MyBatis是",
+      "suffix": "，开发者需手动编写SQL。\n",
+      "color": "yellow",
+      "note": "全自动：比如校验器",
+      "created": 1796639208.4797077
+    },
+    {
+      "id": "amxd4meq1dfp0nm",
+      "block_line": 295,
+      "offset": 1,
+      "quote": "37. 第38题 实体类别名配置",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796639251.468025
+    },
+    {
+      "id": "amxd4mwndvsyibo",
+      "block_line": 324,
+      "offset": 114,
+      "quote": "D ✅ 接口的全限定名：包名+类名（如 com.dao.EmpMapper），据此建立接口到 XML 的绑定",
+      "prefix": "amespace 与文件放哪无关，只按类名匹配\n",
+      "suffix": "\n\n",
+      "color": "green",
+      "note": "",
+      "created": 1796639274.7011297
+    },
+    {
+      "id": "amxd4ob0eomdo9e",
+      "block_line": 363,
+      "offset": 1,
+      "quote": "47. 第48题 foreach标签指定集合属",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796639339.968645
+    }
+  ]
+}

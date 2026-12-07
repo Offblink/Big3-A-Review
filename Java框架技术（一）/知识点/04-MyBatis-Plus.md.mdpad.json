@@ -461,7 +461,7 @@
       "prefix": "dateById 自动带 version 条件\n",
       "suffix": "\ns.setScore(66.0);\nstude",
       "color": "yellow",
-      "note": "先拿到对象",
+      "note": "先拿到对象（忽略null）",
       "created": 1796563995.6020644
     },
     {
@@ -529,6 +529,39 @@
       "color": "blue",
       "note": "",
       "created": 1796570027.8289263
+    },
+    {
+      "id": "amxd8fwd4drbb5b",
+      "block_line": 314,
+      "offset": 30,
+      "quote": "Integer",
+      "prefix": ". 实体字段\n@Version\nprivate ",
+      "suffix": " version;\n\n// 2. 插件注册\nMy",
+      "color": "blue",
+      "note": "",
+      "created": 1796645666.202858
+    },
+    {
+      "id": "amxd8gzzszn2lz3",
+      "block_line": 314,
+      "offset": 126,
+      "quote": "interceptor.addInnerInterceptor(new OptimisticLockerInnerInterceptor());",
+      "prefix": "batisPlusInterceptor();\n",
+      "suffix": "\n\n// 3. 业务：先查后改，updateBy",
+      "color": "blue",
+      "note": "",
+      "created": 1796645717.5619771
+    },
+    {
+      "id": "amxd8o4dut8xeaa",
+      "block_line": 329,
+      "offset": 21,
+      "quote": "InnerInterceptor",
+      "prefix": "\n\n拼写：OptimisticLocker",
+      "suffix": "（Optimistic + Locker + I",
+      "color": "yellow",
+      "note": "内置插件（mp老黑话了）",
+      "created": 1796646049.8440578
     }
   ]
 }

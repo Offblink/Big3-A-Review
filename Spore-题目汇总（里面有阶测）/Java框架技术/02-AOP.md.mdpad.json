@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "doc": "02-AOP.md",
+  "annotations": [
+    {
+      "id": "amxd3ovfbzn1plw",
+      "block_line": 25,
+      "offset": 1,
+      "quote": "102. 第50题 Around通知是否必须调用 ⭐",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "这里的调用指的是return顺便调用proceed()，表示成功执行（放行）",
+      "created": 1796637686.8095288
+    },
+    {
+      "id": "amxd3qr99cjqgpr",
+      "block_line": 33,
+      "offset": 1,
+      "quote": "106. 第55题 AspectJ切点匹配包下所",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796637774.718391
+    },
+    {
+      "id": "amxd3rp4hlz3j0i",
+      "block_line": 46,
+      "offset": 1,
+      "quote": "107. 第56题 Spring AOP默认代理 ⭐",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "疑问：自spring 2开始，不都是CGLIB吗？\n\n答：是spring boot，此题答案不变",
+      "created": 1796637818.610447
+    }
+  ]
+}

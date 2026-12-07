@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "doc": "03-事务.md",
+  "annotations": [
+    {
+      "id": "amxd3tfg3e458wr",
+      "block_line": 15,
+      "offset": 16,
+      "quote": "RuntimeException 和 Error 回滚",
+      "prefix": "\n解析：Spring 默认仅对 ",
+      "suffix": "，IOException 属受检异常，默认不回滚",
+      "color": "green",
+      "note": "",
+      "created": 1796637899.3803265
+    },
+    {
+      "id": "amxd3to1b2vzwl9",
+      "block_line": 15,
+      "offset": 57,
+      "quote": "受检异常",
+      "prefix": "和 Error 回滚，IOException 属",
+      "suffix": "，默认不回滚。\n",
+      "color": "green",
+      "note": "",
+      "created": 1796637910.5134583
+    },
+    {
+      "id": "amxd3vcmplypf6k",
+      "block_line": 49,
+      "offset": 4,
+      "quote": "类级 @Transactional 给该类所有 public 方法提供默认事务属性；方法级注解只覆盖被标注的那个方法",
+      "prefix": "\n解析：",
+      "suffix": "，不否定其余 public 方法按类级生效，所以",
+      "color": "green",
+      "note": "",
+      "created": 1796637989.045642
+    },
+    {
+      "id": "amxd3w85sliywep",
+      "block_line": 64,
+      "offset": 1,
+      "quote": "91. 第37题 事务传播行为REQUIRED ⭐",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796638029.9065583
+    }
+  ]
+}

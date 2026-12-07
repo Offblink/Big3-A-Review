@@ -100,6 +100,61 @@
       "color": "green",
       "note": "也别忘了给百分号加单引号",
       "created": 1796569068.6862476
+    },
+    {
+      "id": "amxd9768tobs652",
+      "block_line": 192,
+      "offset": 184,
+      "quote": "e.deptno AS emp_deptno",
+      "prefix": "\n\nSELECT * 两个表都有 deptno\n",
+      "suffix": "\n同名列被覆盖，映射串列\n\n\n同时写 resul",
+      "color": "green",
+      "note": "",
+      "created": 1796646938.7195957
+    },
+    {
+      "id": "amxd97jksuny0q0",
+      "block_line": 192,
+      "offset": 248,
+      "quote": "只保留 resultMap",
+      "prefix": " resultType 和 resultMap\n",
+      "suffix": "\n二者互斥\n\n\nnamespace/id 与方法",
+      "color": "green",
+      "note": "",
+      "created": 1796646955.9998462
+    },
+    {
+      "id": "amxd97mvco35fpn",
+      "block_line": 192,
+      "offset": 290,
+      "quote": "对齐接口全限定名/方法名",
+      "prefix": "\n\n\nnamespace/id 与方法名不一致\n",
+      "suffix": "\nInvalid bound statement",
+      "color": "green",
+      "note": "",
+      "created": 1796646960.2664511
+    },
+    {
+      "id": "amxd9835cf58r7v",
+      "block_line": 221,
+      "offset": 94,
+      "quote": "表名/列名/ORDER BY 不能用 ? 的位置",
+      "prefix": "tement 设参，参数只当值，不当 SQL。\n",
+      "suffix": "，如果必须动态，用白名单校验，不能直接拼用户输入",
+      "color": "green",
+      "note": "",
+      "created": 1796646981.3632474
+    },
+    {
+      "id": "amxd98mxhu4vi0d",
+      "block_line": 228,
+      "offset": 77,
+      "quote": "验证",
+      "prefix": "\n给出改法：贴改正后的关键代码，不必重抄全文。\n",
+      "suffix": "：说清怎么证明改对了（日志 Preparing/",
+      "color": "yellow",
+      "note": "一般不会，纸面考试",
+      "created": 1796647006.9998934
     }
   ]
 }

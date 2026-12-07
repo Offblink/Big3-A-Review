@@ -969,6 +969,39 @@
       "color": "green",
       "note": "",
       "created": 1796524714.5321672
+    },
+    {
+      "id": "amxd8uetmooz688",
+      "block_line": 152,
+      "offset": 27,
+      "quote": "parameterType=\"com.entity.User\"",
+      "prefix": "   <insert id=\"addUser\" ",
+      "suffix": "\n            useGenerate",
+      "color": "blue",
+      "note": "",
+      "created": 1796646343.3090777
+    },
+    {
+      "id": "amxd8ul1qi5i9br",
+      "block_line": 152,
+      "offset": 71,
+      "quote": "useGeneratedKeys=\"true\" keyProperty=\"id\"",
+      "prefix": "ntity.User\"\n            ",
+      "suffix": ">\n        INSERT INTO us",
+      "color": "blue",
+      "note": "",
+      "created": 1796646351.375478
+    },
+    {
+      "id": "amxd90eroly75jy",
+      "block_line": 649,
+      "offset": 210,
+      "quote": "javaType vs ofType",
+      "prefix": "fType=\"Emp\">；注解用 @Many。\n",
+      "suffix": "：javaType 是属性本身的类型（单个对象）",
+      "color": "yellow",
+      "note": "",
+      "created": 1796646623.1747754
     }
   ]
 }

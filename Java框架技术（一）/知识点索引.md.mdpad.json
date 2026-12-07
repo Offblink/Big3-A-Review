@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "doc": "知识点索引.md",
+  "annotations": [
+    {
+      "id": "amxd6moroebx9ec",
+      "block_line": 31,
+      "offset": 15,
+      "quote": "原定 60%，学校不同意，调成 50%",
+      "prefix": "\n\n卷面占期末总评的 50%（",
+      "suffix": "）；课程报告从 20% 调到 25%。\n课程报告",
+      "color": "green",
+      "note": "",
+      "created": 1796642623.7176769
+    },
+    {
+      "id": "amxd6oefd6qa372",
+      "block_line": 39,
+      "offset": 733,
+      "quote": "四大核心组件",
+      "prefix": "} 与 ${}）\n\n\nMyBatis-Plus ",
+      "suffix": "：分别是谁要清楚，例如 BaseMapper、Q",
+      "color": "green",
+      "note": "他自己所谓的四大组件，其实无非分页、逻辑删除、乐观锁、BaseMapper、条件构造器几种，不可能出定义题吧？\n\n答：再加一个IService（mp的业务层实现）",
+      "created": 1796642703.626659
+    },
+    {
+      "id": "amxd6qnwfyifamx",
+      "block_line": 71,
+      "offset": 290,
+      "quote": "切点（Pointcut）、切面（Aspect）、通知（Advice）、织入（Weaving）",
+      "prefix": "3.3 依赖注入三注解）\n\n\nAOP 四大概念：",
+      "suffix": "。题型是「下列说法中正确的是」，四个概念必须非常",
+      "color": "yellow",
+      "note": "记：切点织入切面，发出通知",
+      "created": 1796642809.2185085
+    },
+    {
+      "id": "amxd6rydcks2rqq",
+      "block_line": 71,
+      "offset": 588,
+      "quote": "路径传参、单值、对象、嵌套对象",
+      "prefix": "了 10 种，常用 7 种，重点缩到 4 种——",
+      "suffix": "；路径穿插要会。\n对应：05-SpringMVC",
+      "color": "blue",
+      "note": "",
+      "created": 1796642869.442469
+    },
+    {
+      "id": "amxd6svgj1j5gp9",
+      "block_line": 71,
+      "offset": 996,
+      "quote": "Bean 生命周期",
+      "prefix": "troller 两种写法与返回 JSON）\n\n\n",
+      "suffix": "：一共 7 步，常用两步；7 步的顺序要记住。构",
+      "color": "blue",
+      "note": "",
+      "created": 1796642912.3255272
+    },
+    {
+      "id": "amxd6t52n87e2pi",
+      "block_line": 94,
+      "offset": 5,
+      "quote": "切点声明",
+      "prefix": "\n\n写一个",
+      "suffix": "：execution(...) 表达式的写法，没",
+      "color": "blue",
+      "note": "",
+      "created": 1796642924.7850125
+    },
+    {
+      "id": "amxd6tjj160f0rh",
+      "block_line": 94,
+      "offset": 393,
+      "quote": "useGeneratedKeys",
+      "prefix": " 里「再查一次」→ <selectKey> / ",
+      "suffix": "）\n\n\nswitch 与 if 的使用区别：用法",
+      "color": "yellow",
+      "note": "我更偏爱简单的",
+      "created": 1796642943.5205061
+    },
+    {
+      "id": "amxd6tv8gizkkii",
+      "block_line": 94,
+      "offset": 413,
+      "quote": "switch",
+      "prefix": "> / useGeneratedKeys）\n\n\n",
+      "suffix": " 与 if 的使用区别：用法上的不同要注意。\n对",
+      "color": "yellow",
+      "note": "题目都能说错，mb里面有switch吗？只有choose好吧？",
+      "created": 1796642958.6898415
+    },
+    {
+      "id": "amxd6wwc97os5p9",
+      "block_line": 124,
+      "offset": 51,
+      "quote": "用 XML 文件编写",
+      "prefix": "—\nresultMap 的定义 + 一对多查询，",
+      "suffix": "时怎么写（不考一对一，只考一对多）；\n防止 SQ",
+      "color": "green",
+      "note": "",
+      "created": 1796643100.091382
+    },
+    {
+      "id": "amxd6ys7n8loddf",
+      "block_line": 39,
+      "offset": 873,
+      "quote": "表名、主键、字段、自动填充、乐观锁、逻辑删除等注解",
+      "prefix": "a 写法）\n\n\nMyBatis-Plus 注解：",
+      "suffix": "怎么写；@TableField 的自动填充在什么",
+      "color": "blue",
+      "note": "",
+      "created": 1796643188.0521786
+    },
+    {
+      "id": "amxd6z2kfhhdl2l",
+      "block_line": 39,
+      "offset": 1215,
+      "quote": "参数有哪些（HttpServletRequest、HttpServletResponse、Object handler 等）",
+      "prefix": "fterCompletion，各自什么时候触发、",
+      "suffix": "。\n对应：05-SpringMVC.md L44",
+      "color": "blue",
+      "note": "",
+      "created": 1796643201.4724474
+    },
+    {
+      "id": "amxd72hkgir1rw4",
+      "block_line": 71,
+      "offset": 784,
+      "quote": "<bind>",
+      "prefix": "、<set>、<trim>、<foreach>、",
+      "suffix": "。\n对应：03-MyBatis.md L432–",
+      "color": "blue",
+      "note": "这啥(⊙_⊙)?\n\n答：去看自用笔记、",
+      "created": 1796643360.8844028
+    },
+    {
+      "id": "amxd74q2x966iz9",
+      "block_line": 94,
+      "offset": 994,
+      "quote": "拼写",
+      "prefix": "观锁：相关插件与注解的声明，@Version 等",
+      "suffix": "不能错。\n对应：04-MyBatis-Plus.",
+      "color": "blue",
+      "note": "",
+      "created": 1796643465.2353208
+    },
+    {
+      "id": "amxd75gxqc9f5yb",
+      "block_line": 124,
+      "offset": 276,
+      "quote": "事务声明代码",
+      "prefix": "–L225（§26.2 防 SQL 注入）\n\n\n",
+      "suffix": "：考 AccountService 的账户转账业",
+      "color": "blue",
+      "note": "",
+      "created": 1796643500.03218
+    }
+  ]
+}

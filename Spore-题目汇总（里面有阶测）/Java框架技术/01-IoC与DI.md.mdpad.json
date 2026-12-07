@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "doc": "01-IoC与DI.md",
+  "annotations": [
+    {
+      "id": "amxd3asqikxqs7m",
+      "block_line": 48,
+      "offset": 1,
+      "quote": "66. 第10题 XML中bean标签属性含义",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796637030.140224
+    },
+    {
+      "id": "amxd3f60s6x922c",
+      "block_line": 61,
+      "offset": 1,
+      "quote": "67. 第12题 不是Spring声明Bean",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796637233.9808965
+    },
+    {
+      "id": "amxd3hlcnn7wx2w",
+      "block_line": 80,
+      "offset": 22,
+      "quote": "依赖装配",
+      "prefix": "\n解析：IoC即控制反转，本质是将对象创建与",
+      "suffix": "的控制权交由Spring容器。\n",
+      "color": "yellow",
+      "note": "包括bean注入等",
+      "created": 1796637347.1620533
+    },
+    {
+      "id": "amxd3is6tnzhjfk",
+      "block_line": 150,
+      "offset": 1,
+      "quote": "92. 第39题 ApplicationContext",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "上面提到的最常用的两个接口",
+      "created": 1796637402.679119
+    },
+    {
+      "id": "amxd3ki6399z28n",
+      "block_line": 184,
+      "offset": 1,
+      "quote": "96. 第43题 启用注解组件扫描配置标签",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "记住component-scan",
+      "created": 1796637483.0048954
+    },
+    {
+      "id": "amxd3m5vp6xa15c",
+      "block_line": 218,
+      "offset": 1,
+      "quote": "104. 第53题 Spring Bean 默认",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "green",
+      "note": "",
+      "created": 1796637560.390783
+    },
+    {
+      "id": "amxd3n2mk0v2nwx",
+      "block_line": 231,
+      "offset": 1,
+      "quote": "105. 第54题 @Resource注解匹配顺",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "green",
+      "note": "",
+      "created": 1796637602.8314855
+    }
+  ]
+}

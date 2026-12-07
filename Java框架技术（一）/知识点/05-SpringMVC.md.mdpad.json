@@ -738,6 +738,171 @@
       "color": "green",
       "note": "",
       "created": 1796567769.4681551
+    },
+    {
+      "id": "amxd99zzsopwfae",
+      "block_line": 211,
+      "offset": 219,
+      "quote": "对应 REST 方法",
+      "prefix": "Mapping / @PatchMapping\n",
+      "suffix": "\n了解\n\n\n@ResponseBody\n返回值写",
+      "color": "green",
+      "note": "",
+      "created": 1796647070.5913112
+    },
+    {
+      "id": "amxd9aawvfeoihk",
+      "block_line": 211,
+      "offset": 55,
+      "quote": "RequestMethod.",
+      "prefix": "g\n通用 URL 映射，可写 method = ",
+      "suffix": "GET/POST\n默认常用\n\n\n@GetMapp",
+      "color": "yellow",
+      "note": "这个一般不写，直接写方法名？",
+      "created": 1796647084.7386873
+    },
+    {
+      "id": "amxd9b0qifzkx30",
+      "block_line": 211,
+      "offset": 161,
+      "quote": "表单/JSON 提交",
+      "prefix": "\n\n@PostMapping\n只接受 POST\n",
+      "suffix": "\n\n\n@PutMapping / @Delete",
+      "color": "green",
+      "note": "",
+      "created": 1796647118.2033277
+    },
+    {
+      "id": "amxd9bbdj9t9y2b",
+      "block_line": 211,
+      "offset": 274,
+      "quote": "方法/类",
+      "prefix": "回值写入响应体（JSON/字符串），不走视图\n标",
+      "suffix": "\n\n\n@RestController\n@Cont",
+      "color": "green",
+      "note": "",
+      "created": 1796647131.9952521
+    },
+    {
+      "id": "amxd9bip3ajtwwq",
+      "block_line": 220,
+      "offset": 67,
+      "quote": "要跳 JSP，就不能加 @ResponseBody，返回逻辑视图名交给 ViewResolver。",
+      "prefix": "（或类上有 @RestController）。\n",
+      "suffix": "\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796647141.4824052
+    },
+    {
+      "id": "amxd9c9naityxim",
+      "block_line": 227,
+      "offset": 95,
+      "quote": "Jackson",
+      "prefix": ":annotation-driven> 注册了 ",
+      "suffix": " 的 MappingJackson2HttpMe",
+      "color": "blue",
+      "note": "",
+      "created": 1796647176.4080336
+    },
+    {
+      "id": "amxd9cds4eln8he",
+      "block_line": 227,
+      "offset": 9,
+      "quote": "@ResponseBody 或 @RestController",
+      "prefix": "\n\n方法/类上有 ",
+      "suffix": "（否则 Map 会被当成 Model，不会序列化",
+      "color": "blue",
+      "note": "",
+      "created": 1796647181.7661946
+    },
+    {
+      "id": "amxd9cy7chmnjte",
+      "block_line": 348,
+      "offset": 2,
+      "quote": "@GetMapping(\"/path/{id}/{name}\")",
+      "prefix": "\n\n",
+      "suffix": "\npublic String path(@Pat",
+      "color": "blue",
+      "note": "",
+      "created": 1796647208.23599
+    },
+    {
+      "id": "amxd9d2a4pxucjv",
+      "block_line": 348,
+      "offset": 54,
+      "quote": "@PathVariable Integer id",
+      "prefix": "e}\")\npublic String path(",
+      "suffix": ", @PathVariable String n",
+      "color": "blue",
+      "note": "",
+      "created": 1796647213.5188458
+    },
+    {
+      "id": "amxd9doto06jhpq",
+      "block_line": 440,
+      "offset": 19,
+      "quote": "通常以 / 结尾",
+      "prefix": "\n\nprefix：视图文件所在的目录，",
+      "suffix": "，如 /WEB-INF/views/。\nsuff",
+      "color": "blue",
+      "note": "",
+      "created": 1796647242.7342098
+    },
+    {
+      "id": "amxd9dwhpyn9cf0",
+      "block_line": 440,
+      "offset": 106,
+      "quote": "逻辑视图名不带扩展名、不带目录前缀",
+      "prefix": "prefix + 逻辑视图名 + suffix；",
+      "suffix": "。\n例：page/show + prefix=/",
+      "color": "blue",
+      "note": "",
+      "created": 1796647252.671173
+    },
+    {
+      "id": "amxd9eh31i5jtel",
+      "block_line": 610,
+      "offset": 23,
+      "quote": "洋葱模型",
+      "prefix": "\n\npre 正序、post/after 逆序（",
+      "suffix": "）。\n若 B 的 preHandle 返回 fa",
+      "color": "yellow",
+      "note": "",
+      "created": 1796647279.3590333
+    },
+    {
+      "id": "amxd9et0r6peiqh",
+      "block_line": 623,
+      "offset": 70,
+      "quote": "(XxxException.class)",
+      "prefix": "组件扫描到。\n@ExceptionHandler",
+      "suffix": "：按异常类型精确匹配；越具体越优先（Arithm",
+      "color": "blue",
+      "note": "",
+      "created": 1796647294.8346503
+    },
+    {
+      "id": "amxd9ewt086c75q",
+      "block_line": 623,
+      "offset": 29,
+      "quote": "Controller",
+      "prefix": "ntrollerAdvice：全局增强，对所有 ",
+      "suffix": " 生效；必须被组件扫描到。\n@Exception",
+      "color": "blue",
+      "note": "",
+      "created": 1796647299.7344863
+    },
+    {
+      "id": "amxd9f2pnwdgtzj",
+      "block_line": 623,
+      "offset": 148,
+      "quote": "ModelAndView（错误页）或 @ResponseBody 的 JSON",
+      "prefix": "ion 先于 Exception）。\n可以返回 ",
+      "suffix": "；Controller 内也能写 @Except",
+      "color": "blue",
+      "note": "",
+      "created": 1796647307.3915844
     }
   ]
 }

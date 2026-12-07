@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "doc": "06-MyBatis-进阶与MyBatis-Plus.md",
+  "annotations": [
+    {
+      "id": "amxd4qvd0u2i4mv",
+      "block_line": 22,
+      "offset": 1,
+      "quote": "5. 第5题 BaseMapper的sel",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "green",
+      "note": "",
+      "created": 1796639459.6553483
+    },
+    {
+      "id": "amxd4r13b3r6gom",
+      "block_line": 30,
+      "offset": 1,
+      "quote": "6. 第6题 @TableField ex",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "green",
+      "note": "这个注解用于声明映射字段？\n\n答：是的。",
+      "created": 1796639467.0806172
+    },
+    {
+      "id": "amxd4rzrweuq8rb",
+      "block_line": 44,
+      "offset": 31,
+      "quote": "二级缓存还必须在对应 mapper 里声明 <cache/> 才生效",
+      "prefix": "heEnabled 默认 true 只是总开关，",
+      "suffix": "；否则每个 SqlSession 各查各的（那是",
+      "color": "green",
+      "note": "",
+      "created": 1796639512.0313509
+    },
+    {
+      "id": "amxd4thfqn0t6gi",
+      "block_line": 88,
+      "offset": 1,
+      "quote": "25. 第25题 MP 批量插入的 IServ",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "green",
+      "note": "",
+      "created": 1796639581.5760002
+    },
+    {
+      "id": "amxd4u6r7t0hfcs",
+      "block_line": 127,
+      "offset": 10,
+      "quote": "QueryWrapper",
+      "prefix": "\n29. 第29题 ",
+      "suffix": " l\n",
+      "color": "yellow",
+      "note": "条件构造器",
+      "created": 1796639614.3899374
+    },
+    {
+      "id": "amxd4vwny8afpwg",
+      "block_line": 174,
+      "offset": 1,
+      "quote": "36. 第37题 resultMap主键字段映",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "green",
+      "note": "",
+      "created": 1796639694.623396
+    },
+    {
+      "id": "amxd4x7osnh4cln",
+      "block_line": 216,
+      "offset": 1,
+      "quote": "46. 第47题 MyBatis 默认是否支持",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "存疑，待请教老师",
+      "created": 1796639755.5728576
+    },
+    {
+      "id": "amxd4xvwo4wmoxn",
+      "block_line": 245,
+      "offset": 83,
+      "quote": "D ❌ getRecords() 返回当前页的实体列表。",
+      "prefix": "getTotal() 返回满足条件的总记录数。\n",
+      "suffix": "\n\n",
+      "color": "green",
+      "note": "",
+      "created": 1796639786.9542797
+    },
+    {
+      "id": "amxd4y13n51e3vk",
+      "block_line": 245,
+      "offset": 18,
+      "quote": "每页",
+      "prefix": "\n\nA ❌ getSize() 返回",
+      "suffix": "条数 pageSize。\nB ❌ getPage",
+      "color": "green",
+      "note": "",
+      "created": 1796639793.6882596
+    },
+    {
+      "id": "amxd4y9kd4wxzve",
+      "block_line": 250,
+      "offset": 1,
+      "quote": "52. 第53题 MP的updateById默",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796639804.6554887
+    },
+    {
+      "id": "amxd4z1tttibadk",
+      "block_line": 274,
+      "offset": 40,
+      "quote": "注解版才是 @One",
+      "prefix": "esultMap 的合法子元素，DTD 里没有（",
+      "suffix": "）。\nB ❌ <collection> 处理一对",
+      "color": "green",
+      "note": "",
+      "created": 1796639841.2839522
+    },
+    {
+      "id": "amxd4zdritokbkq",
+      "block_line": 283,
+      "offset": 243,
+      "quote": "@Result(property=\"...\", column=\"...\", one=@One(select=\"...\"))",
+      "prefix": "...\" javaType=\"...\">\n注解：",
+      "suffix": " —— 是 @One，不是 <one>。\n一对多",
+      "color": "yellow",
+      "note": "",
+      "created": 1796639856.7521646
+    }
+  ]
+}

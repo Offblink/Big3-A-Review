@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "doc": "SSM注解归属.md",
+  "annotations": [
+    {
+      "id": "amxd9rq6whgua3d",
+      "block_line": 25,
+      "offset": 391,
+      "quote": "@Resource",
+      "prefix": "ifier\n同上\n在同类型多个时按名字收窄\n\n\n",
+      "suffix": "\n字段 / setter\nCommonAnnot",
+      "color": "blue",
+      "note": "",
+      "created": 1796647897.6897378
+    },
+    {
+      "id": "amxd9rv05r2mx7x",
+      "block_line": 25,
+      "offset": 206,
+      "quote": "@Bean",
+      "prefix": "类，CGLIB 增强保证 @Bean 单例\n\n\n",
+      "suffix": "\n方法\n方法返回值注册为 Bean\n\n\n@Com",
+      "color": "blue",
+      "note": "",
+      "created": 1796647903.9273229
+    },
+    {
+      "id": "amxd9surf01yd7d",
+      "block_line": 62,
+      "offset": 243,
+      "quote": "@Param",
+      "prefix": "QL 转成 MappedStatement\n\n\n",
+      "suffix": "\n接口方法形参\nParamNameResolve",
+      "color": "blue",
+      "note": "",
+      "created": 1796647950.2692995
+    },
+    {
+      "id": "amxd9tc4th3xio2",
+      "block_line": 62,
+      "offset": 397,
+      "quote": "@Options",
+      "prefix": "esult 内\n嵌套一对一 / 一对多查询\n\n\n",
+      "suffix": "\n方法\nuseGeneratedKeys / k",
+      "color": "blue",
+      "note": "",
+      "created": 1796647972.783584
+    },
+    {
+      "id": "amxd9tgc9m65lv5",
+      "block_line": 62,
+      "offset": 502,
+      "quote": "@Alias",
+      "prefix": "（序列、LAST_INSERT_ID()）\n\n\n",
+      "suffix": "\n类\n类型别名，等价 <typeAlias>\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796647978.2347977
+    },
+    {
+      "id": "amxd9tlmbpn7gxy",
+      "block_line": 62,
+      "offset": 533,
+      "quote": "@CacheNamespace",
+      "prefix": "类\n类型别名，等价 <typeAlias>\n\n\n",
+      "suffix": "\n接口\n二级缓存\n\n\n@MapKey\n方法\n多行",
+      "color": "blue",
+      "note": "",
+      "created": 1796647985.077655
+    },
+    {
+      "id": "amxd9uu4s893f33",
+      "block_line": 84,
+      "offset": 211,
+      "quote": "exist = false",
+      "prefix": "）\n\n\n@TableField\n普通字段\n列名、",
+      "suffix": "（不是列）、select = false（列在但",
+      "color": "blue",
+      "note": "",
+      "created": 1796648042.7684877
+    }
+  ]
+}
