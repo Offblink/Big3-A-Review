@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "doc": "05-阈值处理.md",
+  "annotations": [
+    {
+      "id": "amxgvy9gd1e2ks5",
+      "block_line": 33,
+      "offset": 1,
+      "quote": "2. THRESH_TOZERO 的语义（判断） ·期末54",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "汇总一下各参数的语义",
+      "created": 1796866552.7110298
+    },
+    {
+      "id": "amxgw0mq3nc7aki",
+      "block_line": 49,
+      "offset": 2,
+      "quote": "A ❌ blockSize 越大，局部适应性越强、细节保留越多：窗口越大越接近全局阈值，局部适应性反而变弱。",
+      "prefix": "\n\n",
+      "suffix": "\nB ✅ adaptiveMethod 可取 M",
+      "color": "yellow",
+      "note": "这个参数到底是干嘛的？",
+      "created": 1796866663.18543
+    },
+    {
+      "id": "amxgw1wakpz15dm",
+      "block_line": 49,
+      "offset": 112,
+      "quote": "C 会从邻域均值或高斯加权均值中减去：T = 局部均值 − C。",
+      "prefix": "GAUSSIAN_C：只有这两个取值。\nC ✅ ",
+      "suffix": "\nD ✅ blockSize 必须是大于 1 的",
+      "color": "yellow",
+      "note": "啥意思？？",
+      "created": 1796866722.2381434
+    },
+    {
+      "id": "amxgwzgbi3d7wap",
+      "block_line": 55,
+      "offset": 1,
+      "quote": "4. MEAN_C 自适应阈值：邻域均值 110、C=15 ·期末56",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "那如果采用高斯C呢？",
+      "created": 1796868287.8397424
+    }
+  ]
+}

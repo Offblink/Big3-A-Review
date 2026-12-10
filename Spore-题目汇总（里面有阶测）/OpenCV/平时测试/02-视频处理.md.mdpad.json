@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "doc": "02-视频处理.md",
+  "annotations": [
+    {
+      "id": "amxhc6a8e4004mc",
+      "block_line": 41,
+      "offset": 263,
+      "quote": "无法随机访问",
+      "prefix": "问\nD ✅ 「通过网络或设备实时传输的动态数据，",
+      "suffix": "，以连续流式方式播放」：正是视频流的定义，与解析",
+      "color": "blue",
+      "note": "",
+      "created": 1796893800.7835948
+    },
+    {
+      "id": "amxhc7av5fia2d3",
+      "block_line": 50,
+      "offset": 1,
+      "quote": "解答：(width, height)",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "img中时先高再宽",
+      "created": 1796893848.2590897
+    },
+    {
+      "id": "amxhc9hmz1zmbn9",
+      "block_line": 77,
+      "offset": 1,
+      "quote": "解析：FourCC是Four Character Code的缩写，意为四字符代码，由4个字符组成。",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796893950.3486652
+    },
+    {
+      "id": "amxhcbihysnt4wr",
+      "block_line": 103,
+      "offset": 81,
+      "quote": "B ✅ 「用 cap.set(cv2.CAP_PROP_POS_FRAMES, new_pos) 实现快进与后退」：POS_FRAMES 按帧号定位，可向前也可向后跳",
+      "prefix": "at/ndarray，可直接 cvtColor\n",
+      "suffix": "\nC ✅ 「通过 cv2.waitKey() 的",
+      "color": "blue",
+      "note": "又说不能随机读取？这里的new_pos是啥？",
+      "created": 1796894044.7753942
+    },
+    {
+      "id": "amxhcbsume3srl9",
+      "block_line": 103,
+      "offset": 193,
+      "quote": "ord()",
+      "prefix": "「通过 cv2.waitKey() 的返回值与 ",
+      "suffix": " 配合判断按键」：waitKey 返回键码，惯例",
+      "color": "yellow",
+      "note": "这啥",
+      "created": 1796894058.1920831
+    },
+    {
+      "id": "amxhdetsim2s9st",
+      "block_line": 146,
+      "offset": 2,
+      "quote": "A ❌ 「cv2.CAP_PROP_AUDIO_SAMPLERATE（音频采样率）」：该枚举在常规 OpenCV 里不存在（音频相关是 CAP_PROP_AUDIO_SAMPLES_PER_SECOND），cap.get 取不到",
+      "prefix": "\n\n",
+      "suffix": "\nB ✅ 「cv2.CAP_PROP_FRAME",
+      "color": "blue",
+      "note": "",
+      "created": 1796895878.9964163
+    }
+  ]
+}

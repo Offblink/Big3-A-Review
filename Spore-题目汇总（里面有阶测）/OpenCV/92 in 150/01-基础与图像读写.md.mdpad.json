@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "doc": "01-基础与图像读写.md",
+  "annotations": [
+    {
+      "id": "amxgrrldvgglal7",
+      "block_line": 58,
+      "offset": 66,
+      "quote": "灰度图只有 1 通道",
+      "prefix": "×w×c。\nB ❌ 所有图像都必须是 3 通道：",
+      "suffix": "，灰度/二值都是合法图像。\nC ✅ img.dt",
+      "color": "blue",
+      "note": "",
+      "created": 1796859523.0823412
+    },
+    {
+      "id": "amxgrsjt6m8e7mm",
+      "block_line": 58,
+      "offset": 170,
+      "quote": "灰度 shape 是 (h, w) 两个元素，ndim 为 2",
+      "prefix": "\nD ❌ 灰度图像的 shape 只有一个元素：",
+      "suffix": "。\nE ✅ img.shape 返回（高度, 宽",
+      "color": "blue",
+      "note": "",
+      "created": 1796859567.6920574
+    },
+    {
+      "id": "amxgru53a9jn78v",
+      "block_line": 84,
+      "offset": 4,
+      "quote": "512×512×3",
+      "prefix": "\n解析：",
+      "suffix": " = 786 432 字节 = 768 KB。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796859641.9282446
+    },
+    {
+      "id": "amxgrv9piqlj14e",
+      "block_line": 93,
+      "offset": 1,
+      "quote": "5. imread 读取失败（路径不存在）的返回值 ·期末5",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796859694.5676584
+    },
+    {
+      "id": "amxgrvyx9eybbl3",
+      "block_line": 106,
+      "offset": 1,
+      "quote": "6. imread 灰度/保留 alpha 的 flags 数值 ·期末6",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "详细解释",
+      "created": 1796859727.2466252
+    },
+    {
+      "id": "amxgs6xjs992ks0",
+      "block_line": 167,
+      "offset": 43,
+      "quote": "imwrite 成功返回 True",
+      "prefix": "ey 才刷新；imread 失败返回 None；",
+      "suffix": "；imread 默认彩色、通道顺序 BGR，所以",
+      "color": "yellow",
+      "note": "那如果失败了呢",
+      "created": 1796860238.6827655
+    },
+    {
+      "id": "amxgscz019sy703",
+      "block_line": 135,
+      "offset": 154,
+      "quote": "D ❌ cv2.IMREAD_COLOR：默认只读 3 通道 BGR，alpha 仍被丢掉。",
+      "prefix": "部通道，结果 shape=(h, w, 4)。\n",
+      "suffix": "\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796860520.5024555
+    },
+    {
+      "id": "amxgsin55x0yxjd",
+      "block_line": 213,
+      "offset": 274,
+      "quote": "F ❌ 安装 OpenCV-Python 时使用的包名是 cv2：pip 安装名是 opencv-python，cv2 只是 import 名。",
+      "prefix": "功能：imshow/waitKey 就在这里。\n",
+      "suffix": "\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796860785.068406
+    },
+    {
+      "id": "amxgsjvzydy86og",
+      "block_line": 220,
+      "offset": 1,
+      "quote": "16. OpenCV 特点与安装的正确说法（多选） ·期末16",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "E选项？？",
+      "created": 1796860843.2002149
+    }
+  ]
+}

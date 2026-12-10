@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "doc": "04-图像滤波.md",
+  "annotations": [
+    {
+      "id": "amxguj7jbwllwml",
+      "block_line": 41,
+      "offset": 25,
+      "quote": "空间距离加权",
+      "prefix": "\nA ❌ cv2.GaussianBlur：只按",
+      "suffix": "，边缘会被一起平均掉。\nB ❌ cv2.blur",
+      "color": "blue",
+      "note": "",
+      "created": 1796864170.7290876
+    },
+    {
+      "id": "amxgv9gwrz3gax6",
+      "block_line": 54,
+      "offset": 43,
+      "quote": "核越大邻域越广，只会更模糊",
+      "prefix": "的邻域少，模糊反而更弱。\nB ❌ 核越大越清晰：",
+      "suffix": "。\nC ✅ 15×15 更模糊，细节损失更多：大",
+      "color": "blue",
+      "note": "",
+      "created": 1796865395.9340389
+    },
+    {
+      "id": "amxgvcv96npj9s2",
+      "block_line": 78,
+      "offset": 4,
+      "quote": "sigma 增大",
+      "prefix": "\n解析：",
+      "suffix": " → 权重分布变宽 → 平滑（模糊）效果增强。\n",
+      "color": "yellow",
+      "note": "越扁平，kernelSize越大，越模糊",
+      "created": 1796865554.4927933
+    },
+    {
+      "id": "amxgve471bewx1m",
+      "block_line": 94,
+      "offset": 11,
+      "quote": "中值",
+      "prefix": "\n解析：中值滤波取窗口",
+      "suffix": "，属非线性滤波；它的核权重不是高斯函数，也不做加",
+      "color": "yellow",
+      "note": "中位数",
+      "created": 1796865612.741583
+    },
+    {
+      "id": "amxgven1o07nvzu",
+      "block_line": 94,
+      "offset": 15,
+      "quote": "非线性滤波",
+      "prefix": "\n解析：中值滤波取窗口中值，属",
+      "suffix": "；它的核权重不是高斯函数，也不做加权求和。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796865637.1688926
+    },
+    {
+      "id": "amxgvgay1sqb4sv",
+      "block_line": 110,
+      "offset": 9,
+      "quote": "ksize",
+      "prefix": "\n解析：3 就是 ",
+      "suffix": "，代表 3×3 窗口，不是通道数、迭代次数或阈值",
+      "color": "yellow",
+      "note": "别再写KernelSize",
+      "created": 1796865714.7949212
+    },
+    {
+      "id": "amxgvgxdop55fl0",
+      "block_line": 112,
+      "offset": 53,
+      "quote": "medianBlur 只做一次，没有迭代参数",
+      "prefix": "三通道会逐通道各自处理。\nB ❌ 迭代 3 次：",
+      "suffix": "。\nC ❌ 阈值取 3：中值滤波没有阈值概念。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796865743.871569
+    },
+    {
+      "id": "amxgvgzkhdychx2",
+      "block_line": 112,
+      "offset": 87,
+      "quote": "中值滤波没有阈值概念",
+      "prefix": " 只做一次，没有迭代参数。\nC ❌ 阈值取 3：",
+      "suffix": "。\nD ✅ 核为 3×3，即取 9 个邻域像素的",
+      "color": "blue",
+      "note": "",
+      "created": 1796865746.7064786
+    },
+    {
+      "id": "amxgvh8opu7d969",
+      "block_line": 112,
+      "offset": 16,
+      "quote": "ksize 与通道数无关，三通道会逐通道各自处理",
+      "prefix": "\n\nA ❌ 只处理 3 个通道：",
+      "suffix": "。\nB ❌ 迭代 3 次：medianBlur ",
+      "color": "blue",
+      "note": "不需要提前转灰度",
+      "created": 1796865758.5225909
+    },
+    {
+      "id": "amxgvjwou581tnt",
+      "block_line": 125,
+      "offset": 81,
+      "quote": "同时考虑空间距离与灰度差",
+      "prefix": "糊边缘：等权平均把边缘也抹平。\nC ✅ 双边滤波",
+      "suffix": "，能保边：灰度差大的邻居权重被压到极小。\nD ✅",
+      "color": "blue",
+      "note": "",
+      "created": 1796865882.9451067
+    },
+    {
+      "id": "amxgvkuewimbh48",
+      "block_line": 125,
+      "offset": 181,
+      "quote": "两个权重",
+      "prefix": "四种滤波器的计算量基本相同：中值要排序、双边要算",
+      "suffix": "，都比均值贵。\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796865926.650079
+    },
+    {
+      "id": "amxgvmwqoq5j7a9",
+      "block_line": 139,
+      "offset": 188,
+      "quote": "自定义核实现卷积：这正是它的用途",
+      "prefix": "漂移。\nE ✅ cv2.filter2D 可以用",
+      "suffix": "。\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796866022.977531
+    },
+    {
+      "id": "amxhb8lcnxv4crm",
+      "block_line": 173,
+      "offset": 1,
+      "quote": "解答：D(与原图的差异越小、质量越好)",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796892228.8898647
+    }
+  ]
+}

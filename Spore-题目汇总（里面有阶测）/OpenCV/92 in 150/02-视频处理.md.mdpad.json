@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "doc": "02-视频处理.md",
+  "annotations": [
+    {
+      "id": "amxgta5huxn7g4w",
+      "block_line": 50,
+      "offset": 44,
+      "quote": "ret 为 bool",
+      "prefix": "d() 返回 (ret, frame) 两部分，",
+      "suffix": "。\n",
+      "color": "yellow",
+      "note": "什么含义？",
+      "created": 1796862068.566625
+    },
+    {
+      "id": "amxgts6zmpox4dn",
+      "block_line": 107,
+      "offset": 68,
+      "quote": "C ✅ int(1000 / fps)：每帧间隔毫秒数 = 1000/fps，取整后正好原速。",
+      "prefix": " × fps：乘反了，帧率越高每帧等待应越短。\n",
+      "suffix": "\nD ❌ 0：waitKey(0) 会一直阻塞等",
+      "color": "blue",
+      "note": "",
+      "created": 1796862910.3083386
+    }
+  ]
+}

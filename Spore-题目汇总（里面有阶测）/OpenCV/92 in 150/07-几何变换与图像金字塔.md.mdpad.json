@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "doc": "07-几何变换与图像金字塔.md",
+  "annotations": [
+    {
+      "id": "amxgypgwlo447b2",
+      "block_line": 47,
+      "offset": 14,
+      "quote": "整数格点",
+      "prefix": "\n解析：旋转后的坐标一般不是",
+      "suffix": "，必须由邻域像素插值（最近邻/双线性/双三次）得",
+      "color": "yellow",
+      "note": "为什么一定是整数格点？",
+      "created": 1796871181.271904
+    },
+    {
+      "id": "amxgytsz7ye6ht9",
+      "block_line": 55,
+      "offset": 25,
+      "quote": "减半",
+      "prefix": "解析：pyrDown 先高斯平滑再降采样，宽高各",
+      "suffix": " → 320×240。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796871383.541764
+    },
+    {
+      "id": "amxgyvhvxfg1yn1",
+      "block_line": 78,
+      "offset": 110,
+      "quote": "上采样后会变模糊：降采样时丢的高频找不回来",
+      "prefix": "pyrUp 不是 pyrDown 的精确逆运算，",
+      "suffix": "。\nD ✅ 高斯金字塔由逐层高斯平滑加降采样构成",
+      "color": "blue",
+      "note": "",
+      "created": 1796871462.4811082
+    },
+    {
+      "id": "amxgywb9zdn2d75",
+      "block_line": 78,
+      "offset": 150,
+      "quote": "降采样",
+      "prefix": "频找不回来。\nD ✅ 高斯金字塔由逐层高斯平滑加",
+      "suffix": "构成：每层都先平滑再取样。\nE ✅ 每上一层，宽",
+      "color": "yellow",
+      "note": "注意：金字塔都是自顶向下建造的😄",
+      "created": 1796871500.5692532
+    },
+    {
+      "id": "amxgyyica2wbk3w",
+      "block_line": 78,
+      "offset": 66,
+      "quote": "图像融合正是金字塔的经典用途。",
+      "prefix": "\nB ❌ 金字塔只能用于图像压缩，不能用于融合：",
+      "suffix": "\nC ✅ pyrUp 不是 pyrDown 的精",
+      "color": "blue",
+      "note": "",
+      "created": 1796871603.0369499
+    },
+    {
+      "id": "amxgz9le1zadfup",
+      "block_line": 92,
+      "offset": 74,
+      "quote": "透视下平行线可以交于灭点",
+      "prefix": "性。\nB ✅ 仿射保持平行性，透视不保持平行性：",
+      "suffix": "。\nC ❌ 两者完全等价，只是函数名不同：矩阵一",
+      "color": "blue",
+      "note": "",
+      "created": 1796872120.2083566
+    },
+    {
+      "id": "amxgzaaq0drj08m",
+      "block_line": 92,
+      "offset": 170,
+      "quote": "求矩阵至少 3/4 对，多余点可用最小二乘",
+      "prefix": " 对点，透视只能用 4 对点且不能多于 4 对：",
+      "suffix": "。\n\n",
+      "color": "yellow",
+      "note": "展开讲讲",
+      "created": 1796872153.038163
+    },
+    {
+      "id": "amxgzhbyy3rz8gr",
+      "block_line": 97,
+      "offset": 1,
+      "quote": "7. 求 2×3 / 3×3 变换矩阵的函数 ·期末71",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "不懂：为什么是2×3或3×3？\n这是如何与”对点“联系上的？\n",
+      "created": 1796872481.243449
+    },
+    {
+      "id": "amxgzjowoekun7n",
+      "block_line": 113,
+      "offset": 41,
+      "quote": "B ❌ INTER_NEAREST 最平滑，适合放大显示：它最粗糙，放大后是明显锯齿。",
+      "prefix": "在整数格点上，需插值：反向映射回来是小数坐标。\n",
+      "suffix": "\nC ✅ getAffineTransform ",
+      "color": "yellow",
+      "note": "介绍一下相关参数，你最好联系函数介绍",
+      "created": 1796872591.3222942
+    }
+  ]
+}

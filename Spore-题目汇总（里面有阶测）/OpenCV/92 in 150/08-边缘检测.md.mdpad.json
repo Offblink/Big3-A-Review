@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "doc": "08-边缘检测.md",
+  "annotations": [
+    {
+      "id": "amxh6ba2lzxop43",
+      "block_line": 64,
+      "offset": 20,
+      "quote": "ddepth",
+      "prefix": "\n4. Sobel 求 x 方向梯度与 ",
+      "suffix": " 取值 ·期末76\n",
+      "color": "yellow",
+      "note": "讲一下这参数",
+      "created": 1796883956.1625903
+    },
+    {
+      "id": "amxh6egbh7otdz4",
+      "block_line": 80,
+      "offset": 128,
+      "quote": "cv2.magnitude",
+      "prefix": "图像：输出是单通道灰度或二值图。\nD ✅ 可用 ",
+      "suffix": " 由 gx、gy 合成梯度幅值：即 √(gx²+",
+      "color": "yellow",
+      "note": "所以这函数是将gx和gy合成梯度？",
+      "created": 1796884104.2223227
+    },
+    {
+      "id": "amxh6he5m6u3hbk",
+      "block_line": 80,
+      "offset": 177,
+      "quote": "convertScaleAbs",
+      "prefix": "度幅值：即 √(gx²+gy²)。\nE ✅ 用 ",
+      "suffix": " 把 CV_64F 结果转成 uint8 以便显",
+      "color": "yellow",
+      "note": "那这个函数，以及上面求梯度的函数等之间的先后顺序是什么？",
+      "created": 1796884241.3874748
+    }
+  ]
+}

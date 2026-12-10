@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "doc": "06-形态学操作.md",
+  "annotations": [
+    {
+      "id": "amxgxjsycdz7ulb",
+      "block_line": 33,
+      "offset": 15,
+      "quote": "去小噪点/小物体",
+      "prefix": "\n解析：开运算=先腐蚀后膨胀→",
+      "suffix": "；闭运算=先膨胀后腐蚀→填孔洞。题干把两者说反了",
+      "color": "blue",
+      "note": "",
+      "created": 1796869237.3349814
+    },
+    {
+      "id": "amxgxjvfwfjizuz",
+      "block_line": 33,
+      "offset": 35,
+      "quote": "填孔洞",
+      "prefix": "后膨胀→去小噪点/小物体；闭运算=先膨胀后腐蚀→",
+      "suffix": "。题干把两者说反了。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796869240.5587585
+    },
+    {
+      "id": "amxgxmkahro45lv",
+      "block_line": 49,
+      "offset": 33,
+      "quote": "n 次 3×3 ≈ (2n+1)×(2n+1)",
+      "prefix": "：3×3 两次 ≈ 5×5 一次（3+3−1）；",
+      "suffix": "。\n",
+      "color": "yellow",
+      "note": "那n次i×i呢",
+      "created": 1796869366.0876722
+    },
+    {
+      "id": "amxgxo5ajqxderx",
+      "block_line": 64,
+      "offset": 31,
+      "quote": "B ❌ 扩大成 3×3：那是膨胀的效果，腐蚀只会缩小前景。",
+      "prefix": "度值减半：腐蚀是形态学集合运算，不做灰度算术。\n",
+      "suffix": "\nC ✅ 被消除：3×3 核要求 8 邻域全为前",
+      "color": "blue",
+      "note": "",
+      "created": 1796869439.9509022
+    },
+    {
+      "id": "amxgxrd6rxycnnk",
+      "block_line": 77,
+      "offset": 172,
+      "quote": "E ✅ 顶帽 = 原图 − 开运算结果，突出比周围亮的小区域：亮点先被开运算削掉再相减。",
+      "prefix": "完全相同：一个突出亮小区域，一个突出暗小区域。\n",
+      "suffix": "\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796869590.1532712
+    },
+    {
+      "id": "amxgxrg09pmq8ru",
+      "block_line": 77,
+      "offset": 91,
+      "quote": "C ✅ 黑帽 = 闭运算结果 − 原图，突出比周围暗的小区域：暗点先被闭运算填掉再相减。",
+      "prefix": "yEx 一个函数完成：靠 op 参数切换操作。\n",
+      "suffix": "\nD ❌ 顶帽与黑帽的结果完全相同：一个突出亮小",
+      "color": "blue",
+      "note": "",
+      "created": 1796869593.8038285
+    },
+    {
+      "id": "amxgyi3171pd3ss",
+      "block_line": 91,
+      "offset": 97,
+      "quote": "C ❌ 十字形结构元素对细长目标更敏感：十字核只沿水平/垂直方向取邻域，适合水平/垂直的细长结构（直线、表格线），也常用于边缘/角点的命中-击不中检测；题干笼统说“细长目标”没限定方向，斜向细线反而更钝，故判错。",
+      "prefix": "定运算效果：矩形、椭圆、十字核的处理结果不同。\n",
+      "suffix": "\nD ✅ 结构元素越大，腐蚀/膨胀的作用越强：邻",
+      "color": "yellow",
+      "note": "课本的写法是边缘或角点，你看看解析要改吗？此题存疑，也许我该去问老师。",
+      "created": 1796870836.7055132
+    }
+  ]
+}

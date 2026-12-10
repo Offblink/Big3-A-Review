@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "doc": "09-轮廓与形状.md",
+  "annotations": [
+    {
+      "id": "amxh72xs5ilggub",
+      "block_line": 35,
+      "offset": 4,
+      "quote": "凸包是包住轮廓的最小凸多边形",
+      "prefix": "\n解析：",
+      "suffix": "，其面积必然 ≥ 原轮廓面积。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796885246.5993795
+    },
+    {
+      "id": "amxh73spxeke8td",
+      "block_line": 57,
+      "offset": 4,
+      "quote": "NumPy 索引是 [行, 列] = [y, x]",
+      "prefix": "\n解析：",
+      "suffix": "，返回该点 BGR 三元组；img[x, y] ",
+      "color": "blue",
+      "note": "",
+      "created": 1796885286.6954486
+    },
+    {
+      "id": "amxh74j52bi6z6f",
+      "block_line": 37,
+      "offset": 1,
+      "quote": "2. 轮廓基本属性与函数的正确说法（多选） ·期末79",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "介绍一下这几个函数（结合函数名）",
+      "created": 1796885320.9361339
+    },
+    {
+      "id": "amxh7ojz242rvs0",
+      "block_line": 68,
+      "offset": 1,
+      "quote": "解答：findContours(..., cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)；drawContours(...)",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "第一空可以只写方法名()吗",
+      "created": 1796886255.1354187
+    },
+    {
+      "id": "amxh7zon4ub5aa4",
+      "block_line": 85,
+      "offset": 1,
+      "quote": "6. RETR_EXTERNAL 与 RETR_TREE 的区别 ·期末83",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "这是哪个函数的参数？相关参数还有哪些？介绍一下",
+      "created": 1796886774.4025764
+    },
+    {
+      "id": "amxh80jx8dgyzev",
+      "block_line": 98,
+      "offset": 2,
+      "quote": ". 轮廓层级 hierarchy 能否区分外轮廓与孔洞（判断） ·期末84",
+      "prefix": "\n7",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "豁，这个函数这么吊，给我介绍一下",
+      "created": 1796886814.9424818
+    }
+  ]
+}

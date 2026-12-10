@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "doc": "03-通道与色彩空间.md",
+  "annotations": [
+    {
+      "id": "amxgtxlnw8kbm1g",
+      "block_line": 43,
+      "offset": 103,
+      "quote": "Lab 色彩空间的三通道",
+      "prefix": "olor 转过去。\nC ❌ 亮度、a、b：那是 ",
+      "suffix": "。\nD ✅ 蓝、绿、红：默认 BGR 存储，sp",
+      "color": "blue",
+      "note": "",
+      "created": 1796863162.6057987
+    },
+    {
+      "id": "amxgu25t99t4wyu",
+      "block_line": 78,
+      "offset": 124,
+      "quote": "返回的是新数组，不共享内存",
+      "prefix": "split 得到的三个通道与原图共享同一块内存：",
+      "suffix": "。\nD ❌ merge 一次最多只能合并 3 个",
+      "color": "yellow",
+      "note": "关键在于数组之间相互独立，因此绝不共享内存",
+      "created": 1796863375.347228
+    },
+    {
+      "id": "amxgu3b5i7yvy03",
+      "block_line": 78,
+      "offset": 205,
+      "quote": "BGR 图像",
+      "prefix": "BGRA。\nE ✅ cv2.split() 把 ",
+      "suffix": "拆成 B、G、R 三个单通道数组：按存储顺序拆。",
+      "color": "yellow",
+      "note": "为啥不是RGB",
+      "created": 1796863428.9196064
+    },
+    {
+      "id": "amxgu57tmftg1du",
+      "block_line": 85,
+      "offset": 1,
+      "quote": "5. 按 [b,g,r] 顺序 merge 能否还原原图（判断） ·期末33",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "对比第七题",
+      "created": 1796863517.9156902
+    },
+    {
+      "id": "amxgu5v6mxhefwd",
+      "block_line": 118,
+      "offset": 4,
+      "quote": "色调（色相）",
+      "prefix": "\n解答：",
+      "suffix": "；饱和度\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796863548.1916847
+    },
+    {
+      "id": "amxguap2xovucbc",
+      "block_line": 142,
+      "offset": 1,
+      "quote": "11. HSV 颜色分割的优势（多选） ·期末39",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "介绍一下HSV三参数的取值范围",
+      "created": 1796863773.5651338
+    }
+  ]
+}

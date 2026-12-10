@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "doc": "01-基础与图像读写.md",
+  "annotations": [
+    {
+      "id": "amxhbc88jm8k0wr",
+      "block_line": 38,
+      "offset": 5,
+      "quote": "- A：✔ 窗口由 winname 唯一标识，同名再次 imshow 是把窗口内容换成新图，旧图被覆盖。",
+      "prefix": "\n解析：\n",
+      "suffix": "\n- B：✘ 复用窗口名是合法用法，不会抛错也不",
+      "color": "blue",
+      "note": "",
+      "created": 1796892398.5168264
+    },
+    {
+      "id": "amxhbi434nao2xb",
+      "block_line": 74,
+      "offset": 5,
+      "quote": "- A：0~100 ✘ 那是 IMWRITE_JPEG_QUALITY 的取值范围。",
+      "prefix": "\n解析：\n",
+      "suffix": "\n- B：0~10 ✘ 上界错了，PNG 压缩级",
+      "color": "blue",
+      "note": "",
+      "created": 1796892673.0728285
+    },
+    {
+      "id": "amxhbu6qqtfu757",
+      "block_line": 98,
+      "offset": 189,
+      "quote": "- D：Willow Garage ✔ 2008 年接手支持 OpenCV，推动其社区化，并把视觉库带进 PR2 等机器人项目，\"机器人视觉应用\"正对应它。",
+      "prefix": "- C：微软 ✘ 未参与 OpenCV 开发。\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796893236.3884563
+    },
+    {
+      "id": "amxhbvhb78a0vc9",
+      "block_line": 119,
+      "offset": 90,
+      "quote": "只有较新的 OpenCV 源码才切到 Apache 2.0",
+      "prefix": "课程版本（3.x/4.x 早期）用的是 BSD；",
+      "suffix": "，按讲义口径不选它。\n- C：BSD-3 条款 ",
+      "color": "blue",
+      "note": "",
+      "created": 1796893296.7411852
+    },
+    {
+      "id": "amxhc4qjfieul6s",
+      "block_line": 182,
+      "offset": 88,
+      "quote": "delay = -1（写 0 也等效）",
+      "prefix": "则可能白屏/无响应）。第 2 空问\"无限等待\"，",
+      "suffix": "表示一直等到有键按下，正数则是等待的毫秒数。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796893728.604302
+    }
+  ]
+}
