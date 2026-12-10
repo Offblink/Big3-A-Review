@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "doc": "填空题专项.md",
+  "annotations": [
+    {
+      "id": "amxhuata1noags6",
+      "block_line": 119,
+      "offset": 4,
+      "quote": "COLOR",
+      "prefix": "\n解答：",
+      "suffix": "_BGR2HSV；COLOR_BGR2GRAY\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796924245.1810863
+    },
+    {
+      "id": "amxhubc2vfjanit",
+      "block_line": 143,
+      "offset": 4,
+      "quote": "cv2.blur(img, (3,3))；cv2.medianBlur(img, 3)",
+      "prefix": "\n解答：",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796924269.5455759
+    },
+    {
+      "id": "amxhubfymkx9uy2",
+      "block_line": 158,
+      "offset": 12,
+      "quote": "morphologyEx()",
+      "prefix": "\n解答：erode()；",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796924274.5767767
+    },
+    {
+      "id": "amxhuc6czf09rfx",
+      "block_line": 182,
+      "offset": 4,
+      "quote": "getAffineTransform()；getPerspectiveTransform()",
+      "prefix": "\n解答：",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796924308.789927
+    },
+    {
+      "id": "amxhucj163yrzh8",
+      "block_line": 195,
+      "offset": 4,
+      "quote": "cv2.Sobel(src, cv2.CV_64F, 1, 0, ksize=3)",
+      "prefix": "\n解答：",
+      "suffix": "；cv2.CV_64F\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796924325.2114391
+    }
+  ]
+}

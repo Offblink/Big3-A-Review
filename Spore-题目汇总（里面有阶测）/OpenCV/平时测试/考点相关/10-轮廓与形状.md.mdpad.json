@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "doc": "10-轮廓与形状.md",
+  "annotations": [
+    {
+      "id": "amxhq1jdtgs8sa2",
+      "block_line": 59,
+      "offset": 1,
+      "quote": "3. 第07题 轮廓 Contour 概念辨 ·旧94",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796917093.9875476
+    },
+    {
+      "id": "amxhq20s756jklr",
+      "block_line": 67,
+      "offset": 147,
+      "quote": "对阈值二值图直接 findContours 即可，不需要边缘检测",
+      "prefix": "未必闭合\nD ❌ 「只能通过边缘检测直接得到」：",
+      "suffix": "\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796917116.5377398
+    },
+    {
+      "id": "amxhq3o5uz8op08",
+      "block_line": 96,
+      "offset": 1,
+      "quote": "5. 第11题 Hu不变矩数量 ·旧98",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "可以说对于“仿射”具有不变性吗",
+      "created": 1796917193.4927268
+    },
+    {
+      "id": "amxhq4fbeehxovf",
+      "block_line": 109,
+      "offset": 1,
+      "quote": "6. 第20题 cv2 moments零阶矩 ·旧107",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "到底什么是Moment",
+      "created": 1796917228.684486
+    },
+    {
+      "id": "amxhq4xkm58fayy",
+      "block_line": 126,
+      "offset": 1,
+      "quote": "解答：CONTOURS_MATCH_I1、I2、I3",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796917252.3478544
+    },
+    {
+      "id": "amxhq5g5j9k19hj",
+      "block_line": 140,
+      "offset": 1,
+      "quote": "解答：CHAIN_APPROX_NONE、SIMPLE、TC89_L1、TC89_KCOS",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796917276.4253259
+    },
+    {
+      "id": "amxhq6ng7m7h1t5",
+      "block_line": 169,
+      "offset": 210,
+      "quote": "contourArea/arcLength 阈值筛除小轮廓",
+      "prefix": "✅ 「提取后可用面积、周长等特征过滤噪声轮廓」：",
+      "suffix": "\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796917332.5368116
+    },
+    {
+      "id": "amxhq86my9vjzfz",
+      "block_line": 231,
+      "offset": 1,
+      "quote": "解答：cv2.matchShapes()",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796917404.0611625
+    },
+    {
+      "id": "amxhq8kbgfkj0hc",
+      "block_line": 241,
+      "offset": 29,
+      "quote": "值越小表示两个轮廓越相似",
+      "prefix": "v2.matchShapes返回的是距离度量值，",
+      "suffix": "，而非越大。\n",
+      "color": "yellow",
+      "note": "类似于相减的差",
+      "created": 1796917421.789721
+    },
+    {
+      "id": "amxhqax07bw5ijg",
+      "block_line": 259,
+      "offset": 1,
+      "quote": "19. 第28题 轮廓基本属性计算函数 ·旧141",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "这道题我查书，BE也算",
+      "created": 1796917531.5458992
+    },
+    {
+      "id": "amxhqioh1km8wps",
+      "block_line": 144,
+      "offset": 242,
+      "quote": "枚举中不存在",
+      "prefix": "❌ 「cv2.CHAIN_APPROX_DP」：",
+      "suffix": "，DP 是 approxPolyDP 的 Dou",
+      "color": "blue",
+      "note": "",
+      "created": 1796917893.7363372
+    },
+    {
+      "id": "amxhqjc3gb8amvq",
+      "block_line": 223,
+      "offset": 1,
+      "quote": "解答：cv2.HuMoments()",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796917924.350004
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "doc": "09-边缘检测.md",
+  "annotations": [
+    {
+      "id": "amxhp86scqots1p",
+      "block_line": 27,
+      "offset": 2,
+      "quote": "1. 第02题 cv2 Sobel函数原型 ·旧89",
+      "prefix": "\n\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796915724.639986
+    },
+    {
+      "id": "amxhpd5ynrk9io8",
+      "block_line": 42,
+      "offset": 1,
+      "quote": "解析：Scharr算子使用特定的卷积核权重，相比Sobel具有更高的梯度计算精度和抗噪能力。",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796915956.8511958
+    },
+    {
+      "id": "amxhpjenx9axv1e",
+      "block_line": 49,
+      "offset": 1,
+      "quote": "3. 第17题 Canny边缘检测步骤 ⭐ ·旧104",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796916248.0636337
+    },
+    {
+      "id": "amxhpkoneyehow1",
+      "block_line": 106,
+      "offset": 22,
+      "quote": "高斯平滑",
+      "prefix": "\n解析：Sobel算子是一阶微分算子，结合了",
+      "suffix": "与微分求导，可计算梯度幅值和方向。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796916307.659781
+    },
+    {
+      "id": "amxhpl5r99d09yr",
+      "block_line": 108,
+      "offset": 191,
+      "quote": "3×3",
+      "prefix": "cian，Sobel 不是\nE ✅ 「使用两个 ",
+      "suffix": " 卷积核分别计算 x、y 方向梯度」：Gx 核与",
+      "color": "yellow",
+      "note": "一定是3×3吗",
+      "created": 1796916329.8298445
+    },
+    {
+      "id": "amxhpnj4o8jyenm",
+      "block_line": 122,
+      "offset": 112,
+      "quote": "双阈值加连接",
+      "prefix": "❌ 「只做一次固定阈值分割即可」：Canny 是",
+      "suffix": "，\"一次固定阈值\"是简单二值化\nE ✅ 「计算梯",
+      "color": "blue",
+      "note": "",
+      "created": 1796916440.4742208
+    },
+    {
+      "id": "amxhpnlxt8nng7a",
+      "block_line": 122,
+      "offset": 120,
+      "quote": "一次固定阈值\"是简单二值化",
+      "prefix": "定阈值分割即可」：Canny 是双阈值加连接，\"",
+      "suffix": "\nE ✅ 「计算梯度幅值与方向」：Sobel 求",
+      "color": "blue",
+      "note": "",
+      "created": 1796916444.115425
+    },
+    {
+      "id": "amxhppudjyr1jod",
+      "block_line": 150,
+      "offset": 33,
+      "quote": "常与高斯平滑结合成 LoG（B）",
+      "prefix": "cian 基于二阶导数（A），对噪声敏感（C），",
+      "suffix": "，能检测各方向边缘与快速变化区域（E）；它做二阶",
+      "color": "blue",
+      "note": "",
+      "created": 1796916548.3621554
+    },
+    {
+      "id": "amxhpqk3l54ugdp",
+      "block_line": 152,
+      "offset": 121,
+      "quote": "Laplacian 是差分求和",
+      "prefix": "计算的是邻域像素的平均值」：那是均值/方框滤波，",
+      "suffix": "\nE ✅ 「可检测多种方向的边缘与快速变化区域」",
+      "color": "blue",
+      "note": "",
+      "created": 1796916581.698858
+    },
+    {
+      "id": "amxhpscuj29o54s",
+      "block_line": 166,
+      "offset": 204,
+      "quote": "返回值是单通道二值图像」：输出 uint8 的 0/255 边缘图",
+      "prefix": "/3」：经验比例，保证弱边缘能被连接\nE ✅ 「",
+      "suffix": "\n\n",
+      "color": "blue",
+      "note": "你给我总结一下：阈值、边缘与轮廓，它们分别读入什么值，返回什么值？",
+      "created": 1796916665.6128592
+    }
+  ]
+}

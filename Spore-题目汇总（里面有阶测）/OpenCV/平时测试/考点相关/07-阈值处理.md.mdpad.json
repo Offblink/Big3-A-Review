@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "doc": "07-阈值处理.md",
+  "annotations": [
+    {
+      "id": "amxhnlvwdnxkhq9",
+      "block_line": 33,
+      "offset": 18,
+      "quote": "双峰直方图",
+      "prefix": "\n解析：大津法基于类间方差最大化，在",
+      "suffix": "上能最有效地将目标和背景分开。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796913004.4803789
+    },
+    {
+      "id": "amxhnmntmvgy7fn",
+      "block_line": 33,
+      "offset": 9,
+      "quote": "类间方差最大化",
+      "prefix": "\n解析：大津法基于",
+      "suffix": "，在双峰直方图上能最有效地将目标和背景分开。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796913040.6682336
+    },
+    {
+      "id": "amxhnnzqe8zsby2",
+      "block_line": 57,
+      "offset": 1,
+      "quote": "解答：cv2.threshold(img, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "那A呢？D的二指阈值为啥要？",
+      "created": 1796913102.7594407
+    },
+    {
+      "id": "amxhnr1z4hh87a6",
+      "block_line": 65,
+      "offset": 1,
+      "quote": "解答：B（二元组：实际使用的阈值 + 二值化结果）",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796913245.6351514
+    },
+    {
+      "id": "amxhnrtjr22swsv",
+      "block_line": 80,
+      "offset": 132,
+      "quote": "THRESH_BINARY/THRESH_BINARY_INV 属于 type 参数而非 adaptiveMethod。",
+      "prefix": "VE_THRESH_MEDIAN_C 并不存在，",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796913281.3696225
+    },
+    {
+      "id": "amxhnsa9amvcyow",
+      "block_line": 90,
+      "offset": 169,
+      "quote": "灰度直方图",
+      "prefix": "正是 Otsu 与固定阈值的区别\nE ✅ 「根据",
+      "suffix": "自动计算最优阈值」：遍历 0~255 找最大类间",
+      "color": "blue",
+      "note": "",
+      "created": 1796913303.0250425
+    },
+    {
+      "id": "amxhnthgrj5la0u",
+      "block_line": 110,
+      "offset": 1,
+      "quote": "7. 第33题 adaptiveThresh ·旧67",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796913359.0223188
+    },
+    {
+      "id": "amxhntvh8oeuxrb",
+      "block_line": 130,
+      "offset": 11,
+      "quote": "固定阈值二值化",
+      "prefix": "\n解析：OpenCV中",
+      "suffix": "对应的函数为cv2.threshold。\n",
+      "color": "blue",
+      "note": "为什么是二值化\n\n答：其实不止二值化，只是默认是。\n而且题干问的是函数，没问你type。",
+      "created": 1796913377.182165
+    },
+    {
+      "id": "amxhoa3qytlupkw",
+      "block_line": 162,
+      "offset": 1,
+      "quote": "12. 第55题 cv2 THRESH_TRU ·旧82",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "给我总结一下这几种type",
+      "created": 1796914134.394969
+    }
+  ]
+}

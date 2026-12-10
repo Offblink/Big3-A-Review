@@ -34,6 +34,17 @@
       "color": "yellow",
       "note": "那这个函数，以及上面求梯度的函数等之间的先后顺序是什么？",
       "created": 1796884241.3874748
+    },
+    {
+      "id": "amxhu4ekkru8vxn",
+      "block_line": 64,
+      "offset": 1,
+      "quote": "4. Sobel 求 x 方向梯度与 ddepth 取值 ·期末76",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796923946.182101
     }
   ]
 }

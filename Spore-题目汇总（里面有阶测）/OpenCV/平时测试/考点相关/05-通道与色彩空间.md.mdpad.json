@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "doc": "05-通道与色彩空间.md",
+  "annotations": [
+    {
+      "id": "amxhm4rnj9izlnl",
+      "block_line": 36,
+      "offset": 13,
+      "quote": "二维数组",
+      "prefix": "\n解答：数据结构相同（都是",
+      "suffix": "），但语义不同\n",
+      "color": "yellow",
+      "note": "为啥是二维数组",
+      "created": 1796910526.21446
+    },
+    {
+      "id": "amxhm6iqprzng9p",
+      "block_line": 75,
+      "offset": 62,
+      "quote": "B ✅ 「cv2.merge() 与 cv2.split() 互为逆过程」：split 拆、merge 合，顺序对应即可还原",
+      "prefix": "split 返回通道列表，每个元素是单通道数组\n",
+      "suffix": "\nC ✅ 「合并时通道顺序必须与目标图像的通道格",
+      "color": "yellow",
+      "note": "",
+      "created": 1796910607.971883
+    },
+    {
+      "id": "amxhm821qlx6g6u",
+      "block_line": 89,
+      "offset": 93,
+      "quote": "再按 BGR 合并即得原色",
+      "prefix": "原始色彩」：OpenCV 默认按 BGR 读图，",
+      "suffix": "\nC ✅ 「对三个通道而言共有 6 种排列组合方",
+      "color": "blue",
+      "note": "",
+      "created": 1796910679.6474216
+    },
+    {
+      "id": "amxhm9md1med41d",
+      "block_line": 116,
+      "offset": 223,
+      "quote": "inRange 在 HSV 上圈定颜色区间即典型做法",
+      "prefix": "or 转换\nE ✅ 「适合颜色分割与对象检测」：",
+      "suffix": "\n\n",
+      "color": "blue",
+      "note": "用于生成掩膜",
+      "created": 1796910752.6316707
+    },
+    {
+      "id": "amxhmlkj4fo6ws2",
+      "block_line": 122,
+      "offset": 1,
+      "quote": "7. 第25题 蓝色通道增强+H5V颜色空间 ·旧24",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "给我讲一下它们的顺序",
+      "created": 1796911310.129307
+    },
+    {
+      "id": "amxhmpmnm599iti",
+      "block_line": 183,
+      "offset": 4,
+      "quote": "L表示亮度，a、b表示色度分量（颜色对立维度）",
+      "prefix": "\n解析：",
+      "suffix": "。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796911499.5083365
+    },
+    {
+      "id": "amxhmqn1pd2pu2u",
+      "block_line": 208,
+      "offset": 4,
+      "quote": "(800, 600)",
+      "prefix": "\n解答：",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "为什么不是（800,600,1）",
+      "created": 1796911546.6703506
+    },
+    {
+      "id": "amxhms0nwbq5rim",
+      "block_line": 226,
+      "offset": 21,
+      "quote": "索引0、1、2分别对应蓝、绿、红，绿色索引为1",
+      "prefix": "\n解析：OpenCV图像通道顺序为BGR，",
+      "suffix": "。\n",
+      "color": "blue",
+      "note": "最后一个参数是通道的索引，按BGR顺序",
+      "created": 1796911610.9747944
+    },
+    {
+      "id": "amxhmtd34ef7tmx",
+      "block_line": 234,
+      "offset": 1,
+      "quote": "解析：单通道灰度图调用cv2.split()只返回一个通道，而非三个。",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796911673.7304487
+    },
+    {
+      "id": "amxhmtrf2leigte",
+      "block_line": 253,
+      "offset": 32,
+      "quote": "颜色校正与图像质量分析。",
+      "prefix": "彩空间的设计确实是为了更贴近人类视觉感知，常用于",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796911692.3038526
+    },
+    {
+      "id": "amxhmuaix244b96",
+      "block_line": 261,
+      "offset": 1,
+      "quote": "解析：YUV将亮度与色度分离，利用人眼特性便于压缩，广泛用于视频编码。",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796911717.0656164
+    }
+  ]
+}

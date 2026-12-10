@@ -131,7 +131,7 @@
       "prefix": "漂移。\nE ✅ cv2.filter2D 可以用",
       "suffix": "。\n\n",
       "color": "blue",
-      "note": "",
+      "note": "线性",
       "created": 1796866022.977531
     },
     {
@@ -144,6 +144,28 @@
       "color": "blue",
       "note": "",
       "created": 1796892228.8898647
+    },
+    {
+      "id": "amxhtzi28r6xf5y",
+      "block_line": 104,
+      "offset": 1,
+      "quote": "8. medianBlur(src, 3) 中 3 的含义 ·期末49",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796923717.4255095
+    },
+    {
+      "id": "amxhu0xsp38n18l",
+      "block_line": 169,
+      "offset": 1,
+      "quote": "13. PSNR 数值越大说明什么 ·期末89",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796923784.4750493
     }
   ]
 }

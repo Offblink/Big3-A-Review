@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "doc": "06-图像滤波.md",
+  "annotations": [
+    {
+      "id": "amxhmvxbw4ngr2o",
+      "block_line": 33,
+      "offset": 1,
+      "quote": "2. 双边滤波参数含义 ⭐ ·旧50",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "介绍一下这个函数",
+      "created": 1796911793.2779481
+    },
+    {
+      "id": "amxhnab45ez1ytl",
+      "block_line": 54,
+      "offset": 156,
+      "quote": "E ✅ 「属于线性滤波」：卷积求和，满足叠加性，故为线性",
+      "prefix": "」：均值滤波是等权，高斯是中心高、边缘低的加权\n",
+      "suffix": "\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796912464.3304589
+    },
+    {
+      "id": "amxhnberxknvjwy",
+      "block_line": 46,
+      "offset": 1,
+      "quote": "3. 第22题 高斯滤波性质判断 ⭐ ·旧60",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "也介绍一下这个函数",
+      "created": 1796912515.7270966
+    },
+    {
+      "id": "amxhndsq9ipx96w",
+      "block_line": 90,
+      "offset": 155,
+      "quote": "E ✅ 「属于非线性滤波」：权重依赖像素值本身，不满足线性叠加",
+      "prefix": "离与像素值差异」：双边 = 空间核 + 颜色核\n",
+      "suffix": "\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796912627.1232374
+    }
+  ]
+}

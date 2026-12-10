@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "doc": "08-形态学操作.md",
+  "annotations": [
+    {
+      "id": "amxhp2o92n0r52d",
+      "block_line": 43,
+      "offset": 93,
+      "quote": "C ✅ 「开运算能平滑物体的边界」：腐蚀去毛刺、膨胀复原，边界更光滑",
+      "prefix": "点与小物体」：先腐蚀抹掉小结构，再膨胀恢复主体\n",
+      "suffix": "\nD ✅ 「两者都是由腐蚀与膨胀组合而成的运算」",
+      "color": "blue",
+      "note": "",
+      "created": 1796915467.3360157
+    },
+    {
+      "id": "amxhp575ueo0bop",
+      "block_line": 41,
+      "offset": 35,
+      "quote": "闭运算",
+      "prefix": "边界，闭运算填孔，两者皆由腐蚀膨胀组合而成，A项",
+      "suffix": "不会明显扩大面积。\n",
+      "color": "yellow",
+      "note": "应该是膨胀夸大前景，缩小背景，腐蚀反之。",
+      "created": 1796915585.1583154
+    }
+  ]
+}
