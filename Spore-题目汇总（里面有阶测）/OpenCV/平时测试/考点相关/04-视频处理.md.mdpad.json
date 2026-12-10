@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "doc": "04-视频处理.md",
+  "annotations": [
+    {
+      "id": "amxhgh5p52gplng",
+      "block_line": 84,
+      "offset": 1,
+      "quote": "追问 2",
+      "prefix": "\n",
+      "suffix": "：ord() 是 Python 内置函数，把单个",
+      "color": "yellow",
+      "note": "",
+      "created": 1796901026.5974185
+    },
+    {
+      "id": "amxhgjz3r7ayok3",
+      "block_line": 125,
+      "offset": 4,
+      "quote": "(width, height)",
+      "prefix": "\n解答：",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "我觉得就是(width, height)\n你可以看看本文档第二题",
+      "created": 1796901158.0079093
+    }
+  ]
+}
