@@ -76,7 +76,7 @@
       "prefix": "\n",
       "suffix": "\n",
       "color": "blue",
-      "note": "存疑，待请教老师",
+      "note": "存疑，待请教老师\n\n答：就是❌️",
       "created": 1796639755.5728576
     },
     {
@@ -133,6 +133,17 @@
       "color": "yellow",
       "note": "",
       "created": 1796639856.7521646
+    },
+    {
+      "id": "amxfci59hmkz5md",
+      "block_line": 237,
+      "offset": 1,
+      "quote": "50. 第51题 Page对象获取总记录数的方",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796773421.8631296
     }
   ]
 }

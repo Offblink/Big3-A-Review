@@ -10,7 +10,7 @@
       "prefix": "\n",
       "suffix": "\n",
       "color": "yellow",
-      "note": "这里的调用指的是return顺便调用proceed()，表示成功执行（放行）",
+      "note": "这里的调用指的是proceed()顺便作为返回值return，表示成功执行（放行）",
       "created": 1796637686.8095288
     },
     {

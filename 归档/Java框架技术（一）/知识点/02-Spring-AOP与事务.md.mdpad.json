@@ -452,6 +452,17 @@
       "color": "blue",
       "note": "",
       "created": 1796646560.8939965
+    },
+    {
+      "id": "amxffo8nk83t8f8",
+      "block_line": 304,
+      "offset": 785,
+      "quote": "throw new RuntimeException",
+      "prefix": "执行（日志可见 INSERT）\n        ",
+      "suffix": "(\"故意抛出异常 → 事务回滚，上面的 INSE",
+      "color": "yellow",
+      "note": "异常直接throw，不必try-catch",
+      "created": 1796778745.0426466
     }
   ]
 }

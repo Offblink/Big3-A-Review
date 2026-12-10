@@ -155,6 +155,17 @@
       "color": "blue",
       "note": "",
       "created": 1796643500.03218
+    },
+    {
+      "id": "amxff76rjoufa04",
+      "block_line": 71,
+      "offset": 1058,
+      "quote": "构造方法、属性注入（传参）、初始化方法",
+      "prefix": "期：一共 7 步，常用两步；7 步的顺序要记住。",
+      "suffix": "这三者的执行顺序也要清楚。\n对应：01-Spri",
+      "color": "green",
+      "note": "",
+      "created": 1796777949.4424975
     }
   ]
 }

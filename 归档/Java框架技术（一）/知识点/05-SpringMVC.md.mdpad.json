@@ -903,6 +903,61 @@
       "color": "blue",
       "note": "",
       "created": 1796647307.3915844
+    },
+    {
+      "id": "amxfezj4mpu99ln",
+      "block_line": 334,
+      "offset": 122,
+      "quote": "对象",
+      "prefix": "eValue\n?name=x&age=18\n\n\n",
+      "suffix": "\n实体自动绑定（不写注解）\nPOST 表单字段名",
+      "color": "yellow",
+      "note": "",
+      "created": 1796777592.2157652
+    },
+    {
+      "id": "amxfezma33twrha",
+      "block_line": 334,
+      "offset": 157,
+      "quote": "嵌套对象",
+      "prefix": "写注解）\nPOST 表单字段名 = 属性名\n\n\n",
+      "suffix": "\n实体里再含对象/集合，用 属性名.字段 传\ns",
+      "color": "yellow",
+      "note": "",
+      "created": 1796777596.3005772
+    },
+    {
+      "id": "amxff5txjh3tqpy",
+      "block_line": 279,
+      "offset": 49,
+      "quote": "表单",
+      "prefix": "定 —— 不写任何注解\n     * POST ",
+      "suffix": "（application/x-www-form-",
+      "color": "green",
+      "note": "",
+      "created": 1796777886.1536238
+    },
+    {
+      "id": "amxff61ndsace9h",
+      "block_line": 279,
+      "offset": 86,
+      "quote": "字段名与属性同名",
+      "prefix": "n/x-www-form-urlencoded）",
+      "suffix": " → setter 注入\n     */\n   ",
+      "color": "green",
+      "note": "",
+      "created": 1796777896.15574
+    },
+    {
+      "id": "amxff681zfkex5a",
+      "block_line": 279,
+      "offset": 164,
+      "quote": "Student student",
+      "prefix": "\n    public String form(",
+      "suffix": ") {\n        return \"5) 实",
+      "color": "yellow",
+      "note": "没有任何注解",
+      "created": 1796777904.456991
     }
   ]
 }

@@ -219,7 +219,7 @@
       "prefix": "致时用 SQL 别名（id AS uid）或开 ",
       "suffix": "。\n返回 java.util.Map 时，列名就",
       "color": "green",
-      "note": "",
+      "note": "写在settings中",
       "created": 1796520330.9471793
     },
     {

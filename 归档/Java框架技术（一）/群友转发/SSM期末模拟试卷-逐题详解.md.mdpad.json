@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "doc": "SSM期末模拟试卷-逐题详解.md",
+  "annotations": [
+    {
+      "id": "amxf7gt2p1p5ov0",
+      "block_line": 111,
+      "offset": 87,
+      "quote": "C. ✓ @PostConstruct 在属性注入完成后执行，属于初始化阶段",
+      "prefix": "Bean 阶段），顺序是「先造壳、再填属性」。\n",
+      "suffix": "。\nD. ✓ 单例 Bean 在容器正常关闭时调",
+      "color": "yellow",
+      "note": "",
+      "created": 1796764961.3350801
+    },
+    {
+      "id": "amxf7hccpk5ruug",
+      "block_line": 111,
+      "offset": 127,
+      "quote": "D. ✓ 单例 Bean 在容器正常关闭时调用 @PreDestroy。",
+      "prefix": "uct 在属性注入完成后执行，属于初始化阶段。\n",
+      "suffix": "\n\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796764986.316629
+    },
+    {
+      "id": "amxf88yi5dn9fgu",
+      "block_line": 179,
+      "offset": 207,
+      "quote": "D. ✓ 开启二级缓存后，同一 namespace 下的增删改会刷新该 namespace 的二级缓存。",
+      "prefix": "或 @CacheNamespace 显式开启。\n",
+      "suffix": "\n\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796766274.7347438
+    },
+    {
+      "id": "amxf8bfgssbqg07",
+      "block_line": 323,
+      "offset": 21,
+      "quote": "字符串替换",
+      "prefix": "\n原因： ${} 在 XML 解析后直接做",
+      "suffix": "，替换结果作为 SQL 文本交给 Stateme",
+      "color": "yellow",
+      "note": "",
+      "created": 1796766390.0313478
+    },
+    {
+      "id": "amxf8d678amga0o",
+      "block_line": 323,
+      "offset": 181,
+      "quote": "生成 ? 占位符由 PreparedStatement 设参",
+      "prefix": " 则被解析成 ParameterMapping，",
+      "suffix": "，参数只当「值」，不会改变 SQL 结构。\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796766471.3343282
+    },
+    {
+      "id": "amxf8g2fkkru1jl",
+      "block_line": 355,
+      "offset": 71,
+      "quote": "事务切面靠异常判断成败，异常被吞就等于「方法正常结束」，事务照样提交，扣款不会回滚。",
+      "prefix": "race(); } 把异常吞掉了，没有重新抛出。",
+      "suffix": "所以即使配了 rollbackFor，这段 tr",
+      "color": "yellow",
+      "note": "",
+      "created": 1796766606.4205706
+    },
+    {
+      "id": "amxf8i4g4pyigog",
+      "block_line": 382,
+      "offset": 133,
+      "quote": "顺带提一句：同类内部 this.transfer(...) 自调用同样会让事务失效。",
+      "prefix": " Exception.class 覆盖面更稳；\n",
+      "suffix": "\n\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1796766702.3427906
+    },
+    {
+      "id": "amxf8kndrheb45m",
+      "block_line": 411,
+      "offset": 2,
+      "quote": "开启全局驼峰映射：mapUnderscoreToCamelCase = true（MyBatis-Plus 默认就是开的，MyBatis 原生默认关）；",
+      "prefix": "\n\n",
+      "suffix": "\nSQL 里起别名：SELECT order_i",
+      "color": "yellow",
+      "note": "",
+      "created": 1796766820.1923592
+    },
+    {
+      "id": "amxf8m11fk6x4ti",
+      "block_line": 392,
+      "offset": 392,
+      "quote": "resultMap=\"orderResultMap\"",
+      "prefix": "<select id=\"selectById\" ",
+      "suffix": ">\n        SELECT order_i",
+      "color": "yellow",
+      "note": "",
+      "created": 1796766884.5483968
+    },
+    {
+      "id": "amxf8m3blp30y18",
+      "block_line": 392,
+      "offset": 69,
+      "quote": "id=\"orderResultMap\"",
+      "prefix": "Mapper\">\n    <resultMap ",
+      "suffix": " type=\"com.example.entit",
+      "color": "yellow",
+      "note": "",
+      "created": 1796766887.5056784
+    },
+    {
+      "id": "amxf8ogr0o7nx1t",
+      "block_line": 388,
+      "offset": 38,
+      "quote": "列名",
+      "prefix": " resultType 做自动映射时，拿结果集的",
+      "suffix": "去匹配实体类的属性名（大小写不敏感）。本题表列是",
+      "color": "yellow",
+      "note": "",
+      "created": 1796766998.2216318
+    },
+    {
+      "id": "amxf8oin2a71nl7",
+      "block_line": 388,
+      "offset": 47,
+      "quote": "属性名",
+      "prefix": "pe 做自动映射时，拿结果集的列名去匹配实体类的",
+      "suffix": "（大小写不敏感）。本题表列是下划线命名（orde",
+      "color": "yellow",
+      "note": "",
+      "created": 1796767000.6718569
+    },
+    {
+      "id": "amxf8r44vg54fk7",
+      "block_line": 392,
+      "offset": 89,
+      "quote": "type=\"com.example.entity.Order\"",
+      "prefix": "Map id=\"orderResultMap\" ",
+      "suffix": ">\n        <id column=\"or",
+      "color": "yellow",
+      "note": "",
+      "created": 1796767121.8417983
+    },
+    {
+      "id": "amxf8r6vdtvmh98",
+      "block_line": 392,
+      "offset": 131,
+      "quote": "id",
+      "prefix": "entity.Order\">\n        <",
+      "suffix": " column=\"order_id\" prope",
+      "color": "yellow",
+      "note": "",
+      "created": 1796767125.387817
+    },
+    {
+      "id": "amxf8r8x852yh4w",
+      "block_line": 392,
+      "offset": 181,
+      "quote": "<result",
+      "prefix": "rty=\"orderId\"/>\n        ",
+      "suffix": " column=\"order_no\" prope",
+      "color": "yellow",
+      "note": "",
+      "created": 1796767128.046878
+    },
+    {
+      "id": "amxf8rd4pbrifsd",
+      "block_line": 392,
+      "offset": 134,
+      "quote": "column",
+      "prefix": "ity.Order\">\n        <id ",
+      "suffix": "=\"order_id\" property=\"or",
+      "color": "yellow",
+      "note": "",
+      "created": 1796767133.5006516
+    },
+    {
+      "id": "amxf8rf7rmmmabi",
+      "block_line": 392,
+      "offset": 152,
+      "quote": "property",
+      "prefix": "  <id column=\"order_id\" ",
+      "suffix": "=\"orderId\"/>\n        <re",
+      "color": "yellow",
+      "note": "",
+      "created": 1796767136.2023208
+    }
+  ]
+}
