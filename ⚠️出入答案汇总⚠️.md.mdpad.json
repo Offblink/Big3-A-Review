@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "doc": "⚠️出入答案汇总⚠️.md",
+  "annotations": [
+    {
+      "id": "amxhqrtmwsuqjb8",
+      "block_line": 224,
+      "offset": 1,
+      "quote": "7. OpenCV：cv2.merge 使用要求（第 26 题，卷内第 27 题）",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1796918320.3314033
+    },
+    {
+      "id": "amxhqt4pj11fc7o",
+      "block_line": 337,
+      "offset": 1,
+      "quote": "11. OpenCV：Q16「安装包名是 cv2」与 Q15 F 矛盾（92 卷 01 第 16 题）",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "老师明确不考",
+      "created": 1796918381.3369045
+    }
+  ]
+}
