@@ -219,7 +219,7 @@
       "prefix": "",
       "suffix": "",
       "color": "blue",
-      "note": "",
+      "note": "我感觉押的不对，应该只是docx里面那些个简答题——因为里面有许多代码相关的内容",
       "created": 1796919246.6344774
     },
     {
@@ -342,6 +342,28 @@
       "color": "blue",
       "note": "",
       "created": 1796922843.4923575
+    },
+    {
+      "id": "amxigmsetgcw4l6",
+      "block_line": 318,
+      "offset": 206,
+      "quote": "以每个像素邻域的均值/高斯加权均值减 C 作该点阈值",
+      "prefix": "INARY 相加调用\n§6.2\n\n\n自适应阈值\n",
+      "suffix": "；适合光照不均，blockSize 须为大于 1",
+      "color": "blue",
+      "note": "",
+      "created": 1796961755.49409
+    },
+    {
+      "id": "amxignflczackbk",
+      "block_line": 318,
+      "offset": 438,
+      "quote": "是 Canny 的第三步",
+      "prefix": "梯度方向只保留局部最大值；把边缘细化到单像素宽，",
+      "suffix": "\n§8.2\n\n\n凸包\n包含轮廓所有点的最小凸多边",
+      "color": "blue",
+      "note": "",
+      "created": 1796961785.5220742
     }
   ]
 }
