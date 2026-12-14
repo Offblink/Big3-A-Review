@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "doc": "26-27 信息系统分析与设计 练习题-逐题解析.md",
+  "annotations": [
+    {
+      "id": "amxmohjl7w70ioc",
+      "block_line": 916,
+      "offset": 1,
+      "quote": "第 23 题｜信息系统模型的多视图",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "见教材P77",
+      "created": 1797216812.4009645
+    },
+    {
+      "id": "amxmoi28u89mmvx",
+      "block_line": 893,
+      "offset": 1,
+      "quote": "第 20 题｜信息系统建设涉及的因素",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "见教材63页",
+      "created": 1797216836.5765386
+    }
+  ]
+}
