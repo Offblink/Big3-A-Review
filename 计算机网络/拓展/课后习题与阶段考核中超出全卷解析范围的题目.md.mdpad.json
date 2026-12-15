@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "doc": "课后习题与阶段考核中超出全卷解析范围的题目.md",
+  "annotations": [
+    {
+      "id": "amxo0j4ntyu7ueu",
+      "block_line": 359,
+      "offset": 96,
+      "quote": "xDSL 是用户独享的点到点线路（不像 HFC 那样共享）",
+      "prefix": "高），足以支撑视频等多媒体业务。\n- B：正确。",
+      "suffix": "，不受邻户突发流量影响，性能与可靠性优于共享型接",
+      "color": "blue",
+      "note": "",
+      "created": 1797297507.931122
+    },
+    {
+      "id": "amxo0jikxym52yo",
+      "block_line": 359,
+      "offset": 159,
+      "quote": "它复用已有的电话用户双绞线",
+      "prefix": "响，性能与可靠性优于共享型接入。\n- C：正确。",
+      "suffix": "，只需在两端加装 xDSL 调制解调器与局端 D",
+      "color": "blue",
+      "note": "",
+      "created": 1797297525.971105
+    },
+    {
+      "id": "amxo0jwdpktgjtn",
+      "block_line": 359,
+      "offset": 224,
+      "quote": "xDSL 家族中的主流 ADSL（非对称数字用户线）上下行速率不相等（下行远大于上行，适合浏览、下载类业务）",
+      "prefix": "，无需重新布线，投资省、部署快。\n- D：错误。",
+      "suffix": "；只有 HDSL/SHDSL 是对称的。笼统说「",
+      "color": "blue",
+      "note": "",
+      "created": 1797297543.8547447
+    },
+    {
+      "id": "amxo0l4ex5a3o4s",
+      "block_line": 384,
+      "offset": 41,
+      "quote": "B．它主要包括机房与电源两部分",
+      "prefix": "安全、可靠与正常运行所必需的基本设施与设备条件\n",
+      "suffix": "\nC．机房是放置核心路由器、交换机、服务器等核心",
+      "color": "blue",
+      "note": "",
+      "created": 1797297600.9224472
+    },
+    {
+      "id": "amxo0lj7yz65gmn",
+      "block_line": 391,
+      "offset": 151,
+      "quote": "既包括中心机房（核心路由器、交换机、服务器所在），也包括各建筑物内的设备间、配线间、楼层弱电间。",
+      "prefix": "- C：错误。网络运行环境中的「机房」是广义的：",
+      "suffix": "C 用「不包括」把它们排除在外，与教材口径相反，",
+      "color": "blue",
+      "note": "",
+      "created": 1797297620.1115522
+    },
+    {
+      "id": "amxo0oz3c4ztbu4",
+      "block_line": 485,
+      "offset": 9,
+      "quote": "A",
+      "prefix": "\n⚠ 原卷答案标 ",
+      "suffix": "，应为 C（自适应角度对应静态/动态）。\n",
+      "color": "yellow",
+      "note": "我觉得就是选A，因为已经自适应了",
+      "created": 1797297780.6502538
+    },
+    {
+      "id": "amxo19qzsh9vm57",
+      "block_line": 496,
+      "offset": 37,
+      "quote": "使用统一路由选择策略的一组网络",
+      "prefix": "治系统（AS）的定义就是「由同一个管理机构管理、",
+      "suffix": "」，策略统一是「自治」的前提。\n- B：正确。A",
+      "color": "blue",
+      "note": "",
+      "created": 1797298749.9297252
+    },
+    {
+      "id": "amxo1anxe5xmp5r",
+      "block_line": 489,
+      "offset": 12,
+      "quote": "公共",
+      "prefix": "\nA．自治系统内使用同一",
+      "suffix": "路由选择策略。\nB．自治系统内部的路由选择称为域",
+      "color": "yellow",
+      "note": "公共？？",
+      "created": 1797298792.6150157
+    },
+    {
+      "id": "amxo1bqsm7tay2j",
+      "block_line": 519,
+      "offset": 19,
+      "quote": "BGP",
+      "prefix": "\n[阶段考核·单选 27] 下列有关 ",
+      "suffix": " 工作过程的说法中，错误的是（　）。\n",
+      "color": "yellow",
+      "note": "什么是BGP",
+      "created": 1797298842.984057
+    },
+    {
+      "id": "amxo1cxmjar6utx",
+      "block_line": 541,
+      "offset": 126,
+      "quote": "交换机与网桥同为存储转发（或直通）机制",
+      "prefix": "数增长，这是二者最实质的差别。\n- B：不准确。",
+      "suffix": "，转发逻辑相同；速度快是多端口并行 + 专用交换",
+      "color": "blue",
+      "note": "",
+      "created": 1797298898.4949641
+    },
+    {
+      "id": "amxo1d6phwcwv3y",
+      "block_line": 541,
+      "offset": 12,
+      "quote": "交换机在本质上就是多端口网桥",
+      "prefix": "\n解析：\n- A：正确。",
+      "suffix": "，但端口密度高得多（8/16/24/48 口），",
+      "color": "blue",
+      "note": "",
+      "created": 1797298910.26284
+    },
+    {
+      "id": "amxo1f3tnliiiyw",
+      "block_line": 556,
+      "offset": 286,
+      "quote": "故整体性能优于只做信号放大的中继器。",
+      "prefix": "转发。这样把冲突域分割开，减少了无关流量与冲突，",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797298999.8375318
+    }
+  ]
+}

@@ -12,6 +12,28 @@
       "color": "blue",
       "note": "大约就是",
       "created": 1796918201.7767565
+    },
+    {
+      "id": "amxmya8gn8o4plr",
+      "block_line": 55,
+      "offset": 1,
+      "quote": "3. 组织结构与组织机构是否同义",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1797233267.544568
+    },
+    {
+      "id": "amxmyahw7nx4eb7",
+      "block_line": 74,
+      "offset": 1,
+      "quote": "6. 「可靠传输」的「可靠」",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "确定就是A",
+      "created": 1797233279.7685697
     }
   ]
 }

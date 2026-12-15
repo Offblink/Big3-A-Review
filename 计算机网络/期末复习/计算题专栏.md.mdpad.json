@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "doc": "计算题专栏.md",
+  "annotations": [
+    {
+      "id": "amxnzfyea2e3u3l",
+      "block_line": 174,
+      "offset": 7,
+      "quote": "发送时延",
+      "prefix": "\n\n\n\n情形\n",
+      "suffix": "\n传播时延\n谁主导\n\n\n\n\n(1)\n107÷10",
+      "color": "yellow",
+      "note": "为啥不是1024",
+      "created": 1797295680.2280252
+    },
+    {
+      "id": "amxnzp6i8we37k9",
+      "block_line": 185,
+      "offset": 13,
+      "quote": "效率",
+      "prefix": "\n\n\n\n应用数据\n帧总长\n",
+      "suffix": "\n\n\n\n\n100 B\n100+20+20+18 ",
+      "color": "yellow",
+      "note": "保留两位小数",
+      "created": 1797296110.641894
+    }
+  ]
+}
