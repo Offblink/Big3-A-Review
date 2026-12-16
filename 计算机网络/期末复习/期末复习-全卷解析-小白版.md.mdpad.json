@@ -164,7 +164,7 @@
       "prefix": "路转发\n分组（IP 数据报）\nIP 地址\nIP、",
       "suffix": "、ARP、RARP、OSPF、RIP\n路由器\n省",
       "color": "blue",
-      "note": "",
+      "note": "控制信息",
       "created": 1797158311.8093834
     },
     {
@@ -1077,7 +1077,7 @@
       "prefix": "10^82×108 m/s。\n冲突检测时间 / ",
       "suffix": " / 碰撞窗口\n最坏情况：A 的信号快到 B 时",
       "color": "blue",
-      "note": "",
+      "note": "介绍一下",
       "created": 1797161201.1305716
     },
     {
@@ -1363,7 +1363,7 @@
       "prefix": "是：用各自的子网掩码一与，得到的网络地址相同。\n",
       "suffix": "\n  已知 IP，求 MAC。同一网段内直接交付",
       "color": "yellow",
-      "note": "原来是这个，你不用额外解释了😁",
+      "note": "原来是这个，你不用额外解释了😁\n\n从IP中提取MAC",
       "created": 1797163757.6215463
     },
     {
@@ -1627,7 +1627,7 @@
       "prefix": "RP：已知 MAC，求 IP（无盘工作站启动用；",
       "suffix": "）。\nICMP：控制报文协议，报告差错和探测网络",
       "color": "green",
-      "note": "",
+      "note": "自动配置",
       "created": 1797210234.4763746
     },
     {
@@ -1671,7 +1671,7 @@
       "prefix": "/CD 媒体访问控制方法时，为了减少冲突的发生，",
       "suffix": "。√\n",
       "color": "yellow",
-      "note": "先听先发",
+      "note": "先听后发",
       "created": 1797210401.641765
     },
     {
@@ -2991,7 +2991,7 @@
       "prefix": "跳。IP 地址负责\"跨网络找到主机\"。\n接收端：",
       "suffix": " 是不是自己，是就拆掉 IP 首部，交给运输层。",
       "color": "blue",
-      "note": "",
+      "note": "是路由器检查吗",
       "created": 1797296601.7094877
     },
     {
@@ -3092,6 +3092,391 @@
       "color": "yellow",
       "note": "介绍一下调制和解调",
       "created": 1797297058.938545
+    },
+    {
+      "id": "amxo4epq4ytbt6p",
+      "block_line": 284,
+      "offset": 117,
+      "quote": "AND = 01100100 = 100",
+      "prefix": "00100\n252 = 11111100\n   ",
+      "suffix": "。\n所以这个块从 203.96.100.0 开始",
+      "color": "blue",
+      "note": "",
+      "created": 1797304020.4146516
+    },
+    {
+      "id": "amxphclnakw4qtq",
+      "block_line": 21,
+      "offset": 82,
+      "quote": "SMTP",
+      "prefix": "数据\n报文\n域名 / URL\nHTTP、DNS、",
+      "suffix": "、POP3、Telnet、FTP\n服务器、应用网",
+      "color": "yellow",
+      "note": "mime用于上传附件，base64将容量提至原先的4/3",
+      "created": 1797386223.0087125
+    },
+    {
+      "id": "amxphddal7pzlmn",
+      "block_line": 21,
+      "offset": 87,
+      "quote": "POP3",
+      "prefix": "\n域名 / URL\nHTTP、DNS、SMTP、",
+      "suffix": "、Telnet、FTP\n服务器、应用网关\n信纸上",
+      "color": "yellow",
+      "note": "IMAP用于下载",
+      "created": 1797386258.8314357
+    },
+    {
+      "id": "amxphh2qbqnb1o4",
+      "block_line": 212,
+      "offset": 41,
+      "quote": "同步",
+      "prefix": "件线速转发\nB、生成全网流表规则、下发转发策略并",
+      "suffix": "底层设备状态\nC、替代终端主机完成所有业务数据的",
+      "color": "blue",
+      "note": "",
+      "created": 1797386431.764251
+    },
+    {
+      "id": "amxphsy2gtudlq1",
+      "block_line": 608,
+      "offset": 149,
+      "quote": "没有建立连接的",
+      "prefix": "）交给中间节点，节点存下来、找下一条路、再转发。",
+      "suffix": "过程，整报文可能很大、延迟高。\n分组交换（pac",
+      "color": "yellow",
+      "note": "",
+      "created": 1797386985.5960553
+    },
+    {
+      "id": "amxphz9e27uu8b4",
+      "block_line": 748,
+      "offset": 168,
+      "quote": "内容过滤",
+      "prefix": "都写规则。优点是更安全、更高效、能防部分欺骗。\n",
+      "suffix": "\n  检查应用层内容：URL、关键字、文件类型、",
+      "color": "yellow",
+      "note": "",
+      "created": 1797387280.2033367
+    },
+    {
+      "id": "amxpi0qqotirnim",
+      "block_line": 803,
+      "offset": 34,
+      "quote": "星型结构、总线型结构、环型结构、树型结构、网状结构、总线星型混合结构",
+      "prefix": "是指节点相连形成的几何形状。网络常见的拓扑结构有",
+      "suffix": "等。√\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1797387349.346437
+    },
+    {
+      "id": "amxpic3hickgmix",
+      "block_line": 829,
+      "offset": 235,
+      "quote": "只和邻居交换",
+      "prefix": "sco 私有，后被 EIGRP 取代）。\n做法：",
+      "suffix": "\"我到各目的地的距离向量\"，用 Bellman-",
+      "color": "blue",
+      "note": "",
+      "created": 1797387879.0792253
+    },
+    {
+      "id": "amxpicdh7c137mq",
+      "block_line": 829,
+      "offset": 96,
+      "quote": "收集完整拓扑",
+      "prefix": "状态\"泛洪（flooding）给全网；每台路由器",
+      "suffix": "，用 Dijkstra/SPF 算最短路。\n特点",
+      "color": "blue",
+      "note": "",
+      "created": 1797387892.0291612
+    },
+    {
+      "id": "amxpicyc80zpwf6",
+      "block_line": 829,
+      "offset": 45,
+      "quote": "链路状态",
+      "prefix": "Path First，开放最短路径优先）\n类型：",
+      "suffix": "路由协议。\n做法：每台路由器把\"我和邻居的链路状",
+      "color": "blue",
+      "note": "",
+      "created": 1797387919.066519
+    },
+    {
+      "id": "amxpidvckitq77z",
+      "block_line": 859,
+      "offset": 86,
+      "quote": "QoS",
+      "prefix": "电话、上网、电视。不是物理上把三张网合成一张。\n",
+      "suffix": "（服务质量）\n  给不同业务不同优先级：视频通话",
+      "color": "yellow",
+      "note": "Quality Of Service",
+      "created": 1797387961.8458757
+    },
+    {
+      "id": "amxpifoi0ata66p",
+      "block_line": 891,
+      "offset": 7,
+      "quote": "网际层四件套：IP、ARP、RARP、ICMP。",
+      "prefix": "\n一句话记住：",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797388046.281213
+    },
+    {
+      "id": "amxpihl5t59sw0v",
+      "block_line": 939,
+      "offset": 4,
+      "quote": "局域网",
+      "prefix": "\n原句：",
+      "suffix": "常用的媒体访问控制方法有 CSMA/CD、令牌环",
+      "color": "blue",
+      "note": "",
+      "created": 1797388135.2668986
+    },
+    {
+      "id": "amxpijsg0jaxd64",
+      "block_line": 1013,
+      "offset": 11,
+      "quote": "提供端到端（进程到进程）通信",
+      "prefix": "\n\n传输层（运输层）：",
+      "suffix": "，用端口号标识应用。\nTCP：面向连接、可靠、字",
+      "color": "yellow",
+      "note": "",
+      "created": 1797388238.0179858
+    },
+    {
+      "id": "amxpikbpzjal9bx",
+      "block_line": 1030,
+      "offset": 203,
+      "quote": "RIP",
+      "prefix": "线路\n距离矢量路由协议\n只听邻居的\"距离传闻\"（",
+      "suffix": "）\n\n\nE\n802.1d，解决环路广播风暴\n生成",
+      "color": "yellow",
+      "note": "IGRP",
+      "created": 1797388263.0006888
+    },
+    {
+      "id": "amxpilzc4u8y240",
+      "block_line": 1030,
+      "offset": 228,
+      "quote": "生成树协议（STP）",
+      "prefix": "IP）\n\n\nE\n802.1d，解决环路广播风暴\n",
+      "suffix": "\n逻辑上砍掉冗余链路，留备份\n\n\nF\n802.1",
+      "color": "yellow",
+      "note": "",
+      "created": 1797388340.2626827
+    },
+    {
+      "id": "amxpim38lww93ed",
+      "block_line": 1030,
+      "offset": 274,
+      "quote": "虚拟局域网（VLAN）",
+      "prefix": "备份\n\n\nF\n802.1q，VLAN 国际标准\n",
+      "suffix": "\n一台交换机逻辑上切成多个广播域\n\n\nG\n动态分",
+      "color": "yellow",
+      "note": "",
+      "created": 1797388345.3186858
+    },
+    {
+      "id": "amxpim7s6oh7f73",
+      "block_line": 1030,
+      "offset": 319,
+      "quote": "时分复用",
+      "prefix": "成多个广播域\n\n\nG\n动态分配时隙，按需给\n统计",
+      "suffix": "（STDM）\n谁有数据谁用时隙\n\n\nH\n时隙预先",
+      "color": "yellow",
+      "note": "",
+      "created": 1797388351.207517
+    },
+    {
+      "id": "amxpio2armbrpv2",
+      "block_line": 1112,
+      "offset": 1,
+      "quote": "E｜生成树协议（STP，Spanning Tree Protocol，802.1d）",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1797388437.4125533
+    },
+    {
+      "id": "amxpioy8oilvqxc",
+      "block_line": 1132,
+      "offset": 6,
+      "quote": "交换机",
+      "prefix": "\n\n一台物理",
+      "suffix": "，逻辑上切成多个广播域（VLAN 10、VLAN",
+      "color": "yellow",
+      "note": "",
+      "created": 1797388478.8106093
+    },
+    {
+      "id": "amxpip785fwrxq6",
+      "block_line": 1132,
+      "offset": 17,
+      "quote": "广播域",
+      "prefix": "\n\n一台物理交换机，逻辑上切成多个",
+      "suffix": "（VLAN 10、VLAN 20……）。同一个 ",
+      "color": "yellow",
+      "note": "",
+      "created": 1797388490.4545012
+    },
+    {
+      "id": "amxpiqcfrgog8zz",
+      "block_line": 1144,
+      "offset": 50,
+      "quote": "按需分配",
+      "prefix": "道。某个信道没数据，时隙就空着浪费。\nSTDM ",
+      "suffix": "：谁有数据谁占时隙，没数据的跳过。线路利用率高。",
+      "color": "blue",
+      "note": "",
+      "created": 1797388543.8654537
+    },
+    {
+      "id": "amxpisaanz3aezf",
+      "block_line": 1261,
+      "offset": 45,
+      "quote": "DES",
+      "prefix": "方共享同一把钥匙：用这把锁，也用这把开。\n代表：",
+      "suffix": "、3DES、AES。\n优点：速度快，适合加密大量",
+      "color": "blue",
+      "note": "",
+      "created": 1797388634.4012706
+    },
+    {
+      "id": "amxpisjemgspzqe",
+      "block_line": 1284,
+      "offset": 19,
+      "quote": "一把",
+      "prefix": "\n\n\n\n\n对称\n非对称\n\n\n\n\n钥匙\n",
+      "suffix": "，双方共享\n一对，公钥公开/私钥保密\n\n\n速度\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797388646.2075229
+    },
+    {
+      "id": "amxpk97kn9enm6k",
+      "block_line": 1357,
+      "offset": 338,
+      "quote": "More",
+      "prefix": "00 字节。这是本题最容易错的地方。\n- MF（",
+      "suffix": " Fragment）\n  1 位。MF=1 表示",
+      "color": "blue",
+      "note": "",
+      "created": 1797391103.640867
+    },
+    {
+      "id": "amxpkrbozeli7ld",
+      "block_line": 1595,
+      "offset": 53,
+      "quote": "不需要",
+      "prefix": "配\n按需分配\n\n\n空闲\n浪费\n可复用\n\n\n地址\n",
+      "suffix": "\n需要\n\n\n同步\n严格\n较松\n\n\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797391948.788976
+    },
+    {
+      "id": "amxpkrfyfe31p9y",
+      "block_line": 1595,
+      "offset": 57,
+      "quote": "需要",
+      "prefix": "分配\n\n\n空闲\n浪费\n可复用\n\n\n地址\n不需要\n",
+      "suffix": "\n\n\n同步\n严格\n较松\n\n\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797391954.3127215
+    },
+    {
+      "id": "amxpkrzjpmy91oi",
+      "block_line": 1577,
+      "offset": 99,
+      "quote": "拥塞",
+      "prefix": "处理时间\n设备性能\n\n\n排队时延\n队列等待\n网络",
+      "suffix": "\n\n\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797391979.7024627
+    },
+    {
+      "id": "amxpks3516wa7bc",
+      "block_line": 1577,
+      "offset": 82,
+      "quote": "性能",
+      "prefix": "度\n距离、介质\n\n\n处理时延\n设备处理时间\n设备",
+      "suffix": "\n\n\n排队时延\n队列等待\n网络拥塞\n\n\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797391984.3586056
+    },
+    {
+      "id": "amxpks9iosn3yh0",
+      "block_line": 1613,
+      "offset": 55,
+      "quote": "路由器",
+      "prefix": "口部分）\n\n\n链路层\n交换机、网桥\n\n\n网络层\n",
+      "suffix": "、三层交换机\n\n\n运输层及以上\n防火墙、负载均衡",
+      "color": "yellow",
+      "note": "",
+      "created": 1797391992.6254418
+    },
+    {
+      "id": "amxpkseakqbc2eb",
+      "block_line": 1613,
+      "offset": 42,
+      "quote": "交换机",
+      "prefix": "线器、中继器、网卡（物理接口部分）\n\n\n链路层\n",
+      "suffix": "、网桥\n\n\n网络层\n路由器、三层交换机\n\n\n运输",
+      "color": "blue",
+      "note": "",
+      "created": 1797391998.813648
+    },
+    {
+      "id": "amxpksih8k07syk",
+      "block_line": 1613,
+      "offset": 74,
+      "quote": "防火墙",
+      "prefix": "\n网络层\n路由器、三层交换机\n\n\n运输层及以上\n",
+      "suffix": "、负载均衡、网关\n\n\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797392004.2379632
+    },
+    {
+      "id": "amxpksrbv948bh5",
+      "block_line": 1613,
+      "offset": 46,
+      "quote": "网桥",
+      "prefix": "继器、网卡（物理接口部分）\n\n\n链路层\n交换机、",
+      "suffix": "\n\n\n网络层\n路由器、三层交换机\n\n\n运输层及以",
+      "color": "blue",
+      "note": "",
+      "created": 1797392015.7089329
+    },
+    {
+      "id": "amxpksw6fanzi6r",
+      "block_line": 1613,
+      "offset": 17,
+      "quote": "集线器、中继器",
+      "prefix": "\n\n\n\n层\n设备\n\n\n\n\n物理层\n",
+      "suffix": "、网卡（物理接口部分）\n\n\n链路层\n交换机、网桥",
+      "color": "blue",
+      "note": "",
+      "created": 1797392021.9918299
+    },
+    {
+      "id": "amxpl3wg3nra9x8",
+      "block_line": 1483,
+      "offset": 17,
+      "quote": "源端口、目的端口",
+      "prefix": "\n\n微信把文字交给运输层，运输层加",
+      "suffix": "，并选择 TCP 或 UDP。\n端口号的作用：父",
+      "color": "green",
+      "note": "",
+      "created": 1797392535.5565262
     }
   ]
 }

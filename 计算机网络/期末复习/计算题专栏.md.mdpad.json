@@ -23,6 +23,28 @@
       "color": "yellow",
       "note": "保留两位小数",
       "created": 1797296110.641894
+    },
+    {
+      "id": "amxomgvbyo4svwd",
+      "block_line": 228,
+      "offset": 1,
+      "quote": "3.5 奈氏 / 香农（104 条之外，只作拓展）",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1797334354.0812979
+    },
+    {
+      "id": "amxpkcjteh7tk1i",
+      "block_line": 230,
+      "offset": 2,
+      "quote": "奈氏",
+      "prefix": "\n\n",
+      "suffix": "（理想低通信道）：Rmax=2BR_{max} ",
+      "color": "yellow",
+      "note": "两倍带宽",
+      "created": 1797391259.4771903
     }
   ]
 }

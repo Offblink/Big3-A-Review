@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "doc": "计网划线答疑与纠错汇总.md",
+  "annotations": [
+    {
+      "id": "amxo3uu9gmo41hd",
+      "block_line": 13,
+      "offset": 317,
+      "quote": "只产生/消费报文",
+      "prefix": "层都是分组转发，应用层都是报文转发」\n❌ 应用层",
+      "suffix": "，不转发。各层 PDU：应用层报文 → 运输层报",
+      "color": "blue",
+      "note": "",
+      "created": 1797303093.1740632
+    },
+    {
+      "id": "amxo3vfacglni16",
+      "block_line": 13,
+      "offset": 644,
+      "quote": "以太网广播是一个帧发给同一广播域内所有主机。泛洪是算法层的扩散方式，不等于广播帧。",
+      "prefix": " 控制），初始常发组播 224.0.0.5/6；",
+      "suffix": "\n\n\n6\n小白版 L880 [150]\nICMP",
+      "color": "blue",
+      "note": "",
+      "created": 1797303120.4220252
+    },
+    {
+      "id": "amxo3y7hjfkmp8g",
+      "block_line": 13,
+      "offset": 1820,
+      "quote": "通过一条链路直接相连、一跳可达的两个节点",
+      "prefix": "个路由器下的？」\n❌ 数据链路层「相邻节点」= ",
+      "suffix": "（主机-路由器、路由器-路由器、交换机-主机等）",
+      "color": "green",
+      "note": "",
+      "created": 1797303250.280248
+    },
+    {
+      "id": "amxo3ym7fxwwjt9",
+      "block_line": 13,
+      "offset": 2069,
+      "quote": "原答案「服务器、客户机」是对的。",
+      "prefix": "2P）是这种网络结构的名称，不是空里要填的角色；",
+      "suffix": "\n\n\n15\nSpore 计网 L382 [21]",
+      "color": "yellow",
+      "note": "你傻逼，你再看清楚一点",
+      "created": 1797303269.3566465
+    },
+    {
+      "id": "amxo49ay7ijgkgu",
+      "block_line": 113,
+      "offset": 349,
+      "quote": "Internet Control Message Protocol",
+      "prefix": "近似缩写 —— ❓ 见上表 #6：ICMP = ",
+      "suffix": "；易混 IGRP（内部网关路由协议）、IGMP（",
+      "color": "blue",
+      "note": "",
+      "created": 1797303767.9848123
+    },
+    {
+      "id": "amxo4ck6ljydl9s",
+      "block_line": 60,
+      "offset": 1345,
+      "quote": "网络地址",
+      "prefix": "，AND = 01100100 = 100。所以",
+      "suffix": " 203.96.100.0。\n块大小 = 2^1",
+      "color": "blue",
+      "note": "",
+      "created": 1797303919.9189844
+    },
+    {
+      "id": "amxo4cmyaa8lugi",
+      "block_line": 60,
+      "offset": 1436,
+      "quote": "广播地址",
+      "prefix": "+ 1023 = 203.96.103.255（",
+      "suffix": "）。\n第三字节覆盖 100、101、102、10",
+      "color": "blue",
+      "note": "",
+      "created": 1797303923.5082235
+    },
+    {
+      "id": "amxo4g8jprm4b4t",
+      "block_line": 113,
+      "offset": 3299,
+      "quote": "数字/基带信号变换成适合模拟信道（或带通信道）传输的高频模拟信号（载波",
+      "prefix": "一下 —— ❓\n调制（modulation）：把",
+      "suffix": "），通过改变载波的幅度/频率/相位来携带信息，如",
+      "color": "blue",
+      "note": "",
+      "created": 1797304091.4627097
+    },
+    {
+      "id": "amxo4gn5f4vegq4",
+      "block_line": 152,
+      "offset": 102,
+      "quote": "1 kb/s = 10³ bit/s",
+      "prefix": " kb/s、Mb/s、Gb/s 是十进制 SI：",
+      "suffix": "（不是 1024）；只有存储容量 KB/KiB ",
+      "color": "blue",
+      "note": "",
+      "created": 1797304110.3884614
+    },
+    {
+      "id": "amxo4gqrplkoqls",
+      "block_line": 152,
+      "offset": 130,
+      "quote": "只有存储容量 KB/KiB 常按 1024 B。",
+      "prefix": "/s = 10³ bit/s（不是 1024）；",
+      "suffix": "\n所以发送时延 = 10⁷ bit ÷ (100",
+      "color": "blue",
+      "note": "",
+      "created": 1797304115.0789511
+    },
+    {
+      "id": "amxo4ihrqfz9emt",
+      "block_line": 169,
+      "offset": 339,
+      "quote": "每子网 126；两子网合计 252；128 是地址总数没减 2；卷面 C 错。冲突 C2。",
+      "prefix": " 子网可用主机地址总数\nC\nB 或 D（见下）\n",
+      "suffix": "\n\n\n7\n域名叙述不正确\nB\n已定案 A\nA「反",
+      "color": "yellow",
+      "note": "这个也定了，老师说它没强调有效，所以128即可",
+      "created": 1797304196.7270582
+    },
+    {
+      "id": "amxo4ki13psn0w6",
+      "block_line": 209,
+      "offset": 794,
+      "quote": "混淆了 A/D、D/A 与调制解调",
+      "prefix": "制，数字信号还原成模拟信号叫解调」是把方向说反/",
+      "suffix": "：模拟→数字是模数转换（编码/PCM），数字→模",
+      "color": "blue",
+      "note": "展开讲讲，啥意思，我看这不是一样吗？都是模拟转数字，数字转模拟的",
+      "created": 1797304290.3758912
+    },
+    {
+      "id": "amxo4lpq7c5m5l6",
+      "block_line": 209,
+      "offset": 1416,
+      "quote": "PPP = Point-to-Point Protocol（点对点协议），数据链路层协议，用于点对点链路（拨号、PPPoE 宽带接入等）。",
+      "prefix": "4] L818 PPP 协议介绍一下 —— ❓\n",
+      "suffix": "\n建立过程三阶段：LCP 协商（建立/配置数据链",
+      "color": "blue",
+      "note": "",
+      "created": 1797304347.0084722
+    },
+    {
+      "id": "amxo4opa07eossk",
+      "block_line": 248,
+      "offset": 870,
+      "quote": "HTTP/1.1、HTTP/2 基于 TCP，HTTP/3 基于 QUIC/UDP",
+      "prefix": "HTTP 底层用 TCP）\n未提 HTTP/3。",
+      "suffix": "；教材通常默认 TCP 80。\n在该条补一句「H",
+      "color": "yellow",
+      "note": "",
+      "created": 1797304486.395773
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "doc": "2026-2027-1-计算机网络技术-期末复习.md",
+  "annotations": [
+    {
+      "id": "amxpj36cz5t766t",
+      "block_line": 175,
+      "offset": 54,
+      "quote": "打字",
+      "prefix": "接收端)做了什么？\n\n\n\n\n1\n王伟在微信对话框",
+      "suffix": "：“我点了奶茶”。这是原始数据。\n应用层(相当于",
+      "color": "blue",
+      "note": "",
+      "created": 1797389142.5166967
+    },
+    {
+      "id": "amxpky3yg8dmaao",
+      "block_line": 175,
+      "offset": 67,
+      "quote": "原始数据",
+      "prefix": "\n1\n王伟在微信对话框打字：“我点了奶茶”。这是",
+      "suffix": "。\n应用层(相当于寄件人填写的“信纸”)\n父母的",
+      "color": "blue",
+      "note": "",
+      "created": 1797392265.3559937
+    },
+    {
+      "id": "amxpl0zw53qo7v0",
+      "block_line": 175,
+      "offset": 451,
+      "quote": "手机将数据包转换成光信号或电磁波(010101的比特流)在空气中或光纤里传输。",
+      "prefix": "开塑料袋，确认这是给自己网段内的设备。\n\n\n5\n",
+      "suffix": "\n物理层(相当于快递员的“货车”和“公路”)\n父",
+      "color": "yellow",
+      "note": "可以叫解调吗？",
+      "created": 1797392400.0540113
+    }
+  ]
+}
