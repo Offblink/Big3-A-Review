@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广播与Service</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; }
+        h3 { color: #16a085; margin-top: 30px; }
+        h4 { color: #7f8c8d; margin-top: 20px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 20px; border-radius: 5px; overflow-x: auto; }
+        code { font-family: 'Consolas', 'Monaco', monospace; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px; margin: 20px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 20px 0; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #3498db; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 8px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>教学目标</h2>
+            <ul>
+                <li>理解广播机制的工作原理</li>
+                <li>掌握静态注册与动态注册广播接收器</li>
+                <li>能够发送自定义广播（标准广播与有序广播）</li>
+                <li>理解本地广播的安全优势</li>
+                <li>掌握 Service 的生命周期与两种启动方式</li>
+                <li>能够实现前台 Service 与通知栏</li>
+                <li>综合运用广播与 Service 完成音乐播放器</li>
+            </ul>
+
+            <hr>
+
+            <!-- 第1节 -->
+            <h2>第1节 广播机制（BroadcastReceiver）</h2>
+
+            <h3>1.1 概念</h3>
+            <p><span class="tag tag-blue">核心概念</span> 广播（Broadcast）是 Android 中用于组件之间、进程之间传递消息的一种机制。发送方发送一条广播，接收方通过 BroadcastReceiver 接收和处理。</p>
+            <p><strong>应用场景举例：</strong></p>
+            <ul>
+                <li>系统开机广播 → 启动后台服务</li>
+                <li>网络状态变化 → 提示用户</li>
+                <li>电量低 → 暂停耗电操作</li>
+                <li>自定义事件 → 多个组件同步</li>
+            </ul>
+
+            <div class="alert-info">
+                💡 BroadcastReceiver 本身不包含 UI，通常用于执行简短的任务（如启动 Service、更新 UI、弹出通知）。
+            </div>
+
+            <h3>1.2 标准广播与有序广播</h3>
+            <table>
+                <tr>
+                    <th>对比项</th>
+                    <th>标准广播（Normal Broadcast）</th>
+                    <th>有序广播（Ordered Broadcast）</th>
+                </tr>
+                <tr>
+                    <td>发送方式</td>
+                    <td><code>sendBroadcast()</code></td>
+                    <td><code>sendOrderedBroadcast()</code></td>
+                </tr>
+                <tr>
+                    <td>接收顺序</td>
+                    <td>无序，所有接收器几乎同时收到</td>
+                    <td>按优先级依次接收</td>
+                </tr>
+                <tr>
+                    <td>拦截能力</td>
+                    <td>不可拦截</td>
+                    <td>可调用 <code>abortBroadcast()</code> 拦截</td>
+                </tr>
+                <tr>
+                    <td>传递数据</td>
+                    <td>不能传递结果</td>
+                    <td>可向下一接收器传递结果</td>
+                </tr>
+                <tr>
+                    <td>效率</td>
+                    <td>高</td>
+                    <td>较低（需排队处理）</td>
+                </tr>
+            </table>
+
+            <h3>1.3 静态注册与动态注册</h3>
+            <table>
+                <tr>
+                    <th>对比项</th>
+                    <th>静态注册</th>
+                    <th>动态注册</th>
+                </tr>
+                <tr>
+                    <td>注册方式</td>
+                    <td>AndroidManifest.xml 中声明</td>
+                    <td>代码中调用 <code>registerReceiver()</code></td>
+                </tr>
+                <tr>
+                    <td>生命周期</td>
+                    <td>应用安装后长期有效</td>
+                    <td>跟随组件（Activity/Fragment）</td>
+                </tr>
+                <tr>
+                    <td>系统广播限制</td>
+                    <td>Android 8.0 后大部分隐式广播受限</td>
+                    <td>不受限制</td>
+                </tr>
+                <tr>
+                    <td>适用场景</td>
+                    <td>开机广播、安装/卸载广播</td>
+                    <td>网络变化、电量变化等</td>
+                </tr>
+            </table>
+
+            <hr>
+
+            <!-- 第2节 -->
+            <h2>第2节 广播接收器实现</h2>
+
+            <h3>2.1 onReceive 方法</h3>
+            <pre><code><span class="kw">public class</span> <span class="tp">MyReceiver</span> <span class="kw">extends</span> <span class="tp">BroadcastReceiver</span> {
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="tp">onReceive</span>(<span class="tp">Context</span> context, <span class="tp">Intent</span> intent) {
+        <span class="cm">// 接收广播后的处理逻辑</span>
+        <span class="tp">String</span> action = intent.getAction();
+        <span class="kw">if</span> (<span class="tp">Intent</span>.ACTION_BOOT_COMPLETED.equals(action)) {
+            <span class="cm">// 开机完成后的处理</span>
+        }
+    }
+}</code></pre>
+
+            <div class="alert-danger">
+                ⚠️ <strong>注意：</strong>onReceive 方法运行在主线程，执行耗时操作不得超过 10 秒，否则会导致 ANR（应用无响应）。如需执行长时间任务，应启动 Service。
+            </div>
+
+            <h3>2.2 IntentFilter 与权限</h3>
+            <p>通过 IntentFilter 指定接收器感兴趣的广播 Action：</p>
+            <pre><code><span class="tp">IntentFilter</span> filter = <span class="kw">new</span> <span class="tp">IntentFilter</span>();
+filter.addAction(<span class="str">"android.net.conn.CONNECTIVITY_CHANGE"</span>);
+filter.addAction(<span class="str">"android.intent.action.BATTERY_LOW"</span>);
+registerReceiver(receiver, filter);</code></pre>
+
+            <p>发送广播时可指定权限，只有声明了对应权限的应用才能接收：</p>
+            <pre><code><span class="cm">// 发送带权限的广播</span>
+sendBroadcast(intent, <span class="str">"com.example.MY_PERMISSION"</span>);</code></pre>
+
+            <h3>2.3 常用系统广播列表</h3>
+            <table>
+                <tr>
+                    <th>Action</th>
+                    <th>说明</th>
+                    <th>注册方式</th>
+                </tr>
+                <tr>
+                    <td><code>android.intent.action.BOOT_COMPLETED</code></td>
+                    <td>系统启动完成</td>
+                    <td>静态</td>
+                </tr>
+                <tr>
+                    <td><code>android.net.conn.CONNECTIVITY_CHANGE</code></td>
+                    <td>网络连接变化</td>
+                    <td>动态</td>
+                </tr>
+                <tr>
+                    <td><code>android.intent.action.BATTERY_LOW</code></td>
+                    <td>电量过低</td>
+                    <td>动态</td>
+                </tr>
+                <tr>
+                    <td><code>android.intent.action.POWER_CONNECTED</code></td>
+                    <td>连接充电器</td>
+                    <td>动态</td>
+                </tr>
+                <tr>
+                    <td><code>android.intent.action.SCREEN_ON</code></td>
+                    <td>屏幕亮起</td>
+                    <td>动态</td>
+                </tr>
+                <tr>
+                    <td><code>android.intent.action.DATE_CHANGED</code></td>
+                    <td>日期变更</td>
+                    <td>静态</td>
+                </tr>
+                <tr>
+                    <td><code>android.intent.action.TIME_SET</code></td>
+                    <td>时间设置</td>
+                    <td>静态</td>
+                </tr>
+            </table>
+
+            <hr>
+
+            <!-- 第3节 -->
+            <h2>第3节 发送自定义广播</h2>
+
+            <h3>3.1 发送标准广播</h3>
+            <pre><code><span class="tp">Intent</span> intent = <span class="kw">new</span> <span class="tp">Intent</span>(<span class="str">"com.example.CUSTOM_BROADCAST"</span>);
+intent.putExtra(<span class="str">"message"</span>, <span class="str">"这是一条自定义广播"</span>);
+sendBroadcast(intent);</code></pre>
+
+            <h3>3.2 发送有序广播</h3>
+            <pre><code><span class="tp">Intent</span> intent = <span class="kw">new</span> <span class="tp">Intent</span>(<span class="str">"com.example.ORDERED_BROADCAST"</span>);
+sendOrderedBroadcast(intent, <span class="kw">null</span>);  <span class="cm">// 第二个参数为权限</span></code></pre>
+
+            <h3>3.3 设置优先级与拦截</h3>
+            <p>在 AndroidManifest.xml 中通过 <code>android:priority</code> 属性设置优先级（数值越大优先级越高）：</p>
+            <pre><code><span class="tp">&lt;receiver</span>
+    <span class="tp">android:</span>name=<span class="str">".MyHighPriorityReceiver"</span>
+    <span class="tp">android:</span>priority=<span class="str">"100"</span><span class="tp">&gt;</span>
+    <span class="tp">&lt;intent-filter&gt;</span>
+        <span class="tp">&lt;action</span> <span class="tp">android:</span>name=<span class="str">"com.example.ORDERED_BROADCAST"</span> <span class="tp">/&gt;</span>
+    <span class="tp">&lt;/intent-filter&gt;</span>
+<span class="tp">&lt;/receiver&gt;</span></code></pre>
+
+            <p>在高优先级接收器中使用 <code>abortBroadcast()</code> 拦截广播：</p>
+            <pre><code><span class="ann">@Override</span>
+<span class="kw">public void</span> <span class="tp">onReceive</span>(<span class="tp">Context</span> context, <span class="tp">Intent</span> intent) {
+    <span class="tp">String</span> msg = intent.getStringExtra(<span class="str">"message"</span>);
+    <span class="cm">// 处理完毕后拦截，低优先级接收器不会收到</span>
+    abortBroadcast();
+}</code></pre>
+
+            <div class="alert-info">
+                💡 <strong>有序广播传递结果：</strong>使用 <code>setResultExtras()</code> 和 <code>getResultExtras()</code> 可在接收器之间传递数据。
+            </div>
+
+            <hr>
+
+            <!-- 第4节 -->
+            <h2>第4节 本地广播</h2>
+
+            <h3>4.1 LocalBroadcastManager</h3>
+            <p><span class="tag tag-blue">本地广播</span> 是 Android Support Library 提供的机制，广播只在应用内部传递，不使用跨进程通信（Binder），效率更高且更安全。</p>
+
+            <pre><code><span class="cm">// 获取 LocalBroadcastManager 实例</span>
+<span class="tp">LocalBroadcastManager</span> localBroadcastManager =
+    <span class="tp">LocalBroadcastManager</span>.getInstance(<span class="kw">this</span>);
+
+<span class="cm">// 注册接收器</span>
+<span class="tp">IntentFilter</span> filter = <span class="kw">new</span> <span class="tp">IntentFilter</span>(<span class="str">"com.example.LOCAL_BROADCAST"</span>);
+localBroadcastManager.registerReceiver(receiver, filter);
+
+<span class="cm">// 发送本地广播</span>
+<span class="tp">Intent</span> intent = <span class="kw">new</span> <span class="tp">Intent</span>(<span class="str">"com.example.LOCAL_BROADCAST"</span>);
+localBroadcastManager.sendBroadcast(intent);
+
+<span class="cm">// 注销接收器</span>
+<span class="ann">@Override</span>
+<span class="kw">protected void</span> <span class="tp">onDestroy</span>() {
+    <span class="kw">super</span>.onDestroy();
+    localBroadcastManager.unregisterReceiver(receiver);
+}</code></pre>
+
+            <h3>4.2 安全性比较</h3>
+            <table>
+                <tr>
+                    <th>对比项</th>
+                    <th>全局广播</th>
+                    <th>本地广播</th>
+                </tr>
+                <tr>
+                    <td>作用范围</td>
+                    <td>整个设备所有应用</td>
+                    <td>仅限应用内部</td>
+                </tr>
+                <tr>
+                    <td>安全性</td>
+                    <td>低，可能被其他应用监听</td>
+                    <td>高，不会被外部截获</td>
+                </tr>
+                <tr>
+                    <td>性能</td>
+                    <td>跨进程通信（较慢）</td>
+                    <td>Handler 消息机制（较快）</td>
+                </tr>
+                <tr>
+                    <td>有序广播</td>
+                    <td>支持</td>
+                    <td>不支持</td>
+                </tr>
+                <tr>
+                    <td>适用场景</td>
+                    <td>需要跨应用通信</td>
+                    <td>应用内部组件通信</td>
+                </tr>
+            </table>
+
+            <div class="alert-danger">
+                ⚠️ 自 Support Library 26.0.0 起，LocalBroadcastManager 被标记为已弃用，官方推荐使用 LiveData 或 Kotlin Flow 替代。但在旧项目中仍广泛使用。
+            </div>
+
+            <hr>
+
+            <!-- 第5节 -->
+            <h2>第5节 Service 基础</h2>
+
+            <h3>5.1 概念</h3>
+            <p><span class="tag tag-green">Service</span> 是 Android 四大组件之一，用于在后台执行长时间运行的操作，不提供用户界面。即使应用切换到后台，Service 通常仍可继续运行。</p>
+
+            <h3>5.2 Service 生命周期与 Activity 对比</h3>
+            <table>
+                <tr>
+                    <th>对比项</th>
+                    <th>Activity</th>
+                    <th>Service</th>
+                </tr>
+                <tr>
+                    <td>用户界面</td>
+                    <td>有</td>
+                    <td>无</td>
+                </tr>
+                <tr>
+                    <td>生命周期</td>
+                    <td>onCreate → onStart → onResume → ... → onDestroy</td>
+                    <td>onCreate → onStartCommand / onBind → onDestroy</td>
+                </tr>
+                <tr>
+                    <td>销毁控制</td>
+                    <td>用户操作（返回键等）</td>
+                    <td>stopSelf() / stopService()</td>
+                </tr>
+                <tr>
+                    <td>前台优先级</td>
+                    <td>高</td>
+                    <td>中（前台 Service 可提升）</td>
+                </tr>
+                <tr>
+                    <td>用途</td>
+                    <td>用户交互</td>
+                    <td>后台任务</td>
+                </tr>
+            </table>
+
+            <h3>5.3 Service 核心回调方法</h3>
+            <pre><code><span class="kw">public class</span> <span class="tp">MyService</span> <span class="kw">extends</span> <span class="tp">Service</span> {
+
+    <span class="cm">// 首次创建 Service 时调用（只调用一次）</span>
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="tp">onCreate</span>() {
+        <span class="kw">super</span>.onCreate();
+    }
+
+    <span class="cm">// 每次 startService() 时调用</span>
+    <span class="ann">@Override</span>
+    <span class="kw">public int</span> <span class="tp">onStartCommand</span>(<span class="tp">Intent</span> intent, <span class="kw">int</span> flags, <span class="kw">int</span> startId) {
+        <span class="kw">return</span> <span class="kw">super</span>.onStartCommand(intent, flags, startId);
+    }
+
+    <span class="cm">// bindService() 时调用，返回 IBinder 对象用于通信</span>
+    <span class="ann">@Override</span>
+    <span class="kw">public</span> <span class="tp">IBinder</span> <span class="tp">onBind</span>(<span class="tp">Intent</span> intent) {
+        <span class="kw">return null</span>;
+    }
+
+    <span class="cm">// Service 销毁时调用</span>
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="tp">onDestroy</span>() {
+        <span class="kw">super</span>.onDestroy();
+    }
+}</code></pre>
+
+            <h3>5.4 Service 的三种类型</h3>
+            <table>
+                <tr>
+                    <th>类型</th>
+                    <th>启动方式</th>
+                    <th>生命周期</th>
+                    <th>通信方式</th>
+                </tr>
+                <tr>
+                    <td><span class="tag tag-blue">Started Service</span></td>
+                    <td><code>startService()</code></td>
+                    <td>独立于启动组件，后台无限运行</td>
+                    <td>单向（Activity → Service）</td>
+                </tr>
+                <tr>
+                    <td><span class="tag tag-green">Bound Service</span></td>
+                    <td><code>bindService()</code></td>
+                    <td>随绑定组件的生命周期</td>
+                    <td>双向（可调用 Service 方法）</td>
+                </tr>
+                <tr>
+                    <td><span class="tag tag-purple">Foreground Service</span></td>
+                    <td><code>startForeground()</code></td>
+                    <td>通知栏可见，优先级高</td>
+                    <td>与 Started Service 相同</td>
+                </tr>
+            </table>
+
+            <hr>
+
+            <!-- 第6节 -->
+            <h2>第6节 Started Service</h2>
+
+            <h3>6.1 startService 启动</h3>
+            <p>通过 <code>startService()</code> 启动的 Service 独立于启动它的组件，即使启动它的 Activity 被销毁，Service 仍可继续运行。</p>
+
+            <pre><code><span class="cm">// 在 Activity 中启动 Service</span>
+<span class="tp">Intent</span> intent = <span class="kw">new</span> <span class="tp">Intent</span>(<span class="kw">this</span>, <span class="tp">DownloadService</span>.<span class="kw">class</span>);
+intent.putExtra(<span class="str">"url"</span>, <span class="str">"https://example.com/file.zip"</span>);
+startService(intent);
+
+<span class="cm">// 停止 Service</span>
+stopService(intent);
+<span class="cm">// 或在 Service 内部调用 stopSelf()</span></code></pre>
+
+            <h3>6.2 onStartCommand 返回值</h3>
+            <table>
+                <tr>
+                    <th>返回值</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td><code>START_NOT_STICKY</code></td>
+                    <td>Service 被杀死后不重启（推荐非必须持续的 Service）</td>
+                </tr>
+                <tr>
+                    <td><code>START_STICKY</code></td>
+                    <td>Service 被杀死后自动重启（如音乐播放器）</td>
+                </tr>
+                <tr>
+                    <td><code>START_REDELIVER_INTENT</code></td>
+                    <td>被杀后重启并重新传递 Intent（如下载任务）</td>
+                </tr>
+            </table>
+
+            <h3>6.3 IntentService</h3>
+            <p><span class="tag tag-orange">IntentService</span> 是 Service 的子类，它使用工作线程依次处理所有启动请求，处理完毕后自动停止。适合执行后台队列任务。</p>
+
+            <pre><code><span class="kw">public class</span> <span class="tp">MyIntentService</span> <span class="kw">extends</span> <span class="tp">IntentService</span> {
+
+    <span class="kw">public</span> <span class="tp">MyIntentService</span>() {
+        <span class="kw">super</span>(<span class="str">"MyIntentService"</span>);  <span class="cm">// 指定工作线程名称</span>
+    }
+
+    <span class="ann">@Override</span>
+    <span class="kw">protected void</span> <span class="tp">onHandleIntent</span>(<span class="tp">Intent</span> intent) {
+        <span class="cm">// 在工作线程中执行后台任务</span>
+        <span class="tp">String</span> action = intent.getAction();
+        <span class="cm">// 处理任务...</span>
+        <span class="cm">// 方法返回后自动停止 Service</span>
+    }
+}</code></pre>
+
+            <div class="alert-info">
+                💡 <strong>注意：</strong>IntentService 在 Android 11 及以上版本已被弃用，官方推荐使用 <code>WorkManager</code> 或 <code>JobIntentService</code>。但作为学习理解 Service 的概念仍有重要价值。
+            </div>
+
+            <hr>
+
+            <!-- 第7节 -->
+            <h2>第7节 Bound Service</h2>
+
+            <h3>7.1 bindService 与 IBinder</h3>
+            <p>Bound Service 允许其他组件绑定到 Service 上并与之进行双向通信。通过 IBinder 接口返回通信对象。</p>
+
+            <pre><code><span class="kw">public class</span> <span class="tp">BoundService</span> <span class="kw">extends</span> <span class="tp">Service</span> {
+
+    <span class="kw">private final</span> <span class="tp">IBinder</span> binder = <span class="kw">new</span> <span class="tp">LocalBinder</span>();
+
+    <span class="kw">public class</span> <span class="tp">LocalBinder</span> <span class="kw">extends</span> <span class="tp">Binder</span> {
+        <span class="kw">public</span> <span class="tp">BoundService</span> getService() {
+            <span class="kw">return</span> <span class="tp">BoundService</span>.<span class="kw">this</span>;
+        }
+    }
+
+    <span class="ann">@Override</span>
+    <span class="kw">public</span> <span class="tp">IBinder</span> <span class="tp">onBind</span>(<span class="tp">Intent</span> intent) {
+        <span class="kw">return</span> binder;
+    }
+
+    <span class="kw">public int</span> getCount() {
+        <span class="kw">return</span> count;
+    }
+}</code></pre>
+
+            <h3>7.2 ServiceConnection</h3>
+            <p>在 Activity 中创建 ServiceConnection 对象来管理绑定生命周期：</p>
+
+            <pre><code><span class="kw">private</span> <span class="tp">BoundService</span> boundService;
+<span class="kw">private boolean</span> isBound = <span class="kw">false</span>;
+
+<span class="kw">private</span> <span class="tp">ServiceConnection</span> connection = <span class="kw">new</span> <span class="tp">ServiceConnection</span>() {
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="tp">onServiceConnected</span>(<span class="tp">ComponentName</span> name, <span class="tp">IBinder</span> service) {
+        <span class="tp">BoundService</span>.<span class="tp">LocalBinder</span> binder = (<span class="tp">BoundService</span>.<span class="tp">LocalBinder</span>) service;
+        boundService = binder.getService();
+        isBound = <span class="kw">true</span>;
+    }
+
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="tp">onServiceDisconnected</span>(<span class="tp">ComponentName</span> name) {
+        isBound = <span class="kw">false</span>;
+    }
+};
+
+<span class="cm">// 绑定 Service</span>
+<span class="tp">Intent</span> intent = <span class="kw">new</span> <span class="tp">Intent</span>(<span class="kw">this</span>, <span class="tp">BoundService</span>.<span class="kw">class</span>);
+bindService(intent, connection, <span class="tp">Context</span>.BIND_AUTO_CREATE);
+
+<span class="cm">// 解绑 Service</span>
+unbindService(connection);
+isBound = <span class="kw">false</span>;</code></pre>
+
+            <h3>7.3 与 Activity 通信</h3>
+            <p>绑定成功后，Activity 可以直接调用 Service 的公开方法：</p>
+            <pre><code><span class="cm">// Activity 中调用 Service 方法</span>
+<span class="kw">if</span> (isBound) {
+    <span class="kw">int</span> currentCount = boundService.getCount();
+    textView.setText(<span class="str">"当前计数："</span> + currentCount);
+}</code></pre>
+
+            <div class="alert-danger">
+                ⚠️ <strong>注意：</strong>bindService 和 unbindService 必须成对调用。Activity 销毁前必须解绑，否则会泄漏 ServiceConnection。
+            </div>
+
+            <hr>
+
+            <!-- 第8节 -->
+            <h2>第8节 前台 Service</h2>
+
+            <h3>8.1 startForeground</h3>
+            <p><span class="tag tag-red">前台 Service</span> 是一种特殊的 Service，它在通知栏显示持续通知，让用户明确知道应用在后台执行任务。系统会降低前台 Service 被回收的概率。</p>
+
+            <h3>8.2 通知栏与高优先级任务</h3>
+            <pre><code><span class="cm">// 创建通知渠道（Android 8.0 必需）</span>
+<span class="kw">private void</span> <span class="tp">createNotificationChannel</span>() {
+    <span class="kw">if</span> (<span class="tp">Build</span>.VERSION.SDK_INT >= <span class="tp">Build</span>.VERSION_CODES.O) {
+        <span class="tp">NotificationChannel</span> channel = <span class="kw">new</span> <span class="tp">NotificationChannel</span>(
+            <span class="str">"music_channel"</span>,
+            <span class="str">"音乐播放"</span>,
+            <span class="tp">NotificationManager</span>.IMPORTANCE_LOW
+        );
+        <span class="tp">NotificationManager</span> manager = getSystemService(<span class="tp">NotificationManager</span>.<span class="kw">class</span>);
+        manager.createNotificationChannel(channel);
+    }
+}
+
+<span class="cm">// 启动前台 Service</span>
+<span class="ann">@Override</span>
+<span class="kw">public int</span> <span class="tp">onStartCommand</span>(<span class="tp">Intent</span> intent, <span class="kw">int</span> flags, <span class="kw">int</span> startId) {
+    createNotificationChannel();
+
+    <span class="tp">Notification</span> notification = <span class="kw">new</span> <span class="tp">Notification</span>.<span class="tp">Builder</span>(<span class="kw">this</span>, <span class="str">"music_channel"</span>)
+        .setContentTitle(<span class="str">"正在播放音乐"</span>)
+        .setContentText(<span class="str">"歌曲名称"</span>)
+        .setSmallIcon(<span class="tp">android</span>.R.drawable.ic_media_play)
+        .setOngoing(<span class="kw">true</span>)
+        .build();
+
+    startForeground(<span class="num">1</span>, notification);  <span class="cm">// 通知 ID 不可为 0</span>
+    <span class="kw">return</span> <span class="kw">super</span>.onStartCommand(intent, flags, startId);
+}
+
+<span class="cm">// 停止前台 Service</span>
+stopForeground(<span class="kw">true</span>);  <span class="cm">// true 表示同时移除通知</span>
+stopSelf();</code></pre>
+
+            <h3>8.3 所需权限</h3>
+            <p>在 AndroidManifest.xml 中声明前台 Service 权限（Android 9.0+）：</p>
+            <pre><code><span class="tp">&lt;uses-permission</span> <span class="tp">android:</span>name=<span class="str">"android.permission.FOREGROUND_SERVICE"</span> <span class="tp">/&gt;</span>
+<span class="tp">&lt;uses-permission</span> <span class="tp">android:</span>name=<span class="str">"android.permission.POST_NOTIFICATIONS"</span> <span class="tp">/&gt;</span></code></pre>
+
+            <div class="alert-info">
+                💡 Android 9.0（API 28）后前台 Service 需要声明 <code>FOREGROUND_SERVICE</code> 权限；Android 13（API 33）后需要动态请求 <code>POST_NOTIFICATIONS</code> 权限。
+            </div>
+
+            <hr>
+
+            <!-- 第9节 -->
+            <h2>第9节 综合实战：音乐播放器 Service + 广播更新 UI</h2>
+
+            <h3>9.1 架构设计</h3>
+            <p><span class="tag tag-purple">前台 Service</span> 负责播放音乐，通过 <span class="tag tag-blue">广播</span> 将播放状态通知到 Activity 更新 UI。</p>
+
+            <pre><code><span class="cm">// MusicService.java - 前台音乐播放 Service</span>
+<span class="kw">public class</span> <span class="tp">MusicService</span> <span class="kw">extends</span> <span class="tp">Service</span> {
+    <span class="kw">private static final</span> <span class="tp">String</span> TAG = <span class="str">"MusicService"</span>;
+    <span class="kw">private</span> <span class="tp">MediaPlayer</span> mediaPlayer;
+    <span class="kw">private static final</span> <span class="tp">String</span> CHANNEL_ID = <span class="str">"music_channel"</span>;
+
+    <span class="kw">public static final</span> <span class="tp">String</span> ACTION_PLAY = <span class="str">"com.example.action.PLAY"</span>;
+    <span class="kw">public static final</span> <span class="tp">String</span> ACTION_PAUSE = <span class="str">"com.example.action.PAUSE"</span>;
+    <span class="kw">public static final</span> <span class="tp">String</span> ACTION_STOP = <span class="str">"com.example.action.STOP"</span>;
+    <span class="kw">public static final</span> <span class="tp">String</span> BROADCAST_UPDATE = <span class="str">"com.example.UPDATE_UI"</span>;
+    <span class="kw">public static final</span> <span class="tp">String</span> EXTRA_STATUS = <span class="str">"status"</span>;
+
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="tp">onCreate</span>() {
+        <span class="kw">super</span>.onCreate();
+        createNotificationChannel();
+        mediaPlayer = <span class="kw">new</span> <span class="tp">MediaPlayer</span>();
+    }
+
+    <span class="ann">@Override</span>
+    <span class="kw">public int</span> <span class="tp">onStartCommand</span>(<span class="tp">Intent</span> intent, <span class="kw">int</span> flags, <span class="kw">int</span> startId) {
+        <span class="tp">String</span> action = intent.getAction();
+
+        <span class="kw">if</span> (ACTION_PLAY.equals(action)) {
+            playMusic();
+            showNotification(<span class="str">"正在播放"</span>);
+            sendStatusBroadcast(<span class="str">"playing"</span>);
+        } <span class="kw">else if</span> (ACTION_PAUSE.equals(action)) {
+            pauseMusic();
+            showNotification(<span class="str">"已暂停"</span>);
+            sendStatusBroadcast(<span class="str">"paused"</span>);
+        } <span class="kw">else if</span> (ACTION_STOP.equals(action)) {
+            stopMusic();
+            stopForeground(<span class="kw">true</span>);
+            stopSelf();
+        }
+
+        <span class="kw">return</span> START_STICKY;
+    }
+
+    <span class="kw">private void</span> sendStatusBroadcast(<span class="tp">String</span> status) {
+        <span class="tp">Intent</span> broadcast = <span class="kw">new</span> <span class="tp">Intent</span>(BROADCAST_UPDATE);
+        broadcast.putExtra(EXTRA_STATUS, status);
+        sendBroadcast(broadcast);
+    }
+
+    <span class="kw">private void</span> showNotification(<span class="tp">String</span> status) {
+        <span class="tp">Notification</span> notification = <span class="kw">new</span> <span class="tp">Notification</span>.<span class="tp">Builder</span>(<span class="kw">this</span>, CHANNEL_ID)
+            .setContentTitle(<span class="str">"音乐播放器"</span>)
+            .setContentText(status)
+            .setSmallIcon(<span class="tp">android</span>.R.drawable.ic_media_play)
+            .setOngoing(<span class="kw">true</span>)
+            .build();
+        startForeground(<span class="num">1</span>, notification);
+    }
+
+    <span class="kw">private void</span> createNotificationChannel() {
+        <span class="kw">if</span> (<span class="tp">Build</span>.VERSION.SDK_INT >= <span class="tp">Build</span>.VERSION_CODES.O) {
+            <span class="tp">NotificationChannel</span> channel = <span class="kw">new</span> <span class="tp">NotificationChannel</span>(
+                CHANNEL_ID, <span class="str">"音乐播放"</span>, <span class="tp">NotificationManager</span>.IMPORTANCE_LOW);
+            <span class="tp">NotificationManager</span> manager = getSystemService(<span class="tp">NotificationManager</span>.<span class="kw">class</span>);
+            manager.createNotificationChannel(channel);
+        }
+    }
+
+    <span class="kw">private void</span> playMusic() { <span class="cm">/* 播放逻辑 */</span> }
+    <span class="kw">private void</span> pauseMusic() { <span class="cm">/* 暂停逻辑 */</span> }
+    <span class="kw">private void</span> stopMusic() { <span class="cm">/* 停止并释放 */</span> }
+
+    <span class="ann">@Override</span>
+    <span class="kw">public</span> <span class="tp">IBinder</span> <span class="tp">onBind</span>(<span class="tp">Intent</span> intent) { <span class="kw">return null</span>; }
+
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="tp">onDestroy</span>() {
+        <span class="kw">if</span> (mediaPlayer != <span class="kw">null</span>) {
+            mediaPlayer.release();
+            mediaPlayer = <span class="kw">null</span>;
+        }
+        <span class="kw">super</span>.onDestroy();
+    }
+}</code></pre>
+
+            <pre><code><span class="cm">// MusicActivity.java - 接收广播更新 UI</span>
+<span class="kw">public class</span> <span class="tp">MusicActivity</span> <span class="kw">extends</span> <span class="tp">AppCompatActivity</span> {
+
+    <span class="kw">private</span> <span class="tp">TextView</span> statusText;
+    <span class="kw">private</span> <span class="tp">BroadcastReceiver</span> updateReceiver;
+
+    <span class="ann">@Override</span>
+    <span class="kw">protected void</span> <span class="tp">onCreate</span>(<span class="tp">Bundle</span> savedInstanceState) {
+        <span class="kw">super</span>.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_music);
+
+        statusText = findViewById(R.id.status_text);
+
+        <span class="cm">// 动态注册广播接收器</span>
+        updateReceiver = <span class="kw">new</span> <span class="tp">BroadcastReceiver</span>() {
+            <span class="ann">@Override</span>
+            <span class="kw">public void</span> <span class="tp">onReceive</span>(<span class="tp">Context</span> context, <span class="tp">Intent</span> intent) {
+                <span class="tp">String</span> status = intent.getStringExtra(<span class="tp">MusicService</span>.EXTRA_STATUS);
+                statusText.setText(<span class="str">"状态："</span> + status);
+            }
+        };
+        <span class="tp">IntentFilter</span> filter = <span class="kw">new</span> <span class="tp">IntentFilter</span>(<span class="tp">MusicService</span>.BROADCAST_UPDATE);
+        registerReceiver(updateReceiver, filter);
+    }
+
+    <span class="kw">public void</span> onPlayClick(<span class="tp">View</span> view) {
+        <span class="tp">Intent</span> intent = <span class="kw">new</span> <span class="tp">Intent</span>(<span class="kw">this</span>, <span class="tp">MusicService</span>.<span class="kw">class</span>);
+        intent.setAction(<span class="tp">MusicService</span>.ACTION_PLAY);
+        startService(intent);
+    }
+
+    <span class="kw">public void</span> onPauseClick(<span class="tp">View</span> view) {
+        <span class="tp">Intent</span> intent = <span class="kw">new</span> <span class="tp">Intent</span>(<span class="kw">this</span>, <span class="tp">MusicService</span>.<span class="kw">class</span>);
+        intent.setAction(<span class="tp">MusicService</span>.ACTION_PAUSE);
+        startService(intent);
+    }
+
+    <span class="ann">@Override</span>
+    <span class="kw">protected void</span> <span class="tp">onDestroy</span>() {
+        <span class="kw">super</span>.onDestroy();
+        <span class="kw">if</span> (updateReceiver != <span class="kw">null</span>) {
+            unregisterReceiver(updateReceiver);
+        }
+    }
+}</code></pre>
+
+            <h3>9.2 实现要点</h3>
+            <ul>
+                <li>Service 运行在<strong>主线程</strong>，播放等耗时操作需要另开子线程</li>
+                <li>使用广播实现 Service → Activity 的单向通信</li>
+                <li>前台 Service 必须显示通知，<span class="tag tag-orange">Android 8.0+</span> 需要通知渠道</li>
+                <li><span class="tag tag-red">Android 9.0+</span> 需要 <code>FOREGROUND_SERVICE</code> 权限</li>
+                <li>Activity 销毁时注销广播接收器</li>
+            </ul>
+
+            <hr>
+
+            <!-- 常见问题 -->
+            <h2>常见问题</h2>
+
+            <div class="alert-danger">
+                <strong>Q1：Service 被系统杀死怎么办？</strong><br>
+                在 onStartCommand 中使用 START_STICKY 返回值，系统会在资源充足后重新创建 Service。
+            </div>
+
+            <div class="alert-info">
+                <strong>Q2：BroadcastReceiver 执行耗时操作？</strong><br>
+                onReceive 方法运行在主线程，耗时操作应启动 IntentService 或 JobIntentService。
+            </div>
+
+            <div class="alert-danger">
+                <strong>Q3：Android 8.0 后静态注册广播不生效？</strong><br>
+                大部分隐式广播已被限制，改用动态注册或使用显式广播指定包名。
+            </div>
+
+            <div class="alert-info">
+                <strong>Q4：Bound Service 与 Started Service 如何选择？</strong><br>
+                需要长期后台运行 + 控制播放 → Started Service；需要与 Activity 双向通信 → Bind Service；需要前台可见 → 前台 Service。
+            </div>
+
+            <div class="alert-danger">
+                <strong>Q5：忘记解绑 Service / 注销广播接收器？</strong><br>
+                必须在 Activity 的 onDestroy 中调用 unbindService() 和 unregisterReceiver()，否则会导致内存泄漏。
+            </div>
+
+            <hr>
+
+            <!-- 小结 -->
+            <h2>本章小结</h2>
+            <ul>
+                <li>BroadcastReceiver 用于接收系统或应用发出的广播消息</li>
+                <li>动态注册比静态注册更灵活，Android 8.0 后系统广播限制更严</li>
+                <li>有序广播按优先级传递，可拦截；标准广播并行发送，不可拦截</li>
+                <li>本地广播（LocalBroadcastManager）更安全高效，仅限应用内通信</li>
+                <li>Service 有 Started、Bound、Foreground 三种工作模式</li>
+                <li>Started Service 通过 startService 启动，独立于启动组件</li>
+                <li>Bound Service 通过 bindService 启动，支持双向通信</li>
+                <li>前台 Service 通过通知栏让用户感知，系统回收优先级最高</li>
+                <li>广播 + Service 的组合是 Android 后台任务处理的经典模式</li>
+            </ul>
+
+            <h2>思考题</h2>
+            <ol>
+                <li>标准广播与有序广播有什么区别？各自适用于什么场景？</li>
+                <li>为什么 Android 8.0 后要限制静态注册广播？</li>
+                <li>本地广播相比全局广播有哪些优势？</li>
+                <li>Service 的三种启动方式分别对应什么场景？</li>
+                <li>前台 Service 与普通 Service 的区别是什么？</li>
+                <li>如何实现 Service 与 Activity 之间的双向通信？</li>
+            </ol>
+
+            <h2>实验内容</h2>
+            <ol>
+                <li>动态注册广播监听网络状态变化</li>
+                <li>静态注册广播实现开机自启动 Service</li>
+                <li>发送自定义标准广播和有序广播</li>
+                <li>创建 Started Service 模拟文件下载</li>
+                <li>创建 IntentService 执行后台队列任务</li>
+                <li>实现 Bound Service 与 Activity 通信</li>
+                <li>创建前台 Service 带音乐播放通知栏</li>
+                <li>综合项目：广播 + Service 实现音乐播放器</li>
+            </ol>
+
+            <hr>
+
+            <h2>AI 赋能教学</h2>
+            <ul>
+                <li>AI 自动生成 BroadcastReceiver 模板代码</li>
+                <li>AI 辅助分析 Service 生命周期调用顺序</li>
+                <li>AI 推荐最优的 Service 启动模式选择</li>
+                <li>AI 检测广播注册/注销配对情况，防止内存泄漏</li>
+                <li>AI 模拟有序广播传递流程帮助理解</li>
+            </ul>
+
+        </div>
+        <div class="footer">
+            <p>Android开发入门课程 | 第五章：广播与 Service</p>
+        </div>
+    </div>
+<script src="../js/script.js"></script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="⚙️ Service演示"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="5dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Started + Bound 两种模式"
+        android:textSize="14sp"
+        android:textColor="#888"
+        android:layout_marginBottom="30dp" />
+
+    <Button
+        android:id="@+id/btn_start_service"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="▶️ 启动Service（Started）"
+        android:layout_marginBottom="10dp" />
+
+    <Button
+        android:id="@+id/btn_bind_service"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="🔗 绑定Service（Bound）"
+        android:layout_marginBottom="10dp" />
+
+    <Button
+        android:id="@+id/btn_call_service"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="📞 调用Service方法"
+        android:layout_marginBottom="20dp" />
+
+    <TextView
+        android:id="@+id/tv_service_info"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F5F5F5"
+        android:padding="15dp"
+        android:text="点击「调用Service方法」查看结果..."
+        android:textSize="14sp" />
+
+</LinearLayout>

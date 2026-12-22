@@ -1,0 +1,66 @@
+{
+	"easycom": {
+		"autoscan": true,
+		"custom": {
+			"^uni-(.*)": "@/uni-ui/lib/uni-$1/uni-$1.vue"
+		}
+	},
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "uni-app 组件示例"
+			}
+		},
+		{
+			"path": "pages/container/container",
+			"style": {
+				"navigationBarTitleText": "基础容器"
+			}
+		},
+		{
+			"path": "pages/form/form",
+			"style": {
+				"navigationBarTitleText": "表单输入"
+			}
+		},
+		{
+			"path": "pages/media/media",
+			"style": {
+				"navigationBarTitleText": "图片与媒体"
+			}
+		},
+		{
+			"path": "pages/navigate/navigate",
+			"style": {
+				"navigationBarTitleText": "导航与跳转"
+			}
+		},
+		{
+			"path": "pages/feedback/feedback",
+			"style": {
+				"navigationBarTitleText": "交互与反馈"
+			}
+		},
+		{
+			"path": "pages/uniui/uniui",
+			"style": {
+				"navigationBarTitleText": "uni-ui 扩展",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/spring/spring",
+			"style": {
+				"navigationBarTitleText": "Vue ↔ Spring 交互"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"uniIdRouter": {}
+}

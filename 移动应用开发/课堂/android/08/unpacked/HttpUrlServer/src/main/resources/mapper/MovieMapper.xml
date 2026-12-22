@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.httpurlserver.mapper.MovieMapper">
+    <!-- year 在 H2 里是保留字，列名 release_year 用带引号的别名映射到实体的 year 属性 -->
+    <select id="selectAllMovies" resultType="com.httpurlserver.entity.Movie">
+        SELECT id,
+               title,
+               release_year AS "year",
+               rating,
+               genre
+        FROM movie
+        ORDER BY id
+    </select>
+
+    <!-- 表格里改完一行后回写：整行覆盖（id 不参与更新） -->
+    <update id="updateMovie" parameterType="com.httpurlserver.entity.Movie">
+        UPDATE movie
+        SET title        = #{title},
+            release_year = #{year},
+            rating       = #{rating},
+            genre        = #{genre}
+        WHERE id = #{id}
+    </update>
+</mapper>

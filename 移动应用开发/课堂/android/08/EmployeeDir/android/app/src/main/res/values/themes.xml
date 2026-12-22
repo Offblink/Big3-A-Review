@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 默认 Material 3 静态紫色方案；颜色一律走 ?attr 角色，深色模式自动成立 -->
+    <style name="Theme.EmployeeDir" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 页面切换：主题一处接管，所有 Activity 都走「平移分页」 -->
+        <item name="android:windowAnimationStyle">@style/Anim.EmployeeDir</item>
+    </style>
+
+    <!-- 规范：默认平移切页；返回 = 进页的反动作（280ms fast_out_slow_in） -->
+    <style name="Anim.EmployeeDir" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/slide_in_right</item>
+        <item name="android:activityOpenExitAnimation">@anim/slide_out_left</item>
+        <item name="android:activityCloseEnterAnimation">@anim/slide_in_left</item>
+        <item name="android:activityCloseExitAnimation">@anim/slide_out_right</item>
+    </style>
+
+</resources>

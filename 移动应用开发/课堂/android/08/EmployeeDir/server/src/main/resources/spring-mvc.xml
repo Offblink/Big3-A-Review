@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SSM 之 Spring MVC 子容器：只扫 Controller；JSON 由 Jackson 自动序列化；
+     头像文件走 <mvc:resources> 直接由 Tomcat 上的文件目录输出，不写控制器 -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/mvc
+           http://www.springframework.org/schema/mvc/spring-mvc.xsd">
+
+    <context:component-scan base-package="com.employeedir.controller"/>
+
+    <!-- 子容器也要一份占位符解析器，否则下面 location 里的 ${catalina.base} 不会被替换 -->
+    <context:property-placeholder/>
+
+    <mvc:annotation-driven/>
+
+    <!-- 头像：把 ${catalina.base}/data/avatars/ 暴露成 /avatars/**（员工表里存相对路径 avatars/xxx.png） -->
+    <mvc:resources mapping="/avatars/**" location="file:${catalina.base}/data/avatars/"/>
+
+</beans>

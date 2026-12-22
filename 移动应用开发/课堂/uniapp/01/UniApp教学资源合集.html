@@ -1,0 +1,5770 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniApp 教学资源合集 - 知识点 + 操作手册</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; font-size: 28px; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; font-size: 22px; }
+        h3 { color: #16a085; margin-top: 25px; font-size: 18px; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 5px; overflow-x: auto; margin: 15px 0; font-size: 14px; font-family: 'Consolas', 'Monaco', 'Courier New', monospace; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; border: 1px solid #333; }
+        pre code { background: transparent; color: #d4d4d4; padding: 0; border-radius: 0; font-family: inherit; border: none; }
+        code { font-family: 'Consolas', 'Monaco', 'Courier New', monospace; background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 14px; color: #c7254e; }
+        pre code { color: #d4d4d4; background: transparent; }
+        ::selection { background: #264f78; color: #fff; }
+        ::-moz-selection { background: #264f78; color: #fff; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #3498db; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 8px 0; }
+        .step-box { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 5px; padding: 20px; margin: 20px 0; }
+        .step-num { display: inline-block; background: #3498db; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 10px; font-weight: bold; }
+        .tool-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .tool-box h3 { color: white; }
+        .section-divider { border: none; border-top: 2px solid #3498db; margin: 60px 0; }
+        .chapter-nav { background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 30px 0; }
+        .chapter-nav h3 { color: #2c3e50; margin-top: 0; }
+        .chapter-nav ul { list-style: none; padding: 0; }
+        .chapter-nav li { margin: 10px 0; }
+        .chapter-nav a { color: #2980b9; text-decoration: none; }
+        .chapter-nav a:hover { text-decoration: underline; }
+        .action { background: #fff3cd; padding: 20px; border-radius: 8px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>UniApp 教学资源合集</h1>
+        
+        <div class="note">
+            <strong>本资源合集包含：</strong>6章知识点 + 6章操作手册 + 开发工具使用指南，涵盖 UniApp 跨端开发完整学习路径。
+        </div>
+
+        <!-- ==================== 目录导航 ==================== -->
+        <div class="chapter-nav">
+            <h3>快速导航</h3>
+            <ul>
+                <li><a href="#知识-第1章">第1章 UniApp开发环境搭建（知识点）</a></li>
+                <li><a href="#操作-第1章">第1章 开发环境搭建（操作手册）</a></li>
+                <li><a href="#知识-第2章">第2章 项目结构与配置文件（知识点）</a></li>
+                <li><a href="#操作-第2章">第2章 项目结构与配置文件（操作手册）</a></li>
+                <li><a href="#知识-第3章">第3章 页面路由与导航（知识点）</a></li>
+                <li><a href="#操作-第3章">第3章 页面路由与导航（操作手册）</a></li>
+                <li><a href="#知识-第4章">第4章 组件与Flex布局（知识点）</a></li>
+                <li><a href="#操作-第4章">第4章 组件与Flex布局（操作手册）</a></li>
+                <li><a href="#知识-第5章">第5章 数据存储与网络请求（知识点）</a></li>
+                <li><a href="#操作-第5章">第5章 数据存储与网络请求（操作手册）</a></li>
+                <li><a href="#知识-第6章">第6章 综合项目实战（知识点）</a></li>
+                <li><a href="#操作-第6章">第6章 综合项目实战（操作手册）</a></li>
+                <li><a href="#工具指南">开发工具使用指南</a></li>
+            </ul>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 第1章 知识点 ==================== -->
+        <div id="知识-第1章">
+
+        <h1>第1章 UniApp开发环境搭建</h1>
+
+        <div class="note">
+            <strong>本章目标：</strong>熟练掌握 HBuilderX、微信开发者工具、Pixso、VS Code 四大开发工具的安装与配置，能够独立创建、运行基础跨端项目。
+        </div>
+
+        <div class="warning">
+            <strong>前置要求：</strong>学习本章前，请确保已安装 Node.js（v14+）和 npm（v6+）。可通过命令行输入 <code>node -v</code> 和 <code>npm -v</code> 检查是否已安装。
+        </div>
+
+        <h2>一、UniApp 技术概述</h2>
+
+        <h3>1.1 什么是 UniApp</h3>
+        <p>UniApp 是一个基于 Vue.js 开发的跨端应用框架，使用一套代码可以编译到 iOS、Android、H5、以及各种小程序（微信/支付宝/百度/字节/飞书/QQ 等）等多个平台。</p>
+
+        <div class="tip">
+            <strong>核心优势：</strong>一套代码，多端运行，极大提高开发效率，降低维护成本。
+        </div>
+
+        <h3>1.2 UniApp 与其他框架对比</h3>
+        <table>
+            <tr><th>特性</th><th>UniApp</th><th>React Native</th><th>Flutter</th><th>微信小程序原生</th></tr>
+            <tr><td>开发语言</td><td>Vue.js</td><td>React</td><td>Dart</td><td>WXML + JS</td></tr>
+            <tr><td>跨平台</td><td>全平台</td><td>iOS + Android</td><td>iOS + Android</td><td>仅微信</td></tr>
+            <tr><td>小程序支持</td><td>✅ 全部</td><td>❌</td><td>❌</td><td>✅ 仅微信</td></tr>
+            <tr><td>学习曲线</td><td>低</td><td>中</td><td>高</td><td>低</td></tr>
+            <tr><td>生态成熟度</td><td>高</td><td>高</td><td>中</td><td>高</td></tr>
+            <tr><td>性能</td><td>良好</td><td>良好</td><td>优秀</td><td>优秀</td></tr>
+            <tr><td>开发效率</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐⭐</td><td>⭐⭐⭐</td><td>⭐⭐⭐</td></tr>
+        </table>
+
+        <h3>1.3 技术架构</h3>
+        <table>
+            <tr><th>层级</th><th>说明</th><th>关键技术</th></tr>
+            <tr><td>视图层</td><td>基于 Vue.js 的组件化开发</td><td>Vue 3、Template、Scoped CSS</td></tr>
+            <tr><td>逻辑层</td><td>JavaScript/TypeScript 业务逻辑</td><td>Options API、Composition API</td></tr>
+            <tr><td>编译层</td><td>条件编译，针对不同平台生成对应代码</td><td>#ifdef、#ifndef</td></tr>
+            <tr><td>运行时</td><td>UniApp Runtime，适配各平台 API</td><td>uni.* API</td></tr>
+            <tr><td>原生层</td><td>调用原生能力（相机、定位等）</td><td>Plus API、Bridge</td></tr>
+        </table>
+
+        <h3>1.4 支持平台详解</h3>
+        <table>
+            <tr><th>平台</th><th>说明</th><th>AppID要求</th><th>特殊配置</th></tr>
+            <tr><td>微信小程序</td><td>最常用，用户基数大</td><td>需要</td><td>配置AppID、业务域名</td></tr>
+            <tr><td>支付宝小程序</td><td>支付宝生态，支付便捷</td><td>需要</td><td>配置公钥证书</td></tr>
+            <tr><td>百度小程序</td><td>百度生态，搜索流量</td><td>需要</td><td>配置百度账号</td></tr>
+            <tr><td>字节小程序</td><td>抖音/头条生态</td><td>需要</td><td>配置字节账号</td></tr>
+            <tr><td>飞书小程序</td><td>企业办公场景</td><td>需要</td><td>配置企业应用</td></tr>
+            <tr><td>QQ小程序</td><td>年轻用户群体</td><td>需要</td><td>配置QQ互联</td></tr>
+            <tr><td>H5</td><td>手机浏览器、微信内置浏览器</td><td>不需要</td><td>配置路由模式</td></tr>
+            <tr><td>App</td><td>Android / iOS 原生应用</td><td>不需要</td><td>配置证书、权限</td></tr>
+        </table>
+
+        <h2>二、HBuilderX 开发环境</h2>
+
+        <div class="tool-box">
+            <h3>HBuilderX — UniApp 官方 IDE</h3>
+            <p>下载地址：https://www.dcloud.io/hbuilderx.html</p>
+            <p>版本要求：推荐 4.x 正式版</p>
+        </div>
+
+        <h3>2.1 安装步骤详解</h3>
+        <div class="step-box">
+            <p><span class="step-num">1</span><strong>下载安装包</strong></p>
+            <p>访问官网下载最新版 HBuilderX（推荐 4.x 版本）</p>
+            <ul>
+                <li><strong>正式版：</strong>稳定可靠，适合日常开发</li>
+                <li><strong>Alpha版：</strong>新功能尝鲜，可能存在Bug</li>
+                <li><strong>安装包大小：</strong>约 300MB（含内置插件）</li>
+            </ul>
+        </div>
+        <div class="step-box">
+            <p><span class="step-num">2</span><strong>解压安装</strong></p>
+            <p>Windows 用户解压到非中文路径，如 <code>D:\HBuilderX</code></p>
+            <div class="warning">
+                <strong>注意：</strong>路径中不能包含中文、空格或特殊字符，否则可能导致编译失败！
+            </div>
+        </div>
+        <div class="step-box">
+            <p><span class="step-num">3</span><strong>注册账号</strong></p>
+            <p>首次打开需要注册 DCloud 账号，用于真机调试和云端打包</p>
+            <ul>
+                <li>注册地址：https://dev.dcloud.net.cn</li>
+                <li>支持手机号、微信、QQ注册</li>
+                <li>免费版支持基础功能，VIP版有更多云服务</li>
+            </ul>
+        </div>
+        <div class="step-box">
+            <p><span class="step-num">4</span><strong>安装插件</strong></p>
+            <p>打开插件市场，安装以下必备插件：</p>
+            <ul>
+                <li><strong>UniApp插件：</strong>内置，无需单独安装</li>
+                <li><strong>Vue 3语法支持：</strong>提供Vue 3代码提示</li>
+                <li><strong>Emmet：</strong>快速编写HTML/CSS</li>
+                <li><strong>Prettier：</strong>代码格式化</li>
+                <li><strong>Git：</strong>版本管理</li>
+            </ul>
+        </div>
+
+        <h3>2.2 环境配置详解</h3>
+        <table>
+            <tr><th>配置项</th><th>路径</th><th>说明</th><th>推荐值</th></tr>
+            <tr><td>Node.js 路径</td><td>设置 → 运行配置 → Node 路径</td><td>选择本地 Node.js 安装路径</td><td>自动检测</td></tr>
+            <tr><td>真机运行插件</td><td>插件市场 → 搜索「真机运行」</td><td>安装后可直接在手机上运行</td><td>必装</td></tr>
+            <tr><td>代码格式化</td><td>设置 → 编辑器配置</td><td>配置保存时自动格式化</td><td>开启</td></tr>
+            <tr><td>主题设置</td><td>菜单 → 主题</td><td>选择浅色/深色主题</td><td>护眼模式</td></tr>
+            <tr><td>字体大小</td><td>设置 → 编辑器配置</td><td>代码字体大小</td><td>14px</td></tr>
+            <tr><td>编码格式</td><td>设置 → 编辑器配置</td><td>文件编码格式</td><td>UTF-8</td></tr>
+        </table>
+
+        <h3>2.3 常用快捷键大全</h3>
+        <table>
+            <tr><th>快捷键</th><th>功能</th><th>使用场景</th></tr>
+            <tr><td>Ctrl + N</td><td>新建文件</td><td>快速创建.vue/.js文件</td></tr>
+            <tr><td>Ctrl + S</td><td>保存文件</td><td>保存当前编辑的文件</td></tr>
+            <tr><td>Ctrl + R</td><td>运行到浏览器</td><td>预览H5效果</td></tr>
+            <tr><td>Ctrl + Shift + R</td><td>运行到小程序</td><td>编译到微信开发者工具</td></tr>
+            <tr><td>Ctrl + Shift + F</td><td>格式化代码</td><td>统一代码风格</td></tr>
+            <tr><td>Ctrl + /</td><td>注释/取消注释</td><td>快速注释代码</td></tr>
+            <tr><td>Ctrl + D</td><td>删除当前行</td><td>删除不需要的代码</td></tr>
+            <tr><td>Ctrl + P</td><td>快速打开文件</td><td>按文件名搜索</td></tr>
+            <tr><td>Ctrl + Shift + P</td><td>命令面板</td><td>执行各种命令</td></tr>
+            <tr><td>Alt + ↑/↓</td><td>移动行</td><td>调整代码顺序</td></tr>
+            <tr><td>Shift + Alt + ↑/↓</td><td>复制行</td><td>快速复制代码</td></tr>
+            <tr><td>Ctrl + Shift + [</td><td>折叠代码</td><td>隐藏代码块</td></tr>
+            <tr><td>Ctrl + Shift + ]</td><td>展开代码</td><td>显示代码块</td></tr>
+        </table>
+
+        <h3>2.4 创建第一个 UniApp 项目</h3>
+        <div class="step-box">
+            <p><span class="step-num">1</span><strong>创建项目</strong></p>
+            <pre><code>// 创建项目步骤：
+// 1. 文件 → 新建 → 项目
+// 2. 选择 Uni-app → 默认模板
+// 3. 填写项目名称：my-first-app
+// 4. 选择存储路径：E:\UniAppCode\项目\
+// 5. 选择 Vue 3（推荐）
+// 6. 点击创建</code></pre>
+        </div>
+
+        <div class="step-box">
+            <p><span class="step-num">2</span><strong>项目目录结构详解</strong></p>
+            <pre><code>my-first-app/
+├── pages/                  # 页面目录
+│   └── index/
+│       └── index.vue       # 首页（自动创建）
+├── static/                 # 静态资源
+│   └── logo.png            # 默认logo
+├── uni_modules/            # UniApp插件目录
+├── App.vue                 # 根组件（应用生命周期）
+├── main.js                 # 入口文件（初始化Vue）
+├── manifest.json           # 应用配置（AppID、权限等）
+├── pages.json              # 页面路由配置（必填）
+├── uni.scss                # 全局样式变量
+└── vite.config.js          # Vite构建配置</code></pre>
+        </div>
+
+        <div class="step-box">
+            <p><span class="step-num">3</span><strong>核心文件说明</strong></p>
+            <table>
+                <tr><th>文件</th><th>作用</th><th>是否必填</th><th>说明</th></tr>
+                <tr><td>pages.json</td><td>页面路由配置</td><td>✅ 必填</td><td>定义页面路径、导航栏样式、TabBar</td></tr>
+                <tr><td>manifest.json</td><td>应用配置</td><td>✅ 必填</td><td>AppID、权限、平台配置</td></tr>
+                <tr><td>App.vue</td><td>根组件</td><td>✅ 必填</td><td>应用生命周期、全局样式</td></tr>
+                <tr><td>main.js</td><td>入口文件</td><td>✅ 必填</td><td>初始化Vue实例</td></tr>
+                <tr><td>uni.scss</td><td>全局样式</td><td>❌ 可选</td><td>定义颜色变量、 mixins</td></tr>
+            </table>
+        </div>
+
+        <h3>2.5 第一个页面示例</h3>
+        <div class="code-block">
+// pages/index/index.vue
+&lt;template&gt;
+  &lt;view class="container"&gt;
+    &lt;!-- 视图层：使用 view 组件代替 div --&gt;
+    &lt;image class="logo" src="/static/logo.png"&gt;&lt;/image&gt;
+    &lt;text class="title"&gt;Hello UniApp!&lt;/text&gt;
+    &lt;text class="info"&gt;我的第一个跨端应用&lt;/text&gt;
+    &lt;button @click="handleClick"&gt;点击我&lt;/button&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+// 逻辑层：Vue 3 Composition API
+export default {
+  setup() {
+    const handleClick = () => {
+      uni.showToast({
+        title: '欢迎使用UniApp！',
+        icon: 'success'
+      })
+    }
+    return { handleClick }
+  }
+}
+&lt;/script&gt;
+
+&lt;style scoped&gt;
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+.logo {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 40rpx;
+}
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+}
+.info {
+  font-size: 28rpx;
+  color: #666;
+  margin-top: 20rpx;
+}
+&lt;/style&gt;</div>
+
+        <h2>三、微信开发者工具</h2>
+
+        <div class="tool-box">
+            <h3>微信开发者工具 — 小程序预览调试</h3>
+            <p>下载地址：https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html</p>
+            <p>版本要求：稳定版</p>
+        </div>
+
+        <h3>3.1 安装步骤详解</h3>
+        <div class="step-box">
+            <p><span class="step-num">1</span><strong>下载安装</strong></p>
+            <p>访问官网下载最新版微信开发者工具</p>
+            <ul>
+                <li><strong>Windows 64位：</strong>推荐大多数用户</li>
+                <li><strong>Windows 32位：</strong>老电脑使用</li>
+                <li><strong>macOS：</strong>苹果电脑使用</li>
+                <li><strong>安装大小：</strong>约 500MB</li>
+            </ul>
+        </div>
+        <div class="step-box">
+            <p><span class="step-num">2</span><strong>微信扫码登录</strong></p>
+            <p>使用微信扫码登录，需要管理员权限</p>
+            <div class="warning">
+                <strong>注意：</strong>个人微信只能登录开发版，企业微信可登录体验版和正式版。
+            </div>
+        </div>
+        <div class="step-box">
+            <p><span class="step-num">3</span><strong>导入项目</strong></p>
+            <p>在 HBuilderX 中编译为微信小程序后，导入编译后的目录</p>
+            <pre><code>// 编译输出目录：
+// HBuilderX → 运行 → 运行到小程序模拟器 → 微信开发者工具
+// 自动编译到：/unpackage/dist/dev/mp-weixin/
+
+// 微信开发者工具导入步骤：
+// 1. 打开微信开发者工具
+// 2. 点击「导入项目」
+// 3. 选择编译后的目录
+// 4. 填写 AppID（与 manifest.json 一致）
+// 5. 点击「导入」</code></pre>
+        </div>
+
+        <h3>3.2 调试面板详解</h3>
+        <table>
+            <tr><th>面板</th><th>功能</th><th>使用技巧</th></tr>
+            <tr><td>Console</td><td>查看日志输出、调试信息</td><td>使用 console.log() 输出调试信息</td></tr>
+            <tr><td>Network</td><td>查看网络请求、响应数据</td><td>筛选请求类型、查看请求头</td></tr>
+            <tr><td>Storage</td><td>查看本地存储数据</td><td>查看 uni.setStorageSync 存储的数据</td></tr>
+            <tr><td>AppData</td><td>查看页面数据</td><td>实时查看 data 变化</td></tr>
+            <tr><td>Performance</td><td>性能分析、渲染时间</td><td>分析页面渲染性能</td></tr>
+            <tr><td>WXML</td><td>查看页面结构</td><td>类似浏览器 Elements 面板</td></tr>
+            <tr><td>Sources</td><td>查看源代码</td><td>设置断点调试</td></tr>
+        </table>
+
+        <h3>3.3 项目配置详解</h3>
+        <div class="code-block">
+// 配置微信小程序 AppID
+
+// 方式1：在 manifest.json 中配置
+{
+  "mp-weixin": {
+    "appid": "wx1234567890abcdef",
+    "setting": {
+      "urlCheck": false,      // 关闭域名校验（开发阶段）
+      "es6": true,            // 启用ES6转ES5
+      "postcss": true,        // 启用样式自动补全
+      "minified": true        // 启用代码压缩
+    },
+    "usingComponents": true   // 启用自定义组件
+  }
+}
+
+// 方式2：在微信开发者工具中配置
+// 详情 → 基本设置 → AppID
+
+// 注意事项：
+// 1. AppID 必须与微信小程序后台一致
+// 2. 开发阶段可勾选「不校验合法域名」
+// 3. 上线前必须配置合法域名</div>
+
+        <h2>四、Pixso 设计工具</h2>
+
+        <div class="tool-box">
+            <h3>Pixso — UI 设计稿查看与切图</h3>
+            <p>访问地址：https://pixso.cn/</p>
+            <p>国产化设计协作平台，类似 Figma</p>
+        </div>
+
+        <h3>4.1 功能介绍详解</h3>
+        <table>
+            <tr><th>功能</th><th>说明</th><th>使用场景</th></tr>
+            <tr><td>设计稿查看</td><td>在线查看设计师提供的设计稿</td><td>理解页面布局、交互逻辑</td></tr>
+            <tr><td>切图导出</td><td>导出 PNG、SVG、JPEG 格式图片</td><td>获取图标、背景图素材</td></tr>
+            <tr><td>标注信息</td><td>颜色值、字号、间距、组件属性</td><td>精确还原设计稿</td></tr>
+            <tr><td>原型交互</td><td>查看页面跳转逻辑</td><td>理解页面流转关系</td></tr>
+            <tr><td>协作评论</td><td>团队成员可添加评论</td><td>沟通设计修改意见</td></tr>
+            <tr><td>版本历史</td><td>查看历史版本</td><td>回退到之前的版本</td></tr>
+        </table>
+
+        <h3>4.2 使用流程详解</h3>
+        <div class="step-box">
+            <p><span class="step-num">1</span><strong>获取设计稿</strong></p>
+            <p>从设计师处获取 Pixso 设计稿分享链接</p>
+            <ul>
+                <li>设计师分享链接后，点击即可打开</li>
+                <li>无需安装客户端，浏览器直接使用</li>
+                <li>支持多人同时查看</li>
+            </ul>
+        </div>
+        <div class="step-box">
+            <p><span class="step-num">2</span><strong>查看标注</strong></p>
+            <p>点击组件查看颜色、字号、间距等标注信息</p>
+            <pre><code>// 标注信息示例：
+颜色：#3498DB（蓝色）
+字号：14px
+行高：24px
+圆角：8px
+间距：上 16px，下 16px，左 20px，右 20px</code></pre>
+        </div>
+        <div class="step-box">
+            <p><span class="step-num">3</span><strong>导出切图</strong></p>
+            <p>右键组件 → 导出 → 选择格式和倍数</p>
+            <ul>
+                <li><strong>@1x：</strong>普通屏幕</li>
+                <li><strong>@2x：</strong>高清屏幕（推荐）</li>
+                <li><strong>@3x：</strong>超清屏幕</li>
+                <li><strong>SVG：</strong>矢量图标，可缩放</li>
+            </ul>
+        </div>
+        <div class="step-box">
+            <p><span class="step-num">4</span><strong>放入项目</strong></p>
+            <p>将导出的图片放入 UniApp 项目的 static 目录</p>
+            <pre><code>// static 目录结构：
+static/
+├── images/           # 图片资源
+│   ├── banner.jpg
+│   └── logo.png
+├── icons/            # 图标资源
+│   ├── home.png
+│   └── mine.png
+└── tab/              # TabBar 图标
+    ├── home.png
+    ├── home-active.png
+    ├── mine.png
+    └── mine-active.png</code></pre>
+        </div>
+
+        <h2>五、VS Code 辅助编辑器</h2>
+
+        <div class="tool-box">
+            <h3>VS Code — 代码编辑与版本管理</h3>
+            <p>下载地址：https://code.visualstudio.com/</p>
+            <p>轻量级、插件丰富、Git集成</p>
+        </div>
+
+        <h3>5.1 推荐插件详解</h3>
+        <table>
+            <tr><th>插件名</th><th>功能</th><th>安装命令</th><th>推荐理由</th></tr>
+            <tr><td>Vue - Official</td><td>Vue 3 语法支持</td><td>ext install Vue.volar</td><td>官方推荐，替代Vetur</td></tr>
+            <tr><td>ESLint</td><td>代码检查</td><td>ext install dbaeumer.vscode-eslint</td><td>发现潜在错误</td></tr>
+            <tr><td>Prettier</td><td>代码格式化</td><td>ext install esbenp.prettier-vscode</td><td>统一代码风格</td></tr>
+            <tr><td>GitLens</td><td>Git 增强</td><td>ext install eamodio.gitlens</td><td>查看代码修改历史</td></tr>
+            <tr><td>Live Server</td><td>本地服务器预览</td><td>ext install ritwickdey.LiveServer</td><td>H5实时预览</td></tr>
+            <tr><td>Auto Rename Tag</td><td>标签重命名</td><td>ext install formulahendry.auto-rename-tag</td><td>修改标签自动同步</td></tr>
+            <tr><td>Path Intellisense</td><td>路径智能提示</td><td>ext install christian-kohler.path-intellisense</td><td>快速引入文件</td></tr>
+        </table>
+
+        <h3>5.2 与 HBuilderX 配合详解</h3>
+        <div class="note">
+            <strong>最佳实践：</strong>
+            <ul>
+                <li><strong>VS Code：</strong>用于代码编辑、版本管理（Git）、代码审查</li>
+                <li><strong>HBuilderX：</strong>用于项目编译、运行、真机调试、云端打包</li>
+                <li><strong>协作方式：</strong>两个工具打开同一项目目录，修改代码后两边同步更新</li>
+            </ul>
+        </div>
+
+        <pre><code>// 推荐工作流：
+1. 在 VS Code 中编写代码
+2. 保存后自动同步到 HBuilderX
+3. 在 HBuilderX 中编译运行
+4. 在微信开发者工具中预览效果
+5. 使用 Git 管理版本
+
+// VS Code 设置自动保存：
+// 文件 → 首选项 → 设置 → 搜索 "auto save"
+// 选择 "afterDelay"，延迟 1000ms</code></pre>
+
+        <h2>六、四大工具协作流程</h2>
+
+        <pre>
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│    Pixso    │────▶│  HBuilderX  │────▶│ 微信开发者工具 │
+│             │     │             │     │             │
+│ • 设计稿    │     │ • 编码      │     │ • 预览      │
+│ • 切图      │     │ • 编译      │     │ • 调试      │
+│ • 标注      │     │ • 运行      │     │ • 性能      │
+└─────────────┘     └─────────────┘     └─────────────┘
+        │                │                    │
+        │                ▼                    │
+        │         ┌─────────────┐            │
+        └────────▶│   VS Code   │◀───────────┘
+                  │             │
+                  │ • 编辑      │
+                  │ • 插件      │
+                  │ • Git       │
+                  └─────────────┘
+        </pre>
+
+        <div class="note">
+            <strong>协作流程说明：</strong>
+            <ol>
+                <li><strong>设计阶段：</strong>设计师在 Pixso 中完成 UI 设计</li>
+                <li><strong>开发阶段：</strong>开发者在 VS Code 中编写代码</li>
+                <li><strong>编译阶段：</strong>在 HBuilderX 中编译为小程序代码</li>
+                <li><strong>调试阶段：</strong>在微信开发者工具中预览和调试</li>
+                <li><strong>版本管理：</strong>使用 Git 管理代码版本</li>
+            </ol>
+        </div>
+
+        <h2>七、常见问题与解决方案</h2>
+
+        <div class="warning">
+            <strong>问题1：HBuilderX 无法识别 Node.js</strong>
+            <p>解决方案：</p>
+            <ul>
+                <li>检查 Node.js 是否正确安装</li>
+                <li>在 HBuilderX 中手动配置 Node 路径</li>
+                <li>重启 HBuilderX</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <strong>问题2：微信开发者工具无法自动打开</strong>
+            <p>解决方案：</p>
+            <ul>
+                <li>检查微信开发者工具是否安装</li>
+                <li>在 HBuilderX 中配置微信开发者工具安装路径</li>
+                <li>确保微信开发者工具已登录</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <strong>问题3：编译报错「找不到pages.json」</strong>
+            <p>解决方案：</p>
+            <ul>
+                <li>检查项目根目录是否有 pages.json 文件</li>
+                <li>检查 pages.json 语法是否正确</li>
+                <li>重新创建项目</li>
+            </ul>
+        </div>
+
+        <h2>八、本章小结</h2>
+
+        <div class="tip">
+            <strong>学习要点：</strong>
+            <ul>
+                <li>UniApp 是基于 Vue.js 的跨端开发框架，支持多平台</li>
+                <li>HBuilderX 是官方 IDE，用于项目创建、编码、编译</li>
+                <li>微信开发者工具用于小程序预览和调试</li>
+                <li>Pixso 用于设计稿查看和切图导出</li>
+                <li>VS Code 用于代码编辑和版本管理</li>
+                <li>四大工具协作完成开发流程</li>
+            </ul>
+        </div>
+
+        <div class="note">
+            <strong>课后练习：</strong>
+            <ol>
+                <li>安装并配置所有开发工具</li>
+                <li>创建第一个 UniApp 项目</li>
+                <li>运行到微信开发者工具</li>
+                <li>修改首页内容并预览效果</li>
+                <li>导出一张设计稿切图并放入项目</li>
+            </ol>
+        </div>
+    
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 第1章 操作手册 ==================== -->
+        <div id="操作-第1章">
+            <h1>操作手册 - 第1章 开发环境搭建</h1>
+
+            <div class="note">
+                <strong>本章目标：</strong>安装开发工具，创建项目，运行到微信开发者工具。
+            </div>
+
+            <h2>操作一：安装开发工具</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>下载并安装 HBuilderX</strong></p>
+                <ol>
+                    <li>访问 <code>https://www.dcloud.io/hbuilderx.html</code></li>
+                    <li>下载最新版 HBuilderX</li>
+                    <li>安装后打开，选择「正式版」</li>
+                </ol>
+            </div>
+
+            <div class="step-box">
+                <p><span class="step-num">2</span><strong>下载并安装微信开发者工具</strong></p>
+                <ol>
+                    <li>访问 <code>https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html</code></li>
+                    <li>下载稳定版并安装</li>
+                    <li>用微信扫码登录</li>
+                </ol>
+            </div>
+
+            <h2>操作二：创建 UniApp 项目</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>在 HBuilderX 中创建项目</strong></p>
+                <ol>
+                    <li>打开 HBuilderX → 文件 → 新建 → 项目</li>
+                    <li>选择「uni-app」模板</li>
+                    <li>项目名称：<code>news-app</code></li>
+                    <li>点击创建</li>
+                </ol>
+            </div>
+
+            <h2>操作三：配置 pages.json</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>配置 TabBar</strong></p>
+                <pre><code>{
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#2980b9",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/list/list", "text": "分类" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  }
+}</code></pre>
+            </div>
+
+            <h2>操作四：运行到微信开发者工具</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>在 HBuilderX 中运行</strong></p>
+                <ol>
+                    <li>打开项目</li>
+                    <li>点击菜单：运行 → 运行到小程序模拟器 → 微信开发者工具</li>
+                    <li>首次运行需要填写微信开发者工具的安装路径</li>
+                </ol>
+            </div>
+
+            <h2>验证任务</h2>
+
+            <div class="action">
+                <h3>完成以下任务</h3>
+                <ol>
+                    <li>安装 HBuilderX 和微信开发者工具</li>
+                    <li>创建 news-app 项目</li>
+                    <li>配置 pages.json</li>
+                    <li>成功运行到微信开发者工具</li>
+                </ol>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 第2章 知识点 ==================== -->
+        <div id="知识-第2章">
+
+        <h1>第2章 项目结构与配置文件</h1>
+
+        <div class="note">
+            <strong>本章目标：</strong>掌握 UniApp 项目目录结构、pages.json 和 manifest.json 核心配置，理解应用生命周期和页面生命周期。
+        </div>
+
+        <div class="warning">
+            <strong>前置知识：</strong>学习本章前，请确保已了解 Vue.js 基础语法，包括组件、生命周期等概念。
+        </div>
+
+        <h2>一、项目目录结构详解</h2>
+
+        <h3>1.1 完整目录结构</h3>
+        <pre><code>uni-project/
+├── pages/                  # 页面目录（核心）
+│   ├── index/
+│   │   └── index.vue       # 首页
+│   ├── list/
+│   │   └── list.vue        # 列表页
+│   └── detail/
+│       └── detail.vue      # 详情页
+├── components/             # 组件目录（可复用）
+│   ├── card/
+│   │   └── card.vue        # 卡片组件
+│   └── modal/
+│       └── modal.vue       # 弹窗组件
+├── static/                 # 静态资源（不可压缩）
+│   ├── images/             # 图片资源
+│   │   ├── logo.png
+│   │   └── banner.jpg
+│   ├── icons/              # 图标资源
+│   │   ├── home.png
+│   │   └── mine.png
+│   └── tab/                # TabBar 图标
+│       ├── home.png
+│       ├── home-active.png
+│       ├── list.png
+│       ├── list-active.png
+│       ├── mine.png
+│       └── mine-active.png
+├── uni_modules/            # UniApp 插件（生态）
+│   └── uni-icons/
+│       └── ...
+├── store/                  # 状态管理（可选）
+│   └── index.js
+├── utils/                  # 工具函数
+│   ├── request.js          # 网络请求封装
+│   ├── storage.js          # 本地存储封装
+│   └── auth.js             # 登录鉴权
+├── api/                    # API 接口定义
+│   ├── user.js             # 用户接口
+│   └── news.js             # 新闻接口
+├── App.vue                 # 应用根组件（生命周期）
+├── main.js                 # 应用入口（初始化）
+├── manifest.json           # 应用配置（AppID等）
+├── pages.json              # 页面路由配置（必填）
+├── uni.scss                # 全局样式变量
+└── vite.config.js          # Vite 构建配置</code></pre>
+
+        <h3>1.2 目录作用详解</h3>
+        <table>
+            <tr><th>目录/文件</th><th>作用</th><th>是否必填</th><th>说明</th></tr>
+            <tr><td>pages/</td><td>页面目录</td><td>✅ 必填</td><td>每个页面一个文件夹，包含 .vue 文件</td></tr>
+            <tr><td>components/</td><td>组件目录</td><td>❌ 可选</td><td>可复用的 Vue 组件</td></tr>
+            <tr><td>static/</td><td>静态资源</td><td>❌ 可选</td><td>图片、图标等，编译时不会压缩</td></tr>
+            <tr><td>uni_modules/</td><td>插件目录</td><td>❌ 可选</td><td>UniApp 插件市场下载的插件</td></tr>
+            <tr><td>store/</td><td>状态管理</td><td>❌ 可选</td><td>全局状态管理（如 Vuex/Pinia）</td></tr>
+            <tr><td>utils/</td><td>工具函数</td><td>❌ 可选</td><td>封装的工具函数</td></tr>
+            <tr><td>api/</td><td>接口定义</td><td>❌ 可选</td><td>API 接口统一管理</td></tr>
+            <tr><td>App.vue</td><td>根组件</td><td>✅ 必填</td><td>应用生命周期、全局样式</td></tr>
+            <tr><td>main.js</td><td>入口文件</td><td>✅ 必填</td><td>初始化 Vue 实例</td></tr>
+            <tr><td>pages.json</td><td>页面路由</td><td>✅ 必填</td><td>定义页面路径、导航栏样式</td></tr>
+            <tr><td>manifest.json</td><td>应用配置</td><td>✅ 必填</td><td>AppID、权限、平台配置</td></tr>
+            <tr><td>uni.scss</td><td>全局样式</td><td>❌ 可选</td><td>定义颜色变量、mixins</td></tr>
+        </table>
+
+        <h3>1.3 文件命名规范</h3>
+        <div class="tip">
+            <strong>命名建议：</strong>
+            <ul>
+                <li><strong>页面文件夹：</strong>使用小写字母，如 <code>index</code>、<code>list</code>、<code>detail</code></li>
+                <li><strong>组件文件夹：</strong>使用小写字母 + 中划线，如 <code>news-card</code>、<code>tab-bar</code></li>
+                <li><strong>Vue 文件：</strong>与文件夹同名，如 <code>index/index.vue</code></li>
+                <li><strong>工具文件：</strong>使用小写字母，如 <code>request.js</code>、<code>storage.js</code></li>
+            </ul>
+        </div>
+
+        <h2>二、pages.json 页面路由配置详解</h2>
+
+        <h3>2.1 配置项说明</h3>
+        <table>
+            <tr><th>配置项</th><th>类型</th><th>说明</th><th>是否必填</th></tr>
+            <tr><td>pages</td><td>Array</td><td>页面路径注册</td><td>✅ 必填</td></tr>
+            <tr><td>globalStyle</td><td>Object</td><td>全局导航栏样式</td><td>❌ 可选</td></tr>
+            <tr><td>tabBar</td><td>Object</td><td>底部 Tab 栏配置</td><td>❌ 可选</td></tr>
+            <tr><td>condition</td><td>Object</td><td>启动条件编译</td><td>❌ 可选</td></tr>
+        </table>
+
+        <h3>2.2 完整配置示例</h3>
+        <pre><code>{
+  // 页面配置（必填）
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "首页",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/list/list",
+      "style": {
+        "navigationBarTitleText": "列表"
+      }
+    },
+    {
+      "path": "pages/detail/detail",
+      "style": {
+        "navigationBarTitleText": "详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/mine/mine",
+      "style": {
+        "navigationBarTitleText": "我的"
+      }
+    }
+  ],
+  
+  // 全局样式配置
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "UniApp Demo",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F8F8F8",
+    "backgroundTextStyle": "dark"
+  },
+  
+  // TabBar 配置
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#007AFF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tab/home.png",
+        "selectedIconPath": "static/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/list/list",
+        "text": "列表",
+        "iconPath": "static/tab/list.png",
+        "selectedIconPath": "static/tab/list-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "static/tab/mine.png",
+        "selectedIconPath": "static/tab/mine-active.png"
+      }
+    ]
+  },
+  
+  // 启动条件配置（开发调试用）
+  "condition": {
+    "current": 0,
+    "list": [
+      {
+        "name": "详情页",
+        "path": "pages/detail/detail",
+        "query": "id=123"
+      }
+    ]
+  }
+}</code></pre>
+
+        <h3>2.3 页面样式配置详解</h3>
+        <table>
+            <tr><th>属性</th><th>类型</th><th>说明</th><th>示例值</th></tr>
+            <tr><td>navigationBarTitleText</td><td>String</td><td>导航栏标题文字</td><td>"首页"</td></tr>
+            <tr><td>navigationBarBackgroundColor</td><td>String</td><td>导航栏背景色</td><td>"#FFFFFF"</td></tr>
+            <tr><td>navigationBarTextStyle</td><td>String</td><td>导航栏文字颜色</td><td>"black" / "white"</td></tr>
+            <tr><td>navigationStyle</td><td>String</td><td>导航栏样式</td><td>"default" / "custom"</td></tr>
+            <tr><td>enablePullDownRefresh</td><td>Boolean</td><td>是否开启下拉刷新</td><td>true / false</td></tr>
+            <tr><td>onReachBottomDistance</td><td>Number</td><td>上拉触底距离（px）</td><td>50</td></tr>
+            <tr><td>backgroundColor</td><td>String</td><td>页面背景色</td><td>"#F8F8F8"</td></tr>
+            <tr><td>backgroundTextStyle</td><td>String</td><td>下拉背景文字样式</td><td>"dark" / "light"</td></tr>
+            <tr><td>disableScroll</td><td>Boolean</td><td>禁止页面滚动</td><td>true / false</td></tr>
+            <tr><td>app-plus</td><td>Object</td><td>App平台特有配置</td><td>{}</td></tr>
+            <tr><td>mp-weixin</td><td>Object</td><td>微信小程序特有配置</td><td>{}</td></tr>
+            <tr><td>h5</td><td>Object</td><td>H5平台特有配置</td><td>{}</td></tr>
+        </table>
+
+        <h3>2.4 navigationStyle 详解</h3>
+        <pre><code>// navigationStyle: "default"（默认）
+// 显示系统导航栏，可配置标题、颜色等
+{
+  "style": {
+    "navigationBarTitleText": "首页",
+    "navigationBarBackgroundColor": "#2980b9",
+    "navigationBarTextStyle": "white"
+  }
+}
+
+// navigationStyle: "custom"（自定义）
+// 隐藏系统导航栏，完全自定义
+{
+  "style": {
+    "navigationStyle": "custom"
+  }
+}
+
+// 自定义导航栏示例（在 .vue 文件中）
+&lt;template&gt;
+  &lt;view class="custom-nav"&gt;
+    &lt;view class="status-bar"&gt;&lt;!-- 状态栏占位 --&gt;&lt;/view&gt;
+    &lt;view class="nav-bar"&gt;
+      &lt;text class="nav-title"&gt;自定义标题&lt;/text&gt;
+    &lt;/view&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  data() {
+    return {
+      statusBarHeight: 0
+    }
+  },
+  onLoad() {
+    // 获取状态栏高度
+    const systemInfo = uni.getSystemInfoSync()
+    this.statusBarHeight = systemInfo.statusBarHeight
+  }
+}
+&lt;/script&gt;</code></pre>
+
+        <h3>2.5 tabBar 配置详解</h3>
+        <pre><code>// tabBar 完整配置
+{
+  "tabBar": {
+    // 文字颜色
+    "color": "#999999",
+    // 选中时文字颜色
+    "selectedColor": "#007AFF",
+    // 背景色
+    "backgroundColor": "#FFFFFF",
+    // 边框样式
+    "borderStyle": "black",
+    // 是否显示图标（默认true）
+    "custom": false,
+    // Tab 列表（最少2个，最多5个）
+    "list": [
+      {
+        // 页面路径（必填）
+        "pagePath": "pages/index/index",
+        // Tab 文字（必填）
+        "text": "首页",
+        // 图标路径（建议32x32）
+        "iconPath": "static/tab/home.png",
+        // 选中时图标路径
+        "selectedIconPath": "static/tab/home-active.png"
+      }
+    ]
+  }
+}
+
+// tabBar 注意事项：
+// 1. 页面路径必须在 pages 中先注册
+// 2. 图标建议尺寸：32x32 px
+// 3. 图标格式：png（不支持 gif）
+// 4. 最少2个，最多5个 Tab
+// 5. TabBar 页面不能使用 navigateTo 跳转
+// 6. 需要使用 switchTab 跳转</code></pre>
+
+        <h3>2.6 condition 条件编译详解</h3>
+        <pre><code>// condition 配置（开发调试用）
+{
+  "condition": {
+    // 当前激活的模式
+    "current": 0,
+    // 模式列表
+    "list": [
+      {
+        // 模式名称
+        "name": "详情页",
+        // 页面路径
+        "path": "pages/detail/detail",
+        // 查询参数
+        "query": "id=123"
+      },
+      {
+        "name": "登录页",
+        "path": "pages/login/login",
+        "query": ""
+      }
+    ]
+  }
+}
+
+// 使用方式：
+// 1. 打开微信开发者工具
+// 2. 点击「编译」旁边的下拉箭头
+// 3. 选择「自定义编译模式」
+// 4. 选择配置的模式名称
+// 5. 点击编译，直接进入指定页面
+
+// 适用场景：
+// - 调试深层级页面
+// - 测试特定参数的页面
+// - 快速跳转到登录页验证逻辑</code></pre>
+
+        <h2>三、manifest.json 应用配置详解</h2>
+
+        <h3>3.1 配置项说明</h3>
+        <table>
+            <tr><th>配置项</th><th>说明</th><th>是否必填</th></tr>
+            <tr><td>name</td><td>应用名称</td><td>✅ 必填</td></tr>
+            <tr><td>appid</td><td>应用唯一标识</td><td>✅ 必填</td></tr>
+            <tr><td>description</td><td>应用描述</td><td>❌ 可选</td></tr>
+            <tr><td>versionName</td><td>版本号（如 1.0.0）</td><td>✅ 必填</td></tr>
+            <tr><td>versionCode</td><td>版本编码（如 100）</td><td>✅ 必填</td></tr>
+            <tr><td>transformPx</td><td>是否转换 px</td><td>❌ 可选</td></tr>
+            <tr><td>mp-weixin</td><td>微信小程序配置</td><td>❌ 可选</td></tr>
+            <tr><td>mp-alipay</td><td>支付宝小程序配置</td><td>❌ 可选</td></tr>
+            <tr><td>h5</td><td>H5 配置</td><td>❌ 可选</td></tr>
+            <tr><td>app-plus</td><td>App 配置</td><td>❌ 可选</td></tr>
+        </table>
+
+        <h3>3.2 完整配置示例</h3>
+        <pre><code>{
+  // 基础信息
+  "name": "UniApp Demo",
+  "appid": "__UNI__XXXXXXX",
+  "description": "UniApp 跨端开发示例",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  
+  // 微信小程序配置
+  "mp-weixin": {
+    "appid": "wx1234567890abcdef",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "optimization": {
+      "subPackages": true
+    }
+  },
+  
+  // H5 配置
+  "h5": {
+    "title": "UniApp Demo",
+    "router": {
+      "mode": "history",
+      "base": "./"
+    },
+    "devServer": {
+      "port": 8080,
+      "proxy": {
+        "/api": {
+          "target": "http://localhost:3000",
+          "changeOrigin": true
+        }
+      }
+    },
+    "sdkConfigs": {}
+  },
+  
+  // App 配置
+  "app-plus": {
+    "distribute": {
+      "android": {
+        "permissions": [
+          "&lt;uses-permission android:name=\"android.permission.INTERNET\"/&gt;"
+        ]
+      },
+      "ios": {}
+    },
+    "modules": {},
+    "splashscreen": {
+      "alwaysShowBeforeRender": true,
+      "autoclose": true,
+      "waiting": true
+    }
+  },
+  
+  // 支付宝小程序配置
+  "mp-alipay": {
+    "appid": "",
+    "usingComponents": true
+  }
+}</code></pre>
+
+        <h3>3.3 微信小程序配置详解</h3>
+        <pre><code>// mp-weixin 配置详解
+{
+  "mp-weixin": {
+    // 微信小程序 AppID（必填）
+    "appid": "wx1234567890abcdef",
+    
+    // 编译配置
+    "setting": {
+      // 是否关闭域名校验（开发阶段）
+      "urlCheck": false,
+      // 是否启用 ES6 转 ES5
+      "es6": true,
+      // 是否启用样式自动补全
+      "postcss": true,
+      // 是否启用代码压缩
+      "minified": true,
+      // 是否启用组件懒加载
+      "lazyCodeLoading": "requiredComponents"
+    },
+    
+    // 是否使用自定义组件
+    "usingComponents": true,
+    
+    // 优化配置
+    "optimization": {
+      // 是否启用分包加载
+      "subPackages": true
+    },
+    
+    // 分包配置
+    "subpackages": [
+      {
+        "root": "pages-sub/",
+        "pages": [
+          {
+            "path": "detail/detail",
+            "style": {
+              "navigationBarTitleText": "详情"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
+
+// 常用配置说明：
+// 1. urlCheck: false - 开发阶段关闭域名校验
+// 2. es6: true - 兼容低版本微信
+// 3. postcss: true - 自动补全 CSS 前缀
+// 4. minified: true - 压缩代码，减小包体积
+// 5. lazyCodeLoading - 按需加载组件，优化性能</code></pre>
+
+        <h3>3.4 H5 配置详解</h3>
+        <pre><code>// h5 配置详解
+{
+  "h5": {
+    // 页面标题
+    "title": "UniApp Demo",
+    
+    // 路由配置
+    "router": {
+      // 路由模式：hash（默认）或 history
+      "mode": "history",
+      // 基础路径
+      "base": "./"
+    },
+    
+    // 开发服务器配置
+    "devServer": {
+      // 端口号
+      "port": 8080,
+      // 代理配置（解决跨域）
+      "proxy": {
+        "/api": {
+          "target": "http://localhost:3000",
+          "changeOrigin": true,
+          "secure": false
+        }
+      }
+    },
+    
+    // SDK 配置（如微信 JS-SDK）
+    "sdkConfigs": {
+      "wx": {
+        "appid": "",
+        "apis": []
+      }
+    },
+    
+    // 优化配置
+    "optimization": {
+      // 路由懒加载
+      "treeShaking": {
+        "enable": true
+      }
+    }
+  }
+}
+
+// 路由模式说明：
+// 1. hash 模式：URL 带 # 号，如 /#/index
+//    - 优点：兼容性好，无需服务器配置
+//    - 缺点：URL 不够美观
+// 2. history 模式：URL 不带 # 号，如 /index
+//    - 优点：URL 美观
+//    - 缺点：需要服务器配置支持</code></pre>
+
+        <h2>四、生命周期详解</h2>
+
+        <h3>4.1 应用生命周期</h3>
+        <table>
+            <tr><th>生命周期</th><th>触发时机</th><th>用途</th><th>注意事项</th></tr>
+            <tr><td>onLaunch</td><td>应用首次启动</td><td>初始化全局数据、检查登录状态</td><td>只触发一次</td></tr>
+            <tr><td>onShow</td><td>应用从后台进入前台</td><td>刷新数据、检查更新</td><td>每次切回都触发</td></tr>
+            <tr><td>onHide</td><td>应用从前台进入后台</td><td>暂停任务、保存状态</td><td>切到后台触发</td></tr>
+            <tr><td>onError</td><td>应用发生错误</td><td>错误上报、日志记录</td><td>捕获全局错误</td></tr>
+            <tr><td>onPageNotFound</td><td>页面不存在</td><td>跳转到 404 页面</td><td>处理路由错误</td></tr>
+        </table>
+
+        <h3>4.2 应用生命周期示例</h3>
+        <pre><code>// App.vue
+&lt;script&gt;
+export default {
+  // 应用启动时触发（只触发一次）
+  onLaunch(options) {
+    console.log('App Launch', options)
+    
+    // 1. 检查登录状态
+    const token = uni.getStorageSync('token')
+    if (token) {
+      // 已登录，获取用户信息
+      this.getUserInfo()
+    } else {
+      // 未登录，跳转登录页
+      console.log('用户未登录')
+    }
+    
+    // 2. 获取系统信息
+    const systemInfo = uni.getSystemInfoSync()
+    this.globalData.systemInfo = systemInfo
+    
+    // 3. 检查更新
+    this.checkUpdate()
+  },
+  
+  // 应用显示时触发（每次切回都触发）
+  onShow(options) {
+    console.log('App Show', options)
+    
+    // 1. 刷新数据
+    if (this.globalData.needRefresh) {
+      this.refreshData()
+      this.globalData.needRefresh = false
+    }
+    
+    // 2. 检查网络状态
+    this.checkNetwork()
+  },
+  
+  // 应用隐藏时触发（切到后台）
+  onHide() {
+    console.log('App Hide')
+    
+    // 1. 暂停定时器
+    this.pauseTimers()
+    
+    // 2. 保存数据
+    this.saveData()
+  },
+  
+  // 应用发生错误时触发
+  onError(error) {
+    console.error('App Error', error)
+    
+    // 1. 错误上报
+    this.reportError(error)
+    
+    // 2. 显示错误提示
+    uni.showToast({
+      title: '应用异常，请重试',
+      icon: 'none'
+    })
+  },
+  
+  // 页面不存在时触发
+  onPageNotFound(options) {
+    console.log('Page Not Found', options)
+    
+    // 跳转到 404 页面
+    uni.redirectTo({
+      url: '/pages/404/404'
+    })
+  },
+  
+  // 全局数据
+  globalData: {
+    userInfo: null,
+    systemInfo: null,
+    needRefresh: false,
+    timers: []
+  },
+  
+  // 全局方法
+  methods: {
+    getUserInfo() {
+      // 获取用户信息逻辑
+    },
+    checkUpdate() {
+      // 检查小程序更新
+      // #ifdef MP-WEIXIN
+      const updateManager = uni.getUpdateManager()
+      updateManager.onUpdateReady(() => {
+        uni.showModal({
+          title: '更新提示',
+          content: '新版本已经准备好，是否重启应用？',
+          success: (res) => {
+            if (res.confirm) {
+              updateManager.applyUpdate()
+            }
+          }
+        })
+      })
+      // #endif
+    },
+    checkNetwork() {
+      uni.getNetworkType({
+        success: (res) => {
+          if (res.networkType === 'none') {
+            uni.showToast({
+              title: '网络已断开',
+              icon: 'none'
+            })
+          }
+        }
+      })
+    }
+  }
+}
+&lt;/script&gt;
+
+&lt;style&gt;
+/* 全局样式 */
+page {
+  background-color: #f5f5f5;
+  font-family: 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 全局类名 */
+.container {
+  padding: 20rpx;
+}
+&lt;/style&gt;</code></pre>
+
+        <h3>4.3 页面生命周期</h3>
+        <table>
+            <tr><th>生命周期</th><th>触发时机</th><th>用途</th><th>参数</th></tr>
+            <tr><td>onLoad</td><td>页面首次加载</td><td>接收参数、请求数据</td><td>options（路由参数）</td></tr>
+            <tr><td>onShow</td><td>页面显示</td><td>刷新数据</td><td>无</td></tr>
+            <tr><td>onReady</td><td>页面初次渲染完成</td><td>操作 DOM</td><td>无</td></tr>
+            <tr><td>onHide</td><td>页面隐藏</td><td>暂停任务</td><td>无</td></tr>
+            <tr><td>onUnload</td><td>页面卸载</td><td>清理资源</td><td>无</td></tr>
+            <tr><td>onPullDownRefresh</td><td>下拉刷新</td><td>刷新列表数据</td><td>无</td></tr>
+            <tr><td>onReachBottom</td><td>上拉触底</td><td>加载更多数据</td><td>无</td></tr>
+            <tr><td>onShareAppMessage</td><td>用户点击分享</td><td>自定义分享内容</td><td>from, target</td></tr>
+            <tr><td>onShareTimeline</td><td>用户点击分享到朋友圈</td><td>自定义分享内容</td><td>无</td></tr>
+            <tr><td>onPageScroll</td><td>页面滚动</td><td>吸顶效果、动画</td><td>scrollTop</td></tr>
+            <tr><td>onTabItemTap</td><td>点击 Tab 项</td><td>Tab 点击事件</td><td>index, pagePath</td></tr>
+        </table>
+
+        <h3>4.4 页面生命周期示例</h3>
+        <pre><code>// pages/index/index.vue
+&lt;script&gt;
+export default {
+  data() {
+    return {
+      list: [],
+      page: 1,
+      pageSize: 10,
+      hasMore: true,
+      loading: false
+    }
+  },
+  
+  // 页面加载（只触发一次）
+  // options 包含路由参数
+  onLoad(options) {
+    console.log('页面加载', options)
+    
+    // 接收页面参数
+    if (options.id) {
+      this.id = options.id
+    }
+    if (options.type) {
+      this.type = options.type
+    }
+    
+    // 初始化数据
+    this.loadData()
+  },
+  
+  // 页面显示（每次显示都触发）
+  onShow() {
+    console.log('页面显示')
+    
+    // 刷新数据（如从其他页面返回时）
+    if (this.needRefresh) {
+      this.loadData()
+      this.needRefresh = false
+    }
+  },
+  
+  // 页面渲染完成（只触发一次）
+  onReady() {
+    console.log('页面渲染完成')
+    
+    // 可以操作 DOM
+    // 注意：小程序中不能直接操作 DOM
+    // 可以使用 uni.createSelectorQuery()
+  },
+  
+  // 页面隐藏
+  onHide() {
+    console.log('页面隐藏')
+    
+    // 暂停定时器
+    if (this.timer) {
+      clearInterval(this.timer)
+    }
+  },
+  
+  // 页面卸载
+  onUnload() {
+    console.log('页面卸载')
+    
+    // 清理定时器
+    if (this.timer) {
+      clearInterval(this.timer)
+    }
+    
+    // 取消未完成的请求
+    if (this.requestTask) {
+      this.requestTask.abort()
+    }
+  },
+  
+  // 下拉刷新
+  onPullDownRefresh() {
+    console.log('下拉刷新')
+    
+    // 重置页码
+    this.page = 1
+    
+    // 重新加载数据
+    this.loadData().then(() => {
+      // 停止下拉刷新动画
+      uni.stopPullDownRefresh()
+    })
+  },
+  
+  // 上拉触底
+  onReachBottom() {
+    console.log('上拉触底')
+    
+    // 加载更多数据
+    if (this.hasMore && !this.loading) {
+      this.loadData()
+    }
+  },
+  
+  // 用户点击分享
+  onShareAppMessage(options) {
+    console.log('分享', options)
+    
+    // 自定义分享内容
+    return {
+      title: '分享标题',
+      path: '/pages/index/index?id=' + this.id,
+      imageUrl: '/static/share-image.png'
+    }
+  },
+  
+  // 页面滚动
+  onPageScroll(options) {
+    console.log('页面滚动', options.scrollTop)
+    
+    // 吸顶效果
+    this.isFixed = options.scrollTop > 100
+  },
+  
+  // 点击 Tab 项
+  onTabItemTap(options) {
+    console.log('Tab 点击', options.index, options.pagePath)
+    
+    // 双击 Tab 回到顶部
+    if (options.index === this.lastTabIndex) {
+      uni.pageScrollTo({
+        scrollTop: 0,
+        duration: 300
+      })
+    }
+    this.lastTabIndex = options.index
+  },
+  
+  // 方法
+  methods: {
+    async loadData() {
+      this.loading = true
+      
+      try {
+        // 请求数据
+        const res = await this.$api.getList({
+          page: this.page,
+          pageSize: this.pageSize
+        })
+        
+        // 处理数据
+        if (this.page === 1) {
+          this.list = res.data.list
+        } else {
+          this.list = [...this.list, ...res.data.list]
+        }
+        
+        this.hasMore = res.data.hasMore
+        this.page++
+      } catch (error) {
+        console.error('加载失败', error)
+      } finally {
+        this.loading = false
+      }
+    }
+  }
+}
+&lt;/script&gt;
+
+// 路由跳转示例
+// 1. navigateTo - 保留当前页面，跳转到新页面
+uni.navigateTo({
+  url: '/pages/detail/detail?id=123'
+})
+
+// 2. redirectTo - 关闭当前页面，跳转到新页面
+uni.redirectTo({
+  url: '/pages/index/index'
+})
+
+// 3. switchTab - 跳转到 TabBar 页面
+uni.switchTab({
+  url: '/pages/index/index'
+})
+
+// 4. reLaunch - 关闭所有页面，打开新页面
+uni.reLaunch({
+  url: '/pages/index/index'
+})
+
+// 5. navigateBack - 返回上一页
+uni.navigateBack({
+  delta: 1
+})</code></pre>
+
+        <h2>五、App.vue 根组件详解</h2>
+
+        <pre><code>// App.vue 完整示例
+&lt;template&gt;
+  &lt;!-- 根视图 --&gt;
+  &lt;view&gt;
+    &lt;!-- 应用根视图 --&gt;
+    &lt;slot /&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  // 应用生命周期
+  onLaunch() {
+    console.log('App Launch')
+  },
+  onShow() {
+    console.log('App Show')
+  },
+  onHide() {
+    console.log('App Hide')
+  },
+  
+  // 全局数据
+  globalData: {
+    userInfo: null,
+    systemInfo: null
+  }
+}
+&lt;/script&gt;
+
+&lt;style&gt;
+/* 全局样式 */
+page {
+  background-color: #f5f5f5;
+  font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 全局类名 */
+.container {
+  padding: 20rpx;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+&lt;/style&gt;</code></pre>
+
+        <div class="note">
+            <strong>App.vue 注意事项：</strong>
+            <ul>
+                <li>App.vue 是应用的根组件，所有页面都在 App.vue 下运行</li>
+                <li>App.vue 中不能直接写业务逻辑，只处理生命周期和全局配置</li>
+                <li>全局样式会在所有页面生效，注意避免样式污染</li>
+                <li>globalData 是全局数据，可以通过 <code>getApp().globalData</code> 访问</li>
+            </ul>
+        </div>
+
+        <h2>六、main.js 入口文件详解</h2>
+
+        <pre><code>// main.js 完整示例
+import App from './App'
+
+// #ifndef VUE3
+// Vue 2 写法
+import Vue from 'vue'
+Vue.config.productionTip = false
+App.mpType = 'app'
+const app = new Vue({
+  ...App
+})
+app.$mount()
+// #endif
+
+// #ifdef VUE3
+// Vue 3 写法
+import { createSSRApp } from 'vue'
+export function createApp() {
+  const app = createSSRApp(App)
+  
+  // 全局属性（Vue 3）
+  app.config.globalProperties.$api = api
+  app.config.globalProperties.$storage = storage
+  
+  // 全局方法
+  app.config.globalProperties.$toast = (title, icon = 'none') => {
+    uni.showToast({ title, icon })
+  }
+  
+  // 全局错误处理
+  app.config.errorHandler = (err, instance, info) => {
+    console.error('全局错误:', err, info)
+  }
+  
+  return {
+    app
+  }
+}
+// #endif</code></pre>
+
+        <div class="warning">
+            <strong>main.js 注意事项：</strong>
+            <ul>
+                <li>Vue 2 和 Vue 3 的写法不同，使用条件编译区分</li>
+                <li>不要在 main.js 中写业务逻辑，只做初始化</li>
+                <li>全局属性和方法可以通过 <code>this.xxx</code> 在组件中访问</li>
+                <li>Vue 3 中推荐使用 <code>app.config.globalProperties</code></li>
+            </ul>
+        </div>
+
+        <h2>七、常见问题与解决方案</h2>
+
+        <div class="error">
+            <strong>错误1：pages.json 未找到</strong>
+            <p>原因：项目根目录没有 pages.json 文件</p>
+            <p>解决方案：确保 pages.json 在项目根目录，且语法正确</p>
+        </div>
+
+        <div class="error">
+            <strong>错误2：页面路径不存在</strong>
+            <p>原因：pages.json 中配置的页面路径不存在</p>
+            <p>解决方案：检查 pages 目录下是否有对应的文件夹和 .vue 文件</p>
+        </div>
+
+        <div class="error">
+            <strong>错误3：TabBar 图标不显示</strong>
+            <p>原因：图标路径错误或图标不存在</p>
+            <p>解决方案：检查 static/tab/ 目录下是否有对应图标</p>
+        </div>
+
+        <div class="warning">
+            <strong>问题4：修改 pages.json 后不生效</strong>
+            <p>解决方案：需要重新运行到微信开发者工具</p>
+        </div>
+
+        <div class="warning">
+            <strong>问题5：全局样式不生效</strong>
+            <p>解决方案：检查 App.vue 中的 style 标签，确保没有 scoped</p>
+        </div>
+
+        <h2>八、本章小结</h2>
+
+        <div class="tip">
+            <strong>学习要点：</strong>
+            <ul>
+                <li>UniApp 项目采用 Vue.js 组件化结构</li>
+                <li>pages.json 配置页面路由和导航栏样式（必填）</li>
+                <li>manifest.json 配置应用信息和平台特性（必填）</li>
+                <li>生命周期分为应用级和页面级两种</li>
+                <li>onLoad 用于接收页面参数，onPullDownRefresh 用于下拉刷新</li>
+                <li>App.vue 是根组件，main.js 是入口文件</li>
+            </ul>
+        </div>
+
+        <div class="note">
+            <strong>课后练习：</strong>
+            <ol>
+                <li>创建一个新项目，配置 pages.json 和 manifest.json</li>
+                <li>添加至少 3 个页面，配置 TabBar</li>
+                <li>在 App.vue 中实现登录状态检查</li>
+                <li>在页面中使用 onLoad 接收参数</li>
+                <li>实现下拉刷新和上拉加载功能</li>
+            </ol>
+        </div>
+    
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 第2章 操作手册 ==================== -->
+        <div id="操作-第2章">
+            <h1>操作手册 - 第2章 项目结构与配置文件</h1>
+
+            <div class="note">
+                <strong>本章目标：</strong>了解项目目录结构，掌握 pages.json 配置。
+            </div>
+
+            <h2>操作一：认识项目结构</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>查看完整项目结构</strong></p>
+                <pre><code>news-app/
+├── api/                    # API 接口目录
+├── components/             # 公共组件目录
+├── pages/                  # 页面目录
+├── utils/                  # 工具类目录
+├── static/                 # 静态资源目录
+├── App.vue                 # 根组件
+├── main.js                 # 入口文件
+├── manifest.json           # 应用配置
+└── pages.json              # 页面路由配置</code></pre>
+            </div>
+
+            <h2>操作二：查看 pages.json</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>理解 pages 部分</strong></p>
+                <pre><code>{
+  "pages": [
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "新闻头条" } },
+    { "path": "pages/list/list", "style": { "navigationBarTitleText": "新闻分类" } },
+    { "path": "pages/detail/detail", "style": { "navigationBarTitleText": "新闻详情" } }
+  ]
+}</code></pre>
+            </div>
+
+            <h2>操作三：修改配置并测试</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>修改全局标题</strong></p>
+                <pre><code>// 修改 pages.json 中的 globalStyle
+{
+  "globalStyle": {
+    "navigationBarTitleText": "我的新闻App"
+  }
+}</code></pre>
+            </div>
+
+            <h2>验证任务</h2>
+
+            <div class="action">
+                <h3>完成以下任务</h3>
+                <ol>
+                    <li>查看项目目录结构</li>
+                    <li>理解 pages.json 配置</li>
+                    <li>修改全局导航栏标题</li>
+                    <li>在微信开发者工具中验证</li>
+                </ol>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 第3章 知识点 ==================== -->
+        <div id="知识-第3章">
+
+        <h1>第3章 页面路由与导航</h1>
+
+        <div class="note">
+            <strong>本章目标：</strong>掌握 UniApp 页面跳转 API、页面传参方式、路由守航实现，能够完成页面间的数据交互。
+        </div>
+
+        <div class="warning">
+            <strong>前置知识：</strong>学习本章前，请确保已了解第2章的 pages.json 配置和页面生命周期。
+        </div>
+
+        <h2>一、路由跳转 API 详解</h2>
+
+        <h3>1.1 API 对比表</h3>
+        <table>
+            <tr><th>API</th><th>页面栈变化</th><th>适用场景</th><th>支持传参</th><th>可返回</th></tr>
+            <tr><td><code>uni.navigateTo</code></td><td>新增页面</td><td>普通页面跳转</td><td>✅ 支持</td><td>✅ 可返回</td></tr>
+            <tr><td><code>uni.redirectTo</code></td><td>替换当前页面</td><td>登录后跳转、支付完成</td><td>✅ 支持</td><td>❌ 不可返回</td></tr>
+            <tr><td><code>uni.switchTab</code></td><td>切换 Tab 页面</td><td>TabBar 页面跳转</td><td>❌ 不支持</td><td>❌ 不可返回</td></tr>
+            <tr><td><code>uni.reLaunch</code></td><td>清空页面栈，新建页面</td><td>重新开始、退出登录</td><td>✅ 支持</td><td>❌ 不可返回</td></tr>
+            <tr><td><code>uni.navigateBack</code></td><td>返回上一页</td><td>返回、取消操作</td><td>✅ 支持</td><td>✅ 返回</td></tr>
+            <tr><td><code>uni.preloadPage</code></td><td>预加载页面</td><td>性能优化</td><td>✅ 支持</td><td>-</td></tr>
+        </table>
+
+        <h3>1.2 navigateTo 详解</h3>
+        <pre><code>// navigateTo - 保留当前页面，跳转到新页面
+
+// 基本用法
+uni.navigateTo({
+  url: '/pages/detail/detail',
+  success: (res) => {
+    console.log('跳转成功')
+  },
+  fail: (err) => {
+    console.error('跳转失败', err)
+  },
+  complete: () => {
+    console.log('跳转完成')
+  }
+})
+
+// 带参数跳转
+uni.navigateTo({
+  url: '/pages/detail/detail?id=123&name=张三'
+})
+
+// 对象形式传参
+const params = {
+  id: 123,
+  name: '张三',
+  age: 20
+}
+const query = Object.keys(params)
+  .map(key => `${key}=${params[key]}`)
+  .join('&')
+uni.navigateTo({
+  url: `/pages/detail/detail?${query}`
+})
+
+// 返回上一页
+uni.navigateBack({
+  delta: 1  // 返回的页面层数
+})
+
+// 带参数返回
+const pages = getCurrentPages()
+const prevPage = pages[pages.length - 2]
+prevPage.setData({
+  result: 'success'
+})
+uni.navigateBack()</code></pre>
+
+        <div class="note">
+            <strong>navigateTo 注意事项：</strong>
+            <ul>
+                <li>最多保留 10 个页面栈（微信小程序限制）</li>
+                <li>跳转到 TabBar 页面会失败，需要使用 switchTab</li>
+                <li>URL 参数只支持字符串，复杂数据需要编码</li>
+                <li>跳转失败时会显示「页面不存在」提示</li>
+            </ul>
+        </div>
+
+        <h3>1.3 redirectTo 详解</h3>
+        <pre><code>// redirectTo - 关闭当前页面，跳转到新页面
+
+// 登录后跳转到首页（无法返回登录页）
+uni.redirectTo({
+  url: '/pages/index/index'
+})
+
+// 支付完成后跳转
+uni.redirectTo({
+  url: '/pages/pay-result/pay-result?orderId=123'
+})
+
+// 适用场景：
+// 1. 登录成功后跳转
+// 2. 支付完成后跳转
+// 3. 注册完成后跳转
+// 4. 不希望用户返回的场景</code></pre>
+
+        <h3>1.4 switchTab 详解</h3>
+        <pre><code>// switchTab - 跳转到 TabBar 页面
+
+// 跳转到首页（TabBar 页面）
+uni.switchTab({
+  url: '/pages/index/index'
+})
+
+// 跳转到我的页面（TabBar 页面）
+uni.switchTab({
+  url: '/pages/mine/mine'
+})
+
+// 注意事项：
+// 1. switchTab 不支持传参
+// 2. 需要通过 Storage 或全局变量传递数据
+// 3. 只能跳转到 tabBar 中配置的页面
+
+// 示例：登录成功后跳转到首页
+handleLogin() {
+  // 1. 保存登录信息
+  uni.setStorageSync('token', 'abc123')
+  uni.setStorageSync('userInfo', { id: 1, name: '张三' })
+  
+  // 2. 跳转到首页
+  uni.switchTab({
+    url: '/pages/index/index'
+  })
+}</code></pre>
+
+        <h3>1.5 reLaunch 详解</h3>
+        <pre><code>// reLaunch - 关闭所有页面，打开新页面
+
+// 退出登录，重新打开登录页
+uni.reLaunch({
+  url: '/pages/login/login'
+})
+
+// 重新开始，打开首页
+uni.reLaunch({
+  url: '/pages/index/index'
+})
+
+// 适用场景：
+// 1. 退出登录
+// 2. 重新开始
+// 3. 清空页面栈
+// 4. 切换账号</code></pre>
+
+        <h3>1.6 navigateBack 详解</h3>
+        <pre><code>// navigateBack - 返回上一页
+
+// 返回上一页
+uni.navigateBack()
+
+// 返回指定层数
+uni.navigateBack({
+  delta: 2  // 返回2层
+})
+
+// 带参数返回
+const pages = getCurrentPages()
+const currentPage = pages[pages.length - 1]  // 当前页面
+const prevPage = pages[pages.length - 2]    // 上一页面
+
+// 通过 setData 设置数据（Vue 2）
+prevPage.setData({
+  result: 'success',
+  data: { id: 123 }
+})
+
+// 通过 Vue 3 方式设置数据
+prevPage.result = 'success'
+
+uni.navigateBack()
+
+// 注意事项：
+// 1. delta 不能超过页面栈长度
+// 2. 如果 delta 超过页面栈长度，则返回到首页
+// 3. 可以通过 getCurrentPages() 获取页面栈</code></pre>
+
+        <h2>二、页面传参方式详解</h2>
+
+        <h3>2.1 URL 参数传递</h3>
+        <pre><code>// === 传递参数 ===
+uni.navigateTo({
+  url: '/pages/detail/detail?id=123&name=张三&age=20'
+})
+
+// === 接收参数 ===
+// pages/detail/detail.vue
+export default {
+  data() {
+    return {
+      id: '',
+      name: '',
+      age: ''
+    }
+  },
+  onLoad(options) {
+    // options 包含 URL 中的参数
+    this.id = options.id
+    this.name = options.name
+    this.age = options.age
+    console.log('收到参数：', options)
+  }
+}</code></pre>
+
+        <div class="warning">
+            <strong>URL 参数限制：</strong>
+            <ul>
+                <li>只支持字符串类型，数字和布尔值会被转换为字符串</li>
+                <li>复杂数据（对象、数组）需要 JSON.stringify 后传递</li>
+                <li>URL 长度有限制（微信小程序约 1024 字符）</li>
+                <li>特殊字符需要编码（如空格、中文）</li>
+            </ul>
+        </div>
+
+        <h3>2.2 Storage 传递</h3>
+        <pre><code>// === 传递参数 ===
+const userInfo = {
+  id: 123,
+  name: '张三',
+  age: 20,
+  token: 'abc123'
+}
+
+// 存储到本地
+uni.setStorageSync('userInfo', userInfo)
+
+// 跳转页面
+uni.navigateTo({
+  url: '/pages/detail/detail'
+})
+
+// === 接收参数 ===
+// pages/detail/detail.vue
+export default {
+  data() {
+    return {
+      userInfo: null
+    }
+  },
+  onLoad() {
+    // 从本地存储读取
+    this.userInfo = uni.getStorageSync('userInfo')
+    console.log('用户信息：', this.userInfo)
+  },
+  onUnload() {
+    // 页面卸载时清除数据（可选）
+    // uni.removeStorageSync('userInfo')
+  }
+}</code></pre>
+
+        <div class="tip">
+            <strong>Storage 传递优点：</strong>
+            <ul>
+                <li>支持任何数据类型</li>
+                <li>不受 URL 长度限制</li>
+                <li>可以跨页面共享数据</li>
+                <li>数据持久化（关闭应用后仍存在）</li>
+            </ul>
+        </div>
+
+        <h3>2.3 全局变量传递</h3>
+        <pre><code>// === main.js 定义全局变量 ===
+// #ifndef VUE3
+Vue.prototype.$userInfo = {}
+// #endif
+
+// === 传递参数 ===
+// pages/index/index.vue
+this.$userInfo = {
+  id: 123,
+  name: '张三'
+}
+uni.navigateTo({
+  url: '/pages/detail/detail'
+})
+
+// === 接收参数 ===
+// pages/detail/detail.vue
+export default {
+  data() {
+    return {
+      userInfo: null
+    }
+  },
+  onLoad() {
+    this.userInfo = this.$userInfo
+  }
+}
+
+// === Vue 3 方式 ===
+// main.js
+import { createSSRApp } from 'vue'
+export function createApp() {
+  const app = createSSRApp(App)
+  
+  // 全局属性
+  app.config.globalProperties.$userInfo = {}
+  
+  return { app }
+}
+
+// 组件中使用
+this.$userInfo = { id: 123, name: '张三' }</code></pre>
+
+        <div class="warning">
+            <strong>全局变量注意事项：</strong>
+            <ul>
+                <li>数据不会持久化，刷新页面后丢失</li>
+                <li>适合临时数据传递</li>
+                <li>不适合存储敏感信息（如 token）</li>
+            </ul>
+        </div>
+
+        <h3>2.4 事件通信（EventChannel）</h3>
+        <pre><code>// === 传递参数 ===
+uni.navigateTo({
+  url: '/pages/detail/detail',
+  events: {
+    // 目标页面向源页面通信
+    onResult: (data) => {
+      console.log('收到返回数据：', data)
+    }
+  },
+  success: (res) => {
+    // 向目标页面传递数据
+    res.eventChannel.emit('sendData', {
+      id: 123,
+      name: '张三'
+    })
+  }
+})
+
+// === 接收参数 ===
+// pages/detail/detail.vue
+export default {
+  onLoad() {
+    const eventChannel = this.getOpenerEventChannel()
+    eventChannel.on('sendData', (data) => {
+      console.log('收到数据：', data)
+    })
+  },
+  methods: {
+    goBack() {
+      const eventChannel = this.getOpenerEventChannel()
+      eventChannel.emit('onResult', { success: true })
+      uni.navigateBack()
+    }
+  }
+}</code></pre>
+
+        <div class="tip">
+            <strong>EventChannel 适用场景：</strong>
+            <ul>
+                <li>需要双向通信的页面</li>
+                <li>需要在目标页面操作后通知源页面</li>
+                <li>复杂的数据交互场景</li>
+            </ul>
+        </div>
+
+        <h2>三、路由守航实现</h2>
+
+        <h3>3.1 登录拦截实现</h3>
+        <pre><code>// === utils/auth.js ===
+const whiteList = [
+  '/pages/login/login',
+  '/pages/index/index',
+  '/pages/register/register'
+]
+
+export function checkAuth(path) {
+  const token = uni.getStorageSync('token')
+  
+  // 白名单页面直接放行
+  if (whiteList.includes(path)) {
+    return true
+  }
+  
+  // 检查登录状态
+  if (token) {
+    return true
+  }
+  
+  // 未登录，跳转到登录页
+  uni.navigateTo({
+    url: '/pages/login/login?redirect=' + encodeURIComponent(path)
+  })
+  return false
+}
+
+// === 在页面中使用 ===
+// pages/index/index.vue
+import { checkAuth } from '@/utils/auth'
+
+export default {
+  onShow() {
+    checkAuth('/pages/index/index')
+  }
+}
+
+// === 在 App.vue 中使用 ===
+onShow() {
+  const pages = getCurrentPages()
+  const currentPage = pages[pages.length - 1]
+  const path = '/' + currentPage.route
+  
+  checkAuth(path)
+}</code></pre>
+
+        <h3>3.2 登录成功后跳转</h3>
+        <pre><code>// pages/login/login.vue
+export default {
+  data() {
+    return {
+      redirect: '',
+      username: '',
+      password: ''
+    }
+  },
+  onLoad(options) {
+    if (options.redirect) {
+      this.redirect = decodeURIComponent(options.redirect)
+    }
+  },
+  methods: {
+    async handleLogin() {
+      // 表单验证
+      if (!this.username) {
+        return uni.showToast({ title: '请输入用户名', icon: 'none' })
+      }
+      if (!this.password) {
+        return uni.showToast({ title: '请输入密码', icon: 'none' })
+      }
+      
+      // 请求登录
+      try {
+        const res = await this.$api.login({
+          username: this.username,
+          password: this.password
+        })
+        
+        // 存储登录信息
+        uni.setStorageSync('token', res.token)
+        uni.setStorageSync('userInfo', res.userInfo)
+        
+        // 跳转到目标页面或首页
+        if (this.redirect) {
+          uni.redirectTo({
+            url: this.redirect
+          })
+        } else {
+          uni.switchTab({
+            url: '/pages/index/index'
+          })
+        }
+      } catch (error) {
+        uni.showToast({ title: '登录失败', icon: 'none' })
+      }
+    }
+  }
+}</code></pre>
+
+        <h2>四、页面栈管理详解</h2>
+
+        <h3>4.1 获取页面栈</h3>
+        <pre><code>// 获取当前页面栈
+const pages = getCurrentPages()
+
+// 当前页面
+const currentPage = pages[pages.length - 1]
+
+// 上一页面
+const prevPage = pages[pages.length - 2]
+
+// 页面栈长度
+console.log('页面栈长度：', pages.length)
+
+// 遍历页面栈
+pages.forEach((page, index) => {
+  console.log(`第${index + 1}层：`, page.route)
+})
+
+// 获取当前页面路由
+const currentRoute = currentPage.route
+console.log('当前路由：', currentRoute)
+
+// 获取页面参数
+const options = currentPage.options
+console.log('页面参数：', options)</code></pre>
+
+        <h3>4.2 页面栈限制</h3>
+        <div class="warning">
+            <strong>页面栈限制：</strong>
+            <ul>
+                <li>微信小程序最多 10 层页面栈</li>
+                <li>超过会报错「navigateTo:fail page stack limit exceeded」</li>
+                <li>建议使用 redirectTo 或 reLaunch 替代深层级的 navigateTo</li>
+            </ul>
+        </div>
+
+        <pre><code>// 页面栈管理策略
+// 1. 使用 redirectTo 替代 navigateTo
+uni.redirectTo({
+  url: '/pages/detail/detail?id=123'
+})
+
+// 2. 使用 reLaunch 清空页面栈
+uni.reLaunch({
+  url: '/pages/index/index'
+})
+
+// 3. 检查页面栈长度
+const pages = getCurrentPages()
+if (pages.length >= 9) {
+  // 接近限制，使用 redirectTo
+  uni.redirectTo({
+    url: '/pages/detail/detail?id=123'
+  })
+} else {
+  uni.navigateTo({
+    url: '/pages/detail/detail?id=123'
+  })
+}</code></pre>
+
+        <h2>五、路由拦截与权限控制</h2>
+
+        <h3>5.1 全局路由拦截</h3>
+        <pre><code>// === utils/router.js ===
+// 路由拦截器
+const whiteList = [
+  '/pages/login/login',
+  '/pages/index/index',
+  '/pages/register/register',
+  '/pages/404/404'
+]
+
+export function setupRouter() {
+  // #ifdef MP-WEIXIN
+  // 微信小程序路由拦截
+  const interceptor = require('./interceptor.js')
+  // #endif
+}
+
+// === utils/interceptor.js ===
+// 微信小程序路由拦截
+const列表 = ['navigateTo', 'redirectTo', 'reLaunch', 'switchTab']
+
+列表.forEach(item => {
+  const old = uni[item]
+  uni[item] = function(options) {
+    // 检查是否在白名单
+    const path = options.url.split('?')[0]
+    if (whiteList.some(item => path.includes(item))) {
+      return old.call(this, options)
+    }
+    
+    // 检查登录状态
+    const token = uni.getStorageSync('token')
+    if (token) {
+      return old.call(this, options)
+    }
+    
+    // 未登录，跳转登录页
+    return uni.navigateTo({
+      url: '/pages/login/login?redirect=' + encodeURIComponent(options.url)
+    })
+  }
+})
+
+export default {
+  setupRouter
+}</code></pre>
+
+        <h3>5.2 权限控制示例</h3>
+        <pre><code>// === utils/permission.js ===
+// 权限控制
+const permissions = {
+  // 用户相关
+  user: {
+    view: 'user:view',
+    edit: 'user:edit',
+    delete: 'user:delete'
+  },
+  // 订单相关
+  order: {
+    view: 'order:view',
+    create: 'order:create',
+    cancel: 'order:cancel'
+  }
+}
+
+// 检查权限
+export function checkPermission(permission) {
+  const userInfo = uni.getStorageSync('userInfo')
+  if (!userInfo) return false
+  
+  // 管理员拥有所有权限
+  if (userInfo.role === 'admin') return true
+  
+  // 检查用户权限
+  const userPermissions = userInfo.permissions || []
+  return userPermissions.includes(permission)
+}
+
+// === 在页面中使用 ===
+import { checkPermission } from '@/utils/permission'
+
+export default {
+  data() {
+    return {
+      canEdit: false,
+      canDelete: false
+    }
+  },
+  onLoad() {
+    this.canEdit = checkPermission('user:edit')
+    this.canDelete = checkPermission('user:delete')
+  }
+}</code></pre>
+
+        <h2>六、常见问题与解决方案</h2>
+
+        <div class="error">
+            <strong>错误1：navigateTo:fail page stack limit exceeded</strong>
+            <p>原因：页面栈超过 10 层限制</p>
+            <p>解决方案：使用 redirectTo 或 reLaunch 替代 navigateTo</p>
+        </div>
+
+        <div class="error">
+            <strong>错误2：navigateTo:fail url not in app.json</strong>
+            <p>原因：页面路径未在 pages.json 中注册</p>
+            <p>解决方案：在 pages.json 中添加页面路径配置</p>
+        </div>
+
+        <div class="error">
+            <strong>错误3：switchTab:fail can not switch to no-tabBar page</strong>
+            <p>原因：使用 switchTab 跳转非 TabBar 页面</p>
+            <p>解决方案：非 TabBar 页面使用 navigateTo</p>
+        </div>
+
+        <div class="warning">
+            <strong>问题4：页面参数接收不到</strong>
+            <p>解决方案：检查跳转 URL 中是否正确拼接参数，确认在 onLoad 中接收</p>
+        </div>
+
+        <div class="warning">
+            <strong>问题5：navigateBack 无法带参数返回</strong>
+            <p>解决方案：使用 EventChannel 或全局变量传递返回数据</p>
+        </div>
+
+        <h2>七、本章小结</h2>
+
+        <div class="tip">
+            <strong>学习要点：</strong>
+            <ul>
+                <li>navigateTo 保留当前页面，redirectTo 替换当前页面</li>
+                <li>switchTab 用于 TabBar 页面，reLaunch 清空页面栈</li>
+                <li>URL 参数只支持字符串，复杂数据用 Storage 传递</li>
+                <li>EventChannel 用于双向通信</li>
+                <li>使用 getCurrentPages() 获取页面栈</li>
+                <li>页面栈最多 10 层，注意控制层级</li>
+                <li>实现登录拦截和权限控制</li>
+            </ul>
+        </div>
+
+        <div class="note">
+            <strong>课后练习：</strong>
+            <ol>
+                <li>实现一个完整的登录流程（登录页 → 首页 → 详情页）</li>
+                <li>使用 EventChannel 实现页面间双向通信</li>
+                <li>实现路由拦截器，未登录自动跳转登录页</li>
+                <li>处理页面栈超过 10 层的情况</li>
+                <li>实现权限控制功能</li>
+            </ol>
+        </div>
+    
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 第3章 操作手册 ==================== -->
+        <div id="操作-第3章">
+            <h1>操作手册 - 第3章 页面路由与导航</h1>
+
+            <div class="note">
+                <strong>本章目标：</strong>掌握页面跳转、参数传递、路由守航功能。
+            </div>
+
+            <h2>操作一：理解页面路由配置</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>查看 pages.json 页面注册</strong></p>
+                <pre><code>{
+  "pages": [
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "新闻头条" } },
+    { "path": "pages/detail/detail", "style": { "navigationBarTitleText": "新闻详情" } }
+  ]
+}</code></pre>
+            </div>
+
+            <h2>操作二：在代码中查看跳转实现</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>首页 → 详情页跳转</strong></p>
+                <pre><code>&lt;!-- news-card.vue 中的跳转代码 --&gt;
+&lt;script&gt;
+export default {
+  methods: {
+    handleClick() {
+      uni.navigateTo({
+        url: `/pages/detail/detail?id=${this.news.id}`
+      })
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <div class="step-box">
+                <p><span class="step-num">2</span><strong>详情页接收参数</strong></p>
+                <pre><code>&lt;!-- detail.vue 中接收参数 --&gt;
+&lt;script&gt;
+export default {
+  onLoad(options) {
+    // options.id 就是从上一个页面传递过来的参数
+    if (options.id) {
+      this.loadNewsDetail(options.id)
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <h2>验证任务</h2>
+
+            <div class="action">
+                <h3>完成以下任务</h3>
+                <ol>
+                    <li>查看 pages.json 中的页面注册</li>
+                    <li>阅读 news-card.vue 中的跳转代码</li>
+                    <li>运行项目测试所有跳转功能</li>
+                </ol>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 第4章 知识点 ==================== -->
+        <div id="知识-第4章">
+
+        <h1>第4章 组件与Flex布局</h1>
+
+        <div class="note">
+            <strong>本章目标：</strong>熟练掌握 UniApp 常用基础组件、Flex 弹性布局原理，能够独立开发适配多端的简洁规范界面。
+        </div>
+
+        <div class="warning">
+            <strong>前置知识：</strong>学习本章前，请确保已了解 Vue.js 组件基础语法，包括 props、events、slots 等概念。
+        </div>
+
+        <h2>一、常用基础组件详解</h2>
+
+        <h3>1.1 组件列表</h3>
+        <table>
+            <tr><th>组件</th><th>说明</th><th>常用属性</th><th>使用场景</th></tr>
+            <tr><td><code>&lt;view&gt;</code></td><td>容器组件（类似 div）</td><td>class、style、hover-class</td><td>布局容器、点击区域</td></tr>
+            <tr><td><code>&lt;text&gt;</code></td><td>文本组件</td><td>selectable（可复制）、space、decode</td><td>显示文本内容</td></tr>
+            <tr><td><code>&lt;image&gt;</code></td><td>图片组件</td><td>src、mode（裁剪模式）、lazy-load</td><td>显示图片</td></tr>
+            <tr><td><code>&lt;button&gt;</code></td><td>按钮组件</td><td>type、size、disabled、loading、open-type</td><td>点击操作</td></tr>
+            <tr><td><code>&lt;input&gt;</code></td><td>输入框组件</td><td>type、placeholder、value、disabled</td><td>表单输入</td></tr>
+            <tr><td><code>&lt;textarea&gt;</code></td><td>多行输入框</td><td>placeholder、maxlength、auto-height</td><td>多行文本输入</td></tr>
+            <tr><td><code>&lt;scroll-view&gt;</code></td><td>可滚动区域</td><td>scroll-x、scroll-y、scroll-top</td><td>横向/纵向滚动</td></tr>
+            <tr><td><code>&lt;swiper&gt;</code></td><td>轮播组件</td><td>indicator-dots、autoplay、interval</td><td>轮播图、广告位</td></tr>
+            <tr><td><code>&lt;swiper-item&gt;</code></td><td>轮播项</td><td>-</td><td>轮播图子项</td></tr>
+            <tr><td><code>&lt;rich-text&gt;</code></td><td>富文本组件</td><td>nodes</td><td>显示 HTML 内容</td></tr>
+            <tr><td><code>&lt;video&gt;</code></td><td>视频组件</td><td>src、poster、autoplay</td><td>播放视频</td></tr>
+        </table>
+
+        <h3>1.2 view 容器组件详解</h3>
+        <pre><code>&lt;template&gt;
+  &lt;view class="container"&gt;
+    &lt;!-- 普通容器 --&gt;
+    &lt;view class="box"&gt;
+      &lt;text&gt;内容&lt;/text&gt;
+    &lt;/view&gt;
+    
+    &lt;!-- 点击效果 --&gt;
+    &lt;view class="btn" hover-class="btn-active" @click="handleClick"&gt;
+      &lt;text&gt;点击我&lt;/text&gt;
+    &lt;/view&gt;
+    
+    &lt;!-- 阻止冒泡 --&gt;
+    &lt;view class="parent" @click="parentClick"&gt;
+      &lt;text&gt;父元素&lt;/text&gt;
+      &lt;view class="child" @click.stop="childClick"&gt;
+        &lt;text&gt;子元素（阻止冒泡）&lt;/text&gt;
+      &lt;/view&gt;
+    &lt;/view&gt;
+    
+    &lt;!-- 长按事件 --&gt;
+    &lt;view class="long-press" @longpress="handleLongPress"&gt;
+      &lt;text&gt;长按我&lt;/text&gt;
+    &lt;/view&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  methods: {
+    handleClick() {
+      console.log('点击了按钮')
+    },
+    parentClick() {
+      console.log('点击了父元素')
+    },
+    childClick() {
+      console.log('点击了子元素（冒泡被阻止）')
+    },
+    handleLongPress() {
+      console.log('长按了元素')
+    }
+  }
+}
+&lt;/script&gt;
+
+&lt;style&gt;
+.box {
+  width: 200rpx;
+  height: 200rpx;
+  background-color: #3498db;
+}
+.btn {
+  padding: 20rpx 40rpx;
+  background-color: #28a745;
+  border-radius: 10rpx;
+}
+.btn-active {
+  background-color: #218838;
+  opacity: 0.8;
+}
+.parent {
+  padding: 20rpx;
+  background-color: #f0f0f0;
+}
+.child {
+  margin-top: 10rpx;
+  padding: 20rpx;
+  background-color: #3498db;
+  color: white;
+}
+&lt;/style&gt;</code></pre>
+
+        <div class="note">
+            <strong>view 组件事件修饰符：</strong>
+            <ul>
+                <li><code>.stop</code> - 阻止冒泡</li>
+                <li><code>.prevent</code> - 阻止默认行为</li>
+                <li><code>.self</code> - 只在事件源元素上触发</li>
+                <li><code>.once</code> - 只触发一次</li>
+            </ul>
+        </div>
+
+        <h3>1.3 text 文本组件详解</h3>
+        <pre><code>&lt;template&gt;
+  &lt;view&gt;
+    &lt;!-- 可长按复制 --&gt;
+    &lt;text selectable&gt;这段文字可以长按复制&lt;/text&gt;
+    
+    &lt;!-- 解码 HTML 实体 --&gt;
+    &lt;text decode&gt;&amp;lt;div&amp;gt;HTML 标签&lt;/text&gt;
+    
+    &lt;!-- 文本空格 --&gt;
+    &lt;text space="nbsp"&gt;Hello  World&lt;/text&gt;
+    
+    &lt;!-- 文本溢出省略 --&gt;
+    &lt;text class="ellipsis"&gt;这是一段很长的文本，超出部分会显示省略号&lt;/text&gt;
+    
+    &lt;!-- 多行文本省略 --&gt;
+    &lt;text class="ellipsis-2"&gt;
+      这是一段很长的文本，超出两行部分会显示省略号。这是一段很长的文本，超出两行部分会显示省略号。
+    &lt;/text&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;style&gt;
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+.ellipsis-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+&lt;/style&gt;</code></pre>
+
+        <h3>1.4 image 图片组件详解</h3>
+        <pre><code>&lt;template&gt;
+  &lt;view&gt;
+    &lt;!-- 基本使用 --&gt;
+    &lt;image 
+      src="/static/logo.png" 
+      mode="aspectFill"
+      style="width: 200rpx; height: 200rpx;"
+    /&gt;
+    
+    &lt;!-- 图片懒加载 --&gt;
+    &lt;image 
+      v-for="item in imageList"
+      :key="item.id"
+      :src="item.url"
+      lazy-load
+      mode="aspectFill"
+      style="width: 100%; height: 300rpx;"
+    /&gt;
+    
+    &lt;!-- 图片加载失败 --&gt;
+    &lt;image 
+      :src="imageUrl"
+      @error="onImageError"
+      @load="onImageLoad"
+      mode="aspectFill"
+    /&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  data() {
+    return {
+      imageUrl: '/static/logo.png',
+      defaultImage: '/static/default.png'
+    }
+  },
+  methods: {
+    onImageError(e) {
+      console.log('图片加载失败', e)
+      // 替换为默认图片
+      this.imageUrl = this.defaultImage
+    },
+    onImageLoad(e) {
+      console.log('图片加载成功', e)
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+
+        <div class="tip">
+            <strong>image 组件 mode 属性详解：</strong>
+            <table>
+                <tr><th>mode 值</th><th>说明</th><th>适用场景</th></tr>
+                <tr><td>scaleToFill</td><td>拉伸填满容器（可能变形）</td><td>背景图</td></tr>
+                <tr><td>aspectFit</td><td>保持比例，完整显示（可能留白）</td><td>商品图</td></tr>
+                <tr><td>aspectFill</td><td>保持比例，填满容器（可能裁剪）</td><td>头像、封面</td></tr>
+                <tr><td>widthFix</td><td>宽度固定，高度自适应</td><td>文章详情图</td></tr>
+                <tr><td>heightFix</td><td>高度固定，宽度自适应</td><td>特殊布局</td></tr>
+            </table>
+        </div>
+
+        <h3>1.5 button 按钮组件详解</h3>
+        <pre><code>&lt;template&gt;
+  &lt;view&gt;
+    &lt;!-- 基本按钮 --&gt;
+    &lt;button type="primary"&gt;主要按钮&lt;/button&gt;
+    &lt;button type="default"&gt;默认按钮&lt;/button&gt;
+    &lt;button type="warn"&gt;警告按钮&lt;/button&gt;
+    
+    &lt;!-- 小按钮 --&gt;
+    &lt;button size="mini"&gt;小按钮&lt;/button&gt;
+    
+    &lt;!-- 禁用按钮 --&gt;
+    &lt;button disabled&gt;禁用&lt;/button&gt;
+    
+    &lt;!-- 加载状态 --&gt;
+    &lt;button :loading="isLoading"&gt;加载中&lt;/button&gt;
+    
+    &lt;!-- 微信小程序开放能力 --&gt;
+    &lt;button open-type="getUserInfo" @getuserinfo="onGetUserInfo"&gt;
+      获取用户信息
+    &lt;/button&gt;
+    &lt;button open-type="share"&gt;分享&lt;/button&gt;
+    &lt;button open-type="getPhoneNumber" @getphonenumber="onGetPhoneNumber"&gt;
+      获取手机号
+    &lt;/button&gt;
+    
+    &lt;!-- 自定义样式按钮 --&gt;
+    &lt;button class="custom-btn" @click="handleClick"&gt;
+      自定义按钮
+    &lt;/button&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  data() {
+    return {
+      isLoading: false
+    }
+  },
+  methods: {
+    onGetUserInfo(e) {
+      console.log('用户信息', e.detail.userInfo)
+    },
+    onGetPhoneNumber(e) {
+      console.log('手机号', e.detail)
+    },
+    handleClick() {
+      this.isLoading = true
+      setTimeout(() => {
+        this.isLoading = false
+      }, 2000)
+    }
+  }
+}
+&lt;/script&gt;
+
+&lt;style&gt;
+.custom-btn {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 10rpx;
+  padding: 20rpx 40rpx;
+}
+.custom-btn::after {
+  border: none;
+}
+&lt;/style&gt;</code></pre>
+
+        <h3>1.6 input 输入框组件详解</h3>
+        <pre><code>&lt;template&gt;
+  &lt;view&gt;
+    &lt;!-- 文本输入 --&gt;
+    &lt;input 
+      type="text" 
+      placeholder="请输入用户名"
+      v-model="username"
+      @input="onInput"
+      @focus="onFocus"
+      @blur="onBlur"
+      @confirm="onConfirm"
+    /&gt;
+    
+    &lt;!-- 数字输入 --&gt;
+    &lt;input 
+      type="number" 
+      placeholder="请输入手机号"
+      v-model="phone"
+      maxlength="11"
+    /&gt;
+    
+    &lt;!-- 密码输入 --&gt;
+    &lt;input 
+      type="password" 
+      placeholder="请输入密码"
+      v-model="password"
+    /&gt;
+    
+    &lt;!-- 带清除按钮 --&gt;
+    &lt;view class="input-wrapper"&gt;
+      &lt;input 
+        type="text" 
+        placeholder="搜索"
+        v-model="keyword"
+      /&gt;
+      &lt;text v-if="keyword" class="clear-btn" @click="keyword = ''"&gt;✕&lt;/text&gt;
+    &lt;/view&gt;
+    
+    &lt;!-- 聚焦样式 --&gt;
+    &lt;input 
+      :class="{ 'input-focus': isFocus }"
+      placeholder="聚焦时有边框"
+      @focus="isFocus = true"
+      @blur="isFocus = false"
+    /&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  data() {
+    return {
+      username: '',
+      phone: '',
+      password: '',
+      keyword: '',
+      isFocus: false
+    }
+  },
+  methods: {
+    onInput(e) {
+      console.log('输入内容：', e.detail.value)
+    },
+    onFocus() {
+      console.log('聚焦')
+    },
+    onBlur() {
+      console.log('失焦')
+    },
+    onConfirm() {
+      console.log('确认输入')
+    }
+  }
+}
+&lt;/script&gt;
+
+&lt;style&gt;
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.clear-btn {
+  position: absolute;
+  right: 10rpx;
+  color: #999;
+  padding: 10rpx;
+}
+.input-focus {
+  border: 1rpx solid #3498db;
+}
+&lt;/style&gt;</code></pre>
+
+        <h3>1.7 scroll-view 可滚动区域详解</h3>
+        <pre><code>&lt;template&gt;
+  &lt;view&gt;
+    &lt;!-- 横向滚动 --&gt;
+    &lt;scroll-view scroll-x class="scroll-row"&gt;
+      &lt;view class="scroll-item" v-for="item in list" :key="item.id"&gt;
+        {{ item.name }}
+      &lt;/view&gt;
+    &lt;/scroll-view&gt;
+    
+    &lt;!-- 纵向滚动 --&gt;
+    &lt;scroll-view scroll-y class="scroll-col"&gt;
+      &lt;view class="scroll-item" v-for="item in list" :key="item.id"&gt;
+        {{ item.name }}
+      &lt;/view&gt;
+    &lt;/scroll-view&gt;
+    
+    &lt;!-- 滚动监听 --&gt;
+    &lt;scroll-view 
+      scroll-y 
+      class="scroll-col"
+      @scroll="onScroll"
+      :scroll-top="scrollTop"
+    &gt;
+      &lt;view v-for="item in list" :key="item.id"&gt;
+        {{ item.name }}
+      &lt;/view&gt;
+    &lt;/scroll-view&gt;
+    
+    &lt;!-- 下拉刷新 --&gt;
+    &lt;scroll-view 
+      scroll-y 
+      refresher-enabled
+      @refresherrefresh="onRefresh"
+      :refresher-triggered="isRefreshing"
+    &gt;
+      &lt;view v-for="item in list" :key="item.id"&gt;
+        {{ item.name }}
+      &lt;/view&gt;
+    &lt;/scroll-view&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  data() {
+    return {
+      list: [],
+      scrollTop: 0,
+      isRefreshing: false
+    }
+  },
+  methods: {
+    onScroll(e) {
+      console.log('滚动位置：', e.detail.scrollTop)
+    },
+    onRefresh() {
+      this.isRefreshing = true
+      setTimeout(() => {
+        this.isRefreshing = false
+      }, 1000)
+    }
+  }
+}
+&lt;/script&gt;
+
+&lt;style&gt;
+.scroll-row {
+  white-space: nowrap;
+  width: 100%;
+}
+.scroll-item {
+  display: inline-block;
+  width: 200rpx;
+  height: 100rpx;
+  margin-right: 20rpx;
+  background-color: #f0f0f0;
+  text-align: center;
+  line-height: 100rpx;
+}
+.scroll-col {
+  height: 400rpx;
+}
+&lt;/style&gt;</code></pre>
+
+        <h3>1.8 swiper 轮播组件详解</h3>
+        <pre><code>&lt;template&gt;
+  &lt;view&gt;
+    &lt;!-- 基础轮播 --&gt;
+    &lt;swiper 
+      class="swiper"
+      indicator-dots
+      indicator-color="rgba(255,255,255,0.5)"
+      indicator-active-color="#ffffff"
+      autoplay
+      circular
+      :interval="3000"
+      :duration="500"
+      @change="onSwiperChange"
+    &gt;
+      &lt;swiper-item v-for="item in banners" :key="item.id"&gt;
+        &lt;image :src="item.image" mode="aspectFill" class="swiper-image" /&gt;
+      &lt;/swiper-item&gt;
+    &lt;/swiper&gt;
+    
+    &lt;!-- 自定义指示器 --&gt;
+    &lt;swiper class="swiper" @change="onSwiperChange"&gt;
+      &lt;swiper-item v-for="(item, index) in banners" :key="item.id"&gt;
+        &lt;image :src="item.image" mode="aspectFill" class="swiper-image" /&gt;
+      &lt;/swiper-item&gt;
+      &lt;!-- 自定义指示器 --&gt;
+      &lt;view class="custom-dots"&gt;
+        &lt;view 
+          v-for="(item, index) in banners" 
+          :key="index"
+          class="dot"
+          :class="{ active: currentIndex === index }"
+        &gt;&lt;/view&gt;
+      &lt;/view&gt;
+    &lt;/swiper&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  data() {
+    return {
+      banners: [
+        { id: 1, image: '/static/banner1.jpg' },
+        { id: 2, image: '/static/banner2.jpg' },
+        { id: 3, image: '/static/banner3.jpg' }
+      ],
+      currentIndex: 0
+    }
+  },
+  methods: {
+    onSwiperChange(e) {
+      this.currentIndex = e.detail.current
+    }
+  }
+}
+&lt;/script&gt;
+
+&lt;style&gt;
+.swiper {
+  height: 300rpx;
+}
+.swiper-image {
+  width: 100%;
+  height: 100%;
+}
+.custom-dots {
+  position: absolute;
+  bottom: 20rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.5);
+  margin: 0 10rpx;
+}
+.dot.active {
+  background-color: #ffffff;
+  width: 32rpx;
+  border-radius: 8rpx;
+}
+&lt;/style&gt;</code></pre>
+
+        <h2>二、Flex 弹性布局详解</h2>
+
+        <h3>2.1 Flex 布局属性</h3>
+        <table>
+            <tr><th>属性</th><th>值</th><th>说明</th><th>使用场景</th></tr>
+            <tr><td><code>display</code></td><td><code>flex</code></td><td>启用弹性布局</td><td>所有 Flex 容器</td></tr>
+            <tr><td><code>flex-direction</code></td><td><code>row</code> / <code>column</code></td><td>主轴方向</td><td>水平/垂直布局</td></tr>
+            <tr><td><code>flex-wrap</code></td><td><code>nowrap</code> / <code>wrap</code></td><td>是否换行</td><td>多行布局</td></tr>
+            <tr><td><code>justify-content</code></td><td><code>flex-start</code> / <code>center</code> / <code>flex-end</code> / <code>space-between</code> / <code>space-around</code></td><td>主轴对齐</td><td>水平对齐</td></tr>
+            <tr><td><code>align-items</code></td><td><code>flex-start</code> / <code>center</code> / <code>flex-end</code> / <code>stretch</code></td><td>交叉轴对齐</td><td>垂直对齐</td></tr>
+            <tr><td><code>flex</code></td><td>数字</td><td>子元素比例分配</td><td>等分布局</td></tr>
+        </table>
+
+        <h3>2.2 常用布局示例</h3>
+
+        <h4>水平垂直居中</h4>
+        <pre><code>.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 或者 */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+}</code></pre>
+
+        <h4>两端对齐</h4>
+        <pre><code>.space-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 或者使用 */
+.space-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20rpx;
+}</code></pre>
+
+        <h4>等分布局</h4>
+        <pre><code>.equal-width {
+  display: flex;
+}
+.equal-width .item {
+  flex: 1;  /* 平均分配空间 */
+}
+
+/* 或者 */
+.equal-width {
+  display: flex;
+  justify-content: space-around;
+}</code></pre>
+
+        <h4>固定宽度 + 自适应</h4>
+        <pre><code>.fixed-auto {
+  display: flex;
+}
+.fixed-auto .fixed {
+  width: 200rpx;  /* 固定宽度 */
+}
+.fixed-auto .auto {
+  flex: 1;  /* 自适应 */
+}
+
+/* 或者 */
+.fixed-auto {
+  display: flex;
+  justify-content: space-between;
+}</code></pre>
+
+        <h4>换行布局</h4>
+        <pre><code>.wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+.wrap .item {
+  width: 30%;
+  margin: 1.5%;
+}</code></pre>
+
+        <h2>三、组件通信详解</h2>
+
+        <h3>3.1 Props 通信</h3>
+        <pre><code>// === 父组件 ===
+&lt;template&gt;
+  &lt;child-component 
+    :message="parentMessage"
+    :count="parentCount"
+    :user-info="userInfo"
+  /&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+import ChildComponent from '@/components/child-component.vue'
+
+export default {
+  components: { ChildComponent },
+  data() {
+    return {
+      parentMessage: 'Hello',
+      parentCount: 10,
+      userInfo: { id: 1, name: '张三' }
+    }
+  }
+}
+&lt;/script&gt;
+
+// === 子组件 ===
+&lt;template&gt;
+  &lt;view&gt;
+    &lt;text&gt;{{ message }}&lt;/text&gt;
+    &lt;text&gt;{{ count }}&lt;/text&gt;
+    &lt;text&gt;{{ userInfo.name }}&lt;/text&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  props: {
+    message: {
+      type: String,
+      default: ''
+    },
+    count: {
+      type: Number,
+      default: 0
+    },
+    userInfo: {
+      type: Object,
+      default: () => ({})
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+
+        <h3>3.2 Events 通信</h3>
+        <pre><code>// === 子组件 ===
+&lt;template&gt;
+  &lt;button @click="handleClick"&gt;点击子组件&lt;/button&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  methods: {
+    handleClick() {
+      // 触发事件
+      this.$emit('child-click', { id: 1, name: '张三' })
+    }
+  }
+}
+&lt;/script&gt;
+
+// === 父组件 ===
+&lt;template&gt;
+  &lt;child-component @child-click="onChildClick" /&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  methods: {
+    onChildClick(data) {
+      console.log('收到子组件数据：', data)
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+
+        <h3>3.3 Slots 通信</h3>
+        <pre><code>// === 子组件 ===
+&lt;template&gt;
+  &lt;view class="card"&gt;
+    &lt;!-- 默认插槽 --&gt;
+    &lt;slot&gt;&lt;/slot&gt;
+    
+    &lt;!-- 具名插槽 --&gt;
+    &lt;slot name="header"&gt;&lt;/slot&gt;
+    &lt;slot name="footer"&gt;&lt;/slot&gt;
+    
+    &lt;!-- 作用域插槽 --&gt;
+    &lt;slot name="content" :data="itemData"&gt;&lt;/slot&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  data() {
+    return {
+      itemData: { id: 1, name: '张三' }
+    }
+  }
+}
+&lt;/script&gt;
+
+// === 父组件 ===
+&lt;template&gt;
+  &lt;child-component&gt;
+    &lt;!-- 默认插槽内容 --&gt;
+    &lt;text&gt;默认内容&lt;/text&gt;
+    
+    &lt;!-- 具名插槽 --&gt;
+    &lt;template v-slot:header&gt;
+      &lt;text&gt;头部内容&lt;/text&gt;
+    &lt;/template&gt;
+    
+    &lt;template v-slot:footer&gt;
+      &lt;text&gt;底部内容&lt;/text&gt;
+    &lt;/template&gt;
+    
+    &lt;!-- 作用域插槽 --&gt;
+    &lt;template v-slot:content="{ data }"&gt;
+      &lt;text&gt;{{ data.name }}&lt;/text&gt;
+    &lt;/template&gt;
+  &lt;/child-component&gt;
+&lt;/template&gt;</code></pre>
+
+        <h2>四、多端样式适配详解</h2>
+
+        <h3>4.1 rpx 响应式单位</h3>
+        <pre><code>/* rpx 是响应式像素单位 */
+/* 750rpx = 屏幕宽度 */
+
+.box {
+  /* 宽度为屏幕宽度的一半 */
+  width: 375rpx;
+  
+  /* 字号为 32rpx */
+  font-size: 32rpx;
+  
+  /* 内边距 */
+  padding: 20rpx;
+}
+
+/* rpx 与 px 的换算 */
+/* iPhone 6: 1px = 2rpx */
+/* iPhone 6 Plus: 1px = 3rpx */
+
+/* 使用建议 */
+/* 1. 布局使用 rpx */
+.container {
+  padding: 20rpx;
+}
+
+/* 2. 字体使用 rpx */
+.text {
+  font-size: 32rpx;
+}
+
+/* 3. 边框使用 px（更清晰） */
+.border {
+  border: 1px solid #ddd;
+}
+
+/* 4. 阴影使用 px */
+.shadow {
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}</code></pre>
+
+        <h3>4.2 条件编译</h3>
+        <pre><code>/* #ifdef MP-WEIXIN */
+/* 只在微信小程序生效 */
+.container {
+  background-color: #ffffff;
+}
+/* #endif */
+
+/* #ifdef H5 */
+/* 只在 H5 生效 */
+.container {
+  background-color: #f5f5f5;
+}
+/* #endif */
+
+/* #ifdef APP-PLUS */
+/* 只在 App 生效 */
+.container {
+  background-color: #000000;
+}
+/* #endif */
+
+/* #ifndef MP-WEIXIN */
+/* 在非微信小程序平台生效 */
+.container {
+  background-color: #f0f0f0;
+}
+/* #endif */</code></pre>
+
+        <h3>4.3 平台差异处理</h3>
+        <table>
+            <tr><th>平台</th><th>差异点</th><th>解决方案</th></tr>
+            <tr><td>小程序</td><td>不支持通配符 *</td><td>使用类选择器</td></tr>
+            <tr><td>小程序</td><td>不支持属性选择器</td><td>使用 class</td></tr>
+            <tr><td>H5</td><td>支持所有 CSS</td><td>注意 viewport</td></tr>
+            <tr><td>App</td><td>原生渲染</td><td>样式差异较小</td></tr>
+        </table>
+
+        <h2>五、综合案例详解</h2>
+
+        <h3>5.1 新闻列表页面</h3>
+        <pre><code>&lt;template&gt;
+  &lt;view class="container"&gt;
+    &lt;!-- 搜索栏 --&gt;
+    &lt;view class="search-bar"&gt;
+      &lt;input class="search-input" placeholder="搜索新闻" /&gt;
+      &lt;button class="search-btn" size="mini"&gt;搜索&lt;/button&gt;
+    &lt;/view&gt;
+    
+    &lt;!-- 新闻列表 --&gt;
+    &lt;scroll-view scroll-y class="news-list"&gt;
+      &lt;view class="news-item" v-for="item in newsList" :key="item.id"&gt;
+        &lt;image :src="item.image" class="news-image" mode="aspectFill" /&gt;
+        &lt;view class="news-content"&gt;
+          &lt;text class="news-title"&gt;{{ item.title }}&lt;/text&gt;
+          &lt;text class="news-desc"&gt;{{ item.desc }}&lt;/text&gt;
+          &lt;view class="news-meta"&gt;
+            &lt;text class="news-source"&gt;{{ item.source }}&lt;/text&gt;
+            &lt;text class="news-time"&gt;{{ item.time }}&lt;/text&gt;
+          &lt;/view&gt;
+        &lt;/view&gt;
+      &lt;/view&gt;
+    &lt;/scroll-view&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;style&gt;
+.container {
+  padding: 20rpx;
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.search-input {
+  flex: 1;
+  height: 70rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 10rpx;
+  padding: 0 20rpx;
+}
+.search-btn {
+  margin-left: 20rpx;
+}
+.news-list {
+  height: calc(100vh - 150rpx);
+}
+.news-item {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+.news-image {
+  width: 200rpx;
+  height: 150rpx;
+  border-radius: 10rpx;
+}
+.news-content {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.news-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.news-desc {
+  font-size: 26rpx;
+  color: #666;
+  margin-top: 10rpx;
+}
+.news-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10rpx;
+}
+.news-source, .news-time {
+  font-size: 22rpx;
+  color: #999;
+}
+&lt;/style&gt;</code></pre>
+
+        <h2>六、常见问题与解决方案</h2>
+
+        <div class="error">
+            <strong>错误1：Flex 布局在小程序中不生效</strong>
+            <p>原因：可能使用了不支持的 CSS 属性</p>
+            <p>解决方案：确保使用 rpx 单位，检查 class 名称是否正确</p>
+        </div>
+
+        <div class="error">
+            <strong>错误2：组件样式不生效</strong>
+            <p>原因：样式隔离问题</p>
+            <p>解决方案：使用 scoped 避免样式污染，或使用深度选择器 ::v-deep</p>
+        </div>
+
+        <div class="warning">
+            <strong>问题3：图片加载失败</strong>
+            <p>解决方案：检查图片路径是否正确，添加 @error 事件处理</p>
+        </div>
+
+        <div class="warning">
+            <strong>问题4：scroll-view 高度不生效</strong>
+            <p>解决方案：必须指定高度，可以使用 calc(100vh - xxx)</p>
+        </div>
+
+        <h2>七、本章小结</h2>
+
+        <div class="tip">
+            <strong>学习要点：</strong>
+            <ul>
+                <li>UniApp 提供 view、text、image、button 等常用组件</li>
+                <li>Flex 布局是 UniApp 主要的布局方式</li>
+                <li>rpx 是响应式单位，750rpx = 屏幕宽度</li>
+                <li>使用条件编译处理多端差异</li>
+                <li>scroll-view 用于可滚动区域，swiper 用于轮播</li>
+                <li>组件通信：props、events、slots</li>
+            </ul>
+        </div>
+
+        <div class="note">
+            <strong>课后练习：</strong>
+            <ol>
+                <li>创建一个新闻列表组件，使用 Flex 布局</li>
+                <li>实现一个轮播图组件</li>
+                <li>创建一个表单组件，包含输入框和按钮</li>
+                <li>实现组件间通信（props、events、slots）</li>
+                <li>使用条件编译处理多端差异</li>
+            </ol>
+        </div>
+    
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 第4章 操作手册 ==================== -->
+        <div id="操作-第4章">
+            <h1>操作手册 - 第4章 组件与Flex布局</h1>
+
+            <div class="note">
+                <strong>本章目标：</strong>掌握组件开发、Flex 布局、在项目中应用组件。
+            </div>
+
+            <h2>操作一：查看项目中的组件</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>查看新闻卡片组件</strong></p>
+                <pre><code>&lt;!-- 组件结构 --&gt;
+&lt;template&gt;
+  &lt;view class="news-card" @click="handleClick"&gt;
+    &lt;view class="card-content"&gt;
+      &lt;view class="card-image"&gt;
+        &lt;image :src="news.image" mode="aspectFill"&gt;&lt;/image&gt;
+      &lt;/view&gt;
+      &lt;view class="card-info"&gt;
+        &lt;view class="card-title"&gt;{{ news.title }}&lt;/view&gt;
+        &lt;view class="card-meta"&gt;
+          &lt;text&gt;{{ news.source }}&lt;/text&gt;
+          &lt;text&gt;{{ news.time }}&lt;/text&gt;
+        &lt;/view&gt;
+      &lt;/view&gt;
+    &lt;/view&gt;
+  &lt;/view&gt;
+&lt;/template&gt;</code></pre>
+            </div>
+
+            <h2>操作二：Flex 布局在组件中的应用</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>卡片水平布局（Flex Row）</strong></p>
+                <pre><code>/* Flex 水平布局 */
+.card-content {
+  display: flex;
+  padding: 24rpx;
+}
+
+.card-image {
+  width: 220rpx;
+  height: 150rpx;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+}
+
+.card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}</code></pre>
+            </div>
+
+            <h2>验证任务</h2>
+
+            <div class="action">
+                <h3>完成以下任务</h3>
+                <ol>
+                    <li>打开 news-card.vue 组件文件</li>
+                    <li>分析组件中的 Flex 布局代码</li>
+                    <li>运行项目在微信开发者工具中预览效果</li>
+                </ol>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 第5章 知识点 ==================== -->
+        <div id="知识-第5章">
+
+        <h1>第5章 数据存储与网络请求</h1>
+
+        <div class="note">
+            <strong>本章目标：</strong>掌握 uni.setStorageSync 本地存储方法、uni.request 网络请求用法，能够完成本地数据持久化与后端接口对接。
+        </div>
+
+        <div class="warning">
+            <strong>前置知识：</strong>学习本章前，请确保已了解 Promise、async/await 等 JavaScript 异步编程知识。
+        </div>
+
+        <h2>一、本地存储 API 详解</h2>
+
+        <h3>1.1 API 说明</h3>
+        <table>
+            <tr><th>API</th><th>说明</th><th>同步/异步</th><th>使用场景</th></tr>
+            <tr><td><code>uni.setStorageSync(key, value)</code></td><td>存储数据</td><td>同步</td><td>存储少量数据</td></tr>
+            <tr><td><code>uni.getStorageSync(key)</code></td><td>读取数据</td><td>同步</td><td>读取少量数据</td></tr>
+            <tr><td><code>uni.removeStorageSync(key)</code></td><td>删除数据</td><td>同步</td><td>删除单个数据</td></tr>
+            <tr><td><code>uni.clearStorageSync()</code></td><td>清空所有</td><td>同步</td><td>退出登录时</td></tr>
+            <tr><td><code>uni.setStorage({key, data, success})</code></td><td>存储数据</td><td>异步</td><td>存储大量数据</td></tr>
+            <tr><td><code>uni.getStorage({key, success})</code></td><td>读取数据</td><td>异步</td><td>读取大量数据</td></tr>
+            <tr><td><code>uni.removeStorage({key, success})</code></td><td>删除数据</td><td>异步</td><td>删除单个数据</td></tr>
+            <tr><td><code>uni.getStorageInfo()</code></td><td>获取存储信息</td><td>异步</td><td>查看存储使用情况</td></tr>
+            <tr><td><code>uni.getStorageInfoSync()</code></td><td>获取存储信息</td><td>同步</td><td>查看存储使用情况</td></tr>
+        </table>
+
+        <h3>1.2 使用示例</h3>
+        <pre><code>// === 同步存储 ===
+// 存储字符串
+uni.setStorageSync('token', 'abc123')
+
+// 存储对象
+uni.setStorageSync('userInfo', {
+  id: 123,
+  name: '张三',
+  age: 20
+})
+
+// 存储数组
+uni.setStorageSync('history', [1, 2, 3])
+
+// 存储布尔值
+uni.setStorageSync('isLogin', true)
+
+// === 同步读取 ===
+const token = uni.getStorageSync('token')
+console.log(token)  // abc123
+
+const userInfo = uni.getStorageSync('userInfo')
+console.log(userInfo.name)  // 张三
+
+const history = uni.getStorageSync('history')
+console.log(history)  // [1, 2, 3]
+
+const isLogin = uni.getStorageSync('isLogin')
+console.log(isLogin)  // true
+
+// === 同步删除 ===
+uni.removeStorageSync('token')
+
+// === 同步清空 ===
+uni.clearStorageSync()
+
+// === 异步存储 ===
+uni.setStorage({
+  key: 'token',
+  data: 'abc123',
+  success: () => {
+    console.log('存储成功')
+  },
+  fail: (err) => {
+    console.error('存储失败', err)
+  }
+})
+
+// === 异步读取 ===
+uni.getStorage({
+  key: 'token',
+  success: (res) => {
+    console.log('读取成功', res.data)
+  },
+  fail: (err) => {
+    console.error('读取失败', err)
+  }
+})
+
+// === 获取存储信息 ===
+const res = uni.getStorageInfoSync()
+console.log('当前存储：', res.currentSize + 'KB')
+console.log('存储上限：', res.limitSize + 'KB')
+console.log('存储列表：', res.keys)</code></pre>
+
+        <h3>1.3 封装 Storage 工具类</h3>
+        <pre><code>// utils/storage.js
+const PREFIX = 'my_app_'  // 前缀，避免命名冲突
+
+const Storage = {
+  // 设置缓存
+  set(key, value, expire = 7 * 24 * 60 * 60) {
+    const data = {
+      value: value,
+      time: Date.now(),
+      expire: expire * 1000
+    }
+    try {
+      uni.setStorageSync(PREFIX + key, JSON.stringify(data))
+      return true
+    } catch (e) {
+      console.error('存储失败:', e)
+      return false
+    }
+  },
+
+  // 获取缓存
+  get(key, defaultValue = null) {
+    try {
+      const data = uni.getStorageSync(PREFIX + key)
+      if (!data) return defaultValue
+
+      const obj = JSON.parse(data)
+      
+      // 检查是否过期
+      if (Date.now() - obj.time > obj.expire) {
+        // 过期，删除
+        uni.removeStorageSync(PREFIX + key)
+        return defaultValue
+      }
+      
+      return obj.value
+    } catch (e) {
+      console.error('读取失败:', e)
+      return defaultValue
+    }
+  },
+
+  // 删除缓存
+  remove(key) {
+    try {
+      uni.removeStorageSync(PREFIX + key)
+      return true
+    } catch (e) {
+      console.error('删除失败:', e)
+      return false
+    }
+  },
+
+  // 清空所有带前缀的缓存
+  clear() {
+    try {
+      const res = uni.getStorageInfoSync()
+      res.keys.forEach(item => {
+        if (item.startsWith(PREFIX)) {
+          uni.removeStorageSync(item)
+        }
+      })
+      return true
+    } catch (e) {
+      console.error('清空失败:', e)
+      return false
+    }
+  },
+
+  // 获取存储信息
+  getInfo() {
+    try {
+      return uni.getStorageInfoSync()
+    } catch (e) {
+      console.error('获取信息失败:', e)
+      return null
+    }
+  },
+
+  // 检查是否存在
+  has(key) {
+    try {
+      const data = uni.getStorageSync(PREFIX + key)
+      return !!data
+    } catch (e) {
+      return false
+    }
+  }
+}
+
+export default Storage
+
+// === 使用示例 ===
+import Storage from '@/utils/storage'
+
+// 存储（7天过期）
+Storage.set('token', 'abc123', 7 * 24 * 60 * 60)
+
+// 读取
+const token = Storage.get('token')
+
+// 读取（带默认值）
+const userInfo = Storage.get('userInfo', { id: 0, name: '游客' })
+
+// 删除
+Storage.remove('token')
+
+// 检查是否存在
+if (Storage.has('token')) {
+  console.log('已登录')
+} else {
+  console.log('未登录')
+}
+
+// 清空所有
+Storage.clear()</code></pre>
+
+        <div class="tip">
+            <strong>Storage 最佳实践：</strong>
+            <ul>
+                <li>使用前缀避免命名冲突</li>
+                <li>添加过期时间，自动清理</li>
+                <li>使用 try-catch 处理异常</li>
+                <li>存储复杂数据时使用 JSON.stringify</li>
+                <li>读取数据时使用 JSON.parse</li>
+                <li>提供默认值，避免读取失败</li>
+            </ul>
+        </div>
+
+        <h2>二、网络请求 API 详解</h2>
+
+        <h3>2.1 uni.request 基本用法</h3>
+        <pre><code>// GET 请求
+uni.request({
+  url: 'https://api.example.com/users',
+  method: 'GET',
+  data: {
+    page: 1,
+    pageSize: 10
+  },
+  header: {
+    'Authorization': 'Bearer ' + token
+  },
+  success: (res) => {
+    console.log('请求成功', res.data)
+  },
+  fail: (err) => {
+    console.error('请求失败', err)
+  },
+  complete: () => {
+    console.log('请求完成')
+  }
+})
+
+// POST 请求
+uni.request({
+  url: 'https://api.example.com/login',
+  method: 'POST',
+  data: {
+    username: 'admin',
+    password: '123456'
+  },
+  header: {
+    'Content-Type': 'application/json'
+  },
+  success: (res) => {
+    console.log('登录成功', res.data)
+  }
+})
+
+// PUT 请求
+uni.request({
+  url: 'https://api.example.com/users/123',
+  method: 'PUT',
+  data: {
+    name: '张三'
+  },
+  success: (res) => {
+    console.log('更新成功', res.data)
+  }
+})
+
+// DELETE 请求
+uni.request({
+  url: 'https://api.example.com/users/123',
+  method: 'DELETE',
+  success: (res) => {
+    console.log('删除成功', res.data)
+  }
+})</code></pre>
+
+        <h3>2.2 Promise 封装</h3>
+        <pre><code>// utils/request.js
+const BASE_URL = 'https://api.example.com'
+
+const request = (options) => {
+  return new Promise((resolve, reject) => {
+    const token = uni.getStorageSync('token')
+    
+    uni.request({
+      url: BASE_URL + options.url,
+      method: options.method || 'GET',
+      data: options.data,
+      header: {
+        'Content-Type': 'application/json',
+        'Authorization': token ? 'Bearer ' + token : '',
+        ...options.header
+      },
+      success: (res) => {
+        if (res.statusCode === 200) {
+          resolve(res.data)
+        } else if (res.statusCode === 401) {
+          // 未登录，跳转登录页
+          uni.navigateTo({ url: '/pages/login/login' })
+          reject(new Error('未登录'))
+        } else if (res.statusCode === 403) {
+          // 无权限
+          uni.showToast({ title: '无权限', icon: 'none' })
+          reject(new Error('无权限'))
+        } else if (res.statusCode === 404) {
+          // 资源不存在
+          uni.showToast({ title: '资源不存在', icon: 'none' })
+          reject(new Error('资源不存在'))
+        } else if (res.statusCode === 500) {
+          // 服务器错误
+          uni.showToast({ title: '服务器错误', icon: 'none' })
+          reject(new Error('服务器错误'))
+        } else {
+          reject(res)
+        }
+      },
+      fail: (err) => {
+        uni.showToast({ title: '网络异常', icon: 'none' })
+        reject(err)
+      }
+    })
+  })
+}
+
+// 封装常用方法
+export const get = (url, data) => request({ url, method: 'GET', data })
+export const post = (url, data) => request({ url, method: 'POST', data })
+export const put = (url, data) => request({ url, method: 'PUT', data })
+export const del = (url, data) => request({ url, method: 'DELETE', data })
+
+export default request</code></pre>
+
+        <h3>2.3 API 模块化</h3>
+        <pre><code>// api/user.js
+import { get, post } from '@/utils/request'
+
+// 获取用户列表
+export const getUserList = (params) => get('/users', params)
+
+// 获取用户详情
+export const getUserDetail = (id) => get(`/users/${id}`)
+
+// 用户登录
+export const login = (data) => post('/login', data)
+
+// 用户注册
+export const register = (data) => post('/register', data)
+
+// 更新用户
+export const updateUser = (id, data) => post(`/users/${id}`, data)
+
+// 删除用户
+export const deleteUser = (id) => del(`/users/${id}`)
+
+// api/news.js
+import { get, post } from '@/utils/request'
+
+// 获取新闻列表
+export const getNewsList = (params) => get('/news', params)
+
+// 获取新闻详情
+export const getNewsDetail = (id) => get(`/news/${id}`)
+
+// 创建新闻
+export const createNews = (data) => post('/news', data)
+
+// === 页面中使用 ===
+import { getUserList, login } from '@/api/user'
+import { getNewsList } from '@/api/news'
+
+export default {
+  data() {
+    return {
+      userList: [],
+      newsList: []
+    }
+  },
+  onLoad() {
+    this.loadData()
+  },
+  methods: {
+    async loadData() {
+      try {
+        // 并行请求
+        const [userRes, newsRes] = await Promise.all([
+          getUserList({ page: 1, pageSize: 10 }),
+          getNewsList({ page: 1, pageSize: 10 })
+        ])
+        
+        this.userList = userRes.data.list
+        this.newsList = newsRes.data.list
+      } catch (err) {
+        console.error(err)
+      }
+    },
+    
+    async handleLogin() {
+      try {
+        const res = await login({
+          username: this.username,
+          password: this.password
+        })
+        
+        // 存储登录信息
+        uni.setStorageSync('token', res.token)
+        uni.setStorageSync('userInfo', res.userInfo)
+        
+        // 跳转到首页
+        uni.switchTab({ url: '/pages/index/index' })
+      } catch (err) {
+        uni.showToast({ title: '登录失败', icon: 'none' })
+      }
+    }
+  }
+}</code></pre>
+
+        <h2>三、异常处理详解</h2>
+
+        <h3>3.1 请求超时处理</h3>
+        <pre><code>// 设置全局超时时间
+// manifest.json
+{
+  "networkTimeout": {
+    "request": 30000,  // 30秒
+    "connectSocket": 30000,
+    "uploadFile": 60000,
+    "downloadFile": 60000
+  }
+}
+
+// 单个请求超时
+uni.request({
+  url: '...',
+  timeout: 5000,  // 5秒
+  success: (res) => {},
+  fail: (err) => {
+    if (err.errMsg.includes('timeout')) {
+      uni.showToast({ title: '请求超时', icon: 'none' })
+    }
+  }
+})
+
+// 封装超时处理
+const requestWithTimeout = (options, timeout = 10000) => {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error('请求超时'))
+    }, timeout)
+
+    uni.request({
+      ...options,
+      success: (res) => {
+        clearTimeout(timer)
+        resolve(res)
+      },
+      fail: (err) => {
+        clearTimeout(timer)
+        reject(err)
+      }
+    })
+  })
+}</code></pre>
+
+        <h3>3.2 全局错误处理</h3>
+        <pre><code>// utils/request.js
+const request = (options) => {
+  return new Promise((resolve, reject) => {
+    uni.request({
+      ...options,
+      success: (res) => {
+        // 业务逻辑错误
+        if (res.data.code !== 0) {
+          uni.showToast({ 
+            title: res.data.message || '请求失败', 
+            icon: 'none' 
+          })
+          reject(res.data)
+          return
+        }
+        resolve(res.data)
+      },
+      fail: (err) => {
+        // 网络错误
+        let message = '网络异常'
+        if (err.errMsg.includes('timeout')) {
+          message = '请求超时'
+        } else if (err.errMsg.includes('abort')) {
+          message = '请求被中断'
+        } else if (err.errMsg.includes('fail')) {
+          message = '网络连接失败'
+        }
+        uni.showToast({ title: message, icon: 'none' })
+        reject(err)
+      }
+    })
+  })
+}
+
+// 全局错误处理
+const errorHandler = (err) => {
+  console.error('请求错误:', err)
+  
+  // 错误上报
+  // #ifdef MP-WEIXIN
+  wx.reportAnalytics('request_error', {
+    error: err.message || '未知错误',
+    url: err.url || '',
+    time: Date.now()
+  })
+  // #endif
+}
+
+export default { request, errorHandler }</code></pre>
+
+        <h2>四、文件上传与下载详解</h2>
+
+        <h3>4.1 文件上传</h3>
+        <pre><code>// 选择文件并上传
+uni.chooseImage({
+  count: 1,
+  sizeType: ['compressed'],
+  sourceType: ['album', 'camera'],
+  success: (res) => {
+    const tempFilePath = res.tempFilePaths[0]
+    
+    // 显示上传进度
+    uni.showLoading({ title: '上传中...' })
+    
+    // 上传文件
+    uni.uploadFile({
+      url: 'https://api.example.com/upload',
+      filePath: tempFilePath,
+      name: 'file',
+      header: {
+        'Authorization': 'Bearer ' + token
+      },
+      formData: {
+        userId: 123
+      },
+      success: (res) => {
+        uni.hideLoading()
+        const data = JSON.parse(res.data)
+        console.log('上传成功', data)
+      },
+      fail: (err) => {
+        uni.hideLoading()
+        console.error('上传失败', err)
+        uni.showToast({ title: '上传失败', icon: 'none' })
+      }
+    })
+  }
+})
+
+// 封装上传方法
+export const uploadFile = (filePath, formData = {}) => {
+  return new Promise((resolve, reject) => {
+    const token = uni.getStorageSync('token')
+    
+    uni.showLoading({ title: '上传中...' })
+    
+    uni.uploadFile({
+      url: BASE_URL + '/upload',
+      filePath: filePath,
+      name: 'file',
+      header: {
+        'Authorization': token ? 'Bearer ' + token : ''
+      },
+      formData: formData,
+      success: (res) => {
+        uni.hideLoading()
+        resolve(JSON.parse(res.data))
+      },
+      fail: (err) => {
+        uni.hideLoading()
+        reject(err)
+      }
+    })
+  })
+}</code></pre>
+
+        <h3>4.2 文件下载</h3>
+        <pre><code>// 下载文件
+uni.downloadFile({
+  url: 'https://example.com/file.pdf',
+  success: (res) => {
+    if (res.statusCode === 200) {
+      // 打开文件
+      uni.openDocument({
+        filePath: res.tempFilePath,
+        success: () => {
+          console.log('打开成功')
+        },
+        fail: (err) => {
+          console.error('打开失败', err)
+        }
+      })
+    }
+  },
+  fail: (err) => {
+    console.error('下载失败', err)
+  }
+})
+
+// 封装下载方法
+export const downloadFile = (url, fileName) => {
+  return new Promise((resolve, reject) => {
+    uni.downloadFile({
+      url: url,
+      success: (res) => {
+        if (res.statusCode === 200) {
+          // 保存到本地
+          const filePath = `${wx.env.USER_DATA_PATH}/${fileName}`
+          const fs = wx.getFileSystemManager()
+          
+          fs.writeFile({
+            filePath: filePath,
+            data: res.tempFilePath,
+            success: () => {
+              resolve(filePath)
+            },
+            fail: (err) => {
+              reject(err)
+            }
+          })
+        } else {
+          reject(new Error('下载失败'))
+        }
+      },
+      fail: (err) => {
+        reject(err)
+      }
+    })
+  })
+}</code></pre>
+
+        <h2>五、网络状态监听详解</h2>
+
+        <pre><code>// 监听网络状态变化
+uni.onNetworkStatusChange((res) => {
+  console.log('网络状态变化', res)
+  console.log('是否有网络:', res.isConnected)
+  console.log('网络类型:', res.networkType)
+  
+  if (!res.isConnected) {
+    uni.showToast({
+      title: '网络已断开',
+      icon: 'none'
+    })
+  } else if (res.networkType === 'none') {
+    uni.showToast({
+      title: '无网络连接',
+      icon: 'none'
+    })
+  }
+})
+
+// 获取当前网络状态
+uni.getNetworkType({
+  success: (res) => {
+    console.log('网络类型:', res.networkType)
+    // none: 无网络
+    // wifi: wifi网络
+    // 2g: 2g网络
+    // 3g: 3g网络
+    // 4g: 4g网络
+    // 5g: 5g网络
+    // unknown: 未知网络
+  }
+})
+
+// 封装网络检测
+export const checkNetwork = () => {
+  return new Promise((resolve) => {
+    uni.getNetworkType({
+      success: (res) => {
+        resolve(res.networkType !== 'none')
+      },
+      fail: () => {
+        resolve(false)
+      }
+    })
+  })
+}
+
+// 使用示例
+const isOnline = await checkNetwork()
+if (!isOnline) {
+  uni.showToast({ title: '请检查网络连接', icon: 'none' })
+  return
+}</code></pre>
+
+        <h2>六、缓存策略详解</h2>
+
+        <pre><code>// utils/cache.js
+// 缓存策略：网络优先、缓存优先、仅缓存、仅网络
+
+const CacheStrategy = {
+  // 网络优先：先请求网络，失败则使用缓存
+  NETWORK_FIRST: 'network_first',
+  
+  // 缓存优先：先使用缓存，无缓存则请求网络
+  CACHE_FIRST: 'cache_first',
+  
+  // 仅缓存：只使用缓存
+  CACHE_ONLY: 'cache_only',
+  
+  // 仅网络：只请求网络
+  NETWORK_ONLY: 'network_only'
+}
+
+// 封装带缓存的请求
+export const requestWithCache = (options, strategy = CacheStrategy.NETWORK_FIRST) => {
+  const cacheKey = `cache_${options.url}_${JSON.stringify(options.data)}`
+  
+  return new Promise((resolve, reject) => {
+    // 检查缓存策略
+    if (strategy === CacheStrategy.CACHE_ONLY) {
+      // 仅缓存
+      const cache = uni.getStorageSync(cacheKey)
+      if (cache) {
+        resolve(cache)
+      } else {
+        reject(new Error('缓存未命中'))
+      }
+      return
+    }
+    
+    if (strategy === CacheStrategy.CACHE_FIRST) {
+      // 缓存优先
+      const cache = uni.getStorageSync(cacheKey)
+      if (cache) {
+        resolve(cache)
+        return
+      }
+    }
+    
+    // 请求网络
+    request(options)
+      .then((res) => {
+        // 存储缓存
+        uni.setStorageSync(cacheKey, {
+          data: res,
+          time: Date.now()
+        })
+        resolve(res)
+      })
+      .catch((err) => {
+        if (strategy === CacheStrategy.NETWORK_FIRST) {
+          // 网络优先，失败则使用缓存
+          const cache = uni.getStorageSync(cacheKey)
+          if (cache) {
+            resolve(cache)
+          } else {
+            reject(err)
+          }
+        } else {
+          reject(err)
+        }
+      })
+  })
+}
+
+// 清理过期缓存
+export const clearExpiredCache = (expireTime = 24 * 60 * 60 * 1000) => {
+  const res = uni.getStorageInfoSync()
+  const now = Date.now()
+  
+  res.keys.forEach((key) => {
+    if (key.startsWith('cache_')) {
+      const cache = uni.getStorageSync(key)
+      if (cache && cache.time && (now - cache.time > expireTime)) {
+        uni.removeStorageSync(key)
+      }
+    }
+  })
+}</code></pre>
+
+        <h2>七、常见问题与解决方案</h2>
+
+        <div class="error">
+            <strong>错误1：请求失败：Invalid URL</strong>
+            <p>原因：URL 格式错误或包含特殊字符</p>
+            <p>解决方案：检查 URL 是否正确编码，确保协议正确（http/https）</p>
+        </div>
+
+        <div class="error">
+            <strong>错误2：请求失败：request:fail abort</strong>
+            <p>原因：请求被中断或超时</p>
+            <p>解决方案：检查网络连接，增加超时时间</p>
+        </div>
+
+        <div class="warning">
+            <strong>问题3：跨域请求失败</strong>
+            <p>解决方案：在 manifest.json 中配置代理，或在服务器配置 CORS</p>
+        </div>
+
+        <div class="warning">
+            <strong>问题4：Storage 存储空间不足</strong>
+            <p>解决方案：清理过期缓存，或使用更小的数据格式</p>
+        </div>
+
+        <h2>八、本章小结</h2>
+
+        <div class="tip">
+            <strong>学习要点：</strong>
+            <ul>
+                <li>uni.setStorageSync 用于本地数据存储，支持同步和异步</li>
+                <li>建议封装 Storage 工具类，统一管理缓存</li>
+                <li>uni.request 用于网络请求，支持 GET/POST 等方法</li>
+                <li>建议封装请求工具类，统一处理 Token、异常</li>
+                <li>文件上传使用 uni.uploadFile，下载使用 uni.downloadFile</li>
+                <li>注意处理请求超时和网络异常情况</li>
+                <li>合理使用缓存策略，提高用户体验</li>
+            </ul>
+        </div>
+
+        <div class="note">
+            <strong>课后练习：</strong>
+            <ol>
+                <li>封装一个完整的 Storage 工具类，支持过期时间</li>
+                <li>封装一个完整的请求工具类，支持拦截器</li>
+                <li>实现一个带缓存的请求功能</li>
+                <li>实现文件上传和下载功能</li>
+                <li>监听网络状态变化，提示用户</li>
+            </ol>
+        </div>
+    
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 第5章 操作手册 ==================== -->
+        <div id="操作-第5章">
+            <h1>操作手册 - 第5章 数据存储与网络请求</h1>
+
+            <div class="note">
+                <strong>本章目标：</strong>掌握本地存储封装、网络请求封装、模拟数据 API 使用。
+            </div>
+
+            <h2>操作一：查看存储封装</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>查看 storage.js 封装</strong></p>
+                <pre><code>// utils/storage.js
+const PREFIX = 'news_app_'
+
+const set = (key, value) => {
+  try {
+    const data = JSON.stringify(value)
+    uni.setStorageSync(PREFIX + key, data)
+    return true
+  } catch (e) {
+    console.error('存储失败:', e)
+    return false
+  }
+}
+
+const get = (key, defaultValue = null) => {
+  try {
+    const data = uni.getStorageSync(PREFIX + key)
+    return data ? JSON.parse(data) : defaultValue
+  } catch (e) {
+    return defaultValue
+  }
+}
+
+export default { set, get, remove, clear }</code></pre>
+            </div>
+
+            <h2>操作二：查看网络请求封装</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>查看 request.js 封装</strong></p>
+                <pre><code>// utils/request.js
+const BASE_URL = 'https://api.example.com'
+
+const request = (options) => {
+  return new Promise((resolve, reject) => {
+    const token = uni.getStorageSync('token')
+    uni.request({
+      url: BASE_URL + options.url,
+      method: options.method || 'GET',
+      data: options.data || {},
+      header: {
+        'Content-Type': 'application/json',
+        'Authorization': token ? `Bearer ${token}` : ''
+      },
+      success: (res) => {
+        if (res.statusCode === 200) {
+          resolve(res.data)
+        } else {
+          reject(res)
+        }
+      },
+      fail: (err) => reject(err)
+    })
+  })
+}
+
+const get = (url, data) => request({ url, method: 'GET', data })
+const post = (url, data) => request({ url, method: 'POST', data })
+
+export default { request, get, post }</code></pre>
+            </div>
+
+            <h2>验证任务</h2>
+
+            <div class="action">
+                <h3>完成以下任务</h3>
+                <ol>
+                    <li>阅读 storage.js 理解存储封装</li>
+                    <li>阅读 request.js 理解请求封装</li>
+                    <li>运行项目查看首页数据加载</li>
+                </ol>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 第6章 知识点 ==================== -->
+        <div id="知识-第6章">
+
+        <h1>第6章 综合项目实战</h1>
+
+        <div class="note">
+            <strong>本章目标：</strong>整合全部知识点，独立完成小型 UniApp 综合项目开发，具备完整项目开发流程经验。
+        </div>
+
+        <div class="warning">
+            <strong>前置知识：</strong>学习本章前，请确保已掌握前5章所有知识点，包括项目配置、路由导航、组件开发、数据存储和网络请求。
+        </div>
+
+        <h2>一、项目需求分析详解</h2>
+
+        <h3>1.1 项目名称</h3>
+        <p>简易资讯 App（News App）</p>
+
+        <h3>1.2 功能模块详解</h3>
+        <table>
+            <tr><th>模块</th><th>功能</th><th>页面</th><th>技术点</th></tr>
+            <tr><td>首页</td><td>轮播图 + 资讯列表</td><td>pages/index/index.vue</td><td>swiper、scroll-view、下拉刷新</td></tr>
+            <tr><td>列表页</td><td>分类筛选 + 数据加载</td><td>pages/list/list.vue</td><td>横向滚动、条件筛选</td></tr>
+            <tr><td>详情页</td><td>内容展示 + 收藏功能</td><td>pages/detail/detail.vue</td><td>富文本、Storage 存储</td></tr>
+            <tr><td>我的页</td><td>用户信息 + 设置</td><td>pages/mine/mine.vue</td><td>登录状态、数据展示</td></tr>
+            <tr><td>登录页</td><td>用户登录</td><td>pages/login/login.vue</td><td>表单验证、Token 存储</td></tr>
+        </table>
+
+        <h3>1.3 页面规划详解</h3>
+        <pre>
+首页（TabBar）
+├── 搜索栏
+├── 轮播图（swiper）
+├── 分类标签（横向滚动）
+└── 资讯列表（scroll-view）
+
+列表页（TabBar）
+├── 分类筛选
+└── 列表数据
+
+详情页
+├── 标题
+├── 图片
+├── 内容
+├── 点赞
+├── 收藏
+└── 分享
+
+我的页（TabBar）
+├── 用户头像/昵称
+├── 数据统计（收藏、关注、评论、点赞）
+├── 功能菜单（历史、收藏、评论、设置等）
+└── 退出登录
+
+登录页
+├── 手机号输入
+├── 密码输入
+├── 登录按钮
+└── 注册链接
+        </pre>
+
+        <h2>二、项目结构详解</h2>
+
+        <pre>
+news-app/
+├── pages/
+│   ├── index/
+│   │   └── index.vue        # 首页（265行）
+│   ├── list/
+│   │   └── list.vue          # 列表页（168行）
+│   ├── detail/
+│   │   └── detail.vue        # 详情页（280行）
+│   ├── mine/
+│   │   └── mine.vue          # 我的页（285行）
+│   └── login/
+│       └── login.vue         # 登录页（306行）
+├── components/
+│   ├── news-card/
+│   │   └── news-card.vue     # 新闻卡片组件（152行）
+│   └── tab-bar/
+│       └── tab-bar.vue       # 分类标签组件
+├── api/
+│   ├── index.js              # 接口定义
+│   └── mock.js               # Mock 数据（279行）
+├── utils/
+│   ├── request.js            # 请求封装（71行）
+│   └── storage.js            # 存储封装（74行）
+├── static/
+│   ├── images/
+│   └── tab/
+│       ├── home.png
+│       ├── home-active.png
+│       ├── list.png
+│       ├── list-active.png
+│       ├── mine.png
+│       └── mine-active.png
+├── App.vue
+├── main.js
+├── manifest.json
+└── pages.json
+        </pre>
+
+        <h3>2.1 核心文件说明</h3>
+        <table>
+            <tr><th>文件</th><th>作用</th><th>代码行数</th><th>技术点</th></tr>
+            <tr><td>pages.json</td><td>页面路由配置</td><td>67行</td><td>路由注册、TabBar 配置</td></tr>
+            <tr><td>App.vue</td><td>根组件</td><td>30行</td><td>应用生命周期</td></tr>
+            <tr><td>main.js</td><td>入口文件</td><td>20行</td><td>Vue 初始化</td></tr>
+            <tr><td>index.vue</td><td>首页</td><td>265行</td><td>轮播图、列表、下拉刷新</td></tr>
+            <tr><td>list.vue</td><td>列表页</td><td>168行</td><td>分类筛选、上拉加载</td></tr>
+            <tr><td>detail.vue</td><td>详情页</td><td>280行</td><td>详情展示、收藏功能</td></tr>
+            <tr><td>mine.vue</td><td>我的页</td><td>285行</td><td>用户信息、功能菜单</td></tr>
+            <tr><td>login.vue</td><td>登录页</td><td>306行</td><td>表单验证、登录逻辑</td></tr>
+            <tr><td>news-card.vue</td><td>新闻卡片组件</td><td>152行</td><td>组件复用、Flex 布局</td></tr>
+            <tr><td>request.js</td><td>请求封装</td><td>71行</td><td>Promise、拦截器</td></tr>
+            <tr><td>storage.js</td><td>存储封装</td><td>74行</td><td>过期时间、前缀管理</td></tr>
+            <tr><td>mock.js</td><td>Mock 数据</td><td>279行</td><td>模拟数据、Promise</td></tr>
+        </table>
+
+        <h2>三、核心代码实现详解</h2>
+
+        <h3>3.1 pages.json 配置</h3>
+        <pre><code>{
+  "pages": [
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "新闻头条" } },
+    { "path": "pages/list/list", "style": { "navigationBarTitleText": "新闻分类" } },
+    { "path": "pages/detail/detail", "style": { "navigationBarTitleText": "新闻详情" } },
+    { "path": "pages/mine/mine", "style": { "navigationBarTitleText": "我的" } },
+    { "path": "pages/login/login", "style": { "navigationBarTitleText": "登录" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "新闻资讯",
+    "navigationBarBackgroundColor": "#2980b9",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#2980b9",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页", "iconPath": "static/tab/home.png", "selectedIconPath": "static/tab/home-active.png" },
+      { "pagePath": "pages/list/list", "text": "分类", "iconPath": "static/tab/list.png", "selectedIconPath": "static/tab/list-active.png" },
+      { "pagePath": "pages/mine/mine", "text": "我的", "iconPath": "static/tab/mine.png", "selectedIconPath": "static/tab/mine-active.png" }
+    ]
+  }
+}</code></pre>
+
+        <h3>3.2 Mock 数据 (api/mock.js)</h3>
+        <pre><code>// 模拟轮播图数据
+export const bannerList = [
+  { id: 1, image: '/static/images/banner1.jpg', title: '新闻标题1' },
+  { id: 2, image: '/static/images/banner2.jpg', title: '新闻标题2' },
+  { id: 3, image: '/static/images/banner3.jpg', title: '新闻标题3' }
+]
+
+// 模拟新闻列表数据
+export const newsList = [
+  {
+    id: 1,
+    title: 'UniApp 跨端开发入门教程',
+    desc: '本教程将带你从零开始学习 UniApp 跨端开发...',
+    image: '/static/images/news1.jpg',
+    source: '技术头条',
+    time: '2024-01-15',
+    category: '技术'
+  },
+  {
+    id: 2,
+    title: 'Vue 3 新特性详解',
+    desc: 'Vue 3 带来了许多新特性，包括 Composition API...',
+    image: '/static/images/news2.jpg',
+    source: '前端社区',
+    time: '2024-01-14',
+    category: '前端'
+  }
+]
+
+// 模拟分类数据
+export const categoryList = [
+  { id: 0, name: '全部' },
+  { id: 1, name: '技术' },
+  { id: 2, name: '前端' },
+  { id: 3, name: '小程序' },
+  { id: 4, name: 'Android' }
+]
+
+// 获取新闻列表（支持分页和分类筛选）
+export const getNewsList = (categoryId = 0, page = 1, pageSize = 10) => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      let list = [...newsList]
+      if (categoryId > 0) {
+        list = list.filter(item => item.categoryId === categoryId)
+      }
+      const start = (page - 1) * pageSize
+      const end = start + pageSize
+      resolve({
+        code: 200,
+        data: { list: list.slice(start, end), hasMore: end < list.length }
+      })
+    }, 500)
+  })
+}
+
+// 获取新闻详情
+export const getNewsDetail = (id) => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const news = newsList.find(item => item.id === Number(id))
+      news ? resolve({ code: 200, data: news }) : reject({ code: 404, message: '新闻不存在' })
+    }, 300)
+  })
+}
+
+// 获取轮播图
+export const getBannerList = () => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve({ code: 200, data: bannerList })
+    }, 200)
+  })
+}
+
+// 获取分类列表
+export const getCategoryList = () => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve({ code: 200, data: categoryList })
+    }, 100)
+  })
+}
+
+// 用户登录
+export const login = (username, password) => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (username && password) {
+        resolve({
+          code: 200,
+          data: {
+            token: 'token_' + Date.now(),
+            userInfo: {
+              id: 1,
+              username: username,
+              nickname: '用户' + username,
+              avatar: 'https://picsum.photos/100/100?random=' + Date.now()
+            }
+          }
+        })
+      } else {
+        reject({ code: 400, message: '用户名和密码不能为空' })
+      }
+    }, 500)
+  })
+}</code></pre>
+
+        <h3>3.3 新闻卡片组件 (components/news-card.vue)</h3>
+        <pre><code>&lt;template&gt;
+  &lt;view class="news-card" @click="handleClick"&gt;
+    &lt;image :src="news.image" class="news-image" mode="aspectFill" /&gt;
+    &lt;view class="news-content"&gt;
+      &lt;text class="news-title"&gt;{{ news.title }}&lt;/text&gt;
+      &lt;text class="news-desc"&gt;{{ news.desc }}&lt;/text&gt;
+      &lt;view class="news-meta"&gt;
+        &lt;text class="news-source"&gt;{{ news.source }}&lt;/text&gt;
+        &lt;text class="news-time"&gt;{{ news.time }}&lt;/text&gt;
+      &lt;/view&gt;
+    &lt;/view&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  props: {
+    news: {
+      type: Object,
+      required: true
+    }
+  },
+  methods: {
+    handleClick() {
+      this.$emit('click', this.news)
+    }
+  }
+}
+&lt;/script&gt;
+
+&lt;style scoped&gt;
+.news-card {
+  display: flex;
+  padding: 20rpx;
+  background-color: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+.news-image {
+  width: 200rpx;
+  height: 150rpx;
+  border-radius: 10rpx;
+}
+.news-content {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.news-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.news-desc {
+  font-size: 26rpx;
+  color: #666;
+  margin-top: 10rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.news-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10rpx;
+}
+.news-source, .news-time {
+  font-size: 22rpx;
+  color: #999;
+}
+&lt;/style&gt;</code></pre>
+
+        <h3>3.4 首页实现 (pages/index/index.vue)</h3>
+        <pre><code>&lt;template&gt;
+  &lt;view class="container"&gt;
+    &lt;!-- 搜索栏 --&gt;
+    &lt;view class="search-bar"&gt;
+      &lt;view class="search-input" @click="handleSearch"&gt;
+        &lt;text class="search-icon"&gt;🔍&lt;/text&gt;
+        &lt;text class="search-placeholder"&gt;搜索新闻&lt;/text&gt;
+      &lt;/view&gt;
+    &lt;/view&gt;
+
+    &lt;!-- 轮播图 --&gt;
+    &lt;swiper 
+      class="swiper"
+      indicator-dots
+      autoplay
+      circular
+      :interval="3000"
+    &gt;
+      &lt;swiper-item v-for="item in bannerList" :key="item.id" @click="handleBannerClick(item)"&gt;
+        &lt;image :src="item.image" class="swiper-image" mode="aspectFill" /&gt;
+      &lt;/swiper-item&gt;
+    &lt;/swiper&gt;
+
+    &lt;!-- 分类标签 --&gt;
+    &lt;scroll-view scroll-x class="category-scroll"&gt;
+      &lt;view class="category-list"&gt;
+        &lt;view 
+          class="category-item"
+          :class="{ active: currentCategory === item.id }"
+          v-for="item in categories"
+          :key="item.id"
+          @click="switchCategory(item.id)"
+        &gt;
+          {{ item.name }}
+        &lt;/view&gt;
+      &lt;/view&gt;
+    &lt;/scroll-view&gt;
+
+    &lt;!-- 新闻列表 --&gt;
+    &lt;scroll-view 
+      scroll-y 
+      class="news-list"
+      @scrolltolower="loadMore"
+      refresher-enabled
+      @refresherrefresh="onRefresh"
+      :refresher-triggered="isRefreshing"
+    &gt;
+      &lt;news-card 
+        v-for="item in newsList" 
+        :key="item.id"
+        :news="item"
+        @click="goDetail(item)"
+      /&gt;
+    &lt;/scroll-view&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+import NewsCard from '@/components/news-card/news-card.vue'
+import { getBannerList, getCategoryList, getNewsList } from '@/api/mock'
+
+export default {
+  components: { NewsCard },
+  data() {
+    return {
+      bannerList: [],
+      categories: [],
+      newsList: [],
+      currentCategory: 0,
+      page: 1,
+      isRefreshing: false
+    }
+  },
+  onLoad() {
+    this.initData()
+  },
+  onPullDownRefresh() {
+    this.onRefresh()
+  },
+  methods: {
+    async initData() {
+      const [bannerRes, categoryRes] = await Promise.all([
+        getBannerList(),
+        getCategoryList()
+      ])
+      this.bannerList = bannerRes.data
+      this.categories = [{ id: 0, name: '全部' }, ...categoryRes.data]
+      await this.loadNewsList()
+    },
+    
+    async loadNewsList() {
+      const res = await getNewsList(this.currentCategory, this.page)
+      this.newsList = this.page === 1 ? res.data.list : [...this.newsList, ...res.data.list]
+    },
+    
+    async onRefresh() {
+      this.isRefreshing = true
+      this.page = 1
+      await this.loadNewsList()
+      this.isRefreshing = false
+    },
+    
+    async loadMore() {
+      this.page++
+      await this.loadNewsList()
+    },
+    
+    switchCategory(id) {
+      this.currentCategory = id
+      this.page = 1
+      this.loadNewsList()
+    },
+    
+    goDetail(item) {
+      uni.navigateTo({
+        url: `/pages/detail/detail?id=${item.id}`
+      })
+    }
+  }
+}
+&lt;/script&gt;
+
+&lt;style&gt;
+.container {
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+.search-bar {
+  padding: 20rpx;
+  background-color: #fff;
+}
+.search-input {
+  display: flex;
+  align-items: center;
+  height: 70rpx;
+  background-color: #f5f5f5;
+  border-radius: 35rpx;
+  padding: 0 30rpx;
+}
+.search-icon {
+  margin-right: 10rpx;
+}
+.search-placeholder {
+  color: #999;
+  font-size: 28rpx;
+}
+.swiper {
+  height: 300rpx;
+}
+.swiper-image {
+  width: 100%;
+  height: 100%;
+}
+.category-scroll {
+  white-space: nowrap;
+  background-color: #fff;
+  padding: 20rpx 0;
+}
+.category-list {
+  display: inline-flex;
+  padding: 0 20rpx;
+}
+.category-item {
+  padding: 10rpx 30rpx;
+  margin: 0 10rpx;
+  background-color: #f0f0f0;
+  border-radius: 30rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+.category-item.active {
+  background-color: #2980b9;
+  color: #fff;
+}
+.news-list {
+  height: calc(100vh - 400rpx);
+}
+&lt;/style&gt;</code></pre>
+
+        <h3>3.5 详情页实现 (pages/detail/detail.vue)</h3>
+        <pre><code>&lt;template&gt;
+  &lt;view class="container"&gt;
+    &lt;!-- 标题 --&gt;
+    &lt;text class="title"&gt;{{ news.title }}&lt;/text&gt;
+    
+    &lt;!-- 信息 --&gt;
+    &lt;view class="info"&gt;
+      &lt;text class="source"&gt;{{ news.source }}&lt;/text&gt;
+      &lt;text class="time"&gt;{{ news.time }}&lt;/text&gt;
+    &lt;/view&gt;
+    
+    &lt;!-- 图片 --&gt;
+    &lt;image :src="news.image" class="image" mode="aspectFill" /&gt;
+    
+    &lt;!-- 内容 --&gt;
+    &lt;view class="content"&gt;
+      &lt;text&gt;{{ news.desc }}&lt;/text&gt;
+    &lt;/view&gt;
+    
+    &lt;!-- 底部操作栏 --&gt;
+    &lt;view class="action-bar"&gt;
+      &lt;view class="action-item" @click="toggleLike"&gt;
+        &lt;text :class="{ active: isLiked }"&gt;{{ isLiked ? '已赞' : '点赞' }}&lt;/text&gt;
+      &lt;/view&gt;
+      &lt;view class="action-item" @click="toggleFavorite"&gt;
+        &lt;text :class="{ active: isFavorite }"&gt;{{ isFavorite ? '已收藏' : '收藏' }}&lt;/text&gt;
+      &lt;/view&gt;
+      &lt;view class="action-item"&gt;
+        &lt;text&gt;分享&lt;/text&gt;
+      &lt;/view&gt;
+    &lt;/view&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+import { getNewsDetail } from '@/api/mock'
+
+export default {
+  data() {
+    return {
+      news: {},
+      isLiked: false,
+      isFavorite: false
+    }
+  },
+  onLoad(options) {
+    if (options.id) {
+      this.loadNewsDetail(options.id)
+    }
+  },
+  methods: {
+    async loadNewsDetail(id) {
+      const res = await getNewsDetail(id)
+      this.news = res.data
+      uni.setNavigationBarTitle({ title: this.news.title })
+    },
+    
+    toggleLike() {
+      this.isLiked = !this.isLiked
+      uni.showToast({
+        title: this.isLiked ? '点赞成功' : '取消点赞',
+        icon: 'success'
+      })
+    },
+    
+    toggleFavorite() {
+      this.isFavorite = !this.isFavorite
+      
+      // 存储到本地
+      let favorites = uni.getStorageSync('favorites') || []
+      if (this.isFavorite) {
+        favorites.push(this.news.id)
+      } else {
+        favorites = favorites.filter(id => id !== this.news.id)
+      }
+      uni.setStorageSync('favorites', favorites)
+      
+      uni.showToast({
+        title: this.isFavorite ? '收藏成功' : '取消收藏',
+        icon: 'success'
+      })
+    }
+  }
+}
+&lt;/script&gt;
+
+&lt;style&gt;
+.container {
+  padding: 30rpx;
+  background-color: #fff;
+}
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.5;
+}
+.info {
+  display: flex;
+  justify-content: space-between;
+  margin: 20rpx 0;
+}
+.source, .time {
+  font-size: 26rpx;
+  color: #999;
+}
+.image {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 10rpx;
+  margin: 20rpx 0;
+}
+.content {
+  font-size: 30rpx;
+  color: #666;
+  line-height: 1.8;
+}
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background-color: #fff;
+  border-top: 1rpx solid #eee;
+  padding: 20rpx 0;
+}
+.action-item {
+  flex: 1;
+  text-align: center;
+  font-size: 30rpx;
+  color: #666;
+}
+.action-item.active {
+  color: #ff6600;
+}
+&lt;/style&gt;</code></pre>
+
+        <h2>四、开发流程详解</h2>
+
+        <h3>4.1 开发流程图</h3>
+        <pre>
+┌─────────────┐
+│  需求分析   │
+└─────────────┘
+      ↓
+┌─────────────┐
+│  设计稿分析  │
+└─────────────┘
+      ↓
+┌─────────────┐
+│  页面规划   │
+└─────────────┘
+      ↓
+┌─────────────┐
+│  组件开发   │
+└─────────────┘
+      ↓
+┌─────────────┐
+│  功能开发   │
+└─────────────┘
+      ↓
+┌─────────────┐
+│  接口对接   │
+└─────────────┘
+      ↓
+┌─────────────┐
+│  测试调试   │
+└─────────────┘
+      ↓
+┌─────────────┐
+│  部署上线   │
+└─────────────┘
+        </pre>
+
+        <h3>4.2 开发工具协作流程</h3>
+        <pre>
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│    Pixso    │────▶│  HBuilderX  │────▶│ 微信开发者工具 │
+│             │     │             │     │             │
+│ • 设计稿    │     │ • 编码      │     │ • 预览      │
+│ • 切图      │     │ • 编译      │     │ • 调试      │
+│ • 标注      │     │ • 运行      │     │ • 性能      │
+└─────────────┘     └─────────────┘     └─────────────┘
+        │                │                    │
+        │                ▼                    │
+        │         ┌─────────────┐            │
+        └────────▶│   VS Code   │◀───────────┘
+                  │             │
+                  │ • 编辑      │
+                  │ • 插件      │
+                  │ • Git       │
+                  └─────────────┘
+        </pre>
+
+        <h2>五、调试技巧详解</h2>
+
+        <h3>5.1 微信开发者工具调试</h3>
+        <pre><code>// 1. Console 面板
+// 查看日志输出、调试信息
+console.log('调试信息')
+console.error('错误信息')
+console.warn('警告信息')
+
+// 2. Network 面板
+// 查看网络请求、响应数据
+// 筛选请求类型：XHR、Fetch、WS
+// 查看请求头、响应头
+
+// 3. Storage 面板
+// 查看本地存储数据
+// 查看 setStorageSync 存储的数据
+
+// 4. AppData 面板
+// 查看页面数据
+// 实时查看 data 变化
+
+// 5. WXML 面板
+// 查看页面结构
+// 类似浏览器 Elements 面板
+
+// 6. Sources 面板
+// 查看源代码
+// 设置断点调试</code></pre>
+
+        <h3>5.2 调试技巧</h3>
+        <pre><code>// 1. 使用 console.log 调试
+console.log('data:', this.data)
+console.log('user:', this.user)
+
+// 2. 使用 uni.showToast 提示
+uni.showToast({
+  title: '调试信息',
+  icon: 'none'
+})
+
+// 3. 使用 uni.showModal 确认
+uni.showModal({
+  title: '调试',
+  content: JSON.stringify(this.data),
+  showCancel: false
+})
+
+// 4. 使用 Performance 面板分析性能
+// 查看页面渲染时间、内存占用
+
+// 5. 使用真机调试
+// 连接真机查看实际效果</code></pre>
+
+        <h2>六、常见问题与解决方案</h2>
+
+        <div class="error">
+            <strong>错误1：首页数据加载不出来</strong>
+            <p>原因：Mock 数据引入错误或接口未调用</p>
+            <p>解决方案：检查 api/mock.js 是否正确引入，查看 Console 报错</p>
+        </div>
+
+        <div class="error">
+            <strong>错误2：登录后状态不更新</strong>
+            <p>原因：onShow 未正确处理</p>
+            <p>解决方案：mine.vue 中 onShow 会每次显示时刷新数据</p>
+        </div>
+
+        <div class="error">
+            <strong>错误3：详情页接收不到参数</strong>
+            <p>原因：跳转 URL 参数拼接错误</p>
+            <p>解决方案：检查 news-card.vue 中跳转 URL 是否正确拼接 id</p>
+        </div>
+
+        <div class="warning">
+            <strong>问题4：图片加载失败</strong>
+            <p>解决方案：检查图片路径是否正确，添加 @error 事件处理</p>
+        </div>
+
+        <div class="warning">
+            <strong>问题5：列表滚动卡顿</strong>
+            <p>解决方案：使用虚拟列表，减少 DOM 节点数量</p>
+        </div>
+
+        <h2>七、本章小结</h2>
+
+        <div class="tip">
+            <strong>学习要点：</strong>
+            <ul>
+                <li>项目开发流程：需求分析 → 页面规划 → 组件开发 → 功能开发 → 测试调试</li>
+                <li>组件化开发：将重复的 UI 和逻辑抽取为组件</li>
+                <li>Mock 数据：在后端接口未完成时使用模拟数据</li>
+                <li>状态管理：使用 Storage 或全局变量管理状态</li>
+                <li>多端适配：注意 rpx 单位和条件编译的使用</li>
+                <li>调试技巧：善用开发者工具的各种面板</li>
+            </ul>
+        </div>
+
+        <div class="note">
+            <strong>课后练习：</strong>
+            <ol>
+                <li>独立完成新闻资讯 App 的开发</li>
+                <li>添加搜索功能</li>
+                <li>实现评论功能</li>
+                <li>优化列表性能（虚拟列表）</li>
+                <li>添加分享功能</li>
+                <li>编写单元测试</li>
+            </ol>
+        </div>
+
+        <h2>八、扩展学习</h2>
+
+        <h3>8.1 性能优化</h3>
+        <pre><code>// 1. 图片懒加载
+&lt;image lazy-load :src="item.image" /&gt;
+
+// 2. 虚拟列表
+// 只渲染可视区域内的数据
+
+// 3. 防抖节流
+// 搜索输入防抖
+const debounce = (fn, delay = 300) => {
+  let timer = null
+  return function(...args) {
+    if (timer) clearTimeout(timer)
+    timer = setTimeout(() => fn.apply(this, args), delay)
+  }
+}
+
+// 4. 缓存策略
+// 使用本地缓存减少网络请求
+
+// 5. 分包加载
+// 将非首屏页面放到分包中</code></pre>
+
+        <h3>8.2 代码规范</h3>
+        <pre><code>// 1. ESLint 配置
+// .eslintrc.js
+module.exports = {
+  extends: [
+    'eslint:recommended',
+    'plugin:vue/essential'
+  ],
+  rules: {
+    'no-console': 'warn',
+    'no-unused-vars': 'error'
+  }
+}
+
+// 2. Prettier 配置
+// .prettierrc
+{
+  "semi": false,
+  "singleQuote": true,
+  "tabWidth": 2
+}
+
+// 3. Git Hooks
+// 使用 husky + lint-staged
+// 提交前自动检查代码</code></pre>
+
+        <div class="note">
+            <strong>项目源码：</strong>完整项目代码请参考 <code>E:\UniAppCode\项目\news-app</code>
+        </div>
+    
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 第6章 操作手册 ==================== -->
+        <div id="操作-第6章">
+            <h1>操作手册 - 第6章 综合项目实战</h1>
+
+            <div class="note">
+                <strong>本章目标：</strong>综合运用前几章知识，逐页开发完整的新闻资讯 App。
+            </div>
+
+            <h2>操作一：查看完整项目结构</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>项目文件清单</strong></p>
+                <pre><code>news-app/
+├── api/
+│   └── mock.js              # 模拟数据（279行）
+├── components/
+│   └── news-card/
+│       └── news-card.vue    # 新闻卡片组件（152行）
+├── pages/
+│   ├── index/index.vue      # 首页（265行）
+│   ├── list/list.vue        # 分类页（168行）
+│   ├── detail/detail.vue    # 详情页（280行）
+│   ├── login/login.vue      # 登录页（306行）
+│   └── mine/mine.vue        # 我的页（285行）
+├── utils/
+│   ├── request.js           # 请求封装（71行）
+│   └── storage.js           # 存储封装（74行）
+├── App.vue
+├── main.js
+├── manifest.json
+└── pages.json               # 页面路由配置（67行）</code></pre>
+            </div>
+
+            <h2>操作二：逐页阅读代码</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>首页功能清单</strong></p>
+                <ul>
+                    <li>搜索栏</li>
+                    <li>轮播图（swiper 组件）</li>
+                    <li>分类标签（横向滚动）</li>
+                    <li>新闻列表（使用 news-card 组件）</li>
+                    <li>下拉刷新（onPullDownRefresh）</li>
+                    <li>上拉加载更多（onReachBottom）</li>
+                </ul>
+            </div>
+
+            <div class="step-box">
+                <p><span class="step-num">2</span><strong>详情页功能</strong></p>
+                <ul>
+                    <li>接收 URL 参数 id</li>
+                    <li>加载新闻详情</li>
+                    <li>显示标题、作者、时间、内容</li>
+                    <li>点赞、收藏、分享操作栏</li>
+                </ul>
+            </div>
+
+            <h2>操作三：完整测试流程</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>测试步骤</strong></p>
+                <ol>
+                    <li>在 HBuilderX 中打开项目</li>
+                    <li>运行到微信开发者工具</li>
+                    <li><strong>首页测试：</strong>查看轮播图、分类标签、新闻列表</li>
+                    <li><strong>分类测试：</strong>点击不同分类筛选新闻</li>
+                    <li><strong>详情测试：</strong>点击新闻查看详情</li>
+                    <li><strong>登录测试：</strong>进入我的页 → 点击登录 → 输入信息</li>
+                </ol>
+            </div>
+
+            <h2>验证任务</h2>
+
+            <div class="action">
+                <h3>完成以下任务</h3>
+                <ol>
+                    <li>逐页阅读所有 .vue 文件代码</li>
+                    <li>理解每个页面的功能实现</li>
+                    <li>运行项目完整测试所有功能</li>
+                    <li>在微信开发者工具中验证</li>
+                </ol>
+            </div>
+
+            <h2>代码文件速查表</h2>
+
+            <table>
+                <tr>
+                    <th>功能</th>
+                    <th>文件路径</th>
+                    <th>代码行数</th>
+                </tr>
+                <tr>
+                    <td>页面路由</td>
+                    <td><code>pages.json</code></td>
+                    <td>67行</td>
+                </tr>
+                <tr>
+                    <td>首页</td>
+                    <td><code>pages/index/index.vue</code></td>
+                    <td>265行</td>
+                </tr>
+                <tr>
+                    <td>分类页</td>
+                    <td><code>pages/list/list.vue</code></td>
+                    <td>168行</td>
+                </tr>
+                <tr>
+                    <td>详情页</td>
+                    <td><code>pages/detail/detail.vue</code></td>
+                    <td>280行</td>
+                </tr>
+                <tr>
+                    <td>登录页</td>
+                    <td><code>pages/login/login.vue</code></td>
+                    <td>306行</td>
+                </tr>
+                <tr>
+                    <td>我的页</td>
+                    <td><code>pages/mine/mine.vue</code></td>
+                    <td>285行</td>
+                </tr>
+                <tr>
+                    <td>新闻卡片</td>
+                    <td><code>components/news-card/news-card.vue</code></td>
+                    <td>152行</td>
+                </tr>
+                <tr>
+                    <td>请求封装</td>
+                    <td><code>utils/request.js</code></td>
+                    <td>71行</td>
+                </tr>
+                <tr>
+                    <td>存储封装</td>
+                    <td><code>utils/storage.js</code></td>
+                    <td>74行</td>
+                </tr>
+                <tr>
+                    <td>模拟数据</td>
+                    <td><code>api/mock.js</code></td>
+                    <td>279行</td>
+                </tr>
+            </table>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 开发工具使用指南 ==================== -->
+        <div id="工具指南">
+            <h1>开发工具使用指南</h1>
+
+            <div class="note">
+                <strong>本指南介绍外卖项目开发中使用的四种工具及其协作流程。</strong>
+            </div>
+
+            <h2>一、工具概览</h2>
+
+            <div class="tool-box">
+                <h3>Pixso（设计工具）</h3>
+                <p>用于设计UI界面、图标、切图导出。类似 Figma，国产化设计协作平台。</p>
+                <p>访问地址：https://pixso.cn</p>
+            </div>
+
+            <div class="tool-box">
+                <h3>VS Code（代码编辑器）</h3>
+                <p>用于编写前端代码（UniApp）、后端代码（SSM）、数据库脚本。</p>
+                <p>下载地址：https://code.visualstudio.com</p>
+            </div>
+
+            <div class="tool-box">
+                <h3>HBuilderX（IDE）</h3>
+                <p>DCloud 官方 IDE，专门用于 UniApp 开发、编译、运行到小程序/真机。</p>
+                <p>下载地址：https://www.dcloud.io/hbuilderx.html</p>
+            </div>
+
+            <div class="tool-box">
+                <h3>微信开发者工具（小程序调试）</h3>
+                <p>用于预览和调试微信小程序，查看网络请求、存储、页面结构。</p>
+                <p>下载地址：https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html</p>
+            </div>
+
+            <h2>二、工具分工</h2>
+
+            <table>
+                <tr>
+                    <th>工具</th>
+                    <th>用途</th>
+                    <th>文件类型</th>
+                </tr>
+                <tr>
+                    <td>Pixso</td>
+                    <td>UI设计、图标切图</td>
+                    <td>.png, .jpg, .svg</td>
+                </tr>
+                <tr>
+                    <td>VS Code</td>
+                    <td>编写代码</td>
+                    <td>.vue, .js, .java, .xml, .sql</td>
+                </tr>
+                <tr>
+                    <td>HBuilderX</td>
+                    <td>UniApp编译运行</td>
+                    <td>项目导入、编译、运行</td>
+                </tr>
+                <tr>
+                    <td>微信开发者工具</td>
+                    <td>小程序预览调试</td>
+                    <td>wxml, wxss, js</td>
+                </tr>
+            </table>
+
+            <h2>三、协作流程</h2>
+
+            <div class="step-box">
+                <p><span class="step-num">1</span><strong>Pixso 设计界面</strong></p>
+                <ol>
+                    <li>打开 Pixso（https://pixso.cn）</li>
+                    <li>创建新项目，选择移动端模板</li>
+                    <li>设计首页、店铺页、购物车页、订单页等界面</li>
+                    <li>导出图片素材（PNG格式）</li>
+                    <li>将导出的图片放入 UniApp 项目的 static 目录</li>
+                </ol>
+            </div>
+
+            <div class="step-box">
+                <p><span class="step-num">2</span><strong>VS Code 编写代码</strong></p>
+                <ol>
+                    <li>打开 VS Code</li>
+                    <li>打开项目文件夹（如 takeout-client）</li>
+                    <li>编写 .vue 页面文件</li>
+                    <li>编写 .js 工具和 API 文件</li>
+                    <li>编写后端 Java 代码</li>
+                </ol>
+                <pre><code># VS Code 推荐插件
+- Vetur（Vue语法支持）
+- ESLint（代码规范）
+- Java Extension Pack（Java支持）
+- MySQL（数据库管理）</code></pre>
+            </div>
+
+            <div class="step-box">
+                <p><span class="step-num">3</span><strong>HBuilderX 编译运行</strong></p>
+                <ol>
+                    <li>打开 HBuilderX</li>
+                    <li>文件 → 导入 → 从本地目录导入</li>
+                    <li>选择项目文件夹（如 takeout-client）</li>
+                    <li>点击菜单：运行 → 运行到小程序模拟器 → 微信开发者工具</li>
+                    <li>首次运行需要配置微信开发者工具安装路径</li>
+                </ol>
+                <pre><code># HBuilderX 快捷操作
+- Ctrl+R：运行项目
+- Ctrl+Shift+R：刷新项目
+- Ctrl+/：注释代码
+- Ctrl+D：复制当前行</code></pre>
+            </div>
+
+            <div class="step-box">
+                <p><span class="step-num">4</span><strong>微信开发者工具调试</strong></p>
+                <ol>
+                    <li>微信开发者工具会自动打开项目</li>
+                    <li>勾选「不校验合法域名」</li>
+                    <li>使用调试器面板：
+                        <ul>
+                            <li><strong>Console</strong>：查看日志输出</li>
+                            <li><strong>Network</strong>：查看网络请求</li>
+                            <li><strong>Storage</strong>：查看本地存储</li>
+                            <li><strong>AppData</strong>：查看页面数据</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <h2>四、项目结构说明</h2>
+
+            <div class="step-box">
+                <p><strong>客户端项目 (takeout-client)</strong></p>
+                <pre><code>takeout-client/
+├── api/                    # API 接口定义
+│   ├── user.js             # 用户接口
+│   ├── store.js            # 商家接口
+│   ├── cart.js             # 购物车接口
+│   ├── order.js            # 订单接口
+│   └── address.js          # 地址接口
+├── pages/                  # 页面文件
+│   ├── index/              # 首页（商家列表）
+│   ├── store/              # 店铺详情
+│   ├── cart/               # 购物车
+│   ├── order/              # 确认订单
+│   ├── order-list/         # 订单列表
+│   ├── mine/               # 我的
+│   └── login/              # 登录
+├── utils/                  # 工具类
+│   └── request.js          # 网络请求封装
+├── static/                 # 静态资源（图片）
+├── pages.json              # 页面路由配置
+├── App.vue                 # 根组件
+└── main.js                 # 入口文件</code></pre>
+            </div>
+
+            <div class="step-box">
+                <p><strong>骑手端项目 (takeout-rider)</strong></p>
+                <pre><code>takeout-rider/
+├── api/                    # API 接口定义
+│   ├── rider.js            # 骑手接口
+│   └── order.js            # 订单接口
+├── pages/                  # 页面文件
+│   ├── index/              # 首页（状态、统计）
+│   ├── pending/            # 待接单列表
+│   ├── delivering/         # 配送中列表
+│   ├── order-detail/       # 订单详情
+│   ├── mine/               # 我的
+│   └── login/              # 登录
+├── utils/                  # 工具类
+│   └── request.js          # 网络请求封装
+├── static/                 # 静态资源（图片）
+├── pages.json              # 页面路由配置
+├── App.vue                 # 根组件
+└── main.js                 # 入口文件</code></pre>
+            </div>
+
+            <h2>五、常见问题</h2>
+
+            <div class="warning">
+                <strong>问题1：HBuilderX 运行报错</strong>
+                <p>解决方案：检查项目是否正确导入，运行 → 运行配置 中检查微信开发者工具路径</p>
+            </div>
+
+            <div class="warning">
+                <strong>问题2：微信开发者工具不显示页面</strong>
+                <p>解决方案：检查 pages.json 配置是否正确，确保第一个页面路径存在</p>
+            </div>
+
+            <div class="warning">
+                <strong>问题3：网络请求失败</strong>
+                <p>解决方案：在微信开发者工具中勾选「不校验合法域名」，检查后端服务是否启动</p>
+            </div>
+
+            <div class="tip">
+                <strong>快捷键速查：</strong>
+                <ul>
+                    <li>VS Code：Ctrl+S 保存，Ctrl+Z 撤销，Ctrl+F 查找</li>
+                    <li>HBuilderX：Ctrl+R 运行，Ctrl+Shift+F 全局搜索</li>
+                    <li>微信开发者工具：Ctrl+Shift+I 打开调试器</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 总结 ==================== -->
+        <div style="text-align: center; padding: 40px 0;">
+            <h2 style="color: #2c3e50; border: none;">UniApp 教学资源合集 - 完</h2>
+            <p style="color: #666; margin-top: 20px;">
+                本资源合集包含 6 章知识点 + 6 章操作手册 + 开发工具使用指南<br>
+                涵盖 UniApp 跨端开发完整学习路径
+            </p>
+        </div>
+
+    </div>
+</body>
+</html>
+

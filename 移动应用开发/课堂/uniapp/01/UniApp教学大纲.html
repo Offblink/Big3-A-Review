@@ -1,0 +1,754 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniApp 跨端开发 教学大纲</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; font-size: 28px; text-align: center; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; font-size: 22px; }
+        h3 { color: #16a085; margin-top: 25px; font-size: 18px; }
+        h4 { color: #7f8c8d; margin-top: 20px; font-size: 16px; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 5px; overflow-x: auto; margin: 15px 0; font-size: 14px; font-family: "Consolas", "Monaco", "Courier New", monospace; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; border: 1px solid #333; }
+        code { font-family: 'Consolas', 'Monaco', monospace; background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-size: 14px; }
+        pre code { background: transparent; color: #d4d4d4; padding: 0; border-radius: 0; font-family: inherit; border: none; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .error { background: #f8d7da; border-left: 4px solid #dc3545; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #3498db; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 8px 0; }
+        .highlight { background: #fff9e6; padding: 2px 6px; border-radius: 3px; }
+        .step-box { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 5px; padding: 20px; margin: 20px 0; }
+        .step-num { display: inline-block; background: #3498db; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 10px; font-weight: bold; }
+        .file-label { background: #e9ecef; padding: 5px 10px; border-radius: 3px; font-family: monospace; font-size: 13px; margin-bottom: 10px; display: inline-block; }
+        .tool-card { background: #fff; border: 2px solid #3498db; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .tool-card h4 { color: #3498db; margin-top: 0; }
+        .flow-box { background: #ecf0f1; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: center; font-family: monospace; font-size: 14px; line-height: 2; }
+        .unit-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px 30px; border-radius: 8px; margin: 30px 0 20px 0; }
+        .unit-box h2 { color: white; border-left-color: rgba(255,255,255,0.5); margin-top: 0; }
+        .unit-box h3 { color: #f0f0f0; }
+        .unit-content { background: #fff; border: 2px solid #667eea; border-radius: 8px; padding: 30px; margin-bottom: 30px; }
+        .sub-section { background: #f8f9fa; border-left: 4px solid #28a745; padding: 15px 20px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .sub-section h4 { color: #28a745; margin-top: 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 5px; overflow-x: auto; margin: 15px 0; font-size: 13px; line-height: 1.6; font-family: "Consolas", "Monaco", "Courier New", monospace; white-space: pre-wrap; word-wrap: break-word; border: 1px solid #333; }
+        .code-block .comment { color: #6a9955; }
+        .code-block .keyword { color: #569cd6; }
+        .code-block .string { color: #ce9178; }
+        .code-block .number { color: #b5cea8; }
+    
+        ::selection { background: #264f78; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>UniApp 跨端开发 教学大纲</h1>
+
+        <div class="tip">
+            <strong>课程信息：</strong>总学时 16 学时（理论 8 学时 + 实验 8 学时）｜适用对象：计算机相关专业学生
+        </div>
+
+        <h2>课程基本信息</h2>
+        <table>
+            <tr><th>项目</th><th>内容</th></tr>
+            <tr><td>课程名称</td><td>UniApp 跨端开发</td></tr>
+            <tr><td>总学时</td><td>16 学时（理论 8 学时 + 实验 8 学时）</td></tr>
+            <tr><td>学分</td><td>1 学分</td></tr>
+            <tr><td>适用对象</td><td>计算机相关专业学生</td></tr>
+            <tr><td>先修课程</td><td>HTML/CSS/JavaScript 基础</td></tr>
+            <tr><td>课程类型</td><td>专业实践课</td></tr>
+        </table>
+
+        <h2>课程目标</h2>
+        <ol>
+            <li>掌握 UniApp 跨端开发环境搭建与项目配置</li>
+            <li>熟练使用 HBuilderX、微信开发者工具、Pixso、VS Code 等开发工具</li>
+            <li>独立完成 UniApp 页面开发、组件布局、数据交互</li>
+            <li>具备小程序、H5、App 多端适配能力</li>
+            <li>完成小型跨端项目的设计、开发与调试</li>
+        </ol>
+
+        <h2>开发工具清单与详细说明</h2>
+
+        <div class="tool-card">
+            <h4>1. HBuilderX（主 IDE）</h4>
+            <table>
+                <tr><th>项目</th><th>说明</th></tr>
+                <tr><td>版本要求</td><td>最新版（推荐 4.x）</td></tr>
+                <tr><td>下载地址</td><td>https://www.dcloud.io/hbuilderx.html</td></tr>
+                <tr><td>核心用途</td><td>UniApp 官方 IDE，项目创建、编码、编译、真机运行、打包发布</td></tr>
+                <tr><td>必装插件</td><td>UniApp（内置）、Vue 3、Emmet、Prettier</td></tr>
+                <tr><td>常用快捷键</td><td>Ctrl+N 新建、Ctrl+S 保存、Ctrl+R 运行、Ctrl+Shift+F 格式化</td></tr>
+            </table>
+            <div class="sub-section">
+                <h4>环境配置步骤</h4>
+                <ol>
+                    <li>下载 HBuilderX 安装包</li>
+                    <li>安装后打开，选择「导入 UniApp 项目」</li>
+                    <li>配置 Node.js 路径（设置 → 运行配置 → Node 路径）</li>
+                    <li>安装真机运行插件（插件市场 → 搜索「真机运行」）</li>
+                    <li>注册 DCloud 账号（用于真机调试）</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <h4>2. 微信开发者工具</h4>
+            <table>
+                <tr><th>项目</th><th>说明</th></tr>
+                <tr><td>版本要求</td><td>最新版</td></tr>
+                <tr><td>下载地址</td><td>https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html</td></tr>
+                <tr><td>核心用途</td><td>微信小程序预览、调试、性能分析、上传发布</td></tr>
+                <tr><td>关键配置</td><td>AppID 绑定、项目导入、调试器使用</td></tr>
+                <tr><td>调试面板</td><td>Console、Network、Storage、AppData、Performance</td></tr>
+            </table>
+            <div class="sub-section">
+                <h4>配置步骤</h4>
+                <ol>
+                    <li>下载安装微信开发者工具</li>
+                    <li>微信扫码登录</li>
+                    <li>在 HBuilderX 中编译为微信小程序</li>
+                    <li>在微信开发者工具中导入项目目录</li>
+                    <li>绑定小程序 AppID（公众平台获取）</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <h4>3. Pixso（设计工具）</h4>
+            <table>
+                <tr><th>项目</th><th>说明</th></tr>
+                <tr><td>版本要求</td><td>最新版（在线/客户端）</td></tr>
+                <tr><td>访问地址</td><td>https://pixso.cn/</td></tr>
+                <tr><td>核心用途</td><td>UI 设计稿查看、切图导出、标注信息获取、原型设计</td></tr>
+                <tr><td>支持格式</td><td>PNG、SVG、JPEG 导出</td></tr>
+                <tr><td>标注功能</td><td>颜色值、字号、间距、组件属性自动标注</td></tr>
+            </table>
+            <div class="sub-section">
+                <h4>使用场景</h4>
+                <ol>
+                    <li>从设计师获取 Pixso 设计稿链接</li>
+                    <li>在线查看页面布局和组件样式</li>
+                    <li>导出所需图标和图片资源</li>
+                    <li>获取颜色、字号、间距等标注信息</li>
+                    <li>在 HBuilderX 中按设计稿还原页面</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <h4>4. VS Code（辅助编辑器）</h4>
+            <table>
+                <tr><th>项目</th><th>说明</th></tr>
+                <tr><td>版本要求</td><td>最新版</td></tr>
+                <tr><td>下载地址</td><td>https://code.visualstudio.com/</td></tr>
+                <tr><td>核心用途</td><td>代码编辑、插件扩展、Git 版本管理、代码审查</td></tr>
+                <tr><td>推荐插件</td><td>Volar、ESLint、Prettier、GitLens、Live Server</td></tr>
+            </table>
+            <div class="sub-section">
+                <h4>与 HBuilderX 配合使用</h4>
+                <ol>
+                    <li>HBuilderX 用于 UniApp 编译运行</li>
+                    <li>VS Code 用于代码编辑和版本管理</li>
+                    <li>两个工具打开同一项目目录</li>
+                    <li>修改代码后两边同步更新</li>
+                </ol>
+            </div>
+        </div>
+
+        <h2>教学内容与学时分配</h2>
+
+        <!-- 第一单元 -->
+        <div class="unit-box">
+            <h2>第一单元：开发环境搭建（2学时）</h2>
+        </div>
+
+        <div class="unit-content">
+            <h3>教学目标</h3>
+            <ul>
+                <li>熟练掌握 UniApp 开发环境搭建</li>
+                <li>熟悉四大开发工具的安装与配置</li>
+                <li>能够独立创建、运行基础跨端项目</li>
+            </ul>
+
+            <h3>教学重点</h3>
+            <ul>
+                <li>HBuilderX 环境配置与插件安装</li>
+                <li>四大工具的协作流程</li>
+                <li>项目创建与多端运行</li>
+            </ul>
+
+            <h3>教学难点</h3>
+            <ul>
+                <li>多端运行环境适配</li>
+                <li>项目初始化异常排查</li>
+                <li>工具之间的协作配置</li>
+            </ul>
+
+            <h3>理论内容（1学时）</h3>
+
+            <h4>1. UniApp 技术概述</h4>
+            <ul>
+                <li><strong>UniApp 是什么：</strong>基于 Vue.js 的跨端开发框架</li>
+                <li><strong>技术原理：</strong>编译时转换 + 运行时适配</li>
+                <li><strong>支持平台：</strong>微信小程序、支付宝小程序、百度小程序、字节小程序、H5、Android App、iOS App、飞书小程序等</li>
+                <li><strong>技术优势：</strong>一套代码多端运行、开发效率高、生态完善</li>
+            </ul>
+
+            <h4>2. HBuilderX 安装与配置</h4>
+            <ul>
+                <li>下载地址：https://www.dcloud.io/hbuilderx.html</li>
+                <li>安装步骤：下载 → 解压 → 运行 → 注册账号</li>
+                <li>配置项：Node.js 路径、真机运行插件、代码格式化、主题字体</li>
+                <li>常用快捷键：Ctrl+N 新建、Ctrl+S 保存、Ctrl+R 运行、Ctrl+Shift+F 格式化</li>
+            </ul>
+
+            <h4>3. 微信开发者工具安装与配置</h4>
+            <ul>
+                <li>下载地址：https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html</li>
+                <li>安装步骤：下载 → 安装 → 微信扫码登录</li>
+                <li>配置项：项目导入、AppID 绑定、调试器面板、详情设置</li>
+            </ul>
+
+            <h4>4. Pixso 设计工具认识</h4>
+            <ul>
+                <li>访问地址：https://pixso.cn/</li>
+                <li>功能：设计稿查看、切图导出、颜色标注、组件属性查看</li>
+                <li>配合流程：设计师分享链接 → 开发者查看标注 → 导出切图 → 还原页面</li>
+            </ul>
+
+            <h4>5. VS Code 辅助配置</h4>
+            <ul>
+                <li>下载地址：https://code.visualstudio.com/</li>
+                <li>推荐插件：Vue - Official、ESLint、Prettier、GitLens</li>
+            </ul>
+
+            <h3>实验内容（1学时）</h3>
+
+            <table>
+                <tr><th>步骤</th><th>操作</th><th>工具</th></tr>
+                <tr><td>1</td><td>下载安装 HBuilderX</td><td>官网</td></tr>
+                <tr><td>2</td><td>注册 DCloud 账号</td><td>HBuilderX</td></tr>
+                <tr><td>3</td><td>创建 UniApp 默认模板项目</td><td>HBuilderX</td></tr>
+                <tr><td>4</td><td>下载安装微信开发者工具</td><td>官网</td></tr>
+                <tr><td>5</td><td>编译项目为微信小程序</td><td>HBuilderX</td></tr>
+                <tr><td>6</td><td>在微信开发者工具中导入项目</td><td>微信开发者工具</td></tr>
+                <tr><td>7</td><td>注册小程序 AppID 并绑定</td><td>微信公众平台</td></tr>
+                <tr><td>8</td><td>打开 Pixso 查看示例设计稿</td><td>Pixso</td></tr>
+                <tr><td>9</td><td>安装 VS Code 及推荐插件</td><td>VS Code</td></tr>
+                <tr><td>10</td><td>使用 VS Code 打开同一项目</td><td>VS Code</td></tr>
+            </table>
+        </div>
+
+        <!-- 第二单元 -->
+        <div class="unit-box">
+            <h2>第二单元：项目结构与配置文件（2学时）</h2>
+        </div>
+
+        <div class="unit-content">
+            <h3>教学目标</h3>
+            <ul>
+                <li>掌握 UniApp 项目目录结构</li>
+                <li>熟悉 pages.json、manifest.json 核心配置</li>
+                <li>理解应用生命周期和页面生命周期</li>
+            </ul>
+
+            <h3>教学重点</h3>
+            <ul>
+                <li>pages.json 页面注册与 TabBar 配置</li>
+                <li>manifest.json 应用配置</li>
+                <li> 生命周期函数执行时机</li>
+            </ul>
+
+            <h3>教学难点</h3>
+            <ul>
+                <li>多端配置差异处理</li>
+                <li>生命周期执行逻辑</li>
+            </ul>
+
+            <h3>理论内容（1学时）</h3>
+
+            <h4>1. 项目目录结构详解</h4>
+            <div class="code-block">
+<span class="comment">uni-project/</span>
+├── pages/                  <span class="comment"># 页面目录</span>
+│   ├── index/
+│   │   └── index.vue       <span class="comment"># 首页</span>
+│   └── list/
+│       └── list.vue        <span class="comment"># 列表页</span>
+├── components/             <span class="comment"># 组件目录</span>
+├── static/                 <span class="comment"># 静态资源</span>
+│   ├── images/
+│   └── icons/
+├── uni_modules/            <span class="comment"># UniApp 插件</span>
+├── App.vue                 <span class="comment"># 应用根组件</span>
+├── main.js                 <span class="comment"># 应用入口</span>
+├── manifest.json           <span class="comment"># 应用配置</span>
+├── pages.json              <span class="comment"># 页面路由配置</span>
+└── uni.scss                <span class="comment"># 全局样式</span>
+            </div>
+
+            <h4>2. pages.json 配置详解</h4>
+            <table>
+                <tr><th>配置项</th><th>说明</th></tr>
+                <tr><td>pages</td><td>页面路径注册</td></tr>
+                <tr><td>globalStyle</td><td>全局导航栏样式</td></tr>
+                <tr><td>tabBar</td><td>底部 Tab 栏配置</td></tr>
+                <tr><td>condition</td><td>启动条件编译</td></tr>
+            </table>
+
+            <h4>3. manifest.json 应用配置</h4>
+            <table>
+                <tr><th>配置项</th><th>说明</th></tr>
+                <tr><td>name</td><td>应用名称</td></tr>
+                <tr><td>appid</td><td>应用唯一标识</td></tr>
+                <tr><td>versionName</td><td>版本号</td></tr>
+                <tr><td>小程序配置</td><td>AppID、分包、权限等</td></tr>
+                <tr><td>H5 配置</td><td>路由模式、代理等</td></tr>
+                <tr><td>App 配置</td><td>权限、图标、启动页等</td></tr>
+            </table>
+
+            <h4>4. 生命周期详解</h4>
+            <table>
+                <tr><th>生命周期</th><th>触发时机</th><th>用途</th></tr>
+                <tr><td>onLaunch</td><td>应用首次启动</td><td>初始化全局数据</td></tr>
+                <tr><td>onShow</td><td>应用从后台进入前台</td><td>刷新数据</td></tr>
+                <tr><td>onHide</td><td>应用从前台进入后台</td><td>暂停任务</td></tr>
+                <tr><td>onLoad</td><td>页面首次加载</td><td>请求数据</td></tr>
+                <tr><td>onUnload</td><td>页面卸载</td><td>清理资源</td></tr>
+            </table>
+
+            <h3>实验内容（1学时）</h3>
+
+            <table>
+                <tr><th>步骤</th><th>操作</th><th>工具</th></tr>
+                <tr><td>1</td><td>在 HBuilderX 中创建 3 个页面</td><td>HBuilderX</td></tr>
+                <tr><td>2</td><td>配置 pages.json 注册页面</td><td>HBuilderX</td></tr>
+                <tr><td>3</td><td>配置 tabBar 实现底部导航</td><td>HBuilderX</td></tr>
+                <tr><td>4</td><td>在 manifest.json 中配置 AppID</td><td>HBuilderX</td></tr>
+                <tr><td>5</td><td>使用 VS Code 编写生命周期代码</td><td>VS Code</td></tr>
+                <tr><td>6</td><td>在微信开发者工具中预览效果</td><td>微信开发者工具</td></tr>
+                <tr><td>7</td><td>从 Pixso 导出 TabBar 图标</td><td>Pixso</td></tr>
+                <tr><td>8</td><td>验证生命周期函数执行顺序</td><td>HBuilderX</td></tr>
+            </table>
+        </div>
+
+        <!-- 第三单元 -->
+        <div class="unit-box">
+            <h2>第三单元：页面路由与导航（2学时）</h2>
+        </div>
+
+        <div class="unit-content">
+            <h3>教学目标</h3>
+            <ul>
+                <li>掌握 UniApp 页面跳转 API</li>
+                <li>理解不同路由方式的适用场景</li>
+                <li>能够实现页面传参、页面回退功能</li>
+            </ul>
+
+            <h3>教学重点</h3>
+            <ul>
+                <li>navigateTo、redirectTo、switchTab、reLaunch 区别</li>
+                <li>页面参数传递与接收</li>
+                <li>路由守航实现</li>
+            </ul>
+
+            <h3>教学难点</h3>
+            <ul>
+                <li>不同路由方式的页面栈变化</li>
+                <li>参数传递的多种方式</li>
+                <li>登录拦截逻辑</li>
+            </ul>
+
+            <h3>理论内容（1学时）</h3>
+
+            <h4>1. 路由跳转 API 对比</h4>
+            <table>
+                <tr><th>API</th><th>页面栈</th><th>适用场景</th></tr>
+                <tr><td><code>uni.navigateTo</code></td><td>新增</td><td>普通页面跳转</td></tr>
+                <tr><td><code>uni.redirectTo</code></td><td>替换当前</td><td>登录后跳转</td></tr>
+                <tr><td><code>uni.switchTab</code></td><td>切换 Tab</td><td>TabBar 页面</td></tr>
+                <tr><td><code>uni.reLaunch</code></td><td>清空栈</td><td>重新开始</td></tr>
+                <tr><td><code>uni.navigateBack</code></td><td>返回</td><td>返回上一页</td></tr>
+            </table>
+
+            <h4>2. 页面传参方式</h4>
+
+            <div class="sub-section">
+                <h4>方式一：URL 参数传递</h4>
+                <div class="code-block">
+<span class="comment">// 传递</span>
+uni.navigateTo({ url: <span class="string">'/pages/detail/detail?id=123&name=test'</span> })
+
+<span class="comment">// 接收</span>
+onLoad(options) {
+  console.log(options.id)    <span class="comment">// 123</span>
+  console.log(options.name)  <span class="comment">// test</span>
+}
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h4>方式二：Storage 传递</h4>
+                <div class="code-block">
+<span class="comment">// 传递</span>
+uni.setStorageSync(<span class="string">'userInfo'</span>, { id: <span class="number">123</span>, name: <span class="string">'test'</span> })
+uni.navigateTo({ url: <span class="string">'/pages/detail/detail'</span> })
+
+<span class="comment">// 接收</span>
+onLoad() {
+  <span class="keyword">const</span> userInfo = uni.getStorageSync(<span class="string">'userInfo'</span>)
+}
+                </div>
+            </div>
+
+            <h4>3. 路由守航实现</h4>
+            <div class="code-block">
+<span class="comment">// main.js</span>
+<span class="keyword">const</span> 白名单 = [<span class="string">'/pages/login/login'</span>, <span class="string">'/pages/index/index'</span>]
+
+router.beforeEach((to, from, next) => {
+  <span class="keyword">const</span> token = uni.getStorageSync(<span class="string">'token'</span>)
+  <span class="keyword">if</span> (白名单.includes(to.path)) {
+    next()
+  } <span class="keyword">else if</span> (token) {
+    next()
+  } <span class="keyword">else</span> {
+    uni.navigateTo({ url: <span class="string">'/pages/login/login'</span> })
+  }
+})
+            </div>
+
+            <h3>实验内容（1学时）</h3>
+
+            <table>
+                <tr><th>步骤</th><th>操作</th><th>工具</th></tr>
+                <tr><td>1</td><td>创建首页、列表页、详情页</td><td>HBuilderX</td></tr>
+                <tr><td>2</td><td>实现首页→列表页跳转</td><td>HBuilderX</td></tr>
+                <tr><td>3</td><td>实现列表页→详情页传参</td><td>HBuilderX</td></tr>
+                <tr><td>4</td><td>实现详情页返回上一页</td><td>HBuilderX</td></tr>
+                <tr><td>5</td><td>使用 VS Code 编写路由工具函数</td><td>VS Code</td></tr>
+                <tr><td>6</td><td>在微信开发者工具中测试跳转</td><td>微信开发者工具</td></tr>
+                <tr><td>7</td><td>使用 Pixso 绘制页面跳转流程</td><td>Pixso</td></tr>
+                <tr><td>8</td><td>实现登录拦截功能</td><td>HBuilderX</td></tr>
+            </table>
+        </div>
+
+        <!-- 第四单元 -->
+        <div class="unit-box">
+            <h2>第四单元：组件与 Flex 布局（2学时）</h2>
+        </div>
+
+        <div class="unit-content">
+            <h3>教学目标</h3>
+            <ul>
+                <li>熟练掌握 UniApp 常用基础组件</li>
+                <li>掌握 Flex 弹性布局原理与应用</li>
+                <li>能够独立开发适配多端的简洁界面</li>
+            </ul>
+
+            <h3>教学重点</h3>
+            <ul>
+                <li>高频组件属性与使用</li>
+                <li>Flex 布局六大属性</li>
+                <li>多端样式适配方案</li>
+            </ul>
+
+            <h3>教学难点</h3>
+            <ul>
+                <li>多端样式差异化适配</li>
+                <li>布局兼容性处理</li>
+                <li>rpx 单位换算</li>
+            </ul>
+
+            <h3>理论内容（1学时）</h3>
+
+            <h4>1. 常用基础组件</h4>
+            <table>
+                <tr><th>组件</th><th>说明</th><th>常用属性</th></tr>
+                <tr><td><code>&lt;view&gt;</code></td><td>容器组件</td><td>class、style、hover-class</td></tr>
+                <tr><td><code>&lt;text&gt;</code></td><td>文本组件</td><td>selectable、space、decode</td></tr>
+                <tr><td><code>&lt;image&gt;</code></td><td>图片组件</td><td>src、mode、lazy-load</td></tr>
+                <tr><td><code>&lt;button&gt;</code></td><td>按钮组件</td><td>type、size、disabled、loading</td></tr>
+                <tr><td><code>&lt;input&gt;</code></td><td>输入框</td><td>type、placeholder、value、disabled</td></tr>
+                <tr><td><code>&lt;scroll-view&gt;</code></td><td>可滚动区域</td><td>scroll-x、scroll-y、scroll-top</td></tr>
+                <tr><td><code>&lt;swiper&gt;</code></td><td>轮播组件</td><td>indicator-dots、autoplay、interval</td></tr>
+            </table>
+
+            <h4>2. Flex 布局详解</h4>
+            <table>
+                <tr><th>属性</th><th>值</th><th>说明</th></tr>
+                <tr><td><code>display</code></td><td><code>flex</code></td><td>启用弹性布局</td></tr>
+                <tr><td><code>flex-direction</code></td><td><code>row</code> / <code>column</code></td><td>主轴方向</td></tr>
+                <tr><td><code>flex-wrap</code></td><td><code>nowrap</code> / <code>wrap</code></td><td>是否换行</td></tr>
+                <tr><td><code>justify-content</code></td><td><code>flex-start</code> / <code>center</code> / <code>space-between</code></td><td>主轴对齐</td></tr>
+                <tr><td><code>align-items</code></td><td><code>flex-start</code> / <code>center</code> / <code>flex-end</code></td><td>交叉轴对齐</td></tr>
+                <tr><td><code>flex</code></td><td>数字</td><td>子元素比例分配</td></tr>
+            </table>
+
+            <h4>3. 多端样式适配</h4>
+            <table>
+                <tr><th>平台</th><th>差异点</th></tr>
+                <tr><td>小程序</td><td>不支持通配符 *，不支持属性选择器</td></tr>
+                <tr><td>H5</td><td>支持所有 CSS，注意 viewport 设置</td></tr>
+                <tr><td>App</td><td>原生渲染，样式差异较小</td></tr>
+                <tr><td>rpx</td><td>响应式单位，750rpx = 屏幕宽度</td></tr>
+            </table>
+
+            <h3>实验内容（1学时）</h3>
+
+            <table>
+                <tr><th>步骤</th><th>操作</th><th>工具</th></tr>
+                <tr><td>1</td><td>打开 Pixso 设计稿获取布局信息</td><td>Pixso</td></tr>
+                <tr><td>2</td><td>在 HBuilderX 中实现 Flex 布局</td><td>HBuilderX</td></tr>
+                <tr><td>3</td><td>使用 view + Flex 实现水平居中</td><td>HBuilderX</td></tr>
+                <tr><td>4</td><td>使用 scroll-view 实现滚动列表</td><td>HBuilderX</td></tr>
+                <tr><td>5</td><td>使用 swiper 实现轮播图</td><td>HBuilderX</td></tr>
+                <tr><td>6</td><td>在微信开发者工具中调试布局</td><td>微信开发者工具</td></tr>
+                <tr><td>7</td><td>使用 VS Code 整理组件代码</td><td>VS Code</td></tr>
+                <tr><td>8</td><td>处理多端样式差异问题</td><td>HBuilderX</td></tr>
+            </table>
+        </div>
+
+        <!-- 第五单元 -->
+        <div class="unit-box">
+            <h2>第五单元：数据存储与网络请求（2学时）</h2>
+        </div>
+
+        <div class="unit-content">
+            <h3>教学目标</h3>
+            <ul>
+                <li>掌握 uni.setStorageSync 本地存储方法</li>
+                <li>掌握 uni.request 网络请求用法</li>
+                <li>能够完成本地数据持久化与后端接口对接</li>
+            </ul>
+
+            <h3>教学重点</h3>
+            <ul>
+                <li>本地数据增删改查操作</li>
+                <li>网络请求配置与响应处理</li>
+                <li>JSON 数据解析与页面渲染</li>
+            </ul>
+
+            <h3>教学难点</h3>
+            <ul>
+                <li>网络请求异步处理</li>
+                <li>请求异常捕获与处理</li>
+                <li>并发请求与请求队列</li>
+            </ul>
+
+            <h3>理论内容（1学时）</h3>
+
+            <h4>1. 本地存储 API</h4>
+            <table>
+                <tr><th>API</th><th>说明</th><th>同步/异步</th></tr>
+                <tr><td><code>uni.setStorageSync(key, value)</code></td><td>存储数据</td><td>同步</td></tr>
+                <tr><td><code>uni.getStorageSync(key)</code></td><td>读取数据</td><td>同步</td></tr>
+                <tr><td><code>uni.removeStorageSync(key)</code></td><td>删除数据</td><td>同步</td></tr>
+                <tr><td><code>uni.clearStorageSync()</code></td><td>清空所有</td><td>同步</td></tr>
+            </table>
+
+            <h4>2. 网络请求 API</h4>
+            <div class="code-block">
+uni.request({
+  url: <span class="string">'https://api.example.com/users'</span>,
+  method: <span class="string">'GET'</span>,
+  header: {
+    <span class="string">'Authorization'</span>: <span class="string">'Bearer '</span> + token
+  },
+  data: {
+    page: <span class="number">1</span>,
+    pageSize: <span class="number">10</span>
+  },
+  success: (res) => {
+    console.log(res.data)
+  },
+  fail: (err) => {
+    console.error(err)
+  }
+})
+            </div>
+
+            <h4>3. 请求封装工具类</h4>
+            <div class="code-block">
+<span class="comment">// utils/request.js</span>
+<span class="keyword">const</span> BASE_URL = <span class="string">'https://api.example.com'</span>
+
+<span class="keyword">const</span> request = (options) => {
+  <span class="keyword">return new</span> Promise((resolve, reject) => {
+    <span class="keyword">const</span> token = uni.getStorageSync(<span class="string">'token'</span>)
+    uni.request({
+      url: BASE_URL + options.url,
+      method: options.method || <span class="string">'GET'</span>,
+      header: {
+        <span class="string">'Authorization'</span>: <span class="string">'Bearer '</span> + token,
+        <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span>
+      },
+      data: options.data,
+      success: (res) => {
+        <span class="keyword">if</span> (res.statusCode === <span class="number">200</span>) {
+          resolve(res.data)
+        } <span class="keyword">else if</span> (res.statusCode === <span class="number">401</span>) {
+          uni.navigateTo({ url: <span class="string">'/pages/login/login'</span> })
+        } <span class="keyword">else</span> {
+          reject(res)
+        }
+      },
+      fail: (err) => {
+        uni.showToast({ title: <span class="string">'网络异常'</span>, icon: <span class="string">'none'</span> })
+        reject(err)
+      }
+    })
+  })
+}
+
+<span class="keyword">export default</span> request
+            </div>
+
+            <h3>实验内容（1学时）</h3>
+
+            <table>
+                <tr><th>步骤</th><th>操作</th><th>工具</th></tr>
+                <tr><td>1</td><td>实现用户登录信息本地存储</td><td>HBuilderX</td></tr>
+                <tr><td>2</td><td>实现数据读取、修改、删除功能</td><td>HBuilderX</td></tr>
+                <tr><td>3</td><td>使用 uni.request 对接 Mock API</td><td>HBuilderX</td></tr>
+                <tr><td>4</td><td>在 VS Code 中编写请求封装工具类</td><td>VS Code</td></tr>
+                <tr><td>5</td><td>在微信开发者工具中查看网络请求</td><td>微信开发者工具</td></tr>
+                <tr><td>6</td><td>实现数据解析与页面渲染</td><td>HBuilderX</td></tr>
+                <tr><td>7</td><td>处理请求超时和异常情况</td><td>HBuilderX</td></tr>
+                <tr><td>8</td><td>使用 Pixso 设计数据展示页面</td><td>Pixso</td></tr>
+            </table>
+        </div>
+
+        <!-- 第六单元 -->
+        <div class="unit-box">
+            <h2>第六单元：综合项目实战（4学时）</h2>
+        </div>
+
+        <div class="unit-content">
+            <h3>教学目标</h3>
+            <ul>
+                <li>整合全部知识点完成小型跨端项目</li>
+                <li>具备完整项目开发流程经验</li>
+                <li>能够对比 Android 原生与 UniApp 开发差异</li>
+            </ul>
+
+            <h3>教学重点</h3>
+            <ul>
+                <li>项目需求分析与页面规划</li>
+                <li>知识点整合应用</li>
+                <li>功能调试与优化</li>
+            </ul>
+
+            <h3>教学难点</h3>
+            <ul>
+                <li>项目逻辑梳理</li>
+                <li>多端适配处理</li>
+                <li>综合问题排查</li>
+            </ul>
+
+            <h3>理论内容（1学时）</h3>
+
+            <h4>1. 项目需求分析</h4>
+            <ul>
+                <li><strong>功能模块划分：</strong>首页、列表、详情、我的</li>
+                <li><strong>页面规划：</strong>5-8 个页面</li>
+                <li><strong>接口对接：</strong>Mock API 或真实接口</li>
+                <li><strong>设计稿获取：</strong>从 Pixso 获取完整设计</li>
+            </ul>
+
+            <h4>2. 开发流程规范</h4>
+            <div class="flow-box">
+需求分析 → 设计稿分析 → 页面规划 → 组件开发 → 功能开发 → 接口对接 → 测试调试 → 优化发布
+            </div>
+
+            <h3>实验内容（3学时）</h3>
+
+            <h4>项目案例：简易资讯 App</h4>
+            <table>
+                <tr><th>模块</th><th>功能</th><th>学时</th></tr>
+                <tr><td>首页</td><td>轮播图 + 资讯列表</td><td>0.5</td></tr>
+                <tr><td>列表页</td><td>分类筛选 + 数据加载</td><td>0.5</td></tr>
+                <tr><td>详情页</td><td>内容展示 + 收藏功能</td><td>0.5</td></tr>
+                <tr><td>我的页</td><td>用户信息 + 设置</td><td>0.5</td></tr>
+                <tr><td>接口对接</td><td>Mock API 联调</td><td>0.5</td></tr>
+                <tr><td>调试优化</td><td>多端测试 + Bug 修复</td><td>0.5</td></tr>
+            </table>
+
+            <table>
+                <tr><th>步骤</th><th>操作</th><th>工具</th></tr>
+                <tr><td>1</td><td>使用 Pixso 分析设计稿</td><td>Pixso</td></tr>
+                <tr><td>2</td><td>在 HBuilderX 中创建项目</td><td>HBuilderX</td></tr>
+                <tr><td>3</td><td>配置 pages.json 和 manifest.json</td><td>HBuilderX</td></tr>
+                <tr><td>4</td><td>开发首页轮播图和列表</td><td>HBuilderX</td></tr>
+                <tr><td>5</td><td>开发列表页筛选和加载</td><td>HBuilderX</td></tr>
+                <tr><td>6</td><td>开发详情页展示和收藏</td><td>HBuilderX</td></tr>
+                <tr><td>7</td><td>开发我的页个人信息</td><td>HBuilderX</td></tr>
+                <tr><td>8</td><td>使用 VS Code 编写工具函数</td><td>VS Code</td></tr>
+                <tr><td>9</td><td>在微信开发者工具中调试运行</td><td>微信开发者工具</td></tr>
+                <tr><td>10</td><td>处理多端样式差异</td><td>HBuilderX</td></tr>
+                <tr><td>11</td><td>优化性能和用户体验</td><td>HBuilderX</td></tr>
+                <tr><td>12</td><td>完成项目总结报告</td><td>—</td></tr>
+            </table>
+        </div>
+
+        <h2>工具协作流程图</h2>
+        <div class="flow-box" style="font-size: 16px;">
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│    Pixso    │────▶│  HBuilderX  │────▶│ 微信开发者工具 │
+│             │     │             │     │             │
+│ • 设计稿    │     │ • 编码      │     │ • 预览      │
+│ • 切图      │     │ • 编译      │     │ • 调试      │
+│ • 标注      │     │ • 运行      │     │ • 性能      │
+└─────────────┘     └─────────────┘     └─────────────┘
+        │                │                    │
+        │                ▼                    │
+        │         ┌─────────────┐            │
+        └────────▶│   VS Code   │◀───────────┘
+                  │             │
+                  │ • 编辑      │
+                  │ • 插件      │
+                  │ • Git       │
+                  └─────────────┘
+        </div>
+
+        <h2>各单元工具使用一览</h2>
+        <table>
+            <tr><th>单元</th><th>HBuilderX</th><th>微信开发者工具</th><th>Pixso</th><th>VS Code</th></tr>
+            <tr><td>一</td><td>✓ 创建项目</td><td>✓ 导入预览</td><td>✓ 查看设计稿</td><td>✓ 打开项目</td></tr>
+            <tr><td>二</td><td>✓ 配置文件</td><td>✓ 预览效果</td><td>✓ 导出图标</td><td>✓ 编写配置</td></tr>
+            <tr><td>三</td><td>✓ 页面跳转</td><td>✓ 测试路由</td><td>✓ 设计流程</td><td>✓ 编写工具</td></tr>
+            <tr><td>四</td><td>✓ 组件开发</td><td>✓ 调试布局</td><td>✓ 获取标注</td><td>✓ 整理代码</td></tr>
+            <tr><td>五</td><td>✓ 存储请求</td><td>✓ 查看网络</td><td>✓ 设计页面</td><td>✓ 封装工具</td></tr>
+            <tr><td>六</td><td>✓ 完整开发</td><td>✓ 最终调试</td><td>✓ 全套设计</td><td>✓ 代码审查</td></tr>
+        </table>
+
+        <h2>考核评价标准</h2>
+        <table>
+            <tr><th>考核模块</th><th>占比</th><th>评分要点</th></tr>
+            <tr><td>实验报告</td><td>50%</td><td>实验步骤记录（20%）、问题分析（15%）、总结反思（15%）</td></tr>
+            <tr><td>实验代码</td><td>50%</td><td>功能完整性（20%）、代码规范（15%）、多端适配效果（15%）</td></tr>
+        </table>
+
+        <h2>推荐学习资源</h2>
+        <table>
+            <tr><th>资源</th><th>链接</th></tr>
+            <tr><td>UniApp 官方文档</td><td>https://uniapp.dcloud.net.cn/</td></tr>
+            <tr><td>HBuilderX 官网</td><td>https://www.dcloud.io/hbuilderx.html</td></tr>
+            <tr><td>微信开发者工具</td><td>https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html</td></tr>
+            <tr><td>Pixso 官网</td><td>https://pixso.cn/</td></tr>
+            <tr><td>VS Code 官网</td><td>https://code.visualstudio.com/</td></tr>
+            <tr><td>Vue.js 官方文档</td><td>https://cn.vuejs.org/</td></tr>
+        </table>
+    </div>
+</body>
+</html>
+
+

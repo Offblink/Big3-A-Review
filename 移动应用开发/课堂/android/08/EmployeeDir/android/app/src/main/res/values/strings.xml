@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">员工通讯录</string>
+    <string name="title_list">员工通讯录</string>
+    <string name="title_detail">员工详情</string>
+    <string name="title_new">新增员工</string>
+    <string name="empty">暂无员工，点右下角 + 新增一位</string>
+    <string name="hint_editable">浅底格可直接编辑：改完按回车或点空白即回写服务端</string>
+    <string name="save">保存</string>
+    <string name="delete">删除</string>
+    <string name="cancel">取消</string>
+    <string name="subtitle_loading">正在加载…</string>
+</resources>

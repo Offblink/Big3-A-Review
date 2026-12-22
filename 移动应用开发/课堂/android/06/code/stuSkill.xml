@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<students>
+    <student id="1001">
+        <name>张三</name>
+        <age>20</age>
+        <major>计算机科学</major>
+        <skill>Java</skill>
+        <skill>sql</skill>
+        <skill>C#</skill>
+        <skill>Oracle</skill>
+
+    </student>
+    <student id="1002">
+        <name>李四</name>
+        <age>22</age>
+        <major>软件工程</major>
+        <skill>Java</skill>
+        <skill>sql</skill>
+        <skill>C#</skill>
+        <skill>Oracle</skill>
+    </student>
+    <student id="1003">
+        <name>王五</name>
+        <age>19</age>
+        <major>人工智能</major>
+        <skill>Java</skill>
+
+        <skill>mysql</skill>
+    </student>
+    <student id="1004">
+        <name>赵六</name>
+        <age>21</age>
+        <major>数据科学</major>
+        <skill>Java</skill>
+
+    </student>
+    <student id="1005">
+        <name>孙七</name>
+        <age>23</age>
+        <major>网络安全</major>
+        <skill>Java</skill>
+
+        <skill>Oracle</skill>
+    </student>
+</students>
+
+<!-- 1.读取该文件 ,并解析出所有的学生信息  并保存到sqlite数据库中 30%
+     2.在界面上 创建对应的组件,添加数据到数据库 ,并可以list的方式显示所有的学生信息 30%
+     3.读取数据库中的数据,保存到xml文件(追加方式) 40%
+    -->

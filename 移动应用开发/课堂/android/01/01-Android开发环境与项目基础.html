@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android开发环境与项目基础</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; }
+        h3 { color: #16a085; margin-top: 30px; }
+        h4 { color: #7f8c8d; margin-top: 20px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 20px; border-radius: 5px; overflow-x: auto; }
+        code { font-family: 'Consolas', 'Monaco', monospace; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px; margin: 20px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 20px 0; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #3498db; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 8px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>第一章：Android开发环境与项目基础</h1>
+        
+        <h2>学时安排</h2>
+        <ul>
+            <li>理论：1学时</li>
+            <li>实验：2学时</li>
+        </ul>
+        
+        <h2>教学目标</h2>
+        <ul>
+            <li>理解Android系统架构</li>
+            <li>熟练完成开发环境搭建</li>
+            <li>掌握Android项目目录结构</li>
+            <li>能够使用Log日志工具进行程序调试</li>
+        </ul>
+        
+        <hr>
+        
+        <h2>第1节 Android简介</h2>
+        
+        <h3>1.1 Android系统架构</h3>
+        <p>Android系统采用分层架构，从下到上分为四层：</p>
+<pre><code>┌─────────────────────────────────────┐
+│           应用层 (Applications)       │
+│  ┌─────┐ ┌─────┐ ┌─────┐ ┌─────┐   │
+│  │电话 │ │短信 │ │浏览器│ │相机 │   │
+│  └─────┘ └─────┘ └─────┘ └─────┘   │
+├─────────────────────────────────────┤
+│        应用框架层 (Application Framework) │
+│  ┌─────────────────────────────┐   │
+│  │ Activity Manager            │   │
+│  │ Window Manager              │   │
+│  │ Content Provider            │   │
+│  │ View System                 │   │
+│  │ Package Manager             │   │
+│  │ Notification Manager        │   │
+│  └─────────────────────────────┘   │
+├─────────────────────────────────────┤
+│     系统运行库层 (Libraries + Android Runtime) │
+│  ┌──────────────┐ ┌──────────────┐ │
+│  │  Libraries   │ │ Android Runtime│ │
+│  │  - SQLite    │ │  - Core Libraries│ │
+│  │  - OpenGL    │ │  - ART         │ │
+│  │  - WebKit    │ │               │ │
+│  └──────────────┘ └──────────────┘ │
+├─────────────────────────────────────┤
+│           Linux内核层 (Linux Kernel)    │
+│  ┌─────────────────────────────┐   │
+│  │  - 驱动程序                  │   │
+│  │  - 内存管理                  │   │
+│  │  - 进程管理                  │   │
+│  │  - 网络协议栈                │   │
+│  └─────────────────────────────┘   │
+└─────────────────────────────────────┘
+</code></pre>
+
+        <p><strong>各层说明：</strong></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>层次</th>
+                    <th>名称</th>
+                    <th>主要功能</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>第1层</td>
+                    <td>应用层</td>
+                    <td>预装应用和用户安装的应用程序</td>
+                </tr>
+                <tr>
+                    <td>第2层</td>
+                    <td>应用框架层</td>
+                    <td>提供构建应用的各种API</td>
+                </tr>
+                <tr>
+                    <td>第3层</td>
+                    <td>系统运行库层</td>
+                    <td>C/C++库和Android运行时环境</td>
+                </tr>
+                <tr>
+                    <td>第4层</td>
+                    <td>Linux内核层</td>
+                    <td>硬件驱动、系统底层服务</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>1.2 Android版本发展</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>版本号</th>
+                    <th>版本名称</th>
+                    <th>API级别</th>
+                    <th>发布时间</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>4.4</td><td>KitKat</td><td>19</td><td>2013</td></tr>
+                <tr><td>5.0</td><td>Lollipop</td><td>21</td><td>2014</td></tr>
+                <tr><td>6.0</td><td>Marshmallow</td><td>23</td><td>2015</td></tr>
+                <tr><td>7.0</td><td>Nougat</td><td>24</td><td>2016</td></tr>
+                <tr><td>8.0</td><td>Oreo</td><td>26</td><td>2017</td></tr>
+                <tr><td>9.0</td><td>Pie</td><td>28</td><td>2018</td></tr>
+                <tr><td>10</td><td>Q</td><td>29</td><td>2019</td></tr>
+                <tr><td>11</td><td>R</td><td>30</td><td>2020</td></tr>
+                <tr><td>12</td><td>S</td><td>31</td><td>2021</td></tr>
+                <tr><td>13</td><td>T</td><td>33</td><td>2022</td></tr>
+                <tr><td>14</td><td>U</td><td>34</td><td>2023</td></tr>
+            </tbody>
+        </table>
+
+        <hr>
+        
+        <h2>第2节 开发环境搭建</h2>
+        
+        <h3>2.1 JDK安装与配置</h3>
+        <p><strong>步骤1：下载JDK</strong></p>
+        <ul>
+            <li>访问Oracle官网下载JDK 11或更高版本</li>
+            <li>选择适合操作系统的安装包</li>
+        </ul>
+        
+        <p><strong>步骤2：安装JDK</strong></p>
+        <ul>
+            <li>运行安装程序</li>
+            <li>记录安装路径（如：<code>C:\Program Files\Java\jdk-11</code>）</li>
+        </ul>
+        
+        <p><strong>步骤3：配置环境变量</strong></p>
+<pre><code>JAVA_HOME = C:\Program Files\Java\jdk-11
+PATH = %JAVA_HOME%\bin
+</code></pre>
+
+        <p><strong>步骤4：验证安装</strong></p>
+<pre><code>java -version
+javac -version
+</code></pre>
+
+        <h3>2.2 Android Studio安装</h3>
+        <p><strong>步骤1：下载Android Studio</strong></p>
+        <ul>
+            <li>访问 https://developer.android.com/studio</li>
+            <li>下载最新版本</li>
+        </ul>
+        
+        <p><strong>步骤2：安装Android Studio</strong></p>
+        <ul>
+            <li>运行安装程序</li>
+            <li>选择"Standard"安装类型</li>
+            <li>等待组件下载完成</li>
+        </ul>
+        
+        <p><strong>步骤3：配置SDK</strong></p>
+        <ul>
+            <li>打开Android Studio</li>
+            <li>进入File → Settings → Android SDK</li>
+            <li>选择SDK版本（建议API 34）</li>
+        </ul>
+        
+        <h3>2.3 SDK组件安装</h3>
+        <p>通过SDK Manager安装以下组件：</p>
+        <ul>
+            <li>Android SDK Platform</li>
+            <li>SDK Tools</li>
+            <li>SDK Build-Tools</li>
+            <li>SDK Platform-Tools</li>
+            <li>Android Emulator</li>
+        </ul>
+
+        <hr>
+        
+        <h2>第3节 创建Android项目</h2>
+        
+        <h3>3.1 项目创建流程</h3>
+        <ol>
+            <li>打开Android Studio</li>
+            <li>选择"New Project"</li>
+            <li>选择模板（Empty Activity）</li>
+            <li>配置项目信息：
+                <ul>
+                    <li>Name：项目名称</li>
+                    <li>Package name：包名（如com.example.myapp）</li>
+                    <li>Save location：保存位置</li>
+                    <li>Language：Java</li>
+                    <li>Minimum SDK：最低SDK版本</li>
+                </ul>
+            </li>
+        </ol>
+        
+        <h3>3.2 项目目录结构</h3>
+<pre><code>MyApp/
+├── app/                          # 应用模块
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/             # Java源代码
+│   │   │   │   └── com/example/myapp/
+│   │   │   │       └── MainActivity.java
+│   │   │   ├── res/              # 资源文件
+│   │   │   │   ├── drawable/     # 图片资源
+│   │   │   │   ├── layout/       # 布局文件
+│   │   │   │   ├── mipmap/       # 应用图标
+│   │   │   │   ├── values/       # 值资源
+│   │   │   │   └── xml/          # XML配置
+│   │   │   └── AndroidManifest.xml  # 应用清单
+│   │   ├── androidTest/          # 测试代码
+│   │   └── test/                 # 单元测试
+│   └── build.gradle              # 模块构建脚本
+├── gradle/                       # Gradle wrapper
+├── build.gradle                  # 项目构建脚本
+├── settings.gradle               # 项目设置
+└── gradle.properties             # Gradle属性
+</code></pre>
+
+        <h3>3.3 核心文件说明</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>文件</th>
+                    <th>作用</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>AndroidManifest.xml</td>
+                    <td>应用配置清单，声明组件、权限等</td>
+                </tr>
+                <tr>
+                    <td>build.gradle (app)</td>
+                    <td>模块构建配置，依赖管理</td>
+                </tr>
+                <tr>
+                    <td>build.gradle (project)</td>
+                    <td>项目级构建配置</td>
+                </tr>
+                <tr>
+                    <td>settings.gradle</td>
+                    <td>项目模块设置</td>
+                </tr>
+                <tr>
+                    <td>MainActivity.java</td>
+                    <td>应用主入口Activity</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>3.4 Module模块创建</h3>
+        <p>Module（模块）是Android项目中的独立功能单元，可以是应用模块或库模块。</p>
+        
+        <p><strong>模块类型：</strong></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>类型</th>
+                    <th>说明</th>
+                    <th>用途</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Application Module</td>
+                    <td>应用模块</td>
+                    <td>可以直接运行的App</td>
+                </tr>
+                <tr>
+                    <td>Library Module</td>
+                    <td>库模块</td>
+                    <td>被其他模块引用的代码库</td>
+                </tr>
+                <tr>
+                    <td>Dynamic Feature Module</td>
+                    <td>功能模块</td>
+                    <td>按需下载的功能</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>3.4.1 创建Application Module</h4>
+        <p><strong>步骤1：新建模块</strong></p>
+        <ol>
+            <li>在Android Studio中，右键点击项目根目录</li>
+            <li>选择 New → Module</li>
+            <li>或通过菜单：File → New → New Module</li>
+        </ol>
+        
+        <p><strong>步骤2：选择模块类型</strong></p>
+        <ul>
+            <li>选择"Phone and Tablet Module"</li>
+        </ul>
+        
+        <p><strong>步骤3：配置模块信息</strong></p>
+<pre><code>Module name:        chapter01
+Package name:       com.and01.chapter01
+Language:           Java
+Minimum SDK:        API 24: Android 7.0 (Nougat)
+☑ Create Activity
+Activity Name:    MainActivity
+Layout Name:      activity_main
+Launcher Activity: ☑
+</code></pre>
+
+        <p><strong>步骤4：完成创建</strong></p>
+        <ol>
+            <li>点击"Finish"按钮</li>
+            <li>等待Gradle同步完成</li>
+        </ol>
+
+        <h4>3.4.2 创建Library Module</h4>
+        <p><strong>步骤1：新建模块</strong></p>
+        <ol>
+            <li>右键点击项目根目录</li>
+            <li>选择 New → Module</li>
+            <li>选择"Android Library"</li>
+        </ol>
+        
+        <p><strong>步骤2：配置库模块</strong></p>
+<pre><code>Module name:        mylibrary
+Package name:       com.and01.mylibrary
+Language:           Java
+Minimum SDK:        API 24: Android 7.0 (Nougat)
+Library Type:       Android Library
+</code></pre>
+
+        <p><strong>步骤3：在app模块中引用库模块</strong></p>
+<pre><code>// app/build.gradle
+dependencies {
+    implementation project(':mylibrary')
+}
+</code></pre>
+
+        <h4>3.4.3 模块目录结构</h4>
+<pre><code>MyApp/
+├── app/                          # 主应用模块
+│   ├── build.gradle
+│   └── src/main/
+├── chapter01/                    # 新建的模块
+│   ├── build.gradle              # 模块构建配置
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/
+│   │       │   └── com/and01/chapter01/
+│   │       │       └── MainActivity.java
+│   │       ├── res/
+│   │       │   ├── layout/
+│   │       │   │   └── activity_main.xml
+│   │       │   └── values/
+│   │       │       └── strings.xml
+│   │       └── AndroidManifest.xml
+│   └── proguard-rules.pro
+├── settings.gradle               # 包含所有模块
+└── build.gradle                  # 项目级配置
+</code></pre>
+
+        <h4>3.4.4 settings.gradle配置</h4>
+        <p>创建模块后，需要在settings.gradle中包含：</p>
+<pre><code>pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "MyApp"
+include ':app'
+include ':chapter01'
+</code></pre>
+
+        <h4>3.4.5 模块间依赖</h4>
+        <p><strong>添加模块依赖：</strong></p>
+<pre><code>// app/build.gradle
+dependencies {
+    // 引用本地模块
+    implementation project(':chapter01')
+    
+    // 引用本地库模块
+    implementation project(':mylibrary')
+    
+    // 引用远程依赖
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+}
+</code></pre>
+
+        <p><strong>依赖类型说明：</strong></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>类型</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>implementation</td>
+                    <td>编译时依赖，不传递</td>
+                </tr>
+                <tr>
+                    <td>api</td>
+                    <td>编译时依赖，传递给依赖方</td>
+                </tr>
+                <tr>
+                    <td>compileOnly</td>
+                    <td>仅编译时依赖，不打包</td>
+                </tr>
+                <tr>
+                    <td>runtimeOnly</td>
+                    <td>仅运行时依赖</td>
+                </tr>
+                <tr>
+                    <td>testImplementation</td>
+                    <td>测试依赖</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>3.4.6 模块间通信</h4>
+        <p><strong>使用Intent跳转：</strong></p>
+<pre><code>// 从app模块跳转到chapter01模块的Activity
+Intent intent = new Intent();
+intent.setClassName("com.and01.chapter01", "com.and01.chapter01.MainActivity");
+startActivity(intent);
+</code></pre>
+
+        <p><strong>使用模块间数据传递：</strong></p>
+<pre><code>// 传递数据到其他模块
+Intent intent = new Intent();
+intent.setComponent(new ComponentName(
+    "com.and01.chapter01", 
+    "com.and01.chapter01.MainActivity"));
+intent.putExtra("key", "value");
+startActivity(intent);
+</code></pre>
+
+        <h4>3.4.7 删除模块</h4>
+        <p><strong>步骤1：从项目中移除模块</strong></p>
+        <ul>
+            <li>右键点击要删除的模块</li>
+            <li>选择 Remove Module</li>
+            <li>确认删除</li>
+        </ul>
+        
+        <p><strong>步骤2：从settings.gradle移除</strong></p>
+<pre><code>// 删除前
+include ':app'
+include ':chapter01'
+
+// 删除后
+include ':app'
+</code></pre>
+
+        <p><strong>步骤3：删除模块目录</strong></p>
+        <ul>
+            <li>手动删除模块文件夹</li>
+        </ul>
+
+        <h4>3.4.8 实战示例：创建多模块项目</h4>
+        <p><strong>场景：创建一个包含登录、首页、设置三个模块的项目</strong></p>
+<pre><code>项目结构
+MyApp/
+├── app/                    # 主应用模块
+├── module-login/           # 登录模块
+├── module-home/            # 首页模块
+├── module-settings/        # 设置模块
+└── common/                 # 公共库模块
+</code></pre>
+
+        <p><strong>settings.gradle配置：</strong></p>
+<pre><code>rootProject.name = "MyApp"
+include ':app'
+include ':module-login'
+include ':module-home'
+include ':module-settings'
+include ':common'
+</code></pre>
+
+        <p><strong>app/build.gradle依赖配置：</strong></p>
+<pre><code>dependencies {
+    implementation project(':module-login')
+    implementation project(':module-home')
+    implementation project(':module-settings')
+    implementation project(':common')
+}
+</code></pre>
+
+        <p><strong>模块间跳转示例：</strong></p>
+<pre><code>// 从登录模块跳转到首页模块
+public void onLoginSuccess() {
+    Intent intent = new Intent();
+    intent.setClassName("com.and01.module-home", 
+        "com.and01.module-home.HomeActivity");
+    intent.putExtra("username", username);
+    startActivity(intent);
+}
+</code></pre>
+
+        <hr>
+        
+        <h2>第4节 Log日志工具</h2>
+        
+        <h3>4.1 Log基本概念</h3>
+        <p>Log是Android提供的日志工具，用于调试和跟踪程序运行状态。通过Log可以：</p>
+        <ul>
+            <li>跟踪程序执行流程</li>
+            <li>输出变量值和状态信息</li>
+            <li>排查错误和异常</li>
+            <li>监控应用性能</li>
+        </ul>
+
+        <h3>4.2 日志级别</h3>
+        <p>Android日志分为5个级别，从低到高排列：</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>级别</th>
+                    <th>方法</th>
+                    <th>说明</th>
+                    <th>使用场景</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>VERBOSE</td>
+                    <td>Log.v()</td>
+                    <td>详细信息，最低级别</td>
+                    <td>开发调试详细信息</td>
+                </tr>
+                <tr>
+                    <td>DEBUG</td>
+                    <td>Log.d()</td>
+                    <td>调试信息</td>
+                    <td>调试阶段输出变量值</td>
+                </tr>
+                <tr>
+                    <td>INFO</td>
+                    <td>Log.i()</td>
+                    <td>一般信息</td>
+                    <td>关键流程节点信息</td>
+                </tr>
+                <tr>
+                    <td>WARN</td>
+                    <td>Log.w()</td>
+                    <td>警告信息</td>
+                    <td>潜在问题警告</td>
+                </tr>
+                <tr>
+                    <td>ERROR</td>
+                    <td>Log.e()</td>
+                    <td>错误信息</td>
+                    <td>错误和异常信息</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="note">
+            <strong>日志级别优先级：</strong>VERBOSE &lt; DEBUG &lt; INFO &lt; WARN &lt; ERROR
+        </div>
+
+        <h3>4.3 Log使用方法</h3>
+        <p><strong>基本语法：</strong></p>
+<pre><code>Log.级别(TAG, "日志内容");
+</code></pre>
+
+        <p><strong>TAG定义规范：</strong></p>
+<pre><code>// 方式1：使用类名作为TAG
+private static final String TAG = "MainActivity";
+
+// 方式2：使用类名+方法名
+private static final String TAG = "MainActivity.onCreate";
+
+// 方式3：使用常量定义
+public class LogHelper {
+    public static final String TAG_APP = "MyApp";
+    public static final String TAG_NETWORK = "Network";
+    public static final String TAG_DATABASE = "Database";
+}
+</code></pre>
+
+        <p><strong>各级别使用示例：</strong></p>
+<pre><code>import android.util.Log;
+
+public class MainActivity extends AppCompatActivity {
+    private static final String TAG = "MainActivity";
+    
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        
+        // VERBOSE级别 - 最详细的日志
+        Log.v(TAG, "onCreate方法开始执行");
+        
+        // DEBUG级别 - 调试信息
+        Log.d(TAG, "onCreate: 布局加载完成");
+        
+        // INFO级别 - 一般信息
+        Log.i(TAG, "onCreate: Activity初始化成功");
+        
+        // WARN级别 - 警告信息
+        Log.w(TAG, "onCreate: 某些功能可能不可用");
+        
+        // ERROR级别 - 错误信息
+        Log.e(TAG, "onCreate: 发生错误");
+    }
+}
+</code></pre>
+
+        <h3>4.4 Log高级用法</h3>
+        <p><strong>带异常信息的日志：</strong></p>
+<pre><code>try {
+    int result = 10 / 0;
+} catch (Exception e) {
+    // 方式1：直接传递异常对象
+    Log.e(TAG, "计算错误", e);
+    
+    // 方式2：获取异常信息
+    Log.e(TAG, "计算错误: " + e.getMessage());
+}
+</code></pre>
+
+        <p><strong>格式化日志：</strong></p>
+<pre><code>String name = "张三";
+int age = 20;
+double score = 95.5;
+
+// 使用字符串拼接
+Log.d(TAG, "学生信息: 姓名=" + name + ", 年龄=" + age + ", 分数=" + score);
+
+// 使用String.format
+Log.d(TAG, String.format("学生信息: 姓名=%s, 年龄=%d, 分数=%.1f", name, age, score));
+</code></pre>
+
+        <p><strong>条件日志：</strong></p>
+<pre><code>// 只在调试版本输出日志
+if (BuildConfig.DEBUG) {
+    Log.d(TAG, "调试信息");
+}
+
+// 根据条件输出
+boolean isVerbose = true;
+if (isVerbose) {
+    Log.v(TAG, "详细信息");
+}
+</code></pre>
+
+        <h3>4.5 Logcat查看与过滤</h3>
+        <p><strong>打开Logcat：</strong></p>
+        <ol>
+            <li>在Android Studio底部工具栏点击"Logcat"标签</li>
+            <li>或使用快捷键：Alt + 6（Windows/Linux）</li>
+        </ol>
+
+        <p><strong>过滤日志：</strong></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>过滤方式</th>
+                    <th>语法示例</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>按TAG过滤</td>
+                    <td><code>tag:MainActivity</code></td>
+                    <td>只显示指定TAG的日志</td>
+                </tr>
+                <tr>
+                    <td>按级别过滤</td>
+                    <td><code>level:ERROR</code></td>
+                    <td>只显示ERROR级别日志</td>
+                </tr>
+                <tr>
+                    <td>按包名过滤</td>
+                    <td><code>package:com.and01</code></td>
+                    <td>只显示指定包的日志</td>
+                </tr>
+                <tr>
+                    <td>按关键词过滤</td>
+                    <td><code>message:错误</code></td>
+                    <td>只显示包含关键词的日志</td>
+                </tr>
+                <tr>
+                    <td>组合条件</td>
+                    <td><code>tag:MainActivity level:ERROR</code></td>
+                    <td>多条件组合</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>4.6 Log最佳实践</h3>
+        <p><strong>1. 使用常量定义TAG</strong></p>
+<pre><code>// 推荐：使用类名作为TAG
+private static final String TAG = "MainActivity";
+
+// 不推荐：使用字符串字面量
+Log.d("MainActivity", "消息");
+</code></pre>
+
+        <p><strong>2. 选择合适的日志级别</strong></p>
+<pre><code>// 开发调试信息使用DEBUG
+Log.d(TAG, "用户点击了按钮");
+
+// 关键流程使用INFO
+Log.i(TAG, "用户登录成功");
+
+// 潜在问题使用WARN
+Log.w(TAG, "网络连接不稳定");
+
+// 错误和异常使用ERROR
+Log.e(TAG, "登录失败", exception);
+</code></pre>
+
+        <p><strong>3. 避免敏感信息泄露</strong></p>
+<pre><code>// 不推荐：输出密码等敏感信息
+Log.d(TAG, "密码: " + password);
+
+// 推荐：只输出必要信息
+Log.d(TAG, "用户尝试登录");
+</code></pre>
+
+        <p><strong>4. 生产环境移除日志</strong></p>
+<pre><code>// 使用ProGuard或R8在发布版本中移除日志
+-keep class android.util.Log { *; }
+-assumenosideeffects class android.util.Log {
+    public static int d(...);
+    public static int v(...);
+}
+</code></pre>
+
+        <h3>4.7 实战示例</h3>
+        <p><strong>生命周期日志：</strong></p>
+<pre><code>package com.and01.chapter01;
+
+import android.os.Bundle;
+import android.util.Log;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+    private static final String TAG = "MainActivity";
+    
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        Log.d(TAG, "onCreate: Activity被创建");
+    }
+    
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Log.d(TAG, "onStart: Activity变为可见");
+    }
+    
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Log.d(TAG, "onResume: Activity获得焦点");
+    }
+    
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Log.d(TAG, "onPause: Activity失去焦点");
+    }
+    
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Log.d(TAG, "onStop: Activity不可见");
+    }
+    
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Log.d(TAG, "onDestroy: Activity被销毁");
+    }
+}
+</code></pre>
+
+        <p><strong>调试日志工具类：</strong></p>
+<pre><code>public class DebugLog {
+    private static final String TAG = "DebugLog";
+    private static boolean isDebug = true;
+    
+    public static void d(String message) {
+        if (isDebug) {
+            Log.d(TAG, message);
+        }
+    }
+    
+    public static void e(String message, Throwable throwable) {
+        if (isDebug) {
+            Log.e(TAG, message, throwable);
+        }
+    }
+    
+    public static void setDebug(boolean debug) {
+        isDebug = debug;
+    }
+}
+</code></pre>
+
+        <hr>
+        
+        <h2>第5节 Android虚拟机配置</h2>
+        
+        <h3>5.1 虚拟机概述</h3>
+        <p>Android虚拟机（Emulator）用于在电脑上模拟Android设备，方便开发和测试。</p>
+        
+        <p><strong>虚拟机与真机对比：</strong></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>特性</th>
+                    <th>虚拟机</th>
+                    <th>真机</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>成本</td>
+                    <td>免费</td>
+                    <td>需要购买设备</td>
+                </tr>
+                <tr>
+                    <td>便携性</td>
+                    <td>随时创建</td>
+                    <td>需要携带</td>
+                </tr>
+                <tr>
+                    <td>性能</td>
+                    <td>较低</td>
+                    <td>较高</td>
+                </tr>
+                <tr>
+                    <td>功能</td>
+                    <td>部分功能受限</td>
+                    <td>完整功能</td>
+                </tr>
+                <tr>
+                    <td>测试场景</td>
+                    <td>开发调试</td>
+                    <td>真实环境测试</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>5.2 创建虚拟机</h3>
+        <p><strong>步骤1：打开AVD Manager</strong></p>
+        <ol>
+            <li>在Android Studio中，点击工具栏的"Device Manager"图标</li>
+            <li>或通过菜单：Tools → Device Manager</li>
+        </ol>
+        
+        <p><strong>步骤2：创建新虚拟设备</strong></p>
+        <ol>
+            <li>在Device Manager窗口，点击"+"按钮</li>
+            <li>选择"Create Virtual Device"</li>
+        </ol>
+        
+        <p><strong>步骤3：选择硬件</strong></p>
+        <p>常用设备配置：</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>设备</th>
+                    <th>屏幕尺寸</th>
+                    <th>分辨率</th>
+                    <th>RAM</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Pixel 4</td>
+                    <td>5.7"</td>
+                    <td>1080×1920</td>
+                    <td>6GB</td>
+                </tr>
+                <tr>
+                    <td>Pixel 5</td>
+                    <td>6.0"</td>
+                    <td>1080×2340</td>
+                    <td>8GB</td>
+                </tr>
+                <tr>
+                    <td>Pixel 6</td>
+                    <td>6.4"</td>
+                    <td>1080×2400</td>
+                    <td>8GB</td>
+                </tr>
+                <tr>
+                    <td>Nexus 6</td>
+                    <td>5.96"</td>
+                    <td>1440×2560</td>
+                    <td>3GB</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>步骤4：选择系统镜像</strong></p>
+        <p>系统镜像类型：</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>类型</th>
+                    <th>说明</th>
+                    <th>推荐度</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>x86_64</td>
+                    <td>64位Intel/AMD处理器</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>x86</td>
+                    <td>32位Intel/AMD处理器</td>
+                    <td>⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>arm64</td>
+                    <td>64位ARM处理器</td>
+                    <td>⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>armeabi</td>
+                    <td>32位ARM处理器</td>
+                    <td>⭐⭐</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>步骤5：配置虚拟机</strong></p>
+<pre><code>AVD Name: Pixel_4_API_34
+Device: Pixel 4
+Orientation: Portrait
+Startup:
+  ☑ Show Quick Boot snapshot
+  ☑ Enable Boot Animation
+Emulated Performance:
+  Graphics: Hardware - GLES 2.0
+  Multi-Core CPU: 4
+Memory and Storage:
+  RAM: 2048 MB
+  VM Heap: 256 MB
+  Internal Storage: 2048 MB
+  SD Card: 512 MB
+</code></pre>
+
+        <p><strong>步骤6：完成创建</strong></p>
+        <ol>
+            <li>点击"Finish"按钮</li>
+            <li>等待虚拟机创建完成</li>
+        </ol>
+
+        <h3>5.3 启动虚拟机</h3>
+        <p><strong>方法1：通过Device Manager</strong></p>
+        <ol>
+            <li>在Device Manager中找到创建的虚拟机</li>
+            <li>点击播放按钮启动</li>
+        </ol>
+        
+        <p><strong>方法2：通过Android Studio</strong></p>
+        <ol>
+            <li>点击工具栏的运行按钮</li>
+            <li>选择要运行的虚拟机</li>
+        </ol>
+
+        <h3>5.4 虚拟机操作</h3>
+        <p><strong>常用操作按钮：</strong></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>按钮</th>
+                    <th>功能</th>
+                    <th>快捷键</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>电源</td>
+                    <td>开机/关机</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>音量+</td>
+                    <td>增大音量</td>
+                    <td>Ctrl++</td>
+                </tr>
+                <tr>
+                    <td>音量-</td>
+                    <td>减小音量</td>
+                    <td>Ctrl+-</td>
+                </tr>
+                <tr>
+                    <td>Home</td>
+                    <td>返回主屏幕</td>
+                    <td>Ctrl+H</td>
+                </tr>
+                <tr>
+                    <td>Back</td>
+                    <td>返回上一页</td>
+                    <td>Ctrl+Backspace</td>
+                </tr>
+                <tr>
+                    <td>Recent</td>
+                    <td>查看最近应用</td>
+                    <td>Ctrl+F11</td>
+                </tr>
+                <tr>
+                    <td>旋转</td>
+                    <td>旋转屏幕</td>
+                    <td>Ctrl+F12</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>5.5 虚拟机调试技巧</h3>
+        <p><strong>1. 性能优化</strong></p>
+        <ul>
+            <li>使用x86_64镜像（Intel/AMD处理器）</li>
+            <li>启用HAXM或Hyper-V加速</li>
+            <li>分配足够的内存（建议4GB以上）</li>
+        </ul>
+        
+        <p><strong>2. 网络配置</strong></p>
+        <ul>
+            <li>默认使用电脑网络</li>
+            <li>可在AVD Manager中配置代理</li>
+        </ul>
+        
+        <p><strong>3. 文件传输</strong></p>
+        <ul>
+            <li>使用adb push/pull命令</li>
+            <li>拖拽文件到虚拟机窗口</li>
+        </ul>
+
+        <hr>
+        
+        <h2>本章小结</h2>
+        <div class="tip">
+            <strong>学习要点：</strong>
+            <ul>
+                <li>理解Android系统四层架构</li>
+                <li>掌握JDK和Android Studio的安装配置</li>
+                <li>熟悉Android项目目录结构</li>
+                <li>掌握Module模块的创建和管理</li>
+                <li>熟练使用Log日志工具</li>
+                <li>能够创建和配置Android虚拟机</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

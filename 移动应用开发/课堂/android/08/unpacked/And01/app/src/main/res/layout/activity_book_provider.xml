@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="📚 BookProvider 图书管理"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="通过 ContentResolver 演示 CRUD（ContentProvider 6 个核心方法）"
+        android:textSize="12sp"
+        android:textColor="#888"
+        android:layout_marginBottom="12dp" />
+
+    <EditText
+        android:id="@+id/et_book_id"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:hint="图书 ID（更新/删除时使用）"
+        android:inputType="number"
+        android:background="@android:drawable/editbox_background"
+        android:padding="8dp" />
+
+    <EditText
+        android:id="@+id/et_book_name"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:hint="书名"
+        android:background="@android:drawable/editbox_background"
+        android:padding="8dp" />
+
+    <EditText
+        android:id="@+id/et_book_author"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:hint="作者"
+        android:background="@android:drawable/editbox_background"
+        android:padding="8dp" />
+
+    <EditText
+        android:id="@+id/et_book_price"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:hint="价格"
+        android:inputType="numberDecimal"
+        android:background="@android:drawable/editbox_background"
+        android:padding="8dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="6dp">
+
+        <Button android:id="@+id/btn_book_query"
+            android:layout_width="0dp" android:layout_height="40dp"
+            android:layout_weight="1" android:layout_marginRight="4dp"
+            android:text="查询" />
+
+        <Button android:id="@+id/btn_book_insert"
+            android:layout_width="0dp" android:layout_height="40dp"
+            android:layout_weight="1" android:layout_marginLeft="4dp"
+            android:layout_marginRight="4dp"
+            android:text="插入" />
+
+        <Button android:id="@+id/btn_book_update"
+            android:layout_width="0dp" android:layout_height="40dp"
+            android:layout_weight="1" android:layout_marginLeft="4dp"
+            android:layout_marginRight="4dp"
+            android:text="更新" />
+
+        <Button android:id="@+id/btn_book_delete"
+            android:layout_width="0dp" android:layout_height="40dp"
+            android:layout_weight="1" android:layout_marginLeft="4dp"
+            android:text="删除" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <Button android:id="@+id/btn_book_gettype"
+            android:layout_width="0dp" android:layout_height="40dp"
+            android:layout_weight="1" android:layout_marginRight="4dp"
+            android:text="查看 MIME 类型" />
+
+        <Button android:id="@+id/btn_book_reset"
+            android:layout_width="0dp" android:layout_height="40dp"
+            android:layout_weight="1" android:layout_marginLeft="4dp"
+            android:text="清空输入" />
+    </LinearLayout>
+
+    <!-- 跳转扩展案例：用 ContentProvider 读取系统相册照片 -->
+    <Button
+        android:id="@+id/btn_go_photo_provider"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginBottom="12dp"
+        android:text="📷 扩展案例：读取系统相册照片" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:id="@+id/tv_book_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#F5F5F5"
+            android:padding="10dp"
+            android:fontFamily="monospace"
+            android:textSize="13sp"
+            android:text="操作结果将显示在这里..." />
+    </ScrollView>
+
+</LinearLayout>

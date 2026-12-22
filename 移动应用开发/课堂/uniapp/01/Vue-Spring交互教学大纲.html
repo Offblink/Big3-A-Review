@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vue ↔ Spring 交互 教学大纲</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; }
+    .layout { display: flex; max-width: 1500px; margin: 0 auto; }
+    /* 左侧目录 */
+    .sidebar { width: 250px; flex-shrink: 0; background: #2c3e50; color: #ecf0f1; min-height: 100vh; position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 0; }
+    .sidebar h3 { padding: 0 20px 14px; font-size: 16px; color: #fff; border-bottom: 1px solid #34495e; margin-bottom: 10px; }
+    .sidebar a { display: block; padding: 8px 20px; color: #bdc3c7; text-decoration: none; font-size: 14px; border-left: 3px solid transparent; }
+    .sidebar a:hover { background: #34495e; color: #fff; }
+    .sidebar a.active { background: #34495e; color: #3498db; border-left-color: #3498db; }
+    .sidebar a.sub { padding-left: 36px; font-size: 13px; }
+    /* 主内容 */
+    .container { flex: 1; background: #fff; margin: 20px; padding: 40px 50px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); min-width: 0; }
+    h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 24px; font-size: 28px; text-align: center; }
+    h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 42px; font-size: 22px; scroll-margin-top: 20px; }
+    h3 { color: #16a085; margin-top: 26px; font-size: 18px; scroll-margin-top: 20px; }
+    h4 { color: #7f8c8d; margin-top: 20px; font-size: 16px; }
+    p { margin: 12px 0; }
+    pre { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 5px; overflow-x: auto; margin: 15px 0; font-size: 14px; font-family: "Consolas", "Monaco", "Courier New", monospace; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; border: 1px solid #333; }
+    code { font-family: 'Consolas', 'Monaco', monospace; background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-size: 14px; color: #c0392b; }
+    pre code { background: transparent; color: #d4d4d4; padding: 0; }
+    .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+    .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+    .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+    .error { background: #f8d7da; border-left: 4px solid #dc3545; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+    th, td { border: 1px solid #ddd; padding: 11px 12px; text-align: left; font-size: 14px; }
+    th { background: #3498db; color: white; }
+    tr:nth-child(even) { background: #f9f9f9; }
+    ul, ol { margin: 12px 0; padding-left: 30px; }
+    li { margin: 6px 0; }
+    .highlight { background: #fff9e6; padding: 2px 6px; border-radius: 3px; }
+    .step-box { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 5px; padding: 20px; margin: 20px 0; }
+    .step-num { display: inline-block; background: #3498db; color: white; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; margin-right: 10px; font-weight: bold; }
+    .file-label { background: #e9ecef; padding: 5px 10px; border-radius: 3px; font-family: monospace; font-size: 13px; margin-bottom: 10px; display: inline-block; }
+    .flow-box { background: #ecf0f1; padding: 22px; border-radius: 8px; margin: 20px 0; text-align: center; font-size: 14px; line-height: 2.2; }
+    .flow-box .node { display: inline-block; background: #3498db; color: #fff; padding: 4px 16px; border-radius: 4px; margin: 0 6px; }
+    .flow-box .node.green { background: #27ae60; }
+    .flow-box .arrow { color: #7f8c8d; font-weight: bold; }
+    .unit-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 18px 28px; border-radius: 8px; margin: 34px 0 18px; }
+    .unit-box h2 { color: white; border: none; padding: 0; margin: 0; font-size: 20px; }
+    /* 代码 tab */
+    .tabs { display: flex; gap: 6px; margin: 18px 0 0; }
+    .tabs button { background: #e9ecef; border: none; padding: 8px 18px; cursor: pointer; border-radius: 5px 5px 0 0; font-size: 14px; color: #555; }
+    .tabs button.active { background: #1e1e1e; color: #4ec9b0; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .tab-panel pre { margin-top: 0; border-radius: 0 5px 5px 5px; }
+    /* 可勾选清单 */
+    .checklist { list-style: none; padding: 0; }
+    .checklist li { padding: 8px 10px; border-bottom: 1px solid #eee; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .checklist li:hover { background: #f8f9fa; }
+    .checklist input { width: 16px; height: 16px; cursor: pointer; }
+    .checklist li.done label { text-decoration: line-through; color: #999; }
+    /* 折叠 */
+    details { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 5px; padding: 12px 18px; margin: 12px 0; }
+    details summary { cursor: pointer; font-weight: bold; color: #2980b9; }
+    details[open] summary { margin-bottom: 10px; }
+    .badge { display: inline-block; background: #3498db; color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 10px; margin-left: 8px; }
+    .badge.green { background: #27ae60; }
+    .badge.orange { background: #e67e22; }
+    .footer { text-align: center; color: #999; font-size: 13px; margin-top: 50px; padding-top: 20px; border-top: 1px solid #eee; }
+    @media (max-width: 900px) { .sidebar { display: none; } .container { padding: 24px; margin: 10px; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="sidebar">
+    <h3>目录导航</h3>
+    <a href="#sec1">一、课程概述</a>
+    <a href="#sec2">二、环境准备</a>
+    <a href="#sec3">三、整体交互流程</a>
+    <a href="#sec4">四、后台 Spring 项目</a>
+    <a href="#sec4-1" class="sub">4.1 项目结构</a>
+    <a href="#sec4-2" class="sub">4.2 接口清单</a>
+    <a href="#sec4-3" class="sub">4.3 统一响应与跨域</a>
+    <a href="#sec5">五、前台 Vue 页面</a>
+    <a href="#sec5-1" class="sub">5.1 请求封装</a>
+    <a href="#sec5-2" class="sub">5.2 单值收发</a>
+    <a href="#sec5-3" class="sub">5.3 集合接收</a>
+    <a href="#sec5-4" class="sub">5.4 表格：滑动/编辑/分页</a>
+    <a href="#sec6">六、实操步骤</a>
+    <a href="#sec7">七、常见问题</a>
+    <a href="#sec8">八、练习任务</a>
+    <a href="#sec9">九、自查清单</a>
+</nav>
+
+<main class="container">
+<h1>Vue ↔ Spring 交互 教学大纲</h1>
+
+<div class="tip">
+<strong>课程信息：</strong>建议学时 4 学时（理论 1.5 + 实验 2.5）｜前置知识：HTML/CSS、JavaScript 基础、Vue3 组合式 API、Java 基础｜配套项目：<code>my-uni-project</code>（前台） + <code>UniappSpring</code>（后台）
+</div>
+
+<h2 id="sec1">一、课程概述</h2>
+<h3>1. 教学目标</h3>
+<ul>
+    <li>理解前后端分离的基本工作模式：浏览器页面通过 HTTP 请求调用后台接口，后台返回 JSON 数据。</li>
+    <li>掌握 uni-app（Vue3）中使用 <code>uni.request</code> 与 Spring MVC <code>@RestController</code> 交互的完整流程。</li>
+    <li>掌握三种典型数据形态的处理：<strong>单值</strong>、<strong>集合（数组）</strong>、<strong>分页对象</strong>。</li>
+    <li>实现一个具备<strong>横向滑动、行内编辑、服务端分页</strong>的表格，并理解每一处关键代码。</li>
+    <li>理解并解决跨域（CORS）、编码、路由等常见工程问题。</li>
+</ul>
+<h3>2. 重点与难点</h3>
+<table>
+    <tr><th>类别</th><th>内容</th></tr>
+    <tr><td>重点</td><td>uni.request 封装；GET/POST 参数传递方式；v-for 渲染数组；分页与编辑的状态管理</td></tr>
+    <tr><td>难点</td><td>行编辑的草稿隔离（draft）；跨域原理与后台 CORS 配置；Windows 下中文编码问题</td></tr>
+</table>
+
+<h2 id="sec2">二、环境准备</h2>
+<div class="step-box">
+    <p><span class="step-num">1</span><strong>JDK 17+</strong>：本机 JDK 21，路径 <code>C:\Program Files\Java\latest\jdk-21</code>。</p>
+    <p><span class="step-num">2</span><strong>Maven 3.9+</strong>：本机 <code>D:\apache-maven-3.9.6</code>；IDEA 亦内置 Maven。</p>
+    <p><span class="step-num">3</span><strong>IDEA</strong>：直接打开 <code>E:\UniAppCode\UniappSpring\pom.xml</code> 作为 Maven 项目。</p>
+    <p><span class="step-num">4</span><strong>HBuilderX</strong>：打开 <code>E:\UniAppCode\my-uni-project</code>，运行到浏览器，首页第 07 项进入交互页。</p>
+</div>
+<div class="warning">
+    <strong>端口约定：</strong>后台固定 <code>8080</code>，H5 预览通常是 <code>5174</code>（5173 被占用时自动顺延）。二者端口不同，属于跨域，必须由后台放行。
+</div>
+
+<h2 id="sec3">三、整体交互流程</h2>
+<div class="flow-box">
+    <span class="node">用户操作页面</span><span class="arrow">→</span>
+    <span class="node">uni.request 发 HTTP</span><span class="arrow">→</span>
+    <span class="node green">Spring MVC Controller</span><br>
+    <span class="arrow">↓</span><br>
+    <span class="node green">内存数据 / 加工处理</span><span class="arrow">→</span>
+    <span class="node">ApiResult JSON</span><span class="arrow">→</span>
+    <span class="node">页面解析 data 并渲染</span>
+</div>
+<p>后台统一响应格式为 <code>{ "code": 200, "message": "success", "data": ... }</code>。前台只判断 <code>code === 200</code>，然后从 <code>data</code> 取值。这种约定让成功/失败的处理逻辑统一，便于调试。</p>
+
+<h2 id="sec4">四、后台 Spring 项目（UniappSpring）</h2>
+<h3 id="sec4-1">4.1 项目结构</h3>
+<pre><code>UniappSpring/
+├── pom.xml                          # Spring Boot 3.3.5 + starter-web（内含 Spring MVC / Tomcat）
+└── src/main/
+    ├── java/com/example/unappspring/
+    │   ├── UniappSpringApplication.java   # 启动类（IDEA 右键 Run）
+    │   ├── config/CorsConfig.java         # 全局跨域配置
+    │   ├── controller/ApiController.java  # 全部接口 + 命令行打印
+    │   └── model/
+    │       ├── User.java                  # 用户模型（表格一行）
+    │       ├── ApiResult.java             # 统一响应包装
+    │       └── PageResult.java            # 分页结果
+    └── resources/application.properties   # 端口、编码配置
+</code></pre>
+<div class="note">
+    <strong>为什么用内存数据？</strong>本例聚焦"前后端交互"本身，用 <code>CopyOnWriteArrayList</code> 存放 12 条模拟用户数据，避免引入数据库配置干扰教学重点。数据修改在服务重启后还原。
+</div>
+
+<h3 id="sec4-2">4.2 接口清单</h3>
+<table>
+    <tr><th>接口</th><th>方法</th><th>参数</th><th>返回 data</th><th>对应功能</th></tr>
+    <tr><td>/api/health</td><td>GET</td><td>无</td><td>运行状态字符串</td><td>测试连接</td></tr>
+    <tr><td>/api/single</td><td>GET</td><td>value（query）</td><td>{value,length,upper,serverTime}</td><td>单值收发</td></tr>
+    <tr><td>/api/single</td><td>POST</td><td>value（JSON body）</td><td>{value,length,upper,method}</td><td>单值收发</td></tr>
+    <tr><td>/api/users</td><td>GET</td><td>无</td><td>User 数组（12 条）</td><td>集合接收</td></tr>
+    <tr><td>/api/users/page</td><td>GET</td><td>page, pageSize</td><td>{list,total,page,pageSize,totalPages}</td><td>表格分页</td></tr>
+    <tr><td>/api/users/update</td><td>POST</td><td>User 对象</td><td>更新后的 User</td><td>行编辑保存</td></tr>
+    <tr><td>/api/users/add</td><td>POST</td><td>User 对象</td><td>新增的 User（含生成的 id）</td><td>扩展练习</td></tr>
+</table>
+<p>每个接口收到请求时，都会调用 <code>logReceive(接口名, 参数)</code> 在命令行打印，例如：</p>
+<pre><code>==================================================
+[22:03:23] 收到请求 -&gt; 单值接收 GET /api/single
+  value = hello
+==================================================</code></pre>
+
+<h3 id="sec4-3">4.3 统一响应与跨域</h3>
+<p><strong>统一响应 ApiResult&lt;T&gt;</strong> 用泛型包装任意数据：单值用 <code>String</code>，集合用 <code>List&lt;User&gt;</code>，分页用 <code>PageResult&lt;User&gt;</code>。成功用 <code>ApiResult.ok(data)</code>，失败用 <code>ApiResult.fail(message)</code>。</p>
+<pre><code>// CorsConfig.java：放行跨域，否则 H5 浏览器会拦截 5174 → 8080 的请求
+registry.addMapping("/**")
+        .allowedOriginPatterns("*")
+        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+        .allowedHeaders("*")
+        .allowCredentials(true);</code></pre>
+<div class="warning">
+    <strong>编码要点：</strong><code>pom.xml</code> 必须配置 <code>&lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;</code>。否则 Windows 下 Maven 默认用 GBK 读取 UTF-8 源文件，中文字符串会在编译阶段变成乱码，导致控制台打印的中文全是问号或方框。
+</div>
+
+<h2 id="sec5">五、前台 Vue 页面（spring.vue）</h2>
+<p>文件位置：<code>E:\UniAppCode\my-uni-project\pages\spring\spring.vue</code>，采用 Vue3 <code>&lt;script setup&gt;</code> 组合式 API。页面分三块，每块下方都配有页面内可见的注解卡片。</p>
+
+<h3 id="sec5-1">5.1 请求封装 request()</h3>
+<div class="tabs">
+    <button class="active" data-tab="t1">请求封装</button>
+    <button data-tab="t2">调用示例</button>
+</div>
+<div class="tab-panel active" id="t1">
+<pre><code>function request(options) {
+  return new Promise((resolve, reject) =&gt; {
+    uni.request({
+      url: baseUrl + options.url,
+      method: options.method || 'GET',
+      data: options.data,
+      header: { 'Content-Type': 'application/json' },
+      success: (res) =&gt; {
+        const body = res.data
+        if (res.statusCode === 200 &amp;&amp; body &amp;&amp; body.code === 200) {
+          resolve(body.data)   // 成功只返回 data
+        } else {
+          reject(new Error((body &amp;&amp; body.message) || ('HTTP ' + res.statusCode)))
+        }
+      },
+      fail: (err) =&gt; reject(new Error(err.errMsg || '网络错误'))
+    })
+  })
+}</code></pre>
+</div>
+<div class="tab-panel" id="t2">
+<pre><code>// 调用方用 async/await，代码像同步一样清晰
+async function loadUsers() {
+  collectionMsg.value = '加载中...'
+  try {
+    users.value = await request({ url: '/users' })
+    collectionMsg.value = '收到 ' + users.value.length + ' 条数据'
+  } catch (e) {
+    collectionMsg.value = '加载失败：' + e.message
+  }
+}</code></pre>
+</div>
+<div class="note">
+    <strong>教学要点：</strong>回调式 API 包成 Promise 后，全部业务函数都能用 <code>async/await</code> 书写；两层校验分别覆盖"HTTP 层"和"业务层"错误，调用方只需一个 try/catch。
+</div>
+
+<h3 id="sec5-2">5.2 单值收发</h3>
+<p>输入框用 <code>v-model="singleInput"</code> 双向绑定。GET 与 POST 的差异体现在参数位置：</p>
+<ul>
+    <li><strong>GET</strong>：<code>request({ url:'/single', data:{ value } })</code> → uni.request 拼成查询串 <code>?value=xxx</code> → 后台 <code>@RequestParam</code> 接收。</li>
+    <li><strong>POST</strong>：<code>request({ url:'/single', method:'POST', data:{ value } })</code> → 作为 JSON body → 后台 <code>@RequestBody</code> 接收。</li>
+</ul>
+<p>后台对值做了原样回显、长度计算、转大写三种处理，让学员直观看到"数据确实到达服务端并被加工"。两个按钮通过 <code>sendSingleGet()</code> / <code>sendSinglePost()</code> 包装函数调用同一个 <code>sendSingle(method)</code>。</p>
+
+<h3 id="sec5-3">5.3 集合接收</h3>
+<p><code>/api/users</code> 返回的 <code>data</code> 是数组，直接赋给 <code>users.value</code>。模板用 <code>v-for="u in users" :key="u.id"</code> 渲染成标签列表，并用 <code>v-if="users.length === 0"</code> 处理空状态。</p>
+
+<h3 id="sec5-4">5.4 表格：滑动 / 编辑 / 分页</h3>
+<table>
+    <tr><th>能力</th><th>实现方式</th><th>关键代码</th></tr>
+    <tr><td>横向滑动</td><td>scroll-view 开启 scroll-x，内部表格设固定宽度</td><td><code>&lt;scroll-view scroll-x&gt;</code> + <code>.table{width:1080rpx}</code></td></tr>
+    <tr><td>列对齐</td><td>表头与数据行都用 flex，每列固定宽度</td><td><code>.tr{display:flex}</code>、<code>.c-id{width:90rpx}</code></td></tr>
+    <tr><td>行编辑</td><td>editingId 标记当前编辑行；相等时渲染 input</td><td><code>v-if="editingId === row.id"</code></td></tr>
+    <tr><td>草稿隔离</td><td>编辑先拷贝到 draft，取消不动原数据</td><td><code>Object.assign</code> 式逐字段拷贝</td></tr>
+    <tr><td>保存</td><td>POST /users/update，成功后重新拉当前页</td><td><code>await loadPage(pageData.page)</code></td></tr>
+    <tr><td>分页</td><td>后台按 page/pageSize 切片返回</td><td><code>:disabled="pageData.page &gt;= pageData.totalPages"</code></td></tr>
+</table>
+<details>
+    <summary>展开：一次编辑保存的完整时序</summary>
+    <ol>
+        <li>点击「编辑」→ <code>startEdit(row)</code> 把 row 各字段拷入 draft，并设 <code>editingId = row.id</code>。</li>
+        <li>该行切换为 5 个 input，分别 v-model 到 draft.name / age / gender / city / phone。</li>
+        <li>点击「保存」→ <code>saveRow(row)</code> 组装 payload（age 用 Number 转成数字）。</li>
+        <li>POST <code>/api/users/update</code>，后台按 id 在内存集合中替换该 User。</li>
+        <li>成功后调用 <code>loadPage(当前页)</code> 重新拉取，表格显示与后台一致，同时退出编辑态。</li>
+    </ol>
+</details>
+
+<h2 id="sec6">六、实操步骤</h2>
+<div class="step-box">
+    <p><span class="step-num">1</span>在 IDEA 中打开 <code>UniappSpring</code>，右键 <code>UniappSpringApplication</code> → Run，观察控制台出现 <code>Tomcat started on port(s): 8080</code>。</p>
+    <p><span class="step-num">2</span>浏览器访问 <code>http://localhost:8080/api/health</code>，看到 <code>{"code":200,...}</code> 即后台正常。</p>
+    <p><span class="step-num">3</span>HBuilderX 运行 <code>my-uni-project</code> 到浏览器，首页点击第 07 项进入交互页。</p>
+    <p><span class="step-num">4</span>点「测试连接」，页面显示"连接成功"；同时观察 IDEA 控制台打印了 <code>GET /api/health</code>。</p>
+    <p><span class="step-num">5</span>在输入框输入任意文字，分别点「GET 发送」「POST 发送」，对比返回结果中的 <code>method</code> 字段与后台打印的参数。</p>
+    <p><span class="step-num">6</span>点「加载集合」，观察 12 个标签出现，后台打印 <code>GET /api/users</code>。</p>
+    <p><span class="step-num">7</span>表格区左右滑动查看全部列；点某行「编辑」改名后保存，验证重新拉取后显示新值。</p>
+    <p><span class="step-num">8</span>点「下一页」观察 URL 参数变化（后台打印 page=2）与表格数据切换；到第 3 页时「下一页」自动禁用。</p>
+</div>
+
+<h2 id="sec7">七、常见问题</h2>
+<div class="error">
+    <strong>点按钮没反应，控制台报 "Property xxx was accessed during render but is not defined"：</strong>模板上绑定的方法名与 script 中定义的不一致。本例曾用 <code>sendSingleGet</code> 调用，但 script 只定义了 <code>sendSingle</code>，导致点击完全无效。务必保证模板 <code>@click</code> 引用的函数真实存在。
+</div>
+<div class="warning">
+    <strong>请求失败 / 网络错误：</strong>先确认后台 8080 已启动；H5 跨域需后台 CORS 放行；真机或小程序要把 <code>baseUrl</code> 里的 <code>localhost</code> 改成电脑局域网 IP，并保证手机与电脑同网段、电脑防火墙放行 8080。
+</div>
+<div class="warning">
+    <strong>后台中文打印乱码：</strong>在 <code>pom.xml</code> 加 <code>project.build.sourceEncoding=UTF-8</code>，并确认 IDEA 控制台编码为 UTF-8。这是源文件编码与编译编码不一致导致的，与前端无关。
+</div>
+<div class="note">
+    <strong>页面跳转失效：</strong>本项目早期用 <code>&lt;navigator&gt;</code> 组件，在 H5 下渲染成 history 形式链接但页面跑 hash 路由，点击不跳转。已统一改为 <code>&lt;view @click&gt;</code> + <code>uni.navigateTo</code>。写新入口时沿用这一方式。
+</div>
+
+<h2 id="sec8">八、练习任务</h2>
+<ol>
+    <li>在后台新增接口 <code>GET /api/sum?a=1&amp;b=2</code>，返回两数之和；在页面加一个卡片调用并展示结果。</li>
+    <li>给表格增加<strong>新增行</strong>功能：调用 <code>POST /api/users/add</code>，成功后刷新表格。（后台接口已提供）</li>
+    <li>给表格增加<strong>按姓名搜索</strong>：新增后台接口按 name 模糊查询，前端加搜索框与按钮。</li>
+    <li>把每页条数 <code>pageSize</code> 做成下拉可选（5 / 10 / 20），切换后重新拉取第一页。</li>
+    <li>把 <code>baseUrl</code> 抽到 <code>manifest.json</code> 或独立配置文件，实现开发/生产环境切换。</li>
+</ol>
+
+<h2 id="sec9">九、自查清单</h2>
+<p class="note">点击可勾选，浏览器会记住勾选状态。</p>
+<ul class="checklist" id="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">后台能在 IDEA 中启动，访问 /api/health 返回 code=200</label></li>
+    <li><input type="checkbox" id="c2"><label for="c2">H5 首页第 07 项能正常进入交互页</label></li>
+    <li><input type="checkbox" id="c3"><label for="c3">GET / POST 单值发送都能显示后台加工结果</label></li>
+    <li><input type="checkbox" id="c4"><label for="c4">集合接口能加载出 12 条数据</label></li>
+    <li><input type="checkbox" id="c5"><label for="c5">表格可以横向滑动查看所有列</label></li>
+    <li><input type="checkbox" id="c6"><label for="c6">行编辑保存成功后数据确实更新，且后台打印了参数</label></li>
+    <li><input type="checkbox" id="c7"><label for="c7">分页切换正常，边界处按钮自动禁用</label></li>
+    <li><input type="checkbox" id="c8"><label for="c8">能说清 request() 封装的两层错误检查分别检查什么</label></li>
+</ul>
+
+<div class="footer">Vue ↔ Spring 交互教学大纲 · 配套 my-uni-project 与 UniappSpring 项目使用</div>
+</main>
+</div>
+
+<script>
+// 代码 tab 切换
+document.querySelectorAll('.tabs button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+        var group = btn.parentElement;
+        group.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        var panels = group.parentElement.querySelectorAll('.tab-panel');
+        panels.forEach(function(p){ p.classList.remove('active'); });
+        var target = document.getElementById(btn.dataset.tab);
+        if (target) target.classList.add('active');
+    });
+});
+// 目录高亮：滚动时标记当前章节
+var links = document.querySelectorAll('.sidebar a');
+var sections = Array.prototype.slice.call(document.querySelectorAll('h2[id], h3[id]'));
+window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var current = '';
+    sections.forEach(function(s){ if (s.offsetTop <= pos) current = s.id; });
+    links.forEach(function(a){
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+});
+// 清单勾选状态持久化
+var list = document.getElementById('checklist');
+list.querySelectorAll('input').forEach(function(box){
+    var saved = localStorage.getItem('vs-check-' + box.id);
+    if (saved === '1') { box.checked = true; box.parentElement.classList.add('done'); }
+    box.addEventListener('change', function(){
+        localStorage.setItem('vs-check-' + box.id, box.checked ? '1' : '0');
+        box.parentElement.classList.toggle('done', box.checked);
+    });
+});
+</script>
+</body>
+</html>

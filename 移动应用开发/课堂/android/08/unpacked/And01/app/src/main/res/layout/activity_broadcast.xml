@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="📡 广播接收器演示"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="5dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="自动监听网络状态变化（Logcat查看）"
+        android:textSize="14sp"
+        android:textColor="#888"
+        android:layout_marginBottom="30dp" />
+
+    <Button
+        android:id="@+id/btn_send_custom"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="📢 发送自定义广播" />
+
+    <Button
+        android:id="@+id/btn_go_custom"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="🔙 跳转到 CustomBroadcastActivity（接收方）"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#4CAF50" />
+
+</LinearLayout>

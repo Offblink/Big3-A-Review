@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第02章 Activity组件与页面通信 - 详细版</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; }
+        h3 { color: #16a085; margin-top: 30px; }
+        h4 { color: #7f8c8d; margin-top: 20px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 20px; border-radius: 5px; overflow-x: auto; }
+        code { font-family: 'Consolas', 'Monaco', monospace; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px; margin: 20px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 20px 0; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #3498db; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 8px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📖 第02章 Activity组件与页面通信 - 详细版</h1>
+
+        <div class="section">
+            <h2>一、Activity概述</h2>
+            <p>Activity是Android应用中最核心的四大组件之一，它代表一个用户界面屏幕。每个Activity都有一个对应的窗口，用于显示用户界面和处理用户交互。简单来说，Activity就是应用中的一个"页面"。</p>
+
+            <h3>1.1 Activity的作用</h3>
+            <ul>
+                <li><strong>展示用户界面</strong>：每个Activity对应一个屏幕，负责显示UI元素</li>
+                <li><strong>处理用户交互</strong>：接收并响应用户的点击、滑动等操作</li>
+                <li><strong>管理页面生命周期</strong>：Android系统通过回调方法管理Activity的创建、暂停、恢复和销毁</li>
+                <li><strong>实现页面跳转</strong>：通过Intent在不同Activity之间切换</li>
+            </ul>
+
+            <div class="note">
+                <strong>核心概念：</strong>一个Android应用通常由多个Activity组成，用户可以通过Activity之间的跳转来完成不同的功能。应用启动时会显示第一个Activity，称为"启动Activity"或"主Activity"。
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>二、Activity生命周期</h2>
+            <p>Activity的生命周期是指Activity从创建到销毁的整个过程。Android系统通过一系列回调方法来通知Activity状态的变化，开发者可以重写这些方法来执行相应的操作。</p>
+
+            <h3>2.1 生命周期状态</h3>
+            <table>
+                <tr>
+                    <th>状态</th>
+                    <th>描述</th>
+                    <th>可见性</th>
+                    <th>可交互</th>
+                </tr>
+                <tr>
+                    <td><strong>Running（运行中）</strong></td>
+                    <td>Activity在前台，获得用户焦点</td>
+                    <td>✅ 可见</td>
+                    <td>✅ 可交互</td>
+                </tr>
+                <tr>
+                    <td><strong>Paused（暂停）</strong></td>
+                    <td>Activity失去焦点，但仍然可见（如弹出对话框）</td>
+                    <td>✅ 可见</td>
+                    <td>❌ 不可交互</td>
+                </tr>
+                <tr>
+                    <td><strong>Stopped（停止）</strong></td>
+                    <td>Activity完全不可见，但仍在内存中</td>
+                    <td>❌ 不可见</td>
+                    <td>❌ 不可交互</td>
+                </tr>
+                <tr>
+                    <td><strong>Destroyed（销毁）</strong></td>
+                    <td>Activity被销毁，内存被回收</td>
+                    <td>❌ 不可见</td>
+                    <td>❌ 不可交互</td>
+                </tr>
+            </table>
+
+            <h3>2.2 生命周期回调方法</h3>
+            <div class="lifecycle">
+                <div class="lifecycle-method">onCreate()</div>
+                <div class="lifecycle-method">onStart()</div>
+                <div class="lifecycle-method">onResume()</div>
+                <div class="lifecycle-method">onPause()</div>
+                <div class="lifecycle-method">onStop()</div>
+                <div class="lifecycle-method">onDestroy()</div>
+                <div class="lifecycle-method">onRestart()</div>
+            </div>
+
+            <table>
+                <tr>
+                    <th>方法</th>
+                    <th>调用时机</th>
+                    <th>典型操作</th>
+                </tr>
+                <tr>
+                    <td><code>onCreate()</code></td>
+                    <td>Activity首次创建时调用</td>
+                    <td>初始化界面、绑定数据、创建视图</td>
+                </tr>
+                <tr>
+                    <td><code>onStart()</code></td>
+                    <td>Activity变为可见时调用</td>
+                    <td>开始动画、注册广播接收器</td>
+                </tr>
+                <tr>
+                    <td><code>onResume()</code></td>
+                    <td>Activity获得焦点，可交互时调用</td>
+                    <td>恢复暂停的操作、开始相机预览</td>
+                </tr>
+                <tr>
+                    <td><code>onPause()</code></td>
+                    <td>Activity失去焦点时调用</td>
+                    <td>保存草稿、暂停动画、释放资源</td>
+                </tr>
+                <tr>
+                    <td><code>onStop()</code></td>
+                    <td>Activity完全不可见时调用</td>
+                    <td>保存用户数据、释放耗资源</td>
+                </tr>
+                <tr>
+                    <td><code>onDestroy()</code></td>
+                    <td>Activity被销毁前调用</td>
+                    <td>释放所有资源、取消网络请求</td>
+                </tr>
+                <tr>
+                    <td><code>onRestart()</code></td>
+                    <td>Activity从停止状态重新启动时调用</td>
+                    <td>重新初始化已停止时释放的资源</td>
+                </tr>
+            </table>
+
+            <h3>2.3 生命周期流程图</h3>
+            <pre><code>                    ┌─────────────────────────────────────┐
+                    │           应用启动                    │
+                    └──────────────┬──────────────────────┘
+                                   │
+                                   ▼
+                    ┌─────────────────────────────────────┐
+                    │          onCreate()                  │
+                    │    （初始化界面、绑定数据）           │
+                    └──────────────┬──────────────────────┘
+                                   │
+                                   ▼
+                    ┌─────────────────────────────────────┐
+                    │           onStart()                  │
+                    │      （Activity变为可见）             │
+                    └──────────────┬──────────────────────┘
+                                   │
+                                   ▼
+                    ┌─────────────────────────────────────┐
+                    │          onResume()                  │
+                    │   （获得焦点，可与用户交互）          │
+                    └──────────────┬──────────────────────┘
+                                   │
+                    ┌──────────────┴──────────────────────┐
+                    │                                     │
+                    ▼                                     ▼
+        ┌─────────────────────┐             ┌─────────────────────┐
+        │      onPause()      │             │      onStop()       │
+        │   （失去焦点）       │             │   （完全不可见）     │
+        └──────────┬──────────┘             └──────────┬──────────┘
+                   │                                   │
+                   ▼                                   ▼
+        ┌─────────────────────┐             ┌─────────────────────┐
+        │      onResume()     │             │     onRestart()     │
+        │   （重新获得焦点）   │             │   （重新启动）       │
+        └─────────────────────┘             └──────────┬──────────┘
+                                                       │
+                                                       ▼
+                                            ┌─────────────────────┐
+                                            │      onStart()      │
+                                            └─────────────────────┘
+
+                    │
+                    ▼
+        ┌─────────────────────┐
+        │     onDestroy()     │
+        │   （Activity销毁）   │
+        └─────────────────────┘</code></pre>
+
+            <div class="warning">
+                <strong>注意事项：</strong>
+                <ul>
+                    <li>onCreate() 方法中不要执行耗时操作，否则会导致启动延迟</li>
+                    <li>onPause() 方法应尽量快速执行，因为新Activity启动时需要等待此方法完成</li>
+                    <li>在 onStop() 中释放资源可以提高系统性能</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>三、Activity的创建与注册</h2>
+
+            <h3>3.1 创建Activity</h3>
+            <p>在Android Studio中创建Activity有两种方式：</p>
+
+            <h4>方式1：使用向导创建（推荐）</h4>
+            <ol>
+                <li>右键点击包名 → New → Activity → Empty Views Activity</li>
+                <li>输入Activity名称，如 <code>SecondActivity</code></li>
+                <li>选择布局文件名，如 <code>activity_second</code></li>
+                <li>点击Finish完成创建</li>
+            </ol>
+
+            <h4>方式2：手动创建</h4>
+            <pre><code>public class SecondActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // 设置布局文件
+        setContentView(R.layout.activity_second);
+        
+        // 初始化界面元素
+        TextView tvTitle = findViewById(R.id.tv_title);
+        tvTitle.setText("这是第二个Activity");
+    }
+}</code></pre>
+
+            <h3>3.2 在AndroidManifest中注册</h3>
+            <p>所有Activity都必须在 <code>AndroidManifest.xml</code> 中注册才能使用：</p>
+            <pre><code>&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.and01"&gt;
+
+    &lt;application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.AppCompat.Light.DarkActionBar"&gt;
+        
+        &lt;!-- 主Activity（启动Activity）--&gt;
+        &lt;activity
+            android:name=".MainActivity"
+            android:exported="true"&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name="android.intent.action.MAIN" /&gt;
+                &lt;category android:name="android.intent.category.LAUNCHER" /&gt;
+            &lt;/intent-filter&gt;
+        &lt;/activity&gt;
+        
+        &lt;!-- 其他Activity --&gt;
+        &lt;activity
+            android:name=".SecondActivity"
+            android:exported="false" /&gt;
+            
+    &lt;/application&gt;
+&lt;/manifest&gt;</code></pre>
+
+            <div class="tip">
+                <strong>android:exported属性说明：</strong>
+                <ul>
+                    <li><code>android:exported="true"</code>：表示该Activity可以被其他应用调用</li>
+                    <li><code>android:exported="false"</code>：表示该Activity只能在应用内部调用</li>
+                    <li>如果Activity配置了 intent-filter，则必须显式设置 exported 属性</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>四、Intent页面跳转</h2>
+            <p>Intent是Android中用于组件间通信的消息对象。通过Intent可以实现Activity之间的跳转、数据传递和启动服务等操作。</p>
+
+            <h3>4.1 显式Intent</h2>
+            <p>显式Intent明确指定要启动的目标Activity类名，通常用于应用内部的页面跳转。</p>
+            <pre><code>// 方式1：直接指定目标Activity类
+Intent intent = new Intent(CurrentActivity.this, TargetActivity.class);
+startActivity(intent);
+
+// 方式2：使用setClass方法
+Intent intent = new Intent();
+intent.setClass(CurrentActivity.this, TargetActivity.class);
+startActivity(intent);
+
+// 方式3：使用setComponent方法
+Intent intent = new Intent();
+intent.setComponent(new ComponentName(CurrentActivity.this, TargetActivity.class));
+startActivity(intent);</code></pre>
+
+            <h3>4.2 隐式Intent</h3>
+            <p>隐式Intent不明确指定目标组件，而是通过设置Action、Category、Data等属性，让系统自动匹配合适的组件。常用于调用系统功能。</p>
+            <pre><code>// 打开网页浏览器
+Intent intent = new Intent(Intent.ACTION_VIEW, 
+    Uri.parse("https://developer.android.com"));
+startActivity(intent);
+
+// 拨打电话
+Intent intent = new Intent(Intent.ACTION_DIAL, 
+    Uri.parse("tel:10086"));
+startActivity(intent);
+
+// 发送短信
+Intent intent = new Intent(Intent.ACTION_SENDTO, 
+    Uri.parse("smsto:10086"));
+intent.putExtra("sms_body", "你好");
+startActivity(intent);
+
+// 发送邮件
+Intent intent = new Intent(Intent.ACTION_SENDTO);
+intent.setData(Uri.parse("mailto:"));
+intent.putExtra(Intent.EXTRA_EMAIL, "test@example.com");
+intent.putExtra(Intent.EXTRA_SUBJECT, "测试邮件");
+intent.putExtra(Intent.EXTRA_TEXT, "邮件内容");
+startActivity(intent);</code></pre>
+
+            <h3>4.3 Intent过滤器</h3>
+            <p>在AndroidManifest.xml中可以为Activity配置Intent过滤器，使其能够响应隐式Intent：</p>
+            <pre><code>&lt;activity
+    android:name=".WebBrowserActivity"
+    android:exported="true"&gt;
+    &lt;intent-filter&gt;
+        &lt;action android:name="android.intent.action.VIEW" /&gt;
+        &lt;category android:name="android.intent.category.DEFAULT" /&gt;
+        &lt;data android:scheme="http" /&gt;
+        &lt;data android:scheme="https" /&gt;
+    &lt;/intent-filter&gt;
+&lt;/activity&gt;</code></pre>
+
+            <div class="warning">
+                <strong>安全提示：</strong>使用隐式Intent调用系统功能时，应使用try-catch捕获ActivityNotFoundException，避免应用崩溃。
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>五、Activity间数据传递</h2>
+
+            <h3>5.1 使用putExtra传递基本数据</h3>
+            <pre><code>// 发送方（FirstActivity）
+Intent intent = new Intent(FirstActivity.this, SecondActivity.class);
+intent.putExtra("username", "张三");
+intent.putExtra("age", 20);
+intent.putExtra("score", 95.5);
+intent.putExtra("isVip", true);
+startActivity(intent);
+
+// 接收方（SecondActivity）
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_second);
+    
+    Intent intent = getIntent();
+    String username = intent.getStringExtra("username");
+    int age = intent.getIntExtra("age", 0);  // 默认值为0
+    double score = intent.getDoubleExtra("score", 0.0);
+    boolean isVip = intent.getBooleanExtra("isVip", false);
+    
+    TextView tvInfo = findViewById(R.id.tv_info);
+    tvInfo.setText("用户名: " + username + "\n年龄: " + age);
+}</code></pre>
+
+            <h3>5.2 使用Bundle传递数据</h3>
+            <pre><code>// 发送方
+Bundle bundle = new Bundle();
+bundle.putString("name", "李四");
+bundle.putInt("age", 25);
+bundle.putStringArray("hobbies", new String[]{"阅读", "游泳", "编程"});
+
+Intent intent = new Intent(this, SecondActivity.class);
+intent.putExtras(bundle);
+startActivity(intent);
+
+// 接收方
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_second);
+    
+    Bundle bundle = getIntent().getExtras();
+    if (bundle != null) {
+        String name = bundle.getString("name");
+        int age = bundle.getInt("age");
+        String[] hobbies = bundle.getStringArray("hobbies");
+        
+        StringBuilder sb = new StringBuilder();
+        sb.append("姓名: ").append(name).append("\n");
+        sb.append("年龄: ").append(age).append("\n");
+        sb.append("爱好: ");
+        for (String hobby : hobbies) {
+            sb.append(hobby).append(" ");
+        }
+        
+        TextView tvInfo = findViewById(R.id.tv_info);
+        tvInfo.setText(sb.toString());
+    }
+}</code></pre>
+
+            <h3>5.3 传递Serializable对象</h3>
+            <pre><code>// 定义可序列化的实体类
+public class User implements Serializable {
+    private String name;
+    private int age;
+    private String email;
+    
+    public User(String name, int age, String email) {
+        this.name = name;
+        this.age = age;
+        this.email = email;
+    }
+    
+    // Getter和Setter方法
+    public String getName() { return name; }
+    public int getAge() { return age; }
+    public String getEmail() { return email; }
+}
+
+// 发送方
+User user = new User("王五", 30, "wangwu@example.com");
+Intent intent = new Intent(this, SecondActivity.class);
+intent.putExtra("user", user);
+startActivity(intent);
+
+// 接收方
+User user = (User) getIntent().getSerializableExtra("user");
+if (user != null) {
+    TextView tvInfo = findViewById(R.id.tv_info);
+    tvInfo.setText("姓名: " + user.getName() + 
+                   "\n年龄: " + user.getAge() + 
+                   "\n邮箱: " + user.getEmail());
+}</code></pre>
+
+            <div class="note">
+                <strong>Serializable vs Parcelable：</strong>
+                <ul>
+                    <li><strong>Serializable</strong>：Java标准序列化方式，使用简单但性能较差</li>
+                    <li><strong>Parcelable</strong>：Android专用序列化方式，性能更好但实现较复杂</li>
+                    <li>对于简单数据传递，推荐使用Serializable；对于大量数据或频繁传递，推荐使用Parcelable</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>六、Activity数据回传</h2>
+            <p>在某些场景下，启动的Activity需要返回数据给调用方。例如：从相册选择图片返回给上一个页面。</p>
+
+            <h3>6.1 使用Activity Result API（推荐）</h3>
+            <pre><code>public class MainActivity extends AppCompatActivity {
+
+    // 注册Launcher
+    private final ActivityResultLauncher&lt;Intent&gt; editLauncher = 
+        registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), 
+            result -> {
+                if (result.getResultCode() == RESULT_OK) {
+                    Intent data = result.getData();
+                    if (data != null) {
+                        String name = data.getStringExtra("name");
+                        int age = data.getIntExtra("age", 0);
+                        
+                        // 处理返回的数据
+                        TextView tvResult = findViewById(R.id.tv_result);
+                        tvResult.setText("返回的数据: " + name + ", " + age);
+                    }
+                }
+            });
+    
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        
+        Button btnEdit = findViewById(R.id.btn_edit);
+        btnEdit.setOnClickListener(v -> {
+            Intent intent = new Intent(this, EditActivity.class);
+            intent.putExtra("current_name", "张三");
+            editLauncher.launch(intent);
+        });
+    }
+}
+
+// EditActivity（返回数据的Activity）
+public class EditActivity extends AppCompatActivity {
+    
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_edit);
+        
+        EditText etName = findViewById(R.id.et_name);
+        Button btnSubmit = findViewById(R.id.btn_submit);
+        
+        // 显示传入的数据
+        String currentName = getIntent().getStringExtra("current_name");
+        etName.setText(currentName);
+        
+        btnSubmit.setOnClickListener(v -> {
+            Intent resultIntent = new Intent();
+            resultIntent.putExtra("name", etName.getText().toString());
+            resultIntent.putExtra("age", 25);
+            setResult(RESULT_OK, resultIntent);
+            finish();  // 关闭当前Activity并返回数据
+        });
+    }
+}</code></pre>
+
+            <h3>6.2 使用startActivityForResult（旧方式，已废弃）</h3>
+            <pre><code>// 已废弃的方式，不推荐使用
+private static final int REQUEST_EDIT = 1;
+
+Intent intent = new Intent(this, EditActivity.class);
+startActivityForResult(intent, REQUEST_EDIT);
+
+@Override
+protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+    if (requestCode == REQUEST_EDIT && resultCode == RESULT_OK) {
+        String name = data.getStringExtra("name");
+        // 处理返回的数据
+    }
+}</code></pre>
+
+            <div class="warning">
+                <strong>废弃说明：</strong><code>startActivityForResult()</code> 和 <code>onActivityResult()</code> 已在API 29中被标记为废弃。推荐使用Activity Result API，它具有更好的生命周期管理和类型安全性。
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>七、Activity启动模式</h2>
+            <p>Activity的启动模式决定了Activity的创建和复用方式。可以通过在AndroidManifest.xml中设置 <code>launchMode</code> 属性来指定启动模式。</p>
+
+            <h3>7.1 四种启动模式</h3>
+            <table>
+                <tr>
+                    <th>启动模式</th>
+                    <th>说明</th>
+                    <th>使用场景</th>
+                </tr>
+                <tr>
+                    <td><strong>standard</strong>（默认）</td>
+                    <td>每次启动都会创建新的Activity实例</td>
+                    <td>大多数普通页面</td>
+                </tr>
+                <tr>
+                    <td><strong>singleTop</strong></td>
+                    <td>如果目标Activity已在栈顶，则复用；否则创建新实例</td>
+                    <td>通知详情页、搜索结果页</td>
+                </tr>
+                <tr>
+                    <td><strong>singleTask</strong></td>
+                    <td>整个应用中只存在一个实例，启动时会清除其上的Activity</td>
+                    <td>主页、登录页</td>
+                </tr>
+                <tr>
+                    <td><strong>singleInstance</strong></td>
+                    <td>单独存在于一个任务栈中，全局只有一个实例</td>
+                    <td>来电界面、闹钟提醒</td>
+                </tr>
+            </table>
+
+            <pre><code>&lt;activity
+    android:name=".MainActivity"
+    android:launchMode="singleTask"
+    android:exported="true"&gt;
+    &lt;intent-filter&gt;
+        &lt;action android:name="android.intent.action.MAIN" /&gt;
+        &lt;category android:name="android.intent.category.LAUNCHER" /&gt;
+    &lt;/intent-filter&gt;
+&lt;/activity&gt;</code></pre>
+        </div>
+
+        <div class="section">
+            <h2>八、Activity状态保存与恢复</h2>
+            <p>当Activity可能被系统销毁（如屏幕旋转、内存不足）时，可以通过以下方法保存和恢复状态：</p>
+
+            <pre><code>public class MainActivity extends AppCompatActivity {
+    
+    private String savedData;
+    
+    // 保存状态
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString("data_key", savedData);
+        outState.putInt("count", 100);
+    }
+    
+    // 恢复状态
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        
+        if (savedInstanceState != null) {
+            savedData = savedInstanceState.getString("data_key");
+            int count = savedInstanceState.getInt("count");
+            // 恢复UI状态
+        }
+    }
+}</code></pre>
+
+            <div class="tip">
+                <strong>最佳实践：</strong>
+                <ul>
+                    <li>在 onSaveInstanceState() 中保存重要的UI状态和用户数据</li>
+                    <li>在 onCreate() 和 onRestoreInstanceState() 中恢复保存的状态</li>
+                    <li>使用ViewModel来处理配置变更（如屏幕旋转）时的数据持久化</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>九、本章小结</h2>
+            <p>本章详细讲解了Android四大组件之一——Activity的核心知识：</p>
+            <ul>
+                <li>✅ Activity的基本概念和作用</li>
+                <li>✅ Activity生命周期的七个回调方法</li>
+                <li>✅ Activity的创建和注册方式</li>
+                <li>✅ 使用Intent进行显式和隐式页面跳转</li>
+                <li>✅ Activity间的数据传递（putExtra、Bundle、Serializable）</li>
+                <li>✅ Activity数据回传（Activity Result API）</li>
+                <li>✅ 四种Activity启动模式</li>
+                <li>✅ Activity状态保存与恢复</li>
+            </ul>
+
+            <div class="note">
+                <strong>学习建议：</strong>Activity是Android开发的基础，建议通过实践操作来加深理解。可以尝试完成本章的操作手册和案例练习，亲手实现页面跳转和数据传递功能。
+            </div>
+        
+    </div>
+</body>
+</html>

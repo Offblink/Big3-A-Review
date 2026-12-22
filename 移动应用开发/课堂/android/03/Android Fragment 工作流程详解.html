@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Android Fragment 工作流程详解</title>
+<style>
+  :root{
+    --ink:#161a20;
+    --ink-2:#3d4653;
+    --sub:#6b7684;
+    --line:#e4e8ef;
+    --line-2:#eef1f6;
+    --bg:#ffffff;
+    --surface:#f7f8fb;
+    --surface-2:#f1f4f9;
+
+    --accent:#2563eb;
+    --accent-soft:#eef4ff;
+    --accent-line:#c3d6fb;
+
+    --warn:#c2760a;
+    --warn-soft:#fff7e8;
+    --warn-line:#f3dcae;
+
+    --danger:#d33a2c;
+    --danger-soft:#fdf2f0;
+    --danger-line:#f5cdc6;
+
+    --ok:#0f8a5f;
+    --ok-soft:#edfbf5;
+    --ok-line:#bde9d6;
+
+    --violet:#7c3aed;
+    --violet-soft:#f5f0ff;
+    --violet-line:#ddd0fb;
+
+    --mark:#fff1a8;
+    --mark-2:#ffe066;
+
+    --radius:14px;
+    --mono:"JetBrains Mono","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Microsoft YaHei","PingFang SC",sans-serif;
+    font-size:16px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ============ 顶部进度条 ============ */
+  #progress{
+    position:fixed;top:0;left:0;height:3px;width:0;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    z-index:99;transition:width .1s linear;
+  }
+
+  /* ============ 封面 ============ */
+  .hero{
+    padding:64px 32px 44px;
+    background:
+      radial-gradient(900px 380px at 12% -10%, #e8f0ff 0%, rgba(232,240,255,0) 62%),
+      radial-gradient(700px 320px at 88% 0%, #f3ecff 0%, rgba(243,236,255,0) 58%),
+      var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{max-width:880px;margin:0 auto;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);background:var(--accent-soft);
+    border:1px solid var(--accent-line);
+    padding:6px 12px;border-radius:999px;margin-bottom:20px;
+  }
+  h1{
+    font-size:40px;line-height:1.25;margin:0 0 18px;
+    letter-spacing:-.02em;font-weight:800;
+  }
+  h1 .thin{color:var(--sub);font-weight:600;}
+  .tldr{
+    margin:0;font-size:17.5px;color:var(--ink-2);
+    background:#fff;border:1px solid var(--line);
+    border-left:5px solid var(--accent);
+    border-radius:var(--radius);
+    padding:20px 24px;
+    box-shadow:0 6px 22px rgba(22,26,32,.05);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+  .chip{
+    font-size:13px;font-weight:600;color:var(--ink-2);
+    background:var(--surface);border:1px solid var(--line);
+    padding:6px 13px;border-radius:999px;
+  }
+
+  /* ============ 布局 ============ */
+  .layout{
+    max-width:1240px;margin:0 auto;padding:0 32px;
+    display:grid;grid-template-columns:250px minmax(0,1fr);gap:56px;
+  }
+  .toc{position:sticky;top:28px;align-self:start;padding:34px 0 60px;}
+  .toc h4{
+    font-size:12px;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--sub);margin:0 0 14px;font-weight:700;
+  }
+  .toc a{
+    display:block;font-size:13.5px;color:var(--ink-2);text-decoration:none;
+    padding:6px 12px;border-radius:8px;border-left:2px solid transparent;
+    line-height:1.5;transition:.15s;
+  }
+  .toc a:hover{background:var(--surface);color:var(--accent);}
+  .toc a.active{
+    background:var(--accent-soft);color:var(--accent);
+    border-left-color:var(--accent);font-weight:650;
+  }
+  main{padding:34px 0 80px;min-width:0;}
+
+  /* ============ 标题 ============ */
+  h2{
+    font-size:26px;font-weight:800;letter-spacing:-.01em;
+    margin:64px 0 20px;padding-top:22px;border-top:1px solid var(--line);
+    display:flex;align-items:baseline;gap:14px;
+  }
+  h2 .num{
+    font-family:var(--mono);font-size:15px;font-weight:700;
+    color:#fff;background:var(--ink);
+    width:30px;height:30px;flex:0 0 30px;
+    display:inline-flex;align-items:center;justify-content:center;
+    border-radius:9px;transform:translateY(-2px);
+  }
+  h2:first-of-type{margin-top:12px;}
+  h3{
+    font-size:19px;font-weight:750;margin:38px 0 14px;
+    letter-spacing:-.005em;
+  }
+  h4{font-size:16px;font-weight:700;margin:26px 0 10px;}
+  p{margin:14px 0;color:var(--ink-2);}
+  strong{color:var(--ink);font-weight:700;}
+
+  /* ============ 行内强调 ============ */
+  mark{
+    background:linear-gradient(180deg,rgba(255,224,102,0) 42%,var(--mark) 42%);
+    color:var(--ink);font-weight:650;
+    padding:0 2px;border-radius:3px;
+  }
+  mark.strong{background:linear-gradient(180deg,rgba(255,224,102,0) 8%,var(--mark-2) 8%);}
+  code{
+    font-family:var(--mono);font-size:.875em;
+    background:var(--surface-2);border:1px solid var(--line);
+    color:#1c4ed8;padding:1.5px 6px;border-radius:6px;
+    white-space:nowrap;
+  }
+  .kv{font-family:var(--mono);font-size:.9em;font-weight:700;color:var(--danger);}
+
+  /* ============ 要点卡（章节一句话结论） ============ */
+  .keyline{
+    margin:20px 0 24px;
+    background:linear-gradient(90deg,var(--accent-soft),#fff 78%);
+    border:1px solid var(--accent-line);
+    border-left:5px solid var(--accent);
+    border-radius:var(--radius);
+    padding:16px 20px;color:var(--ink);
+    font-size:16px;
+  }
+  .keyline .tag{
+    display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;
+    color:var(--accent);background:#fff;border:1px solid var(--accent-line);
+    padding:2px 8px;border-radius:6px;margin-right:10px;vertical-align:2px;
+  }
+
+  /* ============ 提示框 ============ */
+  .callout{
+    margin:22px 0;border-radius:var(--radius);
+    padding:16px 20px 16px 18px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .callout .ico{
+    flex:0 0 26px;height:26px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:800;color:#fff;line-height:1;
+  }
+  .callout .body{min-width:0;}
+  .callout .body p{margin:0;color:var(--ink-2);}
+  .callout .body p + p{margin-top:8px;}
+  .callout .ct{font-weight:800;color:var(--ink);display:block;margin-bottom:4px;}
+
+  .callout.warn{background:var(--warn-soft);border-color:var(--warn-line);}
+  .callout.warn .ico{background:var(--warn);}
+  .callout.warn .ct{color:#9a5a00;}
+
+  .callout.danger{background:var(--danger-soft);border-color:var(--danger-line);}
+  .callout.danger .ico{background:var(--danger);}
+  .callout.danger .ct{color:#a82a1e;}
+
+  .callout.tip{background:var(--ok-soft);border-color:var(--ok-line);}
+  .callout.tip .ico{background:var(--ok);}
+  .callout.tip .ct{color:#0a6b4a;}
+
+  .callout.note{background:var(--violet-soft);border-color:var(--violet-line);}
+  .callout.note .ico{background:var(--violet);}
+  .callout.note .ct{color:#5b21b6;}
+
+  /* ============ 核心要点总卡 ============ */
+  .takeaways{
+    margin:26px 0 8px;
+    border:1px solid var(--line);border-radius:18px;
+    background:linear-gradient(180deg,#fbfcff,#fff);
+    padding:8px 26px 20px;
+    box-shadow:0 10px 30px rgba(22,26,32,.045);
+  }
+  .takeaways > .th{
+    display:flex;align-items:center;gap:10px;
+    margin:18px 0 6px;font-size:15px;font-weight:800;letter-spacing:.02em;
+  }
+  .takeaways > .th .dot{
+    width:9px;height:9px;border-radius:50%;background:var(--danger);
+    box-shadow:0 0 0 4px var(--danger-soft);
+  }
+  ol.tk{list-style:none;counter-reset:tk;margin:6px 0 0;padding:0;}
+  ol.tk li{
+    counter-increment:tk;position:relative;
+    padding:13px 0 13px 46px;
+    border-top:1px dashed var(--line-2);
+    color:var(--ink-2);font-size:15.4px;
+  }
+  ol.tk li:first-child{border-top:0;}
+  ol.tk li::before{
+    content:counter(tk,decimal-leading-zero);
+    position:absolute;left:0;top:13px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;
+    color:var(--accent);background:var(--accent-soft);
+    border:1px solid var(--accent-line);
+    width:30px;height:22px;line-height:20px;text-align:center;
+    border-radius:7px;
+  }
+
+  /* ============ 表格 ============ */
+  .tw{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:var(--radius);}
+  table{border-collapse:collapse;width:100%;font-size:14.6px;background:#fff;}
+  thead th{
+    background:var(--surface-2);color:var(--ink);
+    text-align:left;font-weight:750;font-size:13.4px;
+    letter-spacing:.03em;
+    padding:12px 16px;border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:12px 16px;border-bottom:1px solid var(--line-2);
+    color:var(--ink-2);vertical-align:top;line-height:1.7;
+  }
+  tbody tr:last-child td{border-bottom:0;}
+  tbody tr:hover td{background:#fafbfe;}
+  tbody td:first-child{color:var(--ink);font-weight:600;}
+  .tw.trap tbody td:first-child{color:var(--danger);font-weight:650;}
+  .tw.trap tbody td:last-child{color:#0a6b4a;font-weight:600;}
+  .tw.pick tbody tr.hl td{background:var(--ok-soft);}
+  .tw.pick tbody tr.hl td:first-child{color:var(--ok);}
+
+  /* ============ 代码块 ============ */
+  .code{
+    margin:20px 0;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;background:#fbfcfe;
+  }
+  .code .bar{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 14px;background:var(--surface-2);
+    border-bottom:1px solid var(--line);
+  }
+  .code .bar .dots{display:flex;gap:5px;}
+  .code .bar .dots i{width:9px;height:9px;border-radius:50%;background:#d7dce6;display:block;}
+  .code .bar span{font-family:var(--mono);font-size:12px;color:var(--sub);}
+  .code pre{
+    margin:0;padding:16px 18px;overflow-x:auto;
+    font-family:var(--mono);font-size:13.2px;line-height:1.75;
+    color:#252c37;
+  }
+  .code pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre;}
+  .k{color:#a626a4;}          /* 关键字 */
+  .s{color:#b45309;}          /* 字符串 */
+  .c{color:#8a94a6;font-style:italic;}   /* 注释 */
+  .f{color:#1c4ed8;}          /* 函数/调用 */
+  .t{color:#0e7490;}          /* 类型 */
+  .p{color:#7c3aed;}          /* 属性 */
+  .hl-line{
+    display:block;margin:0 -18px;padding:0 18px;
+    background:#fff6d6;border-left:3px solid #f0b429;
+  }
+  .hl-line.warnbg{background:var(--danger-soft);border-left-color:var(--danger);}
+
+  /* ============ 阶段卡 ============ */
+  .stages{position:relative;margin:26px 0 10px;padding-left:0;}
+  .stage{
+    position:relative;
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:#fff;padding:20px 22px 20px 60px;
+    margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(22,26,32,.035);
+  }
+  .stage .badge{
+    position:absolute;left:18px;top:20px;
+    width:30px;height:30px;border-radius:9px;
+    background:var(--ink);color:#fff;
+    font-family:var(--mono);font-weight:700;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stage.hot .badge{background:var(--danger);}
+  .stage.hot{border-color:var(--danger-line);background:linear-gradient(180deg,#fffdfd,#fff);}
+  .stage h4{margin:2px 0 8px;font-size:16.5px;font-weight:780;}
+  .stage h4 em{
+    font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+    color:var(--danger);background:var(--danger-soft);
+    border:1px solid var(--danger-line);border-radius:6px;
+    padding:2px 7px;margin-left:8px;vertical-align:2px;
+  }
+  .stage p{margin:8px 0;font-size:15px;}
+  .stage .code,.stage .tw{margin:14px 0 6px;}
+
+  /* ============ 双层生命周期图 ============ */
+  .dual{
+    margin:24px 0;border:1px solid var(--line);border-radius:var(--radius);
+    background:#fff;padding:22px;
+  }
+  .dual .dual-title{font-size:13px;font-weight:750;color:var(--sub);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;}
+  .layer{
+    border:2px solid var(--accent-line);border-radius:12px;
+    background:var(--accent-soft);
+    padding:14px 16px 16px;
+  }
+  .layer > .lname{
+    font-size:13px;font-weight:800;color:var(--accent);
+    font-family:var(--mono);margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .layer > .lname b{color:var(--ink);font-family:inherit;font-weight:700;}
+  .layer.inner{
+    border-color:var(--warn-line);background:#fff;
+    margin-top:6px;
+  }
+  .layer.inner > .lname{color:var(--warn);}
+  .layer .desc{font-size:13.5px;color:var(--ink-2);line-height:1.7;}
+  .chain{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .pill{
+    font-family:var(--mono);font-size:12.4px;font-weight:600;
+    padding:5px 11px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);color:var(--ink-2);
+  }
+  .pill.i{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent);}
+  .pill.v{border-color:var(--warn-line);background:var(--warn-soft);color:var(--warn);}
+  .pill.arrow{background:none;border:0;color:#c3c9d4;padding:5px 0;}
+
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:12.8px;color:var(--sub);}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:1px;}
+
+  /* ============ 清单 ============ */
+  .check{list-style:none;margin:20px 0;padding:0;}
+  .check li{
+    position:relative;padding:11px 0 11px 36px;
+    border-bottom:1px dashed var(--line-2);
+    color:var(--ink-2);font-size:15.2px;
+  }
+  .check li:last-child{border-bottom:0;}
+  .check li::before{
+    content:"✓";position:absolute;left:0;top:11px;
+    width:20px;height:20px;border-radius:6px;
+    background:var(--ok-soft);border:1px solid var(--ok-line);
+    color:var(--ok);font-weight:800;font-size:12px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .check li b{color:var(--ink);}
+
+  /* ============ 元信息 ============ */
+  .meta{
+    margin-top:56px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--surface);padding:20px 24px;
+  }
+  .meta h4{margin:0 0 12px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);}
+  .meta dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:8px 16px;font-size:14.4px;}
+  .meta dt{color:var(--sub);}
+  .meta dd{margin:0;color:var(--ink-2);}
+
+  footer{
+    border-top:1px solid var(--line);padding:26px 32px 40px;
+    text-align:center;color:var(--sub);font-size:13px;
+  }
+
+  /* ============ 响应式 ============ */
+  @media (max-width:1000px){
+    .layout{grid-template-columns:minmax(0,1fr);gap:0;padding:0 20px;}
+    .toc{
+      position:static;padding:24px 0 0;border-bottom:1px solid var(--line);
+      margin-bottom:8px;
+    }
+    .toc nav{display:flex;flex-wrap:wrap;gap:6px;}
+    .toc a{padding:5px 10px;border-left:0;border:1px solid var(--line);border-radius:999px;font-size:12.5px;}
+    .toc a.active{border-color:var(--accent-line);}
+    .hero{padding:44px 20px 34px;}
+    h1{font-size:29px;}
+    h2{font-size:22px;}
+    .code pre{font-size:12.2px;}
+    .stage{padding:62px 18px 18px;padding-left:18px;}
+    .stage .badge{top:18px;}
+    .meta dl{grid-template-columns:1fr;}
+  }
+
+  @media print{
+    #progress,.toc{display:none;}
+    .layout{display:block;padding:0;}
+    body{font-size:11.5pt;line-height:1.7;}
+    .hero{padding:0 0 18pt;border:0;background:none;}
+    h1{font-size:22pt;}
+    h2{page-break-after:avoid;margin-top:24pt;}
+    .stage,.callout,.tw,.code,.dual,.takeaways{page-break-inside:avoid;}
+    .code pre{white-space:pre-wrap;word-break:break-word;}
+    mark{background:var(--mark);}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Android · 技术教程</div>
+    <h1>Android Fragment 工作流程详解<br><span class="thin">从挂载到销毁的完整链路</span></h1>
+    <p class="tldr">
+      <strong>TL;DR</strong> —— Fragment 的工作流程可以压缩成一句话：你定义它 → 宿主给它一个容器 → <code>FragmentManager</code> 用它的事务把它挂上去 → 它开始走生命周期。真正容易出错的地方，<mark class="strong">全在「事务是异步的」和「视图生命周期与实例生命周期不同步」这两点上</mark>。
+    </p>
+    <div class="chips">
+      <span class="chip">AndroidX Fragment 1.8.x</span>
+      <span class="chip">fragment-ktx 1.2.0+</span>
+      <span class="chip">Navigation 2.8.x</span>
+      <span class="chip">面向中级开发者</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc">
+    <h4>目录</h4>
+    <nav>
+      <a href="#s-tk">五条核心要点</a>
+      <a href="#s1">一、三个角色，各管一段</a>
+      <a href="#s2">二、完整工作流程：五个阶段</a>
+      <a href="#s3">三、两层生命周期</a>
+      <a href="#s4">四、回退栈的工作方式</a>
+      <a href="#s5">五、状态保存与重建</a>
+      <a href="#s6">六、高频问题排查表</a>
+      <a href="#s7">七、现代实践：Navigation</a>
+      <a href="#s8">八、最佳实践清单</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <section id="s-tk">
+      <div class="takeaways">
+        <div class="th"><span class="dot"></span>如果只记五件事</div>
+        <ol class="tk">
+          <li><strong>Fragment 必须有容器。</strong><mark>没有容器 View，<code>add</code> 与 <code>replace</code> 都无处落脚</mark>，宿主 XML 里那个空的 <code>FrameLayout</code> 不是可选项。</li>
+          <li><strong><code>commit()</code> 是入队，不是执行。</strong>真正的执行发生在主线程的下一次调度，所以 <mark>commit 之后立刻取 View 常拿到 null</mark>。</li>
+          <li><strong>生命周期是两层嵌套。</strong><code>replace</code> 并压入回退栈时，<mark>被替换者只销毁视图层，实例层还活着</mark>——这是最多崩溃与泄漏的源头。</li>
+          <li><strong>视图初始化放 <code>onViewCreated</code>，清理放 <code>onDestroyView</code>。</strong>漏掉后者就是内存泄漏，<code>_binding = null</code> 是必写项。</li>
+          <li><strong>加 Fragment 前判断 <code>savedInstanceState == null</code>。</strong>否则旋转屏幕后会出现两份 Fragment 叠加。Navigation 组件<em>没有</em>绕过这些陷阱，它只是把阶段 3、4 封装了一层。</li>
+        </ol>
+      </div>
+    </section>
+
+    <h2 id="s1"><span class="num">一</span>三个角色，各管一段</h2>
+
+    <p>理解 Fragment 的流程，先要分清三个角色各自负责什么。很多「Fragment 怎么不动」的困惑，本质上都是把职责搞混了。</p>
+
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th style="width:26%">角色</th><th style="width:40%">职责</th><th>不负责</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fragment</td>
+            <td>描述界面的一部分与它的生命周期逻辑</td>
+            <td>不知道自己在屏幕的哪个位置，也不知道自己何时被显示</td>
+          </tr>
+          <tr>
+            <td>Activity（宿主）</td>
+            <td>提供容器（容器 View）与上下文</td>
+            <td>不直接操作 Fragment 的增删，除非你自己写代码</td>
+          </tr>
+          <tr>
+            <td>FragmentManager</td>
+            <td>记录所有 Fragment 的当前状态，管理事务、回退栈、状态保存</td>
+            <td>不关心业务逻辑</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="keyline">
+      <span class="tag">关键推论</span>Fragment <mark>不能凭空出现</mark>。它必须被放进宿主布局中一个具体的容器里，通常是一个空的 <code>FrameLayout</code>。
+    </div>
+
+    <div class="code">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>res/layout/activity_main.xml</span></div>
+      <pre><code><span class="c">&lt;!-- 落点：Fragment 的容器 --&gt;</span>
+&lt;<span class="t">FrameLayout</span>
+    <span class="p">android:id</span>=<span class="s">"@+id/container"</span>
+    <span class="p">android:layout_width</span>=<span class="s">"match_parent"</span>
+    <span class="p">android:layout_height</span>=<span class="s">"match_parent"</span> /&gt;</code></pre>
+    </div>
+
+    <h2 id="s2"><span class="num">二</span>完整工作流程：五个阶段</h2>
+
+    <div class="keyline">
+      <span class="tag">主线</span>定义子类 → 宿主提供容器 → 开启事务 → <mark>commit 入队后由主线程执行</mark> → 进入生命周期。
+    </div>
+
+    <div class="stages">
+      <div class="stage">
+        <div class="badge">1</div>
+        <h4>定义 Fragment 子类</h4>
+        <p>继承 <code>androidx.fragment.app.Fragment</code>，在 <code>onCreateView()</code> 中返回布局，在 <mark><code>onViewCreated()</code> 中做视图相关的初始化</mark>（绑定、监听器、观察数据）。</p>
+        <div class="code">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>HomeFragment.kt</span></div>
+          <pre><code><span class="k">class</span> <span class="t">HomeFragment</span> : <span class="t">Fragment</span>() {
+
+    <span class="k">private var</span> _binding: <span class="t">FragmentHomeBinding</span>? = <span class="k">null</span>
+    <span class="k">private val</span> binding <span class="k">get</span>() = _binding!!
+
+    <span class="k">override fun</span> <span class="f">onCreateView</span>(
+        inflater: <span class="t">LayoutInflater</span>,
+        container: <span class="t">ViewGroup</span>?,
+        savedInstanceState: <span class="t">Bundle</span>?
+    ): <span class="t">View</span> {
+        _binding = <span class="t">FragmentHomeBinding</span>.<span class="f">inflate</span>(inflater, container, <span class="k">false</span>)
+        <span class="k">return</span> binding.root
+    }
+
+    <span class="k">override fun</span> <span class="f">onViewCreated</span>(view: <span class="t">View</span>, savedInstanceState: <span class="t">Bundle</span>?) {
+        <span class="k">super</span>.<span class="f">onViewCreated</span>(view, savedInstanceState)
+        binding.button.<span class="f">setOnClickListener</span> { <span class="c">/* ... */</span> }   <span class="c">// 视图操作都放这里</span>
+    }
+
+    <span class="k">override fun</span> <span class="f">onDestroyView</span>() {
+        <span class="k">super</span>.<span class="f">onDestroyView</span>()
+<span class="hl-line">        _binding = <span class="k">null</span>          <span class="c">// 必须：否则泄漏整个视图树</span></span>    }
+}</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="ico">✓</div>
+          <div class="body">
+            <span class="ct">为什么是 onViewCreated</span>
+            <p><code>onCreateView</code> 只负责「造出 View 并返回」，此时 Fragment 还没走完视图挂载流程。某些场景（<code>DialogFragment</code>、子 Fragment 嵌套）下在此处绑定行为不可靠。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="badge">2</div>
+        <h4>宿主提供容器</h4>
+        <p>宿主 Activity 设置布局后，容器 View 就绪；随后由 <code>FragmentManager</code> 把 Fragment 挂上去。</p>
+        <div class="code">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>MainActivity.kt</span></div>
+          <pre><code><span class="k">override fun</span> <span class="f">onCreate</span>(savedInstanceState: <span class="t">Bundle</span>?) {
+    <span class="k">super</span>.<span class="f">onCreate</span>(savedInstanceState)
+    <span class="f">setContentView</span>(R.layout.activity_main)
+
+<span class="hl-line">    <span class="k">if</span> (savedInstanceState == <span class="k">null</span>) {          <span class="c">// 关键判断，别漏</span></span>        supportFragmentManager.<span class="f">commit</span> {
+            <span class="f">setReorderingAllowed</span>(<span class="k">true</span>)
+            <span class="f">replace</span>(R.id.container, <span class="t">HomeFragment</span>())
+        }
+    }
+}</code></pre>
+        </div>
+        <div class="callout danger">
+          <div class="ico">!</div>
+          <div class="body">
+            <span class="ct">最常见的「Fragment 重复叠加」就出在这里</span>
+            <p>配置变更（如旋转屏幕）或进程恢复时，系统会<strong>自动重建之前的所有 Fragment 并重新添加到 FragmentManager</strong>。不加判断再 add 一次，就会出现两个 <code>HomeFragment</code> 叠在一起。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="badge">3</div>
+        <h4>FragmentManager 开启事务</h4>
+        <p>事务是「<mark>一组 Fragment 操作的原子集合</mark>」。这里的 Kotlin 扩展 <code>commit { }</code> 等价于手动的 <code>beginTransaction()</code> + <code>commit()</code>。</p>
+        <div class="code">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>开启并提交事务</span></div>
+          <pre><code>supportFragmentManager.<span class="f">commit</span> {              <span class="c">// 等价 beginTransaction().apply{...}.commit()</span>
+    <span class="f">setReorderingAllowed</span>(<span class="k">true</span>)
+    <span class="f">replace</span>(R.id.container, <span class="t">DetailFragment</span>())
+    <span class="f">addToBackStack</span>(<span class="s">"detail"</span>)
+}</code></pre>
+        </div>
+        <p>事务里能做的操作主要有六种：</p>
+        <div class="tw">
+          <table>
+            <thead><tr><th style="width:30%">操作</th><th>含义</th></tr></thead>
+            <tbody>
+              <tr><td><code>add</code></td><td>把 Fragment 添加到容器（可叠加多个）</td></tr>
+              <tr><td><code>replace</code></td><td>清空容器内容后添加（等于 remove + add）</td></tr>
+              <tr><td><code>remove</code></td><td>从容器中移除</td></tr>
+              <tr><td><code>hide</code> / <code>show</code></td><td>隐藏 / 显示，<mark>视图树保留</mark></td></tr>
+              <tr><td><code>attach</code> / <code>detach</code></td><td>分离视图与实例（detach 会走销毁视图流程）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage hot">
+        <div class="badge">4</div>
+        <h4>commit() 入队与执行<em>最容易误解</em></h4>
+        <p><mark class="strong"><code>commit()</code> 不是立即执行，而是把事务放入 FragmentManager 的待执行队列</mark>，真正的执行发生在主线程的下一次调度（等 Activity 状态稳定后统一提交）。因此下面这段代码是不安全的：</p>
+        <div class="code">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>反例：commit 后立刻取 View</span></div>
+          <pre><code>supportFragmentManager.<span class="f">commit</span> {
+    <span class="f">replace</span>(R.id.container, <span class="t">HomeFragment</span>())
+}
+<span class="k">val</span> f = supportFragmentManager.<span class="f">findFragmentById</span>(R.id.container) <span class="k">as</span> <span class="t">HomeFragment</span>
+<span class="hl-line warnbg">f.<span class="f">updateData</span>()      <span class="c">// 可能崩溃或拿到旧状态：事务还没执行</span></span></code></pre>
+        </div>
+        <p>需要同步完成时，用 <code>commitNow { }</code>。二者的选择标准很清晰：</p>
+        <div class="tw pick">
+          <table>
+            <thead><tr><th style="width:32%">方法</th><th style="width:30%">执行时机</th><th>适用场景</th></tr></thead>
+            <tbody>
+              <tr class="hl"><td><code>commit { }</code></td><td>主线程下一帧异步执行</td><td>常规页面切换（<strong>默认选择</strong>）</td></tr>
+              <tr><td><code>commitNow { }</code></td><td>立即同步执行</td><td>紧接着要用到 Fragment 实例 / View 时</td></tr>
+              <tr><td><code>commitAllowingStateLoss()</code></td><td>异步，允许状态丢失</td><td>状态已保存但仍需提交（<mark>谨慎使用</mark>）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn">
+          <div class="ico">⚠</div>
+          <div class="body">
+            <span class="ct">两个不能同时用</span>
+            <p><code>commitNow</code> 不能与 <code>addToBackStack</code> 同时使用——后者需要异步执行来维护回退栈记录。<strong>同时使用会直接抛异常。</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="badge">5</div>
+        <h4>进入生命周期</h4>
+        <p>事务被执行时，Fragment 依次经历 <code>onAttach → onCreate → onCreateView → onViewCreated → onStart → onResume</code>，至此可见并可交互。<mark>销毁时严格逆序执行</mark>。</p>
+      </div>
+    </div>
+
+    <h2 id="s3"><span class="num">三</span>两层生命周期：最容易踩坑的地方</h2>
+
+    <div class="keyline">
+      <span class="tag">核心结构</span>Fragment 的生命周期是<mark class="strong">两层嵌套</mark>的，这一点和 Activity 差别很大。
+    </div>
+
+    <div class="dual">
+      <div class="dual-title">两层生命周期结构</div>
+      <div class="layer">
+        <div class="lname"><span>实例层 onAttach → onDetach</span><b>只要 FragmentManager 持有实例（如在回退栈里）就活着</b></div>
+        <div class="desc">覆盖「Fragment 对象存在」的整段时间，比视图长得多。</div>
+        <div class="layer inner">
+          <div class="lname"><span>视图层 onCreateView → onDestroyView</span><b>只覆盖「View 存在」的这段时间</b></div>
+          <div class="desc">View 被创建、挂载、销毁的全部过程都在这一层内。</div>
+        </div>
+        <div class="chain">
+          <span class="pill i">onAttach</span><span class="pill arrow">›</span>
+          <span class="pill i">onCreate</span><span class="pill arrow">›</span>
+          <span class="pill v">onCreateView</span><span class="pill arrow">›</span>
+          <span class="pill v">onViewCreated</span><span class="pill arrow">›</span>
+          <span class="pill v">onStart</span><span class="pill arrow">›</span>
+          <span class="pill v">onResume</span>
+        </div>
+        <div class="legend">
+          <span><i style="background:#2563eb"></i>实例层专属</span>
+          <span><i style="background:#c2760a"></i>视图层（随 View 生死）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout danger">
+      <div class="ico">!</div>
+      <div class="body">
+        <span class="ct">关键差异</span>
+        <p><strong><code>replace</code> 一个 Fragment 并压入回退栈时，被替换者<mark class="strong">只销毁视图层，实例层保留</mark>。</strong>这意味着：</p>
+        <p>1. 在 <code>onDestroyView</code> 之后、<code>onCreateView</code> 之前访问 <code>binding</code>，<span class="kv">一定会崩溃</span>。<br>
+           2. 用 <code>viewLifecycleOwner</code> 而不是 <code>this</code> 来收集 LiveData / Flow——实例的生命周期比它的视图长得多。<br>
+           3. <code>onDestroyView</code> 是清理视图引用的<strong>唯一正确位置</strong>，漏掉就是内存泄漏。</p>
+      </div>
+    </div>
+
+    <div class="code">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>正确：跟随视图生命周期</span></div>
+      <pre><code><span class="hl-line">viewLifecycleOwner.lifecycleScope.<span class="f">launch</span> {</span>    viewModel.state.<span class="f">collect</span> { binding.text.text = it }
+}</code></pre>
+    </div>
+
+    <h4>完整回调顺序速查</h4>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:30%">阶段</th><th>回调序列</th></tr></thead>
+        <tbody>
+          <tr><td>创建</td><td><code>onAttach</code> → <code>onCreate</code> → <code>onCreateView</code> → <code>onViewCreated</code> → <code>onStart</code> → <code>onResume</code></td></tr>
+          <tr><td>离开前台</td><td><code>onPause</code> → <code>onStop</code></td></tr>
+          <tr><td>返回前台</td><td><code>onStart</code> → <code>onResume</code></td></tr>
+          <tr><td>销毁视图</td><td><code>onPause</code> → <code>onStop</code> → <strong><code>onDestroyView</code></strong></td></tr>
+          <tr><td>销毁实例</td><td><code>onDestroyView</code> → <code>onDestroy</code> → <code>onDetach</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="s4"><span class="num">四</span>回退栈的工作方式</h2>
+
+    <p><code>addToBackStack(name)</code> 会把当前这组操作记录下来。按下返回键时，FragmentManager 弹出栈顶事务并<mark>反向执行</mark>它——<code>replace</code> 的反向操作就是把原来的 Fragment 恢复回来。有两个必须记住的行为：</p>
+
+    <div class="callout note">
+      <div class="ico">◆</div>
+      <div class="body">
+        <p><strong>反向执行触发的是视图重建，不是实例重建。</strong>原 Fragment 实例仍在，会重新走 <code>onCreateView</code>。</p>
+        <p><strong>宿主 Activity 不会被销毁。</strong>回退栈只影响 Fragment，Activity 在栈底——<mark>不要指望在回退栈里做 Activity 级别的资源释放</mark>。</p>
+      </div>
+    </div>
+
+    <div class="code">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>栈内返回与手动出栈</span></div>
+      <pre><code><span class="c">// 栈内返回的典型写法</span>
+supportFragmentManager.<span class="f">commit</span> {
+    <span class="f">setReorderingAllowed</span>(<span class="k">true</span>)
+    <span class="f">replace</span>(R.id.container, <span class="t">DetailFragment</span>())
+    <span class="f">addToBackStack</span>(<span class="s">"detail"</span>)        <span class="c">// name 可为 null</span>
+}
+
+<span class="c">// 需要时手动出栈</span>
+supportFragmentManager.<span class="f">popBackStack</span>()</code></pre>
+    </div>
+
+    <div class="callout warn">
+      <div class="ico">★</div>
+      <div class="body">
+        <span class="ct">建议在每个事务里都加上 setReorderingAllowed(true)</span>
+        <p>它允许 FragmentManager 对同一批操作做执行顺序优化，避免在 <code>replace</code> 过程中触发中间态生命周期回调（如瞬时走一遍 <code>onDestroyView</code> 又立刻 <code>onCreateView</code>），从而减少闪烁与状态错乱。</p>
+      </div>
+    </div>
+
+    <h2 id="s5"><span class="num">五</span>状态保存与重建</h2>
+
+    <p>Fragment 的状态恢复有<mark>两套机制</mark>，作用范围不同：</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:32%">机制</th><th style="width:26%">保存内容</th><th style="width:22%">触发时机</th><th>恢复位置</th></tr></thead>
+        <tbody>
+          <tr><td><code>onSaveInstanceState(Bundle)</code></td><td>视图状态、自定义轻量数据</td><td>配置变更、进程被杀</td><td><code>onCreate</code> / <code>onViewCreated</code> 的 <code>savedInstanceState</code></td></tr>
+          <tr><td>ViewModel</td><td>业务数据对象</td><td>配置变更有效，<strong>进程被杀不保证</strong></td><td><code>onViewCreated</code> 中获取</td></tr>
+          <tr><td>回退栈</td><td>Fragment 实例 + 事务记录</td><td>出栈时才恢复</td><td>FragmentManager 内部</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="keyline">
+      <span class="tag">结论</span>配置变更后 Fragment 会被系统重建并按原顺序重新添加——<mark>业务数据放 ViewModel，视图状态用 onSaveInstanceState，两者别混用</mark>。
+    </div>
+
+    <h2 id="s6"><span class="num">六</span>高频问题排查表</h2>
+
+    <div class="keyline">
+      <span class="tag">用法</span>左列是症状，右列是可直接照做的修法。前三条覆盖了绝大多数线上报错。
+    </div>
+
+    <div class="tw trap">
+      <table>
+        <thead><tr><th style="width:30%">现象</th><th style="width:30%">根因</th><th>修法</th></tr></thead>
+        <tbody>
+          <tr><td>commit 后立刻取 View 得到 null</td><td>事务异步执行</td><td>改用 <code>commitNow { }</code>，或把逻辑移到 <code>onViewCreated</code></td></tr>
+          <tr><td>旋转屏幕后 Fragment 叠加两份</td><td>系统已恢复旧实例，代码又 add 一次</td><td><code>onCreate</code> 中判断 <code>savedInstanceState == null</code> 后再添加</td></tr>
+          <tr><td><code>IllegalStateException: Can not perform this action after onSaveInstanceState</code></td><td>在状态保存后提交了事务</td><td>提前提交时机，或谨慎使用 <code>commitAllowingStateLoss()</code></td></tr>
+          <tr><td>页面切走内存不释放</td><td><code>onDestroyView</code> 未清理视图引用</td><td><code>_binding = null</code>，取消 <code>viewLifecycleOwner</code> 范围内的协程与监听</td></tr>
+          <tr><td>数据回调触发两次</td><td>用 Fragment 实例做 lifecycleOwner</td><td>改用 <code>viewLifecycleOwner</code></td></tr>
+          <tr><td>返回后界面空白</td><td>误以为出栈会重建实例而重复初始化</td><td>把状态恢复逻辑写在 <code>onViewCreated</code> 而非字段初始化</td></tr>
+          <tr><td><code>commitNow</code> 抛异常</td><td>与 <code>addToBackStack</code> 同时使用</td><td>改回 <code>commit { }</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="s7"><span class="num">七</span>现代实践：交给 Navigation 组件</h2>
+
+    <p>现在主流写法是<strong>单 Activity + Navigation 组件</strong>：<code>NavHostFragment</code> 内部替你管理 FragmentManager 的事务与回退栈，你只需要声明导航图并调用一次 <code>navigate</code>。</p>
+
+    <div class="code">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>传统方式 vs Navigation 方式</span></div>
+      <pre><code><span class="c">// 传统方式：三行事务代码</span>
+supportFragmentManager.<span class="f">commit</span> {
+    <span class="f">replace</span>(R.id.container, <span class="t">DetailFragment</span>())
+    <span class="f">addToBackStack</span>(<span class="s">"detail"</span>)
+}
+
+<span class="c">// Navigation 方式：声明式一行</span>
+<span class="hl-line"><span class="f">findNavController</span>().<span class="f">navigate</span>(R.id.action_home_to_detail)</span></code></pre>
+    </div>
+
+    <p>Navigation 组件带来的实际收益：</p>
+    <ul class="check">
+      <li>事务、回退栈、参数传递由框架统一处理，<b>不需要手写 <code>replace + addToBackStack</code></b></li>
+      <li>参数通过 Safe Args / 类型安全路由传递，<b>编译期就能发现缺参问题</b></li>
+      <li>强制遵循单 Activity 架构，配合 <code>NavHostFragment</code> 复用导航逻辑</li>
+    </ul>
+
+    <div class="callout warn">
+      <div class="ico">!</div>
+      <div class="body">
+        <span class="ct">但它没有改变 Fragment 本身的流程</span>
+        <p>只是把阶段 3 和阶段 4 封装了一层。所以本文前面提到的<strong>生命周期陷阱和异步提交问题，在 Navigation 下同样存在</strong>。</p>
+      </div>
+    </div>
+
+    <h2 id="s8"><span class="num">八</span>最佳实践清单</h2>
+
+    <ul class="check">
+      <li>每个 Fragment 只做一件事，<b>视图初始化一律放 <code>onViewCreated</code></b></li>
+      <li>事务统一加 <code>setReorderingAllowed(true)</code></li>
+      <li>收集数据流一律使用 <code>viewLifecycleOwner</code></li>
+      <li><b><code>onDestroyView</code> 中清空所有视图引用</b>，包括 binding 与 Adapter</li>
+      <li>添加 Fragment 前<b>必须判断 <code>savedInstanceState == null</code></b></li>
+      <li>默认用 <code>commit { }</code>，只有确实需要同步结果时才用 <code>commitNow { }</code></li>
+      <li>新项目优先使用 Navigation 组件管理导航，避免手写事务</li>
+    </ul>
+
+    <div class="meta">
+      <h4>元信息</h4>
+      <dl>
+        <dt>目标读者</dt><dd>具备 Android 基础、正在使用或即将使用 Fragment 的中级开发者</dd>
+        <dt>前置知识</dt><dd>Activity 生命周期、XML 布局、Kotlin 基础</dd>
+        <dt>技术栈版本</dt><dd>AndroidX Fragment 1.8.x、fragment-ktx 1.2.0+（Kotlin 事务扩展）、Navigation 组件 2.8.x</dd>
+        <dt>内容范围</dt><dd>Fragment 的挂载流程、双层生命周期、事务与回退栈、状态保存与常见问题排查</dd>
+      </dl>
+    </div>
+
+  </main>
+</div>
+
+<footer>Android Fragment 工作流程详解 · 重点高亮版</footer>
+
+<script>
+(function(){
+  var bar = document.getElementById('progress');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var top = h.scrollTop || document.body.scrollTop;
+    bar.style.width = (max > 0 ? (top / max) * 100 : 0) + '%';
+
+    var idx = 0;
+    for (var i = 0; i < targets.length; i++){
+      if (targets[i] && targets[i].getBoundingClientRect().top <= 140) idx = i;
+    }
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

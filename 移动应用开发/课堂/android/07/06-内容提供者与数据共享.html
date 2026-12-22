@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 · ContentProvider 与数据共享</title>
+<style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 10px; font-size: 26px; }
+        .subtitle { color: #7f8c8d; font-size: 14px; margin-bottom: 20px; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; font-size: 21px; }
+        h3 { color: #16a085; margin-top: 30px; font-size: 18px; }
+        h4 { color: #7f8c8d; margin-top: 20px; font-size: 16px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 18px 20px; border-radius: 5px; overflow-x: auto; line-height: 1.6; }
+        pre code { font-family: 'Consolas', 'Monaco', monospace; font-size: 13.5px; }
+        code { font-family: 'Consolas', 'Monaco', monospace; background: #eef2f5; padding: 2px 6px; border-radius: 3px; color: #c0392b; font-size: 13.5px; }
+        pre code { background: transparent; padding: 0; color: inherit; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px 20px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .note-title { font-weight: bold; margin-bottom: 6px; }
+        .note .note-title { color: #2471a3; }
+        .warning .note-title { color: #9a7d0a; }
+        .tip .note-title { color: #1e7e34; }
+        blockquote { background: #f8f9fa; border-left: 4px solid #adb5bd; color: #495057; margin: 16px 0; padding: 10px 20px; border-radius: 0 4px 4px 0; }
+        blockquote p { margin: 4px 0; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; vertical-align: top; }
+        th { background: #3498db; color: white; font-weight: 600; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 6px 0; }
+        .filepath { display: inline-block; background: #2c3e50; color: #7fe3a1; font-family: 'Consolas', 'Monaco', monospace; font-size: 12.5px; padding: 4px 10px; border-radius: 4px; margin: 12px 0 6px; word-break: break-all; }
+        .srcmap { background: #f4f7fa; border: 1px solid #d6e2ef; border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+        .srcmap ul { margin: 6px 0 0; }
+        .srcmap li { font-family: 'Consolas', 'Monaco', monospace; font-size: 13px; }
+        .badge { display: inline-block; background: #eaf3fb; color: #1a6fa8; border: 1px solid #bcd8ee; border-radius: 4px; font-size: 12px; padding: 1px 8px; margin-right: 6px; }
+        hr { border: none; border-top: 1px solid #e6e6e6; margin-top: 50px; }
+        .footer { text-align: center; color: #999; font-size: 13.5px; margin-top: 14px; }
+        html { scroll-behavior: smooth; }
+        h2, h3 { scroll-margin-top: 20px; }
+        .toc { background: #f4f7fa; border: 1px solid #d6e2ef; border-radius: 6px; padding: 16px 22px; margin: 18px 0 26px; }
+        .toc-title { font-weight: bold; color: #2471a3; margin-bottom: 8px; }
+        .toc ol { columns: 2; column-gap: 36px; margin: 0; padding-left: 22px; }
+        .toc li { margin: 3px 0; break-inside: avoid; }
+        .toc a { color: #2471a3; text-decoration: none; font-size: 14px; }
+        .toc a:hover { text-decoration: underline; }
+        .navbar { background: #eef2f5; border: 1px solid #d6e2ef; border-radius: 6px; padding: 10px 18px; margin: 0 0 24px; font-size: 14px; }
+        .navbar a { color: #2471a3; text-decoration: none; margin-right: 14px; }
+        .navbar a:hover { text-decoration: underline; }
+        .pt { background: #f3f0fa; border: 1px solid #d9d2ee; border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+        .pt-title { font-weight: bold; color: #5b4a9e; margin-bottom: 8px; }
+        .pt li { margin: 5px 0; }
+        .gap { background: #fdecea; border: 1px solid #f5c6c0; border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+        .gap-title { font-weight: bold; color: #b03a2e; margin-bottom: 8px; }
+        .partnav { background: #2F5597; color: #fff; border-radius: 8px; padding: 14px 22px; margin: 34px 0 18px; }
+        .partnav .pn-title { font-size: 18px; font-weight: bold; margin-bottom: 4px; }
+        .partnav .pn-sub { font-size: 13px; color: #c9d9ee; }
+        td.num { font-weight: bold; color: #2F5597; text-align: center; }
+        td.hrs { text-align: center; color: #7f8c8d; white-space: nowrap; }
+        td.tags { line-height: 1.9; }
+        td a { color: #2471a3; text-decoration: none; font-weight: bold; }
+        td a:hover { text-decoration: underline; }
+        .desc { font-size: 13px; color: #7f8c8d; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="navbar">
+<a href="index.html">📚 返回目录</a>
+<a href="01-Android开发环境与项目基础.html">01 环境与基础</a>
+<a href="02-Activity组件与页面通信.html">02 Activity 与通信</a>
+<a href="03-Fragment与布局管理.html">03 Fragment</a>
+<a href="04-数据存储与持久化.html">04 数据存储</a>
+<a href="05-广播与Service.html">05 广播与 Service</a>
+<a href="06-内容提供者与数据共享.html">06 ContentProvider</a>
+<a href="07-网络编程.html">07 网络编程</a>
+<a href="08-多媒体与相机.html">08 多媒体</a>
+<a href="09-Material Design.html">09 Material Design</a>
+<a href="10-项目实战.html">10 项目实战</a>
+</div>
+<h1>06 · ContentProvider 与数据共享</h1>
+<div class="subtitle">C/S 模型 · URI 路由 · UriMatcher · Binder IPC · 权限与安全&nbsp;&nbsp;<span class="badge">学习时长 3 学时</span><span class="badge">Provider + Resolver 双端打通</span></div>
+<div class="tip"><div class="note-title">📦 模块说明</div>
+<p>ContentProvider 是四大组件中<b>唯一的数据出入口</b>。本章项目是一个完整的 C/S 闭环：<code>BookProvider</code> 作为 <b>Server 端</b>暴露一张 <code>book</code> 表，<code>BookProviderActivity</code> 作为 <b>Client 端</b>用 <code>ContentResolver</code> 完成查询 / 插入 / 更新 / 删除 / 查看 MIME 类型五个操作——两个类在同一个 App 里，却依然走 <b>Binder IPC</b> 通信。</p></div>
+<div class="toc"><div class="toc-title">🔖 本页目录</div><ol>
+<li><a href="#s1">第一部分 · 知识点</a></li>
+<li><a href="#s2">第二部分 · 案例代码</a></li>
+<li><a href="#s3">第三部分 · 实操步骤</a></li>
+<li><a href="#s4">本章小结</a></li>
+</ol></div>
+<h2 id="s1">第一部分 · 知识点</h2>
+
+<div class="toc">
+<div class="toc-title">📑 本节导航</div>
+<ol>
+<li><a href="#cp1">ContentProvider 的定位与 C/S 模型</a></li>
+<li><a href="#cp2">URI 三段式与集合/单条语义</a></li>
+<li><a href="#cp3">UriMatcher：静态块注册 + default 抛异常</a></li>
+<li><a href="#cp4">Client 端：ContentResolver 五个调用</a></li>
+<li><a href="#cp5">CRUD 对照表与返回契约</a></li>
+<li><a href="#cp6">底层原理：AMS 路由与 Binder IPC</a></li>
+<li><a href="#cp7">onCreate 懒加载时机与 ANR 风险</a></li>
+<li><a href="#cp8">一次 query 的九层调用链</a></li>
+<li><a href="#cp9">notifyChange / ContentObserver / CursorLoader</a></li>
+<li><a href="#cp10">生命周期与跨进程 vs 同进程</a></li>
+<li><a href="#cp11">权限四档属性与临时授权</a></li>
+</ol>
+</div>
+
+<h3 id="cp1">6.1 ContentProvider 的定位与 C/S 模型</h3>
+
+<p>四大组件里，Activity 负责界面、BroadcastReceiver 负责响应事件、Service 负责后台干活，<b>ContentProvider 负责数据</b>。它是<b>唯一的数据出入口</b>——系统里任何跨组件、跨应用的数据共享，最终都走 ContentProvider。</p>
+
+<pre><code class="lang-bash">Android 四大组件回顾：
+┌─────────────┐  ┌──────────────┐  ┌────────┐  ┌──────────┐
+│  Activity   │  │Broadcast     │  │Service │  │Content   │
+│  (界面交互)  │  │Receiver      │  │(后台)  │  │Provider  │
+└─────────────┘  └──────────────┘  └────────┘  └──────────┘
+                                                     ═════════════
+                                                     跨应用数据共享</code></pre>
+
+<h4>什么时候需要 ContentProvider？</h4>
+
+<table>
+<tr><th>场景</th><th>说明</th></tr>
+<tr><td><b>跨 App 数据共享</b></td><td>A App 需要访问 B App 的数据（如通讯录）</td></tr>
+<tr><td><b>封装数据访问接口</b></td><td>不想暴露内部数据库结构，只暴露标准接口</td></tr>
+<tr><td><b>配合 CursorLoader</b></td><td>实现数据变化时自动刷新 UI</td></tr>
+<tr><td><b>系统自带 Provider</b></td><td>通讯录、短信、媒体库都是 ContentProvider</td></tr>
+</table>
+
+<h4>C/S 模型：两条"禁令"</h4>
+
+<p>ContentProvider 不是一个"类"，而是一套<b>完整的通信机制</b>，天然分两边：</p>
+
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                                                             │
+│   Client 端（调用方）          Server 端（数据提供方）        │
+│   ────────────────            ──────────────────            │
+│                                                             │
+│   ContentResolver  ───────▶   ContentProvider              │
+│                                                             │
+│   你不能直接 new Provider！    你不能直接 new Resolver！     │
+│   必须通过 getContentResolver()必须继承 ContentProvider    │
+│                                                             │
+│   ┌───────┐ ┌──────┐ ┌─────┐  ┌──────┐ ┌──────┐ ┌──────┐  │
+│   │ query │ │insert│ │update│  │query │ │insert│ │update│  │
+│   │delete │ │getType│      │  │delete│ │getType│ │onCreate│ │
+│   └───────┘ └──────┘ └─────┘  └──────┘ └──────┘ └──────┘  │
+│                                                             │
+│   这就是 Client ←── Binder IPC ──▶ Server 的 6 对方法        │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</code></pre>
+
+<div class="note"><div class="note-title">🔍 本章项目的一一对应关系</div>
+<table>
+<tr><th>角色</th><th>类</th><th>做什么</th></tr>
+<tr><td><b>Server 端（提供者）</b></td><td><code>chapter06/BookProvider.java</code></td><td>建 <code>book</code> 表、预置 3 条数据，实现 6 个核心方法</td></tr>
+<tr><td><b>Client 端（调用者）</b></td><td><code>chapter06/BookProviderActivity.java</code></td><td>用 <code>getContentResolver()</code> 的 5 个方法操作 <b>自己这个</b> Provider</td></tr>
+<tr><td><b>注册凭证</b></td><td><code>AndroidManifest.xml</code></td><td><code>&lt;provider&gt;</code> 标签声明 authority</td></tr>
+</table>
+<p>与旧版最大的差别：<b>Client 端读的正是自己 Provider 提供的表</b>，C/S 两端在同一屏里跑通，五个按钮点下去能立刻看到数据变化。</p>
+</div>
+
+<h4>核心架构与工作流程</h4>
+
+<pre><code>┌────────────────────┐     URI 路由      ┌────────────────────┐
+│  ContentResolver   │ ─────────────────▶ │  ContentProvider   │
+│   (BookProvider    │  content://...     │   (BookProvider)   │
+│    Activity 调用)   │                    │                    │
+└────────────────────┘                    └─────────┬──────────┘
+                                                    │
+                                                    ▼
+                                          ┌────────────────────┐
+                                          │  BookDbHelper /     │
+                                          │  SQLiteDB (book 表) │
+                                          └────────────────────┘</code></pre>
+
+<table>
+<tr><th>步骤</th><th>说明</th></tr>
+<tr><td><b>① 注册</b></td><td>在 <code>AndroidManifest.xml</code> 中声明 Provider，指定 authority 和读写权限</td></tr>
+<tr><td><b>② 请求</b></td><td>外部应用通过 <code>getContentResolver().query/insert/update/delete()</code> 发起操作，传入目标 URI</td></tr>
+<tr><td><b>③ 路由</b></td><td>系统解析 URI 的 authority，找到对应 Provider，调用其相应方法</td></tr>
+<tr><td><b>④ 执行</b></td><td>Provider 在 Binder 线程池中执行 CRUD 操作，操作底层数据存储</td></tr>
+<tr><td><b>⑤ 返回</b></td><td>查询返回 Cursor 结果集；增删改返回操作行数或新数据 URI</td></tr>
+</table>
+
+<div class="tip"><div class="note-title">💡 一句话总结</div>
+<p>ContentProvider 就是 Android 为应用间数据共享提供的 <b>标准化 RESTful 接口</b>，底层用 Binder 跨进程通信，外部应用通过 ContentResolver 和 URI 即可操作数据，无需了解数据存储细节。</p>
+</div>
+
+<h3 id="cp2">6.2 URI 三段式：path 决定集合还是单条</h3>
+
+<p>ContentProvider 的"地址"由三段组成，Client 和 Server 用它作为<b>共享语言</b>：</p>
+
+<pre><code class="lang-bash">URI 格式：content://&lt;authority&gt;/&lt;path&gt;/&lt;id&gt;
+  │          │            │       │
+  │          │            │       └── 可选：具体某条记录 ID
+  │          │            └── 路径：表名或资源类型
+  │          └── 授权：Provider 的唯一标识（全局不能重复）
+  └── 固定协议：content://
+
+本项目示例：
+content://com.and01.book.provider/book       ← 整个 book 表
+content://com.and01.book.provider/book/1     ← book 表中 id=1 的记录</code></pre>
+
+<table>
+<tr><th>段</th><th>作用</th><th>本项目取值</th></tr>
+<tr><td>scheme</td><td>固定为 <code>content</code></td><td><code>content://</code></td></tr>
+<tr><td>authority</td><td>全局唯一，通常是包名 + 后缀</td><td><code>com.and01.book.provider</code></td></tr>
+<tr><td>path</td><td><b>决定访问集合还是单条</b></td><td><code>book</code> 或 <code>book/5</code></td></tr>
+</table>
+
+<div class="warning"><div class="note-title">🔴 path 段决定语义，这是本章的核心</div>
+<table>
+<tr><th>URI 形态</th><th>path</th><th>语义</th><th>对应 MIME</th></tr>
+<tr><td><code>content://authority/book</code></td><td><code>book</code></td><td><b>集合</b>：全部图书，可增删改查</td><td><code>vnd.android.cursor.dir/...</code></td></tr>
+<tr><td><code>content://authority/book/5</code></td><td><code>book/#</code></td><td><b>单条</b>：ID 为 5 的那一本</td><td><code>vnd.android.cursor.item/...</code></td></tr>
+</table>
+<p>同一个 Provider，用<b>不同的 path</b> 表达"要整个表"还是"要某一行"。Provider 内部靠 <code>UriMatcher</code> 判断走哪个分支。</p>
+</div>
+
+<div class="note"><div class="note-title">🔖 authority 命名约定</div>
+<p>一般用 <code>包名 + .provider</code>，比如 <code>com.and01.book.provider</code>。因为包名已经是唯一的，加上后缀后 authority 全局唯一不会冲突。</p>
+</div>
+
+<h3 id="cp3">6.3 UriMatcher：静态块注册 + default 必须抛异常</h3>
+
+<p>Server 端收到一个 URI，必须知道是"查整表"还是"查单条"，<code>UriMatcher</code> 就干这个：</p>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProvider.java:68-81（真实源码）
+    private static final int BOOK_DIR = 0;       // /book       → 整表
+    private static final int BOOK_ITEM = 1;      // /book/123   → 单条
+
+    // UriMatcher.NO_MATCH = -1，表示没匹配上
+    private static final UriMatcher uriMatcher = new UriMatcher(UriMatcher.NO_MATCH);
+
+    // 静态代码块：类加载时只执行一次，注册匹配规则
+    static {
+        uriMatcher.addURI(AUTHORITY, "book", BOOK_DIR);      // 完全匹配
+        uriMatcher.addURI(AUTHORITY, "book/#", BOOK_ITEM);   // # 通配符，只匹配数字
+    }
+    // 注意：# 匹配任意数字（0-9999...），* 匹配任意字符串</code></pre>
+
+<p>每个方法里都用 <code>switch</code> 判断匹配结果：</p>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProvider.java:150-164（真实源码，query 中）
+        switch (uriMatcher.match(uri)) {
+            case BOOK_DIR:   // 整表操作 → db.query(...)
+                break;
+            case BOOK_ITEM:  // 单条操作 → db.query(..., "id=?", new String[]{bookId})
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown URI: " + uri);
+        }</code></pre>
+
+<div class="warning"><div class="note-title">⚠️ default 分支为什么必须抛异常</div>
+<p>四个 CRUD 方法如果把非法 URI 悄悄放过（返回 null / 0），调用方拿到的是"查不到数据"而不是"URI 写错了"，<b>排查成本极高</b>。抛 <code>IllegalArgumentException</code> 能在第一现场暴露问题。</p>
+<p><code>getType()</code> 是<b>唯一例外</b>——它对未知 URI 返回 <code>null</code> 是合理行为（Android 官方文档的约定），源码里正是这么写的。</p>
+</div>
+
+<h3 id="cp4">6.4 Client 端：ContentResolver 五个调用</h3>
+
+<p><code>BookProviderActivity</code> 是 Client 端。关键前提是——<b>URI 直接复用 Server 端暴露的常量</b>，两边永远不会写错：</p>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProviderActivity.java:51-53（真实源码）
+    // 表级 URI：content://com.and01.book.provider/book
+    // 对应 BookProvider 中 UriMatcher 的 BOOK_DIR 匹配码
+    private final Uri BOOK_DIR_URI = BookProvider.BOOK_DIR_URI;</code></pre>
+
+<h4>① 查询 —— resolver.query()</h4>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProviderActivity.java:98-129（真实源码）
+    private void queryAllBooks() {
+        ContentResolver resolver = getContentResolver();
+        Cursor cursor = resolver.query(BOOK_DIR_URI, null, null, null, null);
+
+        StringBuilder sb = new StringBuilder("📚 图书列表（ContentResolver.query）：\n\n");
+        if (cursor != null) {
+            while (cursor.moveToNext()) {
+                int id = cursor.getInt(cursor.getColumnIndexOrThrow("id"));
+                String name = cursor.getString(cursor.getColumnIndexOrThrow("name"));
+                String author = cursor.getString(cursor.getColumnIndexOrThrow("author"));
+                double price = cursor.getDouble(cursor.getColumnIndexOrThrow("price"));
+                ...
+            }
+            cursor.close();   // ⚠️ 必须手动 close，否则内存泄漏
+        }
+        tvResult.setText(sb.toString());
+    }</code></pre>
+
+<table>
+<tr><th>query 参数</th><th>含义</th><th>本项目传值</th></tr>
+<tr><td><code>uri</code></td><td>查哪个表 / 哪条记录</td><td><code>BOOK_DIR_URI</code></td></tr>
+<tr><td><code>projection</code></td><td>返回哪些列，<code>null</code> = 全部</td><td><code>null</code></td></tr>
+<tr><td><code>selection</code></td><td>WHERE 条件，<code>null</code> = 无过滤</td><td><code>null</code></td></tr>
+<tr><td><code>selectionArgs</code></td><td>条件中 <code>?</code> 占位符的替换值</td><td><code>null</code></td></tr>
+<tr><td><code>sortOrder</code></td><td>排序规则</td><td><code>null</code></td></tr>
+</table>
+
+<h4>② 插入 —— resolver.insert()</h4>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProviderActivity.java:138-167（真实源码）
+    private void insertBook() {
+        String name = etName.getText().toString().trim();
+        ...
+        ContentValues values = new ContentValues();
+        values.put("name", name);
+        values.put("author", author);
+        values.put("price", Double.parseDouble(priceStr));
+
+        Uri resultUri = getContentResolver().insert(BOOK_DIR_URI, values);
+        if (resultUri != null) {
+            Toast.makeText(this, "✅ 插入成功：" + resultUri, Toast.LENGTH_SHORT).show();
+            queryAllBooks();   // 插入成功后重新查询，刷新列表
+            resetInput();
+        }
+    }</code></pre>
+
+<div class="warning"><div class="note-title">🔴 insert 只能用表级 URI</div>
+<p>因为插入时 id 由数据库自增生成，<b>插入前 Client 手里根本没有 id</b>，所以 <code>/book/1</code> 这种单条 URI 在 insert 场景下毫无意义。Server 端会显式拒绝：</p>
+<pre><code class="lang-java">if (uriMatcher.match(uri) != BOOK_DIR) {
+    throw new IllegalArgumentException("Only support dir URI for insert");
+}</code></pre>
+</div>
+
+<h4>③ 更新 / ④ 删除 —— 两种定位方式</h4>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProviderActivity.java:202-207（真实源码）
+        Uri itemUri = Uri.parse(BOOK_DIR_URI + "/" + idStr);
+        int rows = getContentResolver().update(itemUri, values, null, null);
+
+// 📂 chapter06/BookProviderActivity.java:226-229（真实源码）
+        Uri itemUri = Uri.parse(BOOK_DIR_URI + "/" + idStr);
+        int rows = getContentResolver().delete(itemUri, null, null);</code></pre>
+
+<table>
+<tr><th>方式</th><th>URI</th><th>条件参数</th><th>效果</th></tr>
+<tr><td><b>单条</b></td><td><code>BOOK_DIR_URI + "/" + id</code></td><td><code>null, null</code></td><td>只影响 ID 匹配的那一行</td></tr>
+<tr><td><b>批量</b></td><td><code>BOOK_DIR_URI</code></td><td><code>"price&lt;?", new String[]{"50"}</code></td><td>所有价格 &lt; 50 的图书统一处理</td></tr>
+</table>
+
+<p>Client 源码里 <code>updateBook()</code> 的注释就写了批量用法：</p>
+
+<pre><code class="lang-java">// resolver.update(BOOK_DIR_URI, values, "price&lt;?", new String[]{"50"}, null)
+// → 把所有价格 &lt; 50 的图书涨价</code></pre>
+
+<h4>⑤ 查看 MIME 类型 —— resolver.getType()</h4>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProviderActivity.java:245-261（真实源码）
+    private void showType() {
+        ContentResolver resolver = getContentResolver();
+        StringBuilder sb = new StringBuilder("🏷️ ContentResolver.getType() 返回值：\n\n");
+
+        sb.append("① 所有图书 URI：").append(BOOK_DIR_URI).append("\n");
+        sb.append("   → MIME: ").append(resolver.getType(BOOK_DIR_URI)).append("\n\n");
+
+        Uri itemUri = Uri.parse(BOOK_DIR_URI + "/1");
+        sb.append("② 单本图书 URI：").append(itemUri).append("\n");
+        sb.append("   → MIME: ").append(resolver.getType(itemUri)).append("\n\n");
+
+        sb.append("📌 onCreate() 已由 Provider 自动调用（初始化数据库 + 预置数据）");
+        tvResult.setText(sb.toString());
+    }</code></pre>
+
+<h3 id="cp5">6.5 CRUD 对照表与返回契约</h3>
+
+<table>
+<tr><th>ContentResolver 调用</th><th>传入 URI</th><th>BookProvider 对应方法</th><th>SQL 对应</th></tr>
+<tr><td><code>resolver.query()</code></td><td><code>BOOK_DIR_URI</code> 或 <code>BOOK_DIR_URI + "/id"</code></td><td>② <code>query()</code></td><td>SELECT</td></tr>
+<tr><td><code>resolver.insert()</code></td><td>只能 <code>BOOK_DIR_URI</code></td><td>④ <code>insert()</code></td><td>INSERT</td></tr>
+<tr><td><code>resolver.update()</code></td><td>单条 URI 或 <code>BOOK_DIR_URI</code> + selection</td><td>⑤ <code>update()</code></td><td>UPDATE</td></tr>
+<tr><td><code>resolver.delete()</code></td><td>单条 URI 或 <code>BOOK_DIR_URI</code> + selection</td><td>⑥ <code>delete()</code></td><td>DELETE</td></tr>
+<tr><td><code>resolver.getType()</code></td><td>任意 URI</td><td>③ <code>getType()</code></td><td>—</td></tr>
+<tr><td>（Provider 启动时自动）</td><td>—</td><td>① <code>onCreate()</code></td><td>CREATE TABLE</td></tr>
+</table>
+
+<table>
+<tr><th>方法</th><th>返回类型</th><th>返回值契约</th></tr>
+<tr><td><code>query()</code></td><td><code>Cursor</code></td><td>调用方 <b>必须 close()</b>，否则泄漏</td></tr>
+<tr><td><code>insert()</code></td><td><code>Uri</code></td><td>带新 id 的完整 URI，可直接定位刚插入的记录</td></tr>
+<tr><td><code>update()</code></td><td><code>int</code></td><td>影响行数，<b>0 = 没匹配</b></td></tr>
+<tr><td><code>delete()</code></td><td><code>int</code></td><td>删除行数，<b>0 = 没匹配</b></td></tr>
+<tr><td><code>getType()</code></td><td><code>String</code></td><td>集合 <code>cursor.dir</code> / 单条 <code>cursor.item</code></td></tr>
+<tr><td><code>onCreate()</code></td><td><code>boolean</code></td><td><code>true</code> = 初始化成功（源码里恒为 true）</td></tr>
+</table>
+
+<div class="note"><div class="note-title">🔍 为什么行数这么重要</div>
+<p>Client 端所有按钮的反馈都靠行数判断：<code>rows &gt; 0 ? "✅ 成功" : "❌ 未找到该 ID 的图书"</code>。如果 Server 端 update/delete 不返回行数，Client 就<b>无法区分"操作成功"和"ID 填错了"</b>——这是本章最容易踩的坑。</p>
+</div>
+
+<h3 id="cp6">6.6 底层原理：AMS 路由与 Binder IPC</h3>
+
+<pre><code>┌────────────────────────────────────────────────────────────────────────────┐
+│                        Android 系统层                                       │
+│                                                                            │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │                  ActivityManagerService (AMS)                        │  │
+│  │   · 安装时扫描 AndroidManifest.xml，注册所有 &lt;provider&gt; 到系统      │  │
+│  │   · 记录 authority → Provider 的映射表                               │  │
+│  │   · 负责 Provider 的启动、绑定、生命周期管理                          │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│                                     │                                      │
+│                                     │ Binder 驱动                           │
+│                                     ▼                                      │
+│  ┌─────────────────────────┐     ┌──────────────────────────────┐          │
+│  │     Client 进程          │     │       Server 进程            │          │
+│  │  (BookProviderActivity)  │     │   (BookProvider)             │          │
+│  │                         │     │                              │          │
+│  │  ContentResolver        │     │  ContentProvider (你的实现)  │          │
+│  │  ┌───────────────────┐  │     │  ┌───────────────────────┐  │          │
+│  │  │  resolver.query() │  │     │  │  query(uri,...)       │  │          │
+│  │  │  resolver.insert()│──┼─────┼─▶│  insert(uri,values)   │  │          │
+│  │  │  resolver.update()│  │     │  │  update(uri,values,..)│  │          │
+│  │  │  resolver.delete()│  │     │  │  delete(uri,...)      │  │          │
+│  │  └─────────┬─────────┘  │     │  └──────────┬────────────┘  │          │
+│  │            ▼              │     │             ▼               │          │
+│  │  ContentProviderProxy    │     │  BookDbHelper (SQLiteOpenHelper)│
+│  │  (Binder 代理对象)        │     │  (真正操作数据库)            │          │
+│  └─────────────────────────┘     └──────────────────────────────┘          │
+│                                                                            │
+│  ⚠️ 关键点：即使 Client 和 Server 在【同一个进程】，                        │
+│     ContentResolver 和 ContentProvider 之间依然走 Binder 通信！            │
+└────────────────────────────────────────────────────────────────────────────┘</code></pre>
+
+<h4>Authority 查找过程</h4>
+
+<pre><code>① ContentResolver 从 URI 中提取 authority = "com.and01.book.provider"
+② 向 AMS 查询："哪个 Provider 注册了这个 authority？"
+③ AMS 查 Manifest 注册表，找到 BookProvider
+   ┌───────────────────────────────────────────────┐
+   │  AMS 内部维护的 Provider 注册表：               │
+   │                                                │
+   │  authority                     →  Provider 类  │
+   │  ─────────────────────────────────────────    │
+   │  com.and01.book.provider       → BookProvider  │
+   │  com.android.contacts          → ContactsProvider
+   │  com.android.media             → MediaStore    │
+   └───────────────────────────────────────────────┘
+④ AMS 返回 BookProvider 的 Binder 代理对象（ContentProviderProxy）
+⑤ ContentResolver 通过代理对象发起 Binder 调用</code></pre>
+
+<h3 id="cp7">6.7 onCreate 懒加载时机与 ANR 风险</h3>
+
+<div class="warning"><div class="note-title">🔴 ContentProvider 不会随 App 启动自动运行</div>
+<p>它的 <code>onCreate()</code> 只有在<b>第一次被访问时</b>才会被触发。</p>
+</div>
+
+<table>
+<tr><th>触发条件</th><th>说明</th></tr>
+<tr><td><b>第一次有 Client 访问</b></td><td><code>resolver.query/insert/update/delete/getType</code> 任一调用</td></tr>
+<tr><td><b>系统启动时（少数）</b></td><td>某些系统 Provider 配置了 <code>android:initOrder</code></td></tr>
+<tr><td><b>同进程调用也算</b></td><td>Activity 和 Provider 在同一个 App，第一次 resolver 调用也会触发</td></tr>
+</table>
+
+<pre><code>时间线：
+──────────────────────────────────────────────────────────────▶
+
+App 启动
+  │
+  ├─ Application.onCreate()          ← 先执行
+  ├─ Activity.onCreate()             ← 再执行（绑定控件、setOnClickListener）
+  │
+  │  ... Activity 构造完毕
+  │
+  ├─ queryAllBooks()  ← 本项目在 onCreate 末尾主动调了一次
+  │      │
+  │      ▼
+  ├─ BookProvider.onCreate()         ← ⭐ 此时才执行！
+  │  （BookDbHelper.getWritableDatabase() → 建库建表 + 预置数据）
+  │
+  ├─ BookProvider.query()            ← 然后处理实际请求
+  │
+  └─ 返回结果
+
+⚠️ 这意味着：如果 ContentProvider.onCreate() 里做了耗时操作，
+   会阻塞第一次调用它的那个线程（通常是主线程），导致 ANR！
+   所以 onCreate() 里只能做轻量初始化。</code></pre>
+
+<div class="note"><div class="note-title">🔍 本项目的对应源码</div>
+<p><code>BookProviderActivity.onCreate()</code> 末尾有一行 <code>queryAllBooks();</code>，注释写着"进入页面自动查询一次，展示 BookProvider.onCreate() 预置的初始数据"——所以用户一进页面就能看到 3 本书，<b>正是靠这次调用顺带把 Provider 拉起来的</b>。</p>
+</div>
+
+<h3 id="cp8">6.8 一次 query 的九层调用链</h3>
+
+<pre><code>BookProviderActivity 主线程
+  │
+  │ ① resolver.query(uri, null, null, null, null)
+  │    │
+  │    ▼
+  │ ② ContentResolver（抽象类）
+  │    调用 acquireProvider(uri.getAuthority())
+  │    │
+  │    ▼
+  │ ③ ContentResolver.acquireProvider()
+  │    查缓存 → 没有 → 向 AMS 请求
+  │    │
+  │    ▼ Binder 跨进程
+  │ ④ AMS.getContentProviderExternal(authority)
+  │    检查 Provider 是否已启动
+  │    ├─ 未启动 → 创建 Provider 实例 → 调 onCreate()
+  │    └─ 已启动 → 直接返回
+  │    │
+  │    ▼ Binder 跨进程返回
+  │ ⑤ ContentProviderProxy.query(...)  ← Binder 代理对象
+  │    把参数写入 Parcel（序列化）
+  │    通过 Binder 驱动发送给 Server 进程
+  │    │
+  │    ▼ Binder 驱动
+  │ ⑥ BookProviderStub（Server 侧的 Binder Stub）
+  │    从 Parcel 读取参数（反序列化）
+  │    调用真正的 BookProvider.query()
+  │    │
+  │    ▼
+  │ ⑦ BookProvider.query(uri, projection, selection, selectionArgs, sortOrder)
+  │    uriMatcher.match(uri) → BOOK_DIR
+  │    db.query(...) → SQLite 真正执行 SELECT
+  │    返回 Cursor
+  │    │
+  │    ▼ Cursor 也是跨进程传输的（CursorWindow 机制）
+  │ ⑧ ContentResolver 收到 Cursor
+  │    包装成 MatrixCursor 或 BulkCursorWrapper
+  │    │
+  │    ▼
+  │ ⑨ BookProviderActivity 拿到 Cursor，遍历显示</code></pre>
+
+<div class="warning"><div class="note-title">⚠️ 性能注意点</div>
+<p>query 走 Binder 通信 + Cursor 跨进程传输，大数据量时会明显变慢。这也是为什么系统建议配合 <code>CursorLoader</code>（异步加载）使用。</p>
+</div>
+
+<h3 id="cp9">6.9 notifyChange / ContentObserver / CursorLoader</h3>
+
+<p>Provider 内置了一套<b>发布-订阅</b>机制，让数据变化时 Client 能自动感知：</p>
+
+<pre><code>┌───────────────────────────────────────────────────────────────┐
+│  发布-订阅流程                                                 │
+│                                                               │
+│  订阅方（Client）                        发布方（Server）     │
+│  ─────────────────                      ─────────────────     │
+│                                                               │
+│  ① 注册观察者：                                               │
+│     resolver.registerContentObserver(                         │
+│         BOOK_DIR_URI,      ← 监听哪个 URI                     │
+│         true,              ← 是否监听子路径（/book/*）          │
+│         contentObserver    ← 回调对象                          │
+│     )                                                         │
+│                                                               │
+│  ② Client 做 CRUD（或其他 App 改了数据）                        │
+│                                          ③ Provider 中：      │
+│                                             insert() /        │
+│                                             update() /        │
+│                                             delete()          │
+│                                             执行完后调用      │
+│                                             notifyChange()    │
+│                                                   │           │
+│                                                   ▼           │
+│  ④ ContentObserver.onChange() 被回调                           │
+│     （通常自动触发重新 query，刷新 UI）                         │
+│                                                               │
+└───────────────────────────────────────────────────────────────┘</code></pre>
+
+<pre><code class="lang-java">// 📂 BookProvider.java:197-201（真实源码，insert 中）
+        // ⭐ notifyChange — 通知所有监听这个 URI 的观察者：数据变了！
+        if (getContext() != null) {
+            getContext().getContentResolver().notifyChange(returnUri, null);
+        }</code></pre>
+
+<pre><code class="lang-java">// 📂 BookProvider.java:166-170（真实源码，query 中）
+        // ⭐ 通知 Cursor 监听这个 URI 的数据变化
+        if (getContext() != null) {
+            cursor.setNotificationUri(getContext().getContentResolver(), uri);
+        }</code></pre>
+
+<div class="gap"><div class="gap-title">⚠️ 项目现状：只发不收</div>
+<p><code>BookProvider</code> 把 <code>notifyChange()</code> 和 <code>setNotificationUri()</code> 都写齐了，但 <code>BookProviderActivity</code> 里<b>没有注册任何 ContentObserver</b>，也没有 <code>grep</code> 到 <code>registerContentObserver</code> 的调用。</p>
+<p>所以目前 UI 的刷新靠的是<b>手动重查</b>：每个操作方法末尾都调一次 <code>queryAllBooks()</code>。机制齐了、订阅端还没接上——这是有意识留下的教学缺口。</p>
+</div>
+
+<h4>CursorLoader —— 实际项目推荐做法</h4>
+
+<pre><code>传统手动做法（本项目教学用）：
+  Activity 主线程 resolver.query() → 大数据会卡 UI
+  手动 registerContentObserver → 手动 unregister
+  手动管理 Cursor 生命周期 → 容易泄漏
+
+CursorLoader（推荐做法）：
+  ┌─────────────────────────────────────────────────┐
+  │  ① query 在后台线程执行（不卡 UI）                │
+  │  ② 自动注册 ContentObserver                      │
+  │  ③ Provider.notifyChange() 触发后自动重新 query   │
+  │  ④ Activity 销毁时自动清理资源                   │
+  └─────────────────────────────────────────────────┘</code></pre>
+
+<h3 id="cp10">6.10 生命周期与跨进程 vs 同进程</h3>
+
+<pre><code>Provider vs Activity 生命周期对比：
+
+  Activity:  onCreate → onStart → onResume → [运行] → onPause → onStop → onDestroy
+
+  Provider:  ────────────── onCreate ────────────── [一直存活] ─── shutdown()
+             （首次访问时）                             （系统关闭时）
+
+  Provider 的特点：
+  · onCreate() 只在【第一次被访问】时调用一次
+  · 之后一直存活，缓存数据库连接等资源
+  · 没有 onDestroy，系统销毁进程时直接回收
+  · 生命周期比 Application 还长（理论上）</code></pre>
+
+<table>
+<tr><th>对比项</th><th>跨进程调用</th><th>同进程调用</th></tr>
+<tr><td>场景</td><td>App A 访问 App B 的 Provider</td><td>Activity 和 Provider 在同一个 App<b>（本项目就是这种）</b></td></tr>
+<tr><td>通信方式</td><td><b>Binder IPC</b>（必须）</td><td><b>也是 Binder IPC</b>（Android 统一设计）</td></tr>
+<tr><td>数据拷贝</td><td>需要序列化/反序列化</td><td>同进程但仍走 Binder 代理</td></tr>
+<tr><td>性能</td><td>较慢（有 IPC 开销）</td><td>较快但非零开销</td></tr>
+<tr><td>代码区别</td><td>Client 端代码完全一样</td><td>Client 端代码完全一样</td></tr>
+</table>
+
+<div class="tip"><div class="note-title">💡 设计哲学</div>
+<p>Android 故意让同进程和跨进程走同一套 API，这样你写的 Client 代码不需要因为 Provider 在不在同一个进程而改变。如果你想让同进程调用绕过 Binder，可以用 <code>ContentProviderClient</code>，但一般不需要——Binder 的开销在同进程中已经很小了。</p>
+</div>
+
+<h3 id="cp11">6.11 权限四档属性与临时授权</h3>
+
+<p>ContentProvider 是对外暴露数据的入口，<b>必须有权限控制</b>。权限完全在 <code>AndroidManifest.xml</code> 的 <code>&lt;provider&gt;</code> 标签上声明，AMS 在每次 resolver 调用时都会拦截检查。</p>
+
+<h4>核心四档控制属性</h4>
+
+<pre><code class="lang-xml">&lt;provider
+    android:name=".chapter06.BookProvider"
+    android:authorities="com.and01.book.provider"
+    android:exported="true"                &lt;!-- ① 基础开关 --&gt;
+    android:readPermission="..."           &lt;!-- ② 读权限（query / getType） --&gt;
+    android:writePermission="..."          &lt;!-- ③ 写权限（insert / update / delete） --&gt;
+    android:permission="..."               &lt;!-- ③' 读写统一权限（优先级低于 read/write） --&gt;
+    android:grantUriPermissions="true" /&gt;   &lt;!-- ④ 临时授权开关 --&gt;</code></pre>
+
+<table>
+<tr><th>exported</th><th>设了 permission？</th><th>效果</th></tr>
+<tr><td><code>false</code></td><td>无所谓</td><td><b>只有本 App 能访问</b>，其他 App 调 resolver 直接抛 <code>SecurityException</code></td></tr>
+<tr><td><code>true</code></td><td><b>没设</b></td><td>⚠️ <b>所有 App 都能访问</b>——本项目教学 demo 用了这种，<b>生产环境绝对禁止</b></td></tr>
+<tr><td><code>true</code></td><td><b>设了</b></td><td>Client 必须持有对应权限才能访问（AMS 拦截）</td></tr>
+</table>
+
+<table>
+<tr><th>protectionLevel</th><th>说明</th><th>Client 需要做什么</th></tr>
+<tr><td><code>normal</code></td><td>默认低风险</td><td>Manifest 里 <code>&lt;uses-permission&gt;</code> 声明一下，自动获得</td></tr>
+<tr><td><code>dangerous</code></td><td>敏感数据</td><td>Manifest 声明 + <b>运行时弹框请求</b>（和通讯录/位置权限一样）</td></tr>
+<tr><td><code>signature</code></td><td>同签名才能用</td><td>无需运行时请求，签名自动匹配</td></tr>
+<tr><td><code>privileged</code></td><td>预装系统应用才能用</td><td>系统特权应用才能访问</td></tr>
+</table>
+
+<h4>生产环境的标准写法</h4>
+
+<pre><code class="lang-xml">&lt;!-- 第一步：在 Provider 所在 App 定义自定义权限 --&gt;
+&lt;manifest&gt;
+    &lt;permission android:name="com.and01.book.READ"
+        android:protectionLevel="normal" /&gt;
+    &lt;permission android:name="com.and01.book.WRITE"
+        android:protectionLevel="dangerous" /&gt;
+
+    &lt;!-- 第二步：把权限绑到 Provider 上 --&gt;
+    &lt;provider
+        android:name=".chapter06.BookProvider"
+        android:authorities="com.and01.book.provider"
+        android:exported="true"
+        android:readPermission="com.and01.book.READ"
+        android:writePermission="com.and01.book.WRITE" /&gt;
+&lt;/manifest&gt;</code></pre>
+
+<pre><code class="lang-java">// Client App 中，dangerous 级别写权限要运行时请求
+if (ContextCompat.checkSelfPermission(this, "com.and01.book.WRITE")
+        != PackageManager.PERMISSION_GRANTED) {
+    ActivityCompat.requestPermissions(this,
+            new String[]{"com.and01.book.WRITE"}, REQ_CODE);
+} else {
+    getContentResolver().insert(BOOK_DIR_URI, values);
+}</code></pre>
+
+<h4>临时授权 —— 跨 App 传数据的核心机制</h4>
+
+<p>如果不想让对方 App 永久持有权限，用 <b>Intent 临时授权</b>：</p>
+
+<pre><code class="lang-xml">&lt;!-- Provider 端允许临时授权 --&gt;
+&lt;provider
+    android:name=".FileProvider"
+    android:grantUriPermissions="true"
+    android:authorities="com.and01.file.provider" ... /&gt;</code></pre>
+
+<pre><code class="lang-java">// 发送方 App
+Intent intent = new Intent(Intent.ACTION_VIEW);
+intent.setData(contentUri);                                 // content://...
+intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);  // ⭐ 核心一行
+startActivity(intent);
+// → 接收方 App 瞬间获得这个 URI 的只读权限
+// → 用完自动回收，不会留在它身上</code></pre>
+
+<p>日常开发中这些场景全靠临时授权：</p>
+<ul>
+<li>相机拍照 → FileProvider 把照片 URI 传给相机</li>
+<li>系统相册选择照片 → 返回 <code>content://media/...</code></li>
+<li>分享文件给微信 / QQ</li>
+<li>下载管理器打开下载的文件</li>
+</ul>
+
+<h4>权限拦截流程</h4>
+
+<pre><code>Client App 调 resolver.query(content://com.and01.book.provider/book)
+  │
+  ▼
+AMS 拦截检查（每次 resolver 调用都会走）
+  │
+  ├─ Provider exported=false ？
+  │     └─ 是 → 抛 SecurityException ❌
+  │
+  ├─ Client 持有 readPermission ？
+  │     └─ 否 → 抛 SecurityException ❌
+  │     └─ 是 → 继续 ↓
+  │
+  ├─ 或者是通过 Intent 临时授权的 URI ？
+  │     └─ 是 → 继续 ↓
+  │
+  ▼
+调用 Provider.query() ✅</code></pre>
+
+<div class="gap"><div class="gap-title">🔓 本项目当前权限配置</div>
+<pre><code class="lang-xml">&lt;provider android:name=".chapter06.BookProvider"
+    android:authorities="com.and01.book.provider"
+    android:exported="true" /&gt;
+&lt;!-- ⚠️ 没有写 readPermission / writePermission --&gt;
+&lt;!-- 结果：任何 App 只要知道 URI 就能读写我们的图书数据 --&gt;
+&lt;!-- 这是教学 demo 的简化写法，生产环境绝对不能这样写！ --&gt;</code></pre>
+<p>补充：<code>AndroidManifest.xml</code> 里还留着 <code>READ_CONTACTS</code> 权限声明，那是<b>上一版</b>演示读取系统联系人用的，本章改造后已不再需要相关代码。</p>
+</div>
+
+<div class="srcmap"><div class="pt-title">📂 本章源码地图（第一部分）</div>
+<ul>
+<li><code>BookProvider.java:54</code> — <code>AUTHORITY</code> 常量</li>
+<li><code>BookProvider.java:61</code> — <code>BOOK_DIR_URI</code> 公开常量（供 Client 复用）</li>
+<li><code>BookProvider.java:68-81</code> — 匹配码 + UriMatcher 静态块注册</li>
+<li><code>BookProvider.java:94-124</code> — <code>onCreate</code> 建表 + 预置 3 条数据</li>
+<li><code>BookProvider.java:141-172</code> — <code>query</code>（<code>get(1)</code> + <code>setNotificationUri</code>）</li>
+<li><code>BookProvider.java:182-203</code> — <code>insert</code>（只接受 dir + <code>withAppendedId</code>）</li>
+<li><code>BookProvider.java:212-239</code> — <code>update</code></li>
+<li><code>BookProvider.java:249-274</code> — <code>delete</code></li>
+<li><code>BookProvider.java:289-300</code> — <code>getType</code> MIME 约定</li>
+<li><code>BookProvider.java:311-349</code> — 内部类 <code>BookDbHelper</code></li>
+<li><code>BookProviderActivity.java:53</code> — Client 复用 <code>BOOK_DIR_URI</code></li>
+<li><code>BookProviderActivity.java:98-271</code> — 五个操作方法 + <code>resetInput</code></li>
+<li><code>AndroidManifest.xml:97</code> — provider 的 authorities 声明</li>
+</ul>
+</div>
+<div class="partnav"><div class="pn-title">第二部分 · 案例代码</div><div class="pn-sub">BookProvider（Server） + BookProviderActivity（Client）完整真实源码逐段拆解</div></div>
+
+<h2 id="s2">案例：BookProvider 提供数据 + BookProviderActivity 消费数据</h2>
+
+<p>本章代码只有一个 Java 包 <code>com.and01.chapter06</code>，两个类 + 一个布局 + 一条 Manifest 声明，构成了一个能跑通的完整 C/S 闭环。</p>
+
+<div class="srcmap"><div class="pt-title">📂 涉及文件</div>
+<ul>
+<li><code>app/src/main/java/com/and01/chapter06/BookProvider.java</code> — 自定义 Provider：6 个核心方法 + 内部数据库帮助类</li>
+<li><code>app/src/main/java/com/and01/chapter06/BookProviderActivity.java</code> — Client 端：5 个按钮演示完整 CRUD</li>
+<li><code>app/src/main/java/com/and01/chapter06/ContentProviderNotes.md</code> — 本章配套笔记（49 KB）</li>
+<li><code>app/src/main/res/layout/activity_book_provider.xml</code> — 操作界面布局</li>
+<li><code>app/src/main/AndroidManifest.xml</code> — <code>&lt;provider&gt;</code> 声明</li>
+</ul>
+</div>
+
+<h3 id="k1">7.1 Manifest 注册：三个必须写对的字段</h3>
+
+<pre><code class="lang-xml">&lt;!-- 📂 AndroidManifest.xml:91-97（真实源码） --&gt;
+        &lt;!-- 第06章：内容提供者与数据共享 --&gt;
+        &lt;activity android:name=".chapter06.BookProviderActivity" android:exported="true" &gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name="android.intent.action.MAIN" /&gt;
+                &lt;category android:name="android.intent.category.LAUNCHER" /&gt;
+            &lt;/intent-filter&gt;
+        &lt;/activity&gt;
+        &lt;provider android:name=".chapter06.BookProvider" android:authorities="com.and01.book.provider" android:exported="true" /&gt;</code></pre>
+
+<table>
+<tr><th>属性</th><th>本项目取值</th><th>说明</th></tr>
+<tr><td><code>android:name</code></td><td><code>.chapter06.BookProvider</code></td><td>点开头表示相对包名 <code>com.and01</code>，不用写全限定名</td></tr>
+<tr><td><code>android:authorities</code></td><td><code>com.and01.book.provider</code></td><td>URI 中的 <code>&lt;authority&gt;</code> 部分，<b>必须全局唯一</b></td></tr>
+<tr><td><code>android:exported</code></td><td><code>true</code></td><td>允许其他 App 访问（<b>教学简化</b>，生产要配权限）</td></tr>
+</table>
+
+<div class="warning"><div class="note-title">🔴 authorities 必须与代码常量逐字符一致</div>
+<pre><code class="lang-java">// BookProvider.java:54
+public static final String AUTHORITY = "com.and01.book.provider";</code></pre>
+<p>Manifest 里写错一个字符（比如少一个点、大小写不同），运行时 <code>resolver.query()</code> 会直接抛 <code>IllegalArgumentException: Unknown content URI</code>，而 Provider 代码本身完全没问题——这是本章<b>最高频的翻车点</b>。</p>
+</div>
+
+<h3 id="k2">7.2 BookProvider —— 类头与常量区</h3>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProvider.java:48-84（真实源码）
+public class BookProvider extends ContentProvider {
+
+    // authority = Provider 的唯一标识，全局不能重复
+    public static final String AUTHORITY = "com.and01.book.provider";
+
+    // 数据库中的表名
+    private static final String TABLE_NAME = "book";
+
+    // 表级 URI（常量）：content://com.and01.book.provider/book
+    // 暴露给 Client 端（如 BookProviderActivity）使用
+    public static final Uri BOOK_DIR_URI = Uri.parse("content://" + AUTHORITY + "/book");
+
+    // BOOK_DIR  ：匹配 /book       → 整表操作
+    // BOOK_ITEM ：匹配 /book/#     → 单条操作
+    private static final int BOOK_DIR = 0;
+    private static final int BOOK_ITEM = 1;
+
+    private static final UriMatcher uriMatcher = new UriMatcher(UriMatcher.NO_MATCH);
+
+    static {
+        uriMatcher.addURI(AUTHORITY, "book", BOOK_DIR);
+        uriMatcher.addURI(AUTHORITY, "book/#", BOOK_ITEM);
+    }
+
+    // 内部的数据库帮助器，负责建表和数据访问
+    private BookDbHelper dbHelper;</code></pre>
+
+<div class="note"><div class="note-title">🔍 为什么 <code>BOOK_DIR_URI</code> 是 public</div>
+<p>它是 Server 端和 Client 端<b>共享的唯一真相</b>。Client 直接写 <code>BookProvider.BOOK_DIR_URI</code>，而不是自己再拼一遍字符串——这样 URI 永远不会有拼写漂移。</p>
+</div>
+
+<h3 id="k3">7.3 BookDbHelper —— 底层数据库</h3>
+
+<p>Provider 的数据最终还是存在 SQLite 里，用 <code>SQLiteOpenHelper</code> 创建和管理：</p>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProvider.java:311-349（真实源码）
+    private static class BookDbHelper extends SQLiteOpenHelper {
+
+        private static final String DB_NAME = "book.db";
+        private static final int DB_VERSION = 1;
+
+        // id    : INTEGER PRIMARY KEY AUTOINCREMENT — 主键，自增
+        // name  : TEXT — 书名
+        // author: TEXT — 作者
+        // price : REAL — 价格（SQLite 中实数用 REAL）
+        private static final String CREATE_TABLE =
+                "CREATE TABLE IF NOT EXISTS book (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "name TEXT," +
+                "author TEXT," +
+                "price REAL)";
+
+        public BookDbHelper(Context context) {
+            // 参数：Context, 数据库名, 自定义 CursorFactory（一般传 null）, 版本号
+            super(context, DB_NAME, null, DB_VERSION);
+        }
+
+        @Override
+        public void onCreate(SQLiteDatabase db) {
+            db.execSQL(CREATE_TABLE);
+        }
+
+        @Override
+        public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+            db.execSQL("DROP TABLE IF EXISTS " + TABLE_NAME);
+            onCreate(db);
+        }
+    }</code></pre>
+
+<div class="tip"><div class="note-title">💡 两个容易忽略的点</div>
+<ol>
+<li>数据库文件默认位置：<code>/data/data/com.and01/databases/book.db</code></li>
+<li><code>onUpgrade</code> 这里是"删旧表重建"的<b>教学简化</b>写法，真实项目必须写数据迁移（<code>ALTER TABLE</code>），否则用户升级 App 后数据全丢</li>
+</ol>
+</div>
+
+<h4>book 表结构</h4>
+
+<table>
+<tr><th>id</th><th>name</th><th>author</th><th>price</th></tr>
+<tr><td>1</td><td>Android 第一行代码</td><td>郭霖</td><td>79.00</td></tr>
+<tr><td>2</td><td>Android 开发艺术探索</td><td>任玉刚</td><td>89.00</td></tr>
+<tr><td>3</td><td>疯狂 Android 讲义</td><td>李刚</td><td>69.00</td></tr>
+</table>
+
+<h3 id="k4">7.4 ① onCreate —— Provider 启动时初始化</h3>
+
+<p><code>onCreate()</code> 是 6 个方法中<b>唯一一个不是由 resolver 直接调用</b>的——它在 Provider 第一次被访问时由系统自动触发。</p>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProvider.java:94-124（真实源码）
+    @Override
+    public boolean onCreate() {
+        dbHelper = new BookDbHelper(getContext());
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+
+        // 查询一下表中是否已有数据，没有才预置
+        // 目的：用户卸载重装后有初始数据；正常使用时不会重复插入
+        Cursor c = db.query(TABLE_NAME, null, null, null, null, null, null);
+        if (c.getCount() == 0) {
+            ContentValues v = new ContentValues();
+
+            v.put("name", "Android 第一行代码");
+            v.put("author", "郭霖");
+            v.put("price", 79.00);
+            db.insert(TABLE_NAME, null, v);
+
+            v.clear(); // ⚠️ ContentValues 是同一个对象，clear 后再 put 新值
+            v.put("name", "Android 开发艺术探索");
+            v.put("author", "任玉刚");
+            v.put("price", 89.00);
+            db.insert(TABLE_NAME, null, v);
+
+            v.clear();
+            v.put("name", "疯狂 Android 讲义");
+            v.put("author", "李刚");
+            v.put("price", 69.00);
+            db.insert(TABLE_NAME, null, v);
+        }
+        c.close();
+        return true;
+    }</code></pre>
+
+<div class="warning"><div class="note-title">⚠️ 两个关键细节</div>
+<ol>
+<li><b>先查后插</b>：用 <code>c.getCount() == 0</code> 判断是否首次运行。如果无条件 insert，App 每次冷启动都会多 3 条书——这是 Provider 初始化最容易犯的错。</li>
+<li><b><code>ContentValues</code> 是同一个对象</b>：<code>v.clear()</code> 是复用的关键，不 clear 的话第二次 insert 会把第一次的字段也带进去。</li>
+</ol>
+</div>
+
+<h3 id="k5">7.5 ② query —— 查询实现</h3>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProvider.java:139-172（真实源码）
+    @Nullable
+    @Override
+    public Cursor query(@NonNull Uri uri,
+                        @Nullable String[] projection,
+                        @Nullable String[] selection,
+                        @Nullable String[] selectionArgs,
+                        @Nullable String sortOrder) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase(); // 查询用只读库
+        Cursor cursor;
+
+        switch (uriMatcher.match(uri)) {
+            case BOOK_DIR:
+                // 整表查询：SELECT * FROM book [WHERE ...] [ORDER BY ...]
+                cursor = db.query(TABLE_NAME, projection, selection,
+                                  selectionArgs, null, null, sortOrder);
+                break;
+            case BOOK_ITEM:
+                // 单条查询：SELECT * FROM book WHERE id = ?
+                // getPathSegments() 把 URI 路径拆成数组，[0]="book", [1]="数字id"
+                String bookId = uri.getPathSegments().get(1);
+                cursor = db.query(TABLE_NAME, projection, "id=?",
+                                  new String[]{bookId}, null, null, sortOrder);
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown URI: " + uri);
+        }
+
+        // ⭐ 通知 Cursor 监听这个 URI 的数据变化
+        // 如果调用方注册了 ContentObserver，数据变了 Cursor 会自动刷新
+        if (getContext() != null) {
+            cursor.setNotificationUri(getContext().getContentResolver(), uri);
+        }
+        return cursor;
+    }</code></pre>
+
+<h4>为什么是 getPathSegments().get(1)？</h4>
+
+<pre><code>URI: content://com.and01.book.provider/book/5
+                        └──── authority ────┘ └┘ └─┘
+                                          │   └── [1] = "5"  ← ID 在这里
+                                          └────── [0] = "book" ← 资源名
+                                    getPathSegments() 返回 ["book", "5"]</code></pre>
+
+<p><code>getPathSegments()</code> 把 authority 之后的路径按 <code>/</code> 拆成数组：<b>0 号是资源名，1 号才是 ID</b>。因为 0 号位置被 <code>book</code> 占着了。</p>
+
+<h4>getReadableDatabase vs getWritableDatabase</h4>
+
+<table>
+<tr><th>方法</th><th>返回的库</th><th>本项目用在哪</th></tr>
+<tr><td><code>getReadableDatabase()</code></td><td>可读（必要时才升级为可写）</td><td><code>query()</code></td></tr>
+<tr><td><code>getWritableDatabase()</code></td><td>可读可写，会触发建库/升级</td><td><code>onCreate()</code>、<code>insert()</code>、<code>update()</code>、<code>delete()</code></td></tr>
+</table>
+
+<h3 id="k6">7.6 ④ insert —— 插入实现</h3>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProvider.java:180-203（真实源码）
+    @Nullable
+    @Override
+    public Uri insert(@NonNull Uri uri, @Nullable ContentValues values) {
+        // insert 只能接受 /book 这种表级 URI，不接受 /book/1
+        if (uriMatcher.match(uri) != BOOK_DIR) {
+            throw new IllegalArgumentException("Only support dir URI for insert");
+        }
+
+        SQLiteDatabase db = dbHelper.getWritableDatabase(); // 写入操作要用可写库
+
+        // 调用 SQLite API 执行真正的插入，返回新记录的 id
+        long newId = db.insert(TABLE_NAME, null, values);
+
+        // ContentUris.withAppendedId() 把 id 追加到 URI 末尾
+        Uri returnUri = ContentUris.withAppendedId(uri, newId);
+
+        // ⭐ notifyChange — 通知所有监听这个 URI 的观察者：数据变了！
+        if (getContext() != null) {
+            getContext().getContentResolver().notifyChange(returnUri, null);
+        }
+        return returnUri;
+    }</code></pre>
+
+<div class="note"><div class="note-title">🔍 ContentUris.withAppendedId 的作用</div>
+<pre><code>content://com.and01.book.provider/book  +  5
+                    ↓
+content://com.and01.book.provider/book/5</code></pre>
+<p>Client 拿到这个 URI 就能<b>直接定位刚插入的那一条</b>，无需再查一次。本项目 <code>insertBook()</code> 就是把它直接 Toast 出来给你看。</p>
+</div>
+
+<h3 id="k7">7.7 ⑤ update 与 ⑥ delete —— 逻辑对称</h3>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProvider.java:212-239（真实源码）
+    @Override
+    public int update(@NonNull Uri uri,
+                      @Nullable ContentValues values,
+                      @Nullable String[] selection,
+                      @Nullable String[] selectionArgs) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        int updatedRows;
+
+        switch (uriMatcher.match(uri)) {
+            case BOOK_DIR:
+                // 整表级更新：UPDATE book SET ... WHERE selection
+                updatedRows = db.update(TABLE_NAME, values, selection, selectionArgs);
+                break;
+            case BOOK_ITEM:
+                String bookId = uri.getPathSegments().get(1);
+                updatedRows = db.update(TABLE_NAME, values, "id=?", new String[]{bookId});
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown URI: " + uri);
+        }
+
+        // 只有真正更新到了行，才通知观察者
+        if (updatedRows > 0 && getContext() != null) {
+            getContext().getContentResolver().notifyChange(uri, null);
+        }
+        return updatedRows;
+    }</code></pre>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProvider.java:248-274（真实源码）
+    @Override
+    public int delete(@NonNull Uri uri,
+                      @Nullable String[] selection,
+                      @Nullable String[] selectionArgs) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        int deletedRows;
+
+        switch (uriMatcher.match(uri)) {
+            case BOOK_DIR:
+                deletedRows = db.delete(TABLE_NAME, selection, selectionArgs);
+                break;
+            case BOOK_ITEM:
+                String bookId = uri.getPathSegments().get(1);
+                deletedRows = db.delete(TABLE_NAME, "id=?", new String[]{bookId});
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown URI: " + uri);
+        }
+
+        // 删除成功才通知
+        if (deletedRows > 0 && getContext() != null) {
+            getContext().getContentResolver().notifyChange(uri, null);
+        }
+        return deletedRows;
+    }</code></pre>
+
+<div class="warning"><div class="note-title">🔴 notifyChange 的守卫条件别抄错</div>
+<p>update / delete 都是 <code>if (updatedRows &gt; 0 &amp;&amp; getContext() != null)</code> 两个条件<b>都要</b>满足才通知：行数是 0 说明什么都没改，通知是浪费；<code>getContext()</code> 可能为 null（在 Provider 被销毁后调用），不判会 NPE。</p>
+<p>而 <code>insert()</code> 里<b>没有行数判断</b>——因为它返回的是 Uri 不是 int，插入必然成功（<code>db.insert</code> 失败会自己抛异常）。</p>
+</div>
+
+<h3 id="k8">7.8 ③ getType —— 返回 MIME 类型</h3>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProvider.java:287-300（真实源码）
+    @Nullable
+    @Override
+    public String getType(@NonNull Uri uri) {
+        switch (uriMatcher.match(uri)) {
+            case BOOK_DIR:
+                // dir = directory，表示一组记录 /book
+                return "vnd.android.cursor.dir/vnd.com.and01.book";
+            case BOOK_ITEM:
+                // item = 单条记录 /book/1
+                return "vnd.android.cursor.item/vnd.com.and01.book";
+            default:
+                return null;
+        }
+    }</code></pre>
+
+<pre><code>MIME 格式：vnd.android.cursor.{dir|item}/vnd.&lt;authority&gt;.&lt;path&gt;
+  dir  = directory，一组记录（表级 URI）→ vnd.android.cursor.dir/vnd.com.and01.book
+  item = 一条记录（单条 URI）      → vnd.android.cursor.item/vnd.com.and01.book</code></pre>
+
+<p>用途有三处：</p>
+<ol>
+<li>Intent 中根据 MIME 类型匹配能处理该数据的 Activity</li>
+<li>告诉调用方"这个 URI 指向的是一组记录还是一条记录"</li>
+<li>作为 ContentProvider 的"元数据"暴露给外部</li>
+</ol>
+
+<h3 id="k9">7.9 六个方法的整体调用关系</h3>
+
+<pre><code>ContentResolver 调用                        ContentProvider 响应
+═════════════════                ═════════════════
+
+resolver.query(uri, ...)        ──────────▶  query(uri, ...)
+resolver.insert(uri, values)    ──────────▶  insert(uri, values)     ──┐
+resolver.update(uri, values,.) ──────────▶  update(uri, values,.)      ├─ 内部
+resolver.delete(uri, ..)       ──────────▶  delete(uri, ..)            │   调
+resolver.getType(uri)          ──────────▶  getType(uri)              │   SQLite
+                                                                      │   API
+（Provider 首次被访问时自动触发）──────────▶  onCreate()  ────────────┘</code></pre>
+
+<h3 id="k10">7.10 BookProviderActivity —— Client 端完整源码</h3>
+
+<h4>① onCreate：绑定控件 + 绑定六个按钮</h4>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProviderActivity.java:55-84（真实源码）
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_book_provider);
+
+        etId     = findViewById(R.id.et_book_id);
+        etName   = findViewById(R.id.et_book_name);
+        etAuthor = findViewById(R.id.et_book_author);
+        etPrice  = findViewById(R.id.et_book_price);
+        tvResult = findViewById(R.id.tv_book_result);
+
+        btnQuery   = findViewById(R.id.btn_book_query);
+        btnInsert  = findViewById(R.id.btn_book_insert);
+        btnUpdate  = findViewById(R.id.btn_book_update);
+        btnDelete  = findViewById(R.id.btn_book_delete);
+        btnGetType = findViewById(R.id.btn_book_gettype);
+        btnReset   = findViewById(R.id.btn_book_reset);
+
+        btnQuery.setOnClickListener(v -> queryAllBooks());
+        btnInsert.setOnClickListener(v -> insertBook());
+        btnUpdate.setOnClickListener(v -> updateBook());
+        btnDelete.setOnClickListener(v -> deleteBook());
+        btnGetType.setOnClickListener(v -> showType());
+        btnReset.setOnClickListener(v -> resetInput());
+
+        // 进入页面自动查询一次，展示 BookProvider.onCreate() 预置的初始数据
+        queryAllBooks();
+    }</code></pre>
+
+<h4>② queryAllBooks：遍历 Cursor + 拼装结果文本</h4>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProviderActivity.java:98-129（真实源码）
+    private void queryAllBooks() {
+        ContentResolver resolver = getContentResolver();
+        Cursor cursor = resolver.query(BOOK_DIR_URI, null, null, null, null);
+
+        StringBuilder sb = new StringBuilder("📚 图书列表（ContentResolver.query）：\n\n");
+        if (cursor != null) {
+            while (cursor.moveToNext()) {
+                int id = cursor.getInt(cursor.getColumnIndexOrThrow("id"));
+                String name = cursor.getString(cursor.getColumnIndexOrThrow("name"));
+                String author = cursor.getString(cursor.getColumnIndexOrThrow("author"));
+                double price = cursor.getDouble(cursor.getColumnIndexOrThrow("price"));
+
+                sb.append("ID:").append(id)
+                        .append(" | 《").append(name).append("》")
+                        .append(" 作者:").append(author)
+                        .append(" 价格:¥").append(price).append("\n");
+            }
+            sb.append("\n共 ").append(cursor.getCount()).append(" 条记录");
+
+            // ⚠️ Cursor 使用完必须 close()，否则会造成内存泄漏
+            cursor.close();
+        } else {
+            sb.append("（无数据）");
+        }
+        tvResult.setText(sb.toString());
+    }</code></pre>
+
+<div class="note"><div class="note-title">🔍 getColumnIndexOrThrow 的价值</div>
+<p>它比 <code>getColumnIndex()</code> 严格：列名写错时<b>立刻抛异常并指出是哪个列名</b>，而不是返回 -1 然后在取值时得到一个莫名其妙的错值。开发期用它能省下大量调试时间。</p>
+</div>
+
+<h4>③ insertBook：非空校验 + 部分成功提示</h4>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProviderActivity.java:138-167（真实源码）
+    private void insertBook() {
+        String name = etName.getText().toString().trim();
+        String author = etAuthor.getText().toString().trim();
+        String priceStr = etPrice.getText().toString().trim();
+
+        if (name.isEmpty() || author.isEmpty() || priceStr.isEmpty()) {
+            Toast.makeText(this, "⚠️ 书名、作者、价格都要填", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        ContentValues values = new ContentValues();
+        values.put("name", name);
+        values.put("author", author);
+        values.put("price", Double.parseDouble(priceStr));
+
+        Uri resultUri = getContentResolver().insert(BOOK_DIR_URI, values);
+        if (resultUri != null) {
+            Toast.makeText(this, "✅ 插入成功：" + resultUri, Toast.LENGTH_SHORT).show();
+            queryAllBooks();   // 插入成功后重新查询，刷新列表显示
+            resetInput();
+        } else {
+            Toast.makeText(this, "❌ 插入失败", Toast.LENGTH_SHORT).show();
+        }
+    }</code></pre>
+
+<h4>④ updateBook：部分更新 —— 只 put 填了的字段</h4>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProviderActivity.java:180-210（真实源码）
+    private void updateBook() {
+        String idStr = etId.getText().toString().trim();
+        if (idStr.isEmpty()) {
+            Toast.makeText(this, "⚠️ 请先输入要更新的图书 ID", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // ContentValues 只放需要更新的字段（支持部分更新）
+        // 没填的字段不放进去，数据库里会保持原值
+        ContentValues values = new ContentValues();
+        String name = etName.getText().toString().trim();
+        String author = etAuthor.getText().toString().trim();
+        String priceStr = etPrice.getText().toString().trim();
+        if (!name.isEmpty()) values.put("name", name);
+        if (!author.isEmpty()) values.put("author", author);
+        if (!priceStr.isEmpty()) values.put("price", Double.parseDouble(priceStr));
+
+        if (values.size() == 0) {
+            Toast.makeText(this, "⚠️ 至少填写一项要更新的内容", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // 构造单条记录的 URI：content://.../book/3
+        Uri itemUri = Uri.parse(BOOK_DIR_URI + "/" + idStr);
+
+        int rows = getContentResolver().update(itemUri, values, null, null);
+        Toast.makeText(this, rows > 0 ? "✅ 更新成功，影响 " + rows + " 行"
+                                       : "❌ 未找到该 ID 的图书", Toast.LENGTH_SHORT).show();
+        queryAllBooks();
+    }</code></pre>
+
+<div class="tip"><div class="note-title">💡 这是本章最实用的一段代码</div>
+<p><b>部分更新</b>的技巧：只把用户真正填了的字段 <code>put</code> 进 <code>ContentValues</code>，其余字段不放进去，数据库自动保持原值。这比"先查出来→改字段→再写回去"的写法干净得多，也是 ContentResolver 相对直接操作 SQLite 的优势所在。</p>
+</div>
+
+<h4>⑤ deleteBook 与 showType</h4>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProviderActivity.java:219-232（真实源码）
+    private void deleteBook() {
+        String idStr = etId.getText().toString().trim();
+        if (idStr.isEmpty()) {
+            Toast.makeText(this, "⚠️ 请先输入要删除的图书 ID", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Uri itemUri = Uri.parse(BOOK_DIR_URI + "/" + idStr);
+        int rows = getContentResolver().delete(itemUri, null, null);
+        Toast.makeText(this, rows > 0 ? "✅ 删除成功，影响 " + rows + " 行"
+                                       : "❌ 未找到该 ID 的图书", Toast.LENGTH_SHORT).show();
+        queryAllBooks();
+    }</code></pre>
+
+<pre><code class="lang-java">// 📂 chapter06/BookProviderActivity.java:245-261（真实源码）
+    private void showType() {
+        ContentResolver resolver = getContentResolver();
+        StringBuilder sb = new StringBuilder("🏷️ ContentResolver.getType() 返回值：\n\n");
+
+        sb.append("① 所有图书 URI：").append(BOOK_DIR_URI).append("\n");
+        sb.append("   → MIME: ").append(resolver.getType(BOOK_DIR_URI)).append("\n\n");
+
+        Uri itemUri = Uri.parse(BOOK_DIR_URI + "/1");
+        sb.append("② 单本图书 URI：").append(itemUri).append("\n");
+        sb.append("   → MIME: ").append(resolver.getType(itemUri)).append("\n\n");
+
+        sb.append("📌 onCreate() 已由 Provider 自动调用（初始化数据库 + 预置数据）");
+        tvResult.setText(sb.toString());
+    }</code></pre>
+
+<h4>⑥ 布局文件 activity_book_provider.xml</h4>
+
+<pre><code class="lang-xml">&lt;!-- 📂 res/layout/activity_book_provider.xml（真实源码，节选） --&gt;
+&lt;LinearLayout ... android:orientation="vertical" android:padding="16dp"&gt;
+
+    &lt;TextView android:text="📚 BookProvider 图书管理"
+        android:textSize="20sp" android:textStyle="bold" /&gt;
+    &lt;TextView android:text="通过 ContentResolver 演示 CRUD（ContentProvider 6 个核心方法）"
+        android:textSize="12sp" android:textColor="#888" /&gt;
+
+    &lt;EditText android:id="@+id/et_book_id"      android:hint="图书 ID（更新/删除时使用）"
+        android:inputType="number" /&gt;
+    &lt;EditText android:id="@+id/et_book_name"    android:hint="书名" /&gt;
+    &lt;EditText android:id="@+id/et_book_author"  android:hint="作者" /&gt;
+    &lt;EditText android:id="@+id/et_book_price"   android:hint="价格"
+        android:inputType="numberDecimal" /&gt;
+
+    &lt;!-- 第一行四个按钮：查询 / 插入 / 更新 / 删除 --&gt;
+    &lt;Button android:id="@+id/btn_book_query"    android:text="查询" /&gt;
+    &lt;Button android:id="@+id/btn_book_insert"   android:text="插入" /&gt;
+    &lt;Button android:id="@+id/btn_book_update"   android:text="更新" /&gt;
+    &lt;Button android:id="@+id/btn_book_delete"   android:text="删除" /&gt;
+
+    &lt;!-- 第二行两个按钮：查看 MIME 类型 / 清空输入 --&gt;
+    &lt;Button android:id="@+id/btn_book_gettype"  android:text="查看 MIME 类型" /&gt;
+    &lt;Button android:id="@+id/btn_book_reset"    android:text="清空输入" /&gt;
+
+    &lt;ScrollView&gt;
+        &lt;TextView android:id="@+id/tv_book_result"
+            android:fontFamily="monospace" android:textSize="13sp"
+            android:text="操作结果将显示在这里..." /&gt;
+    &lt;/ScrollView&gt;
+&lt;/LinearLayout&gt;</code></pre>
+
+<div class="srcmap"><div class="pt-title">📂 本章源码地图（第二部分）</div>
+<ul>
+<li><code>AndroidManifest.xml:91-97</code> — Activity 声明（LAUNCHER）+ provider 声明</li>
+<li><code>BookProvider.java:48-84</code> — 类头、常量、UriMatcher、字段</li>
+<li><code>BookProvider.java:311-349</code> — <code>BookDbHelper</code> 内部类（建表 SQL、onUpgrade）</li>
+<li><code>BookProvider.java:94-124</code> — <code>onCreate</code> 先查后插预置 3 条</li>
+<li><code>BookProvider.java:139-172</code> — <code>query</code> 双分支 + <code>setNotificationUri</code></li>
+<li><code>BookProvider.java:180-203</code> — <code>insert</code> dir 校验 + <code>withAppendedId</code></li>
+<li><code>BookProvider.java:212-239</code> — <code>update</code> 双分支 + 行数守卫</li>
+<li><code>BookProvider.java:248-274</code> — <code>delete</code> 双分支 + 行数守卫</li>
+<li><code>BookProvider.java:287-300</code> — <code>getType</code> dir/item，default 返回 null</li>
+<li><code>BookProviderActivity.java:55-84</code> — <code>onCreate</code> 控件绑定 + 6 按钮 + 首次自动查询</li>
+<li><code>BookProviderActivity.java:98-129</code> — <code>queryAllBooks</code></li>
+<li><code>BookProviderActivity.java:138-167</code> — <code>insertBook</code></li>
+<li><code>BookProviderActivity.java:180-210</code> — <code>updateBook</code>（部分更新）</li>
+<li><code>BookProviderActivity.java:219-232</code> — <code>deleteBook</code></li>
+<li><code>BookProviderActivity.java:245-261</code> — <code>showType</code></li>
+<li><code>BookProviderActivity.java:266-271</code> — <code>resetInput</code></li>
+<li><code>res/layout/activity_book_provider.xml</code> — 4 输入框 + 6 按钮 + 结果区</li>
+</ul>
+</div>
+<div class="partnav"><div class="pn-title">第三部分 · 实操步骤</div><div class="pn-sub">六个按钮逐一验证 · 从进页面到 MIME 类型 · 源码走查清单</div></div>
+
+<h2 id="s3">实操：把五个操作按钮走一遍</h2>
+
+<p>本章的验证成本极低——<code>BookProviderActivity</code> 就是 <b>LAUNCHER</b> 启动页，装上 APK 直接点进去就能操作。六个按钮对应六次完整的 Client → Binder → Server → SQLite 往返。</p>
+
+<div class="srcmap"><div class="pt-title">📂 涉及文件清单</div>
+<ul>
+<li><code>BookProviderActivity.java</code> — 被测对象（六个按钮）</li>
+<li><code>BookProvider.java</code> — 服务端实现</li>
+<li><code>AndroidManifest.xml</code> — provider 注册与权限配置</li>
+</ul>
+</div>
+
+<h3 id="t1">8.1 实验一：进页面就看到 3 本书（验证懒加载）</h3>
+
+<ol>
+<li>安装并启动 App，自动进入 <code>BookProviderActivity</code></li>
+<li>结果区<b>立即显示</b> 3 条记录：Android 第一行代码 / Android 开发艺术探索 / 疯狂 Android 讲义</li>
+</ol>
+
+<pre><code>📚 图书列表（ContentResolver.query）：
+
+ID:1 | 《Android 第一行代码》 作者:郭霖 价格:¥79.0
+ID:2 | 《Android 开发艺术探索》 作者:任玉刚 价格:¥89.0
+ID:3 | 《疯狂 Android 讲义》 作者:李刚 价格:¥69.0
+
+共 3 条记录</code></pre>
+
+<div class="note"><div class="note-title">🔍 这一屏同时验证了两件事</div>
+<ol>
+<li><b>预置数据生效</b>：说明 <code>BookProvider.onCreate()</code> 里的 <code>CREATE TABLE</code> + 3 次 <code>insert</code> 都跑通了</li>
+<li><b>懒加载时机</b>：说明 Provider 是在 <code>onCreate</code> 末尾那次 <code>queryAllBooks()</code> 时才被 AMS 拉起来的——如果 Provider 写成随 App 启动自动跑，这 3 本书会更早出现，但行为上无法区分；真正能验证的是下面的实验四</li>
+</ol>
+</div>
+
+<h3 id="t2">8.2 实验二：插入一本新书</h3>
+
+<ol>
+<li>书名填 <code>Android 编程权威指南</code></li>
+<li>作者填 <code>李浩明</code></li>
+<li>价格填 <code>109.00</code></li>
+<li>点<b>插入</b></li>
+</ol>
+
+<pre><code>Toast: ✅ 插入成功：content://com.and01.book.provider/book/4
+结果区立刻刷新为 4 条记录</code></pre>
+
+<div class="tip"><div class="note-title">💡 观察点</div>
+<p>Toast 里那个 <code>/book/4</code> 就是 <code>ContentUris.withAppendedId()</code> 拼出来的<b>新记录完整 URI</b>。它同时证明了两件事：<code>db.insert()</code> 返回了新 id，且这个 id 被正确追加到了表级 URI 上。</p>
+<p>如果先清空三个输入框再点插入，会看到 Toast "⚠️ 书名、作者、价格都要填"——这是 insertBook 开头的非空校验在工作。</p>
+</div>
+
+<h3 id="t3">8.3 实验三：更新（部分更新的验证）</h3>
+
+<ol>
+<li>ID 填 <code>4</code>（上一步刚插入的那本）</li>
+<li><b>只填价格</b> <code>88.00</code>，书名和作者留空</li>
+<li>点<b>更新</b></li>
+</ol>
+
+<pre><code>Toast: ✅ 更新成功，影响 1 行
+
+结果区：
+ID:4 | 《Android 编程权威指南》 作者:李浩明 价格:¥88.0
+             ↑书名和作者都没变，只有价格被改了</code></pre>
+
+<div class="warning"><div class="note-title">🔴 这是本章最值得动手的实验</div>
+<p>书名和作者<b>留空了但没被清空</b>——因为 <code>updateBook()</code> 里是三个独立的 <code>if (!xxx.isEmpty()) values.put(...)</code>，没填的字段压根没进 <code>ContentValues</code>，SQL 就不会碰那一列。</p>
+<p>如果三个输入框全空，会看到 "⚠️ 至少填写一项要更新的内容"——<code>values.size() == 0</code> 的守卫。</p>
+</div>
+
+<h4>错误路径对照</h4>
+
+<ol>
+<li>ID 填 <code>99</code>（不存在的 id），点更新</li>
+<li>Toast 变成 <code>❌ 未找到该 ID 的图书</code></li>
+</ol>
+
+<p>这条路径走的是 Server 端 <code>update()</code> 的 <code>BOOK_ITEM</code> 分支：<code>db.update(...)</code> 影响 0 行 → 返回 0 → 不触发 <code>notifyChange</code> → Client 的 <code>rows &gt; 0</code> 判断为 false。<b>返回值契约在这里被完整验证。</b></p>
+
+<h3 id="t4">8.4 实验四：删除与行数归零</h3>
+
+<ol>
+<li>ID 填 <code>2</code>，点<b>删除</b> → <code>✅ 删除成功，影响 1 行</code>，列表剩 3 条</li>
+<li>再删一次 <code>2</code> → <code>❌ 未找到该 ID 的图书</code>（已不存在）</li>
+<li>ID 清空直接点删除 → <code>⚠️ 请先输入要删除的图书 ID</code></li>
+</ol>
+
+<div class="note"><div class="note-title">🔍 批量删除的写法（源码注释里给了）</div>
+<pre><code class="lang-java">// 想删所有价格 &lt; 20 的图书：
+int rows = getContentResolver().delete(
+        BOOK_DIR_URI,        // 表级 URI
+        "price&lt;?",           // WHERE 条件
+        new String[]{"20"});  // ? 的值</code></pre>
+<p>这时走的是 Server 端 <code>delete()</code> 的 <code>BOOK_DIR</code> 分支——注意它<b>不</b>走 <code>getPathSegments()</code>，因为表级 URI 里没有 id 段。</p>
+</div>
+
+<h3 id="t5">8.5 实验五：查看 MIME 类型</h3>
+
+<ol>
+<li>点<b>查看 MIME 类型</b>按钮</li>
+</ol>
+
+<pre><code>🏷️ ContentResolver.getType() 返回值：
+
+① 所有图书 URI：content://com.and01.book.provider/book
+   → MIME: vnd.android.cursor.dir/vnd.com.and01.book
+
+② 单本图书 URI：content://com.and01.book.provider/book/1
+   → MIME: vnd.android.cursor.item/vnd.com.and01.book
+
+📌 onCreate() 已由 Provider 自动调用（初始化数据库 + 预置数据）</code></pre>
+
+<div class="tip"><div class="note-title">💡 验证 authority 拼接方式</div>
+<p>这两个返回值<b>没有</b>包含 authority 段——MIME 里的 <code>vnd.com.and01.book</code> 是硬编码的字符串字面量，而不是 <code>AUTHORITY</code> 常量拼接出来的。这是<b>标准写法</b>（MIME 的 vnd 部分约定用「厂商.包名.路径」的短形式），但也意味着改了 authority 后这里<b>不会自动跟着变</b>，属于有意为之。</p>
+</div>
+
+<h3 id="t6">8.6 实验六：default 分支必须抛异常</h3>
+
+<p>手动构造一个非法 URI 验证（临时改一行 Client 代码）：</p>
+
+<pre><code class="lang-java">// 临时把某个按钮里的 URI 换成没有注册的 path：
+Uri bad = Uri.parse("content://com.and01.book.provider/publisher");
+getContentResolver().query(bad, null, null, null, null);</code></pre>
+
+<pre><code>预期结果：
+android.lang.IllegalArgumentException: Unknown URI: content://com.and01.book.provider/publisher
+        at com.and01.chapter06.BookProvider.query(BookProvider.java:163)</code></pre>
+
+<div class="warning"><div class="note-title">⚠️ 验证完记得改回去</div>
+<p>异常信息里的 <code>BookProvider.java:163</code> 就是 <code>default</code> 分支那行 <code>throw</code> 的行号。<b>异常必须带 URI 原文</b>——只有行号没有 URI 内容的话，排查时还得回头翻代码，非常低效。</p>
+<p>对照实验：把同样非法 URI 传给 <code>getType()</code>，<b>不会</b>抛异常，会安静地返回 <code>null</code>。这是两种不同的错误处理策略，各有其道理。</p>
+</div>
+
+<h3 id="t7">8.7 实验七：insert 用单条 URI 会被拒绝</h3>
+
+<pre><code class="lang-java">// 临时改一行：
+Uri bad = Uri.parse("content://com.and01.book.provider/book/1");
+getContentResolver().insert(bad, values);</code></pre>
+
+<pre><code>预期结果：
+android.lang.IllegalArgumentException: Only support dir URI for insert
+        at com.and01.chapter06.BookProvider.insert(BookProvider.java:185)</code></pre>
+
+<div class="note"><div class="note-title">🔍 为什么这是必须的</div>
+<p>插入时 id 由数据库自增生成，<b>插入前 Client 手里根本没有 id</b>。<code>/book/1</code> 这样的单条 URI 在 insert 场景下语义上就不成立，与其默默接受再产生一条 id 混乱的记录，不如直接拒绝。</p>
+</div>
+
+<h3 id="t8">8.8 实验八：重启验证"先查后插"</h3>
+
+<ol>
+<li>回到桌面，<b>不</b>清除应用数据</li>
+<li>冷启动 App 再次进入本页面</li>
+<li>观察列表：仍然是刚才那些条目（可能有新增的），<b>不会</b>多出 3 条预置数据</li>
+</ol>
+
+<pre><code># 如需彻底重置（会删掉 book.db）
+adb shell pm clear com.and01</code></pre>
+
+<div class="warning"><div class="note-title">🔴 这个实验验证的是 onCreate 的守卫逻辑</div>
+<p><code>onCreate()</code> 只在 Provider <b>首次被访问</b>时跑一次，而且它内部有 <code>if (c.getCount() == 0)</code> 判断。冷启动时如果 Provider 进程还活着，<code>onCreate</code> 根本不会重新执行——这本身就是懒加载的证据。</p>
+<p>只有 <code>pm clear</code> 之后，<code>book.db</code> 被删掉，<code>onCreate</code> 重新跑，才会看到预置的 3 本书回来。</p>
+</div>
+
+<h3 id="t9">8.9 实验九：源码走查清单</h3>
+
+<p>照着这张表把项目源码过一遍，确认每个知识点都落到具体行号：</p>
+
+<table>
+<tr><th>序号</th><th>验证点</th><th>位置</th></tr>
+<tr><td>1</td><td>authority 常量与 Manifest 逐字符一致</td><td><code>BookProvider.java:54</code> ↔ <code>AndroidManifest.xml:97</code></td></tr>
+<tr><td>2</td><td>Client 复用 Server 的 URI 常量，不重复拼接</td><td><code>BookProviderActivity.java:53</code></td></tr>
+<tr><td>3</td><td>UriMatcher 静态块只在类加载时注册一次</td><td><code>BookProvider.java:76-81</code></td></tr>
+<tr><td>4</td><td>onCreate 先查后插，ContentValues 用 clear 复用</td><td><code>BookProvider.java:101-122</code></td></tr>
+<tr><td>5</td><td>query 双分支 + getPathSegments().get(1)</td><td><code>BookProvider.java:150-164</code></td></tr>
+<tr><td>6</td><td>query 用 getReadableDatabase（只读）</td><td><code>BookProvider.java:146</code></td></tr>
+<tr><td>7</td><td>setNotificationUri 挂在返回的 Cursor 上</td><td><code>BookProvider.java:168-170</code></td></tr>
+<tr><td>8</td><td>insert 只接受 BOOK_DIR，抛异常拒绝单条 URI</td><td><code>BookProvider.java:184-186</code></td></tr>
+<tr><td>9</td><td>withAppendedId 拼出新记录 URI 后再 notifyChange</td><td><code>BookProvider.java:195-201</code></td></tr>
+<tr><td>10</td><td>update/delete 返回行数，且行数 &gt; 0 才通知</td><td><code>BookProvider.java:235</code> / <code>270</code></td></tr>
+<tr><td>11</td><td>getType 对未知 URI 返回 null（不抛异常）</td><td><code>BookProvider.java:297-298</code></td></tr>
+<tr><td>12</td><td>Client 的 Cursor 用完 close</td><td><code>BookProviderActivity.java:124</code></td></tr>
+<tr><td>13</td><td>部分更新：只 put 填了的字段</td><td><code>BookProviderActivity.java:193-195</code></td></tr>
+<tr><td>14</td><td>每次写操作后手动 queryAllBooks 刷新</td><td><code>BookProviderActivity.java:162</code> / <code>209</code> / <code>231</code></td></tr>
+<tr><td>15</td><td>onCreate 末尾自动查询，顺带拉起 Provider</td><td><code>BookProviderActivity.java:83</code></td></tr>
+<tr><td>16</td><td>onUpgrade 删表重建（教学简化，非真实迁移）</td><td><code>BookProvider.java:345-348</code></td></tr>
+<tr><td>17</td><td>provider 未配置 read/writePermission（教学简化）</td><td><code>AndroidManifest.xml:97</code></td></tr>
+<tr><td>18</td><td>项目未注册 ContentObserver（只发不收）</td><td>全项目 grep <code>registerContentObserver</code> 无结果</td></tr>
+</table>
+
+<pre><code class="lang-bash"># 命令行辅助验证
+# 1. 确认没有注册 ContentObserver（预期无输出）
+grep -rn "registerContentObserver" app/src/main/java/
+
+# 2. 确认 authority 只出现在两处且完全一致
+grep -rn "com.and01.book.provider" app/src/main/
+
+# 3. 看两个表/库是否同在 book.db
+adb shell "run-as com.and01 sqlite3 databases/book.db '.tables'"</code></pre>
+
+<div class="srcmap"><div class="pt-title">📂 本章源码地图（第三部分）</div>
+<ul>
+<li><code>BookProviderActivity.java:83</code> — onCreate 末尾自动查询（实验一）</li>
+<li><code>BookProviderActivity.java:144-147</code> — insert 非空校验</li>
+<li><code>BookProviderActivity.java:158-162</code> — insert 成功提示 + 刷新</li>
+<li><code>BookProviderActivity.java:197-200</code> — update 空 values 守卫</li>
+<li><code>BookProviderActivity.java:193-195</code> — 部分更新的三个 if</li>
+<li><code>BookProviderActivity.java:207</code> — update 返回行数判断</li>
+<li><code>BookProviderActivity.java:226-229</code> — delete itemUri + 行数</li>
+<li><code>BookProviderActivity.java:252/257</code> — getType 两次调用（实验五）</li>
+<li><code>BookProvider.java:163</code> — default 分支抛异常（实验六）</li>
+<li><code>BookProvider.java:185</code> — insert 拒绝单条 URI（实验七）</li>
+<li><code>BookProvider.java:102</code> — getCount()==0 守卫（实验八）</li>
+<li><code>BookProvider.java:235 / 270</code> — 行数守卫 notify</li>
+</ul>
+</div>
+
+<h2 id="s4">本章小结</h2>
+
+<table>
+<tr><th>知识点</th><th>一句话要点</th></tr>
+<tr><td>组件定位</td><td>ContentProvider 是四大组件中唯一的数据出入口，用于<b>跨应用</b>共享结构化数据。</td></tr>
+<tr><td>C/S 模型</td><td>Client 用 ContentResolver，Server 继承 ContentProvider；Client 绝不能 new Provider。</td></tr>
+<tr><td>本项目闭环</td><td>BookProvider 提供 book 表，BookProviderActivity 用 5 个方法操作它，两端在同一个 App。</td></tr>
+<tr><td>URI 三段式</td><td><code>content://authority/path/id</code>，<b>path 决定是集合还是单条</b>。</td></tr>
+<tr><td>UriMatcher</td><td>静态块注册，<code>"book"</code> 是集合，<code>"book/#"</code> 是单条；<code>#</code> 匹配数字、<code>*</code> 匹配任意字符。</td></tr>
+<tr><td>default 分支</td><td>CRUD 方法必须抛 <code>IllegalArgumentException</code> 并带上 URI 原文；<b>getType 返回 null 是唯一例外</b>。</td></tr>
+<tr><td>get 下标是 1</td><td><code>getPathSegments()</code> 的 0 号是资源名，ID 永远在 1 号。</td></tr>
+<tr><td>authorities 一致</td><td>Manifest 必须与代码常量逐字符一致，否则运行时 Unknown authority。</td></tr>
+<tr><td>URI 常量共享</td><td>Client 用 <code>BookProvider.BOOK_DIR_URI</code>，避免两边各自拼接导致漂移。</td></tr>
+<tr><td>insert 约束</td><td>只接受表级 URI，因为插入前 ID 尚不存在。</td></tr>
+<tr><td>返回值契约</td><td>query 返回 Cursor 必须 close；insert 返回带 id 的 Uri；update/delete 必须返回影响行数。</td></tr>
+<tr><td>行数守卫</td><td>只有 <code>rows &gt; 0</code> 才 <code>notifyChange</code>，避免无效通知。</td></tr>
+<tr><td>MIME 约定</td><td>集合用 <code>cursor.dir</code>，单条用 <code>cursor.item</code>，格式 <code>vnd.android.cursor.{dir|item}/vnd.&lt;authority&gt;.&lt;path&gt;</code>。</td></tr>
+<tr><td>query 五参数</td><td>URI / projection / selection / selectionArgs / sortOrder，全 null 就是查全部。</td></tr>
+<tr><td>只读/可写库</td><td>query 用 <code>getReadableDatabase</code>，写操作用 <code>getWritableDatabase</code>。</td></tr>
+<tr><td>部分更新</td><td>只把填了的字段 put 进 ContentValues，没填的列自动保持原值。</td></tr>
+<tr><td>底层原理</td><td>AMS 按 authority 路由，返回 ContentProviderProxy，全程 Binder IPC。</td></tr>
+<tr><td>懒加载</td><td>onCreate 不是 App 启动时执行，而是<b>第一次被访问</b>时；里面做耗时操作会 ANR。</td></tr>
+<tr><td>线程模型</td><td>onCreate 在主线程，CRUD 在 Binder 线程池（可能并发，需同步）。</td></tr>
+<tr><td>生命周期</td><td>onCreate 只调一次，之后一直存活，没有 onDestroy。</td></tr>
+<tr><td>跨进程 vs 同进程</td><td>API 完全一样，<b>同进程也走 Binder</b>——Android 的统一设计。</td></tr>
+<tr><td>观察者机制</td><td>Server 调 notifyChange + query 里 setNotificationUri；本项目<b>只发不收</b>。</td></tr>
+<tr><td>CursorLoader</td><td>生产推荐：异步查询 + 自动注册观察者 + 自动清理资源。</td></tr>
+<tr><td>权限四档</td><td>exported / readPermission / writePermission / grantUriPermissions。</td></tr>
+<tr><td>本项目权限</td><td><code>exported="true"</code> 且<b>没配权限</b>——任何 App 都能读写，教学简化，生产禁止。</td></tr>
+<tr><td>临时授权</td><td><code>FLAG_GRANT_READ_URI_PERMISSION</code>，跨 App 传文件的核心机制，用完自动回收。</td></tr>
+</table>
+
+<div class="note"><div class="note-title">📖 回顾前六章知识脉络</div>
+<p>从第 1 章到第 6 章，六个组件与能力串成了一条完整链路：</p>
+<table>
+<tr><th>章</th><th>主题</th><th>在本章学到什么</th></tr>
+<tr><td>01</td><td>环境与项目基础</td><td>工程结构、Manifest、Gradle 配置</td></tr>
+<tr><td>02</td><td>Activity 与通信</td><td>生命周期、Intent、页面间数据传递</td></tr>
+<tr><td>03</td><td>Fragment</td><td>页面拆分、事务、状态恢复</td></tr>
+<tr><td>04</td><td>数据存储</td><td>五套本地存储方案与 XML 解析</td></tr>
+<tr><td>05</td><td>广播与 Service</td><td>组件间通信、后台任务、生命周期管理</td></tr>
+<tr><td>06</td><td>ContentProvider</td><td>跨应用数据共享、Binder IPC、权限控制</td></tr>
+<tr><td>07-10</td><td>网络、多媒体、Material、项目实战</td><td>综合应用与工程化</td></tr>
+</table>
+<p><b>贯穿全书的三个核心思想：</b></p>
+<ol>
+<li><b>生命周期是一切</b>——注册/注销、绑定/解绑、创建/销毁、观察者注册与注销，全部成对出现</li>
+<li><b>跨组件通信都要成对</b>——从 Intent 到 Binder，从 <code>onReceive</code> 到 <code>Service.onStartCommand</code>，另一端总是有对应的回调等着你</li>
+<li><b>版本演进不可绕过</b>——从 <code>registerReceiver</code> 到 <code>ContextCompat</code>，从 <code>onRequestPermissionsResult</code> 到 ActivityResult API，从手动 Observer 到 <code>CursorLoader</code></li>
+</ol>
+</div>
+
+<div class="gap"><div class="gap-title">🔧 本章已知的待完善项</div>
+<table>
+<tr><th>缺口</th><th>现状</th><th>生产环境应该怎么做</th></tr>
+<tr><td>ContentObserver 只发不收</td><td>Provider 发 <code>notifyChange</code>，Client 全靠手动重查</td><td>Client 注册 <code>ContentObserver</code>，或直接换用 <code>CursorLoader</code></td></tr>
+<tr><td>provider 无权限保护</td><td><code>exported="true"</code> 且未设 read/writePermission</td><td>自定义 permission + <code>readPermission</code>/<code>writePermission</code></td></tr>
+<tr><td><code>onUpgrade</code> 删表重建</td><td><code>DROP TABLE</code> + 重建，用户数据会丢</td><td><code>ALTER TABLE</code> 增量迁移，或写数据搬迁逻辑</td></tr>
+<tr><td>主线程 query</td><td><code>queryAllBooks()</code> 在主线程执行</td><td><code>CursorLoader</code> 或 <code>AsyncTask</code>/协程</td></tr>
+<tr><td>Manifest 残留权限</td><td>还留着 <code>READ_CONTACTS</code>，本章已不再需要</td><td>删掉未使用的权限声明</td></tr>
+</table>
+</div>
+<hr>
+<div class="footer">配套项目：<code>E:\AndCode\And01</code> ｜ 本页代码均取自项目实际源码</div>
+</div>
+</body>
+</html>

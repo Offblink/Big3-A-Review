@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+    布局文件：activity_toast.xml
+    功能：Toast示例的布局文件
+    
+    布局说明：
+    - 使用LinearLayout线性布局
+    - 垂直方向排列控件
+    - 包含一个标题和一个按钮
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp"
+    tools:context=".chapter01.ToastActivity">
+
+    <!-- 标题文本 -->
+
+    <!-- 说明文本 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="30dp"
+        android:id="@+id/tv_title"
+        android:text="Toast提示框示例"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:text="点击下方按钮，显示Toast提示框"
+        android:textSize="16sp" />
+
+    <!-- 显示Toast的按钮 -->
+    <Button
+        android:id="@+id/btn_show_toast"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="显示Toast"
+        android:textSize="18sp"
+        android:padding="15dp" />
+
+</LinearLayout>

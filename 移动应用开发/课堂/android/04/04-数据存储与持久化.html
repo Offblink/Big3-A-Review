@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据存储与持久化</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        h2 { color: #2980b9; border-left: 4px solid #3498db; padding-left: 15px; margin-top: 40px; }
+        h3 { color: #16a085; margin-top: 30px; }
+        h4 { color: #7f8c8d; margin-top: 20px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 20px; border-radius: 5px; overflow-x: auto; }
+        code { font-family: 'Consolas', 'Monaco', monospace; }
+        .note { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px; margin: 20px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 20px 0; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #3498db; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin: 8px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p><h1>第四章：数据存储与持久化</h1></p>
+<p><h2>学时安排</h2>
+<ul>
+<li>理论：3学时</li>
+<li>实验：2学时</li>
+</ul>
+<h2>教学目标</h2>
+<ul>
+<li>理解Android数据存储的五种方式</li>
+<li>掌握SharedPreferences的使用</li>
+<li>掌握内部文件存储和外部文件存储</li>
+<li>掌握SQLite数据库的基本操作</li>
+<li>掌握Room数据库的使用</li>
+<li>能够选择合适的存储方案</li>
+</ul></p>
+<p><hr></p>
+<p><h2>第1节 SharedPreferences</h2></p>
+<p><h3>1.1 存储原理</h3></p>
+<p>SharedPreferences是Android提供的一种轻量级数据存储方式，基于XML文件存储键值对数据。</p>
+<p><strong>特点：</strong></p>
+<p><ul>
+<li>以键值对（Key-Value）形式存储数据</li>
+<li>数据保存在 <code>/data/data/包名/shared_prefs/</code> 目录下</li>
+<li>适合存储简单的配置信息、用户偏好设置</li>
+<li>不支持复杂数据类型（需转换为String存储）</li>
+</ul></p>
+<p><h3>1.2 获取SharedPreferences对象</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 方式1：指定名称和模式</span>
+<span class="tp">SharedPreferences</span> <span class="kw">sp1</span> = getSharedPreferences(<span class="str">"config"</span>, <span class="tp">MODE_PRIVATE</span>);
+
+<span class="cm">// 方式2：使用默认名称（包名_preferences）</span>
+<span class="tp">SharedPreferences</span> <span class="kw">sp2</span> = getPreferences(<span class="tp">MODE_PRIVATE</span>);
+
+<span class="cm">// 方式3：在Fragment中使用（推荐）</span>
+<span class="tp">SharedPreferences</span> <span class="kw">sp3</span> = requireActivity().getSharedPreferences(<span class="str">"config"</span>, <span class="tp">MODE_PRIVATE</span>);
+</code></pre></p>
+<p><h3>1.3 存储模式</h3></p>
+<p><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>说明</th>
+<th>推荐度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MODE_PRIVATE</code></td>
+<td>私有模式，只有当前应用可访问</td>
+<td>⭐⭐⭐⭐⭐</td>
+</tr>
+<tr>
+<td><code>MODE_WORLD_READABLE</code></td>
+<td>其他应用可读（已废弃）</td>
+<td>⭐</td>
+</tr>
+<tr>
+<td><code>MODE_WORLD_WRITEABLE</code></td>
+<td>其他应用可写（已废弃）</td>
+<td>⭐</td>
+</tr>
+</tbody>
+</table></p>
+<p><h3>1.4 写入数据（Editor）</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 获取Editor对象</span>
+<span class="tp">SharedPreferences</span>.Editor <span class="kw">editor</span> = <span class="kw">sp</span>.edit();
+
+<span class="cm">// 写入各种类型的数据</span>
+<span class="kw">editor</span>.<span class="tp">putString</span>(<span class="str">"username"</span>, <span class="str">"张三"</span>);      <span class="cm">// 字符串</span>
+<span class="kw">editor</span>.<span class="tp">putInt</span>(<span class="str">"age"</span>, <span class="num">25</span>);                <span class="cm">// 整数</span>
+<span class="kw">editor</span>.<span class="tp">putBoolean</span>(<span class="str">"isLogin"</span>, <span class="kw">true</span>);   <span class="cm">// 布尔值</span>
+<span class="kw">editor</span>.<span class="tp">putFloat</span>(<span class="str">"height"</span>, <span class="num">1.75f</span>);       <span class="cm">// 浮点数</span>
+<span class="kw">editor</span>.<span class="tp">putLong</span>(<span class="str">"time"</span>, <span class="kw">System</span>.currentTimeMillis()); <span class="cm">// 长整型</span>
+
+<span class="cm">// 提交数据：apply() 或 commit()</span>
+<span class="kw">editor</span>.apply();  <span class="cm">// 异步提交，推荐</span>
+<span class="cm">// editor.commit();  // 同步提交，返回boolean</span>
+</code></pre></p>
+<p><h3>1.5 读取数据</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 读取数据，第二个参数为默认值（当key不存在时返回）</span>
+<span class="tp">String</span> <span class="kw">username</span> = <span class="kw">sp</span>.<span class="tp">getString</span>(<span class="str">"username"</span>, <span class="str">""</span>);
+<span class="kw">int</span> <span class="kw">age</span> = <span class="kw">sp</span>.<span class="tp">getInt</span>(<span class="str">"age"</span>, <span class="num">0</span>);
+<span class="kw">boolean</span> <span class="kw">isLogin</span> = <span class="kw">sp</span>.<span class="tp">getBoolean</span>(<span class="str">"isLogin"</span>, <span class="kw">false</span>);
+<span class="kw">float</span> <span class="kw">height</span> = <span class="kw">sp</span>.<span class="tp">getFloat</span>(<span class="str">"height"</span>, <span class="num">0.0f</span>);
+<span class="kw">long</span> <span class="kw">time</span> = <span class="kw">sp</span>.<span class="tp">getLong</span>(<span class="str">"time"</span>, <span class="num">0L</span>);
+</code></pre></p>
+<p><h3>1.6 apply() vs commit()</h3></p>
+<p><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>返回值</th>
+<th>执行方式</th>
+<th>效率</th>
+<th>推荐场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apply()</code></td>
+<td>void</td>
+<td>异步（写入内存后立即返回）</td>
+<td>高</td>
+<td>大多数场景</td>
+</tr>
+<tr>
+<td><code>commit()</code></td>
+<td>boolean</td>
+<td>同步（等待写入文件完成）</td>
+<td>低</td>
+<td>需要确认结果时</td>
+</tr>
+</tbody>
+</table></p>
+<p><h3>1.7 删除数据</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 删除指定key的数据</span>
+<span class="kw">editor</span>.<span class="tp">remove</span>(<span class="str">"username"</span>).apply();
+
+<span class="cm">// 清空所有数据</span>
+<span class="kw">editor</span>.<span class="tp">clear</span>().apply();
+</code></pre></p>
+<p><h3>1.8 登录状态保存示例</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 保存登录状态</span>
+<span class="kw">private void</span> <span class="tp">saveLoginStatus</span>(<span class="tp">String</span> <span class="kw">username</span>, <span class="tp">String</span> <span class="kw">password</span>, <span class="kw">boolean</span> <span class="kw">remember</span>) {
+    <span class="tp">SharedPreferences</span> <span class="kw">sp</span> = getSharedPreferences(<span class="str">"login_info"</span>, <span class="tp">MODE_PRIVATE</span>);
+    <span class="tp">SharedPreferences</span>.Editor <span class="kw">editor</span> = <span class="kw">sp</span>.edit();
+    
+    <span class="kw">editor</span>.<span class="tp">putString</span>(<span class="str">"username"</span>, <span class="kw">username</span>);
+    <span class="kw">editor</span>.<span class="tp">putString</span>(<span class="str">"password"</span>, <span class="kw">password</span>);
+    <span class="kw">editor</span>.<span class="tp">putBoolean</span>(<span class="str">"remember_password"</span>, <span class="kw">remember</span>);
+    <span class="kw">editor</span>.<span class="tp">putLong</span>(<span class="str">"login_time"</span>, <span class="kw">System</span>.currentTimeMillis());
+    
+    <span class="kw">editor</span>.apply();
+}
+
+<span class="cm">// 读取登录状态</span>
+<span class="kw">private void</span> <span class="tp">loadLoginStatus</span>() {
+    <span class="tp">SharedPreferences</span> <span class="kw">sp</span> = getSharedPreferences(<span class="str">"login_info"</span>, <span class="tp">MODE_PRIVATE</span>);
+    
+    <span class="tp">String</span> <span class="kw">username</span> = <span class="kw">sp</span>.<span class="tp">getString</span>(<span class="str">"username"</span>, <span class="str">""</span>);
+    <span class="tp">String</span> <span class="kw">password</span> = <span class="kw">sp</span>.<span class="tp">getString</span>(<span class="str">"password"</span>, <span class="str">""</span>);
+    <span class="kw">boolean</span> <span class="kw">remember</span> = <span class="kw">sp</span>.<span class="tp">getBoolean</span>(<span class="str">"remember_password"</span>, <span class="kw">false</span>);
+    
+    <span class="kw">if</span> (<span class="kw">remember</span>) {
+        <span class="cm">// 自动填充用户名和密码</span>
+        <span class="kw">etUsername</span>.setText(<span class="kw">username</span>);
+        <span class="kw">etPassword</span>.setText(<span class="kw">password</span>);
+        <span class="kw">cbRemember</span>.setChecked(<span class="kw">true</span>);
+    }
+}
+</code></pre></p>
+<p><hr></p>
+<p><h2>第2节 内部文件存储</h2></p>
+<p><h3>2.1 内部存储概述</h3></p>
+<p>内部存储是指每个应用私有的存储空间，其他应用无法访问（除非有root权限）。</p>
+<p><strong>特点：</strong></p>
+<p><ul>
+<li>数据存储在 <code>/data/data/包名/files/</code> 目录</li>
+<li>应用卸载时，内部存储的数据会被清除</li>
+<li>不需要申请权限</li>
+<li>适合存储敏感数据</li>
+</ul></p>
+<p><h3>2.2 写入文件（openFileOutput）</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 写入文件到内部存储</span>
+<span class="kw">private void</span> <span class="tp">writeToInternalStorage</span>(<span class="tp">String</span> <span class="kw">filename</span>, <span class="tp">String</span> <span class="kw">content</span>) {
+    <span class="tp">FileOutputStream</span> <span class="kw">fos</span> = <span class="kw">null</span>;
+    <span class="kw">try</span> {
+        <span class="cm">// 打开文件输出流，MODE_PRIVATE表示覆盖写入</span>
+        <span class="kw">fos</span> = openFileOutput(<span class="kw">filename</span>, <span class="tp">MODE_PRIVATE</span>);
+        
+        <span class="cm">// 写入数据</span>
+        <span class="kw">fos</span>.write(<span class="kw">content</span>.getBytes(<span class="str">"UTF-8"</span>));
+        
+        <span class="cm">// 刷新缓冲区</span>
+        <span class="kw">fos</span>.flush();
+        
+        <span class="tp">Log</span>.<span class="tp">d</span>(<span class="str">"FileStorage"</span>, <span class="str">"写入成功："</span> + <span class="kw">filename</span>);
+    } <span class="kw">catch</span> (<span class="tp">Exception</span> <span class="kw">e</span>) {
+        <span class="kw">e</span>.printStackTrace();
+    } <span class="kw">finally</span> {
+        <span class="kw">if</span> (<span class="kw">fos</span> != <span class="kw">null</span>) {
+            <span class="kw">try</span> {
+                <span class="kw">fos</span>.close();
+            } <span class="kw">catch</span> (<span class="tp">IOException</span> <span class="kw">e</span>) {
+                <span class="kw">e</span>.printStackTrace();
+            }
+        }
+    }
+}
+</code></pre></p>
+<p><h3>2.3 读取文件（openFileInput）</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 从内部存储读取文件</span>
+<span class="kw">private</span> <span class="tp">String</span> <span class="tp">readFromInternalStorage</span>(<span class="tp">String</span> <span class="kw">filename</span>) {
+    <span class="tp">FileInputStream</span> <span class="kw">fis</span> = <span class="kw">null</span>;
+    <span class="tp">StringBuilder</span> <span class="kw">sb</span> = <span class="kw">new</span> <span class="tp">StringBuilder</span>();
+    
+    <span class="kw">try</span> {
+        <span class="cm">// 打开文件输入流</span>
+        <span class="kw">fis</span> = openFileInput(<span class="kw">filename</span>);
+        
+        <span class="cm">// 读取数据</span>
+        <span class="kw">int</span> <span class="kw">len</span>;
+        <span class="kw">byte</span>[] <span class="kw">buffer</span> = <span class="kw">new byte</span>[<span class="num">1024</span>];
+        <span class="kw">while</span> ((<span class="kw">len</span> = <span class="kw">fis</span>.read(<span class="kw">buffer</span>)) != -<span class="num">1</span>) {
+            <span class="kw">sb</span>.append(<span class="kw">new</span> <span class="tp">String</span>(<span class="kw">buffer</span>, <span class="num">0</span>, <span class="kw">len</span>, <span class="str">"UTF-8"</span>));
+        }
+    } <span class="kw">catch</span> (<span class="tp">Exception</span> <span class="kw">e</span>) {
+        <span class="kw">e</span>.printStackTrace();
+    } <span class="kw">finally</span> {
+        <span class="kw">if</span> (<span class="kw">fis</span> != <span class="kw">null</span>) {
+            <span class="kw">try</span> {
+                <span class="kw">fis</span>.close();
+            } <span class="kw">catch</span> (<span class="tp">IOException</span> <span class="kw">e</span>) {
+                <span class="kw">e</span>.printStackTrace();
+            }
+        }
+    }
+    
+    <span class="kw">return</span> <span class="kw">sb</span>.toString();
+}
+</code></pre></p>
+<p><h3>2.4 使用MODE_APPEND模式</h3></p>
+<p><pre><code class="language-java"><span class="cm">// MODE_APPEND：追加写入，不覆盖原有内容</span>
+<span class="tp">FileOutputStream</span> <span class="kw">fos</span> = openFileOutput(<span class="str">"log.txt"</span>, <span class="tp">MODE_APPEND</span>);
+<span class="kw">fos</span>.write((<span class="str">"日志信息："</span> + <span class="kw">System</span>.currentTimeMillis() + <span class="str">"\n"</span>).getBytes());
+<span class="kw">fos</span>.close();
+</code></pre></p>
+<p><h3>2.5 缓存文件（getCacheDir）</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 获取缓存目录：/data/data/包名/cache/</span>
+<span class="tp">File</span> <span class="kw">cacheDir</span> = getCacheDir();
+
+<span class="cm">// 创建缓存文件</span>
+<span class="tp">File</span> <span class="kw">cacheFile</span> = <span class="kw">new</span> <span class="tp">File</span>(<span class="kw">cacheDir</span>, <span class="str">"temp_data.txt"</span>);
+
+<span class="cm">// 写入缓存数据</span>
+<span class="kw">try</span> {
+    <span class="tp">FileWriter</span> <span class="kw">writer</span> = <span class="kw">new</span> <span class="tp">FileWriter</span>(<span class="kw">cacheFile</span>);
+    <span class="kw">writer</span>.write(<span class="str">"这是缓存数据"</span>);
+    <span class="kw">writer</span>.close();
+} <span class="kw">catch</span> (<span class="tp">IOException</span> <span class="kw">e</span>) {
+    <span class="kw">e</span>.printStackTrace();
+}
+
+<span class="cm">// 注意：系统空间不足时会自动删除缓存文件</span>
+<span class="cm">// 不适合存储重要数据</span>
+</code></pre></p>
+<p><h3>2.6 获取内部存储路径</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 获取files目录：/data/data/包名/files/</span>
+<span class="tp">File</span> <span class="kw">filesDir</span> = getFilesDir();
+<span class="tp">Log</span>.<span class="tp">d</span>(<span class="str">"Path"</span>, <span class="str">"Files目录："</span> + <span class="kw">filesDir</span>.getAbsolutePath());
+
+<span class="cm">// 获取cache目录：/data/data/包名/cache/</span>
+<span class="tp">File</span> <span class="kw">cacheDir</span> = getCacheDir();
+<span class="tp">Log</span>.<span class="tp">d</span>(<span class="str">"Path"</span>, <span class="str">"Cache目录："</span> + <span class="kw">cacheDir</span>.getAbsolutePath());
+
+<span class="cm">// 获取应用私有目录：/data/data/包名/</span>
+<span class="tp">File</span> <span class="kw">dataDir</span> = getDir(<span class="str">"mydata"</span>, <span class="tp">MODE_PRIVATE</span>);
+<span class="cm">// 创建 /data/data/包名/app_mydata/ 目录</span>
+</code></pre></p>
+<p><hr></p>
+<p><h2>第3节 外部文件存储</h2></p>
+<p><h3>3.1 外部存储概述</h3></p>
+<p>外部存储是指手机的内部共享存储空间（Internal Shared Storage），如相册、下载等公共区域。</p>
+<p><strong>注意：</strong>从Android 10（API 29）开始，外部存储使用分区存储（Scoped Storage），应用只能访问自己的沙箱目录和特定的公共目录。</p>
+<p><h3>3.2 获取外部存储状态</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 检查外部存储是否可用</span>
+<span class="kw">private boolean</span> <span class="tp">isExternalStorageAvailable</span>() {
+    <span class="tp">String</span> <span class="kw">state</span> = <span class="tp">Environment</span>.<span class="tp">getExternalStorageState</span>();
+    <span class="kw">return</span> <span class="tp">Environment</span>.<span class="tp">MEDIA_MOUNTED</span>.<span class="tp">equals</span>(<span class="kw">state</span>);
+}
+</code></pre></p>
+<p><h3>3.3 应用私有外部存储（推荐）</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 获取应用私有外部存储目录（不需要权限）</span>
+<span class="cm">// 路径：/storage/emulated/0/Android/data/包名/files/</span>
+
+<span class="cm">// 获取Documents目录</span>
+<span class="tp">File</span> <span class="kw">docsDir</span> = getExternalFilesDir(<span class="tp">Environment</span>.<span class="tp">DIRECTORY_DOCUMENTS</span>);
+
+<span class="cm">// 获取Pictures目录</span>
+<span class="tp">File</span> <span class="kw">picsDir</span> = getExternalFilesDir(<span class="tp">Environment</span>.<span class="tp">DIRECTORY_PICTURES</span>);
+
+<span class="cm">// 获取Downloads目录</span>
+<span class="tp">File</span> <span class="kw">dlDir</span> = getExternalFilesDir(<span class="tp">Environment</span>.<span class="tp">DIRECTORY_DOWNLOADS</span>);
+
+<span class="cm">// 获取根目录（自定义子目录）</span>
+<span class="tp">File</span> <span class="kw">customDir</span> = getExternalFilesDir(<span class="kw">null</span>);  <span class="cm">// /storage/emulated/0/Android/data/包名/files/</span>
+<span class="tp">File</span> <span class="kw">myDir</span> = <span class="kw">new</span> <span class="tp">File</span>(<span class="kw">customDir</span>, <span class="str">"myfolder"</span>);
+<span class="kw">if</span> (!<span class="kw">myDir</span>.exists()) {
+    <span class="kw">myDir</span>.mkdirs();
+}
+</code></pre></p>
+<p><h3>3.4 公共目录存储（需要权限）</h3></p>
+<p><pre><code class="language-java"><span class="cm">// Android 10以下：直接访问公共目录</span>
+<span class="cm">// Android 10及以上：使用MediaStore或Storage Access Framework</span>
+
+<span class="cm">// 获取公共图片目录（传统方式，Android 9及以下）</span>
+<span class="tp">File</span> <span class="kw">publicPicsDir</span> = <span class="kw">new</span> <span class="tp">File</span>(
+    <span class="tp">Environment</span>.<span class="tp">getExternalStoragePublicDirectory</span>(
+        <span class="tp">Environment</span>.<span class="tp">DIRECTORY_PICTURES</span>
+    ),
+    <span class="str">"MyApp"</span>
+);
+
+<span class="cm">// 创建目录</span>
+<span class="kw">if</span> (!<span class="kw">publicPicsDir</span>.exists()) {
+    <span class="kw">publicPicsDir</span>.mkdirs();
+}
+</code></pre></p>
+<p><h3>3.5 权限处理</h3></p>
+<p><strong>AndroidManifest.xml中声明权限：</strong></p>
+<p><pre><code class="language-xml"><span class="cm">&lt;!-- Android 9及以下需要声明存储权限 --&gt;</span>
+<span class="kw">&lt;uses-permission</span> <span class="tp">android:name</span>=<span class="str">"android.permission.READ_EXTERNAL_STORAGE"</span> <span class="kw">/&gt;</span>
+<span class="kw">&lt;uses-permission</span> <span class="tp">android:name</span>=<span class="str">"android.permission.WRITE_EXTERNAL_STORAGE"</span> <span class="kw">/&gt;</span>
+
+<span class="cm">&lt;!-- Android 13及以上需要更细粒度的权限 --&gt;</span>
+<span class="kw">&lt;uses-permission</span> <span class="tp">android:name</span>=<span class="str">"android.permission.READ_MEDIA_IMAGES"</span> <span class="kw">/&gt;</span>
+<span class="kw">&lt;uses-permission</span> <span class="tp">android:name</span>=<span class="str">"android.permission.READ_MEDIA_VIDEO"</span> <span class="kw">/&gt;</span>
+<span class="kw">&lt;uses-permission</span> <span class="tp">android:name</span>=<span class="str">"android.permission.READ_MEDIA_AUDIO"</span> <span class="kw">/&gt;</span>
+</code></pre></p>
+<p><strong>运行时权限申请：</strong></p>
+<p><pre><code class="language-java"><span class="cm">// 检查并申请存储权限</span>
+<span class="kw">private static final int</span> <span class="tp">REQUEST_STORAGE_PERMISSION</span> = <span class="num">100</span>;
+
+<span class="kw">private void</span> <span class="tp">checkStoragePermission</span>() {
+    <span class="cm">// 检查权限</span>
+    <span class="kw">if</span> (<span class="tp">ContextCompat</span>.<span class="tp">checkSelfPermission</span>(<span class="kw">this</span>, 
+            <span class="tp">Manifest</span>.<span class="tp">permission</span>.<span class="tp">WRITE_EXTERNAL_STORAGE</span>) 
+            != <span class="tp">PackageManager</span>.<span class="tp">PERMISSION_GRANTED</span>) {
+        
+        <span class="cm">// 申请权限</span>
+        <span class="tp">ActivityCompat</span>.<span class="tp">requestPermissions</span>(<span class="kw">this</span>,
+                <span class="kw">new</span> <span class="tp">String</span>[]{<span class="tp">Manifest</span>.<span class="tp">permission</span>.<span class="tp">WRITE_EXTERNAL_STORAGE</span>},
+                <span class="tp">REQUEST_STORAGE_PERMISSION</span>);
+    } <span class="kw">else</span> {
+        <span class="cm">// 已有权限，执行存储操作</span>
+        <span class="tp">saveFileToExternalStorage</span>();
+    }
+}
+
+<span class="cm">// 处理权限申请结果</span>
+<span class="kw">@Override</span>
+<span class="kw">public void</span> <span class="tp">onRequestPermissionsResult</span>(<span class="kw">int</span> <span class="kw">requestCode</span>, 
+        <span class="kw">@NonNull</span> <span class="tp">String</span>[] <span class="kw">permissions</span>, 
+        <span class="kw">@NonNull</span> <span class="kw">int</span>[] <span class="kw">grantResults</span>) {
+    <span class="kw">super</span>.onRequestPermissionsResult(<span class="kw">requestCode</span>, <span class="kw">permissions</span>, <span class="kw">grantResults</span>);
+    
+    <span class="kw">if</span> (<span class="kw">requestCode</span> == <span class="tp">REQUEST_STORAGE_PERMISSION</span>) {
+        <span class="kw">if</span> (<span class="kw">grantResults</span>.<span class="tp">length</span> > <span class="num">0</span> 
+                && <span class="kw">grantResults</span>[<span class="num">0</span>] == <span class="tp">PackageManager</span>.<span class="tp">PERMISSION_GRANTED</span>) {
+            <span class="cm">// 权限授予</span>
+            <span class="tp">saveFileToExternalStorage</span>();
+        } <span class="kw">else</span> {
+            <span class="cm">// 权限拒绝</span>
+            <span class="tp">Toast</span>.<span class="tp">makeText</span>(<span class="kw">this</span>, <span class="str">"需要存储权限才能保存文件"</span>, <span class="tp">Toast</span>.<span class="tp">LENGTH_SHORT</span>).<span class="tp">show</span>();
+        }
+    }
+}
+</code></pre></p>
+<p><hr></p>
+<p><h2>第4节 SQLite数据库</h2></p>
+<p><h3>4.1 SQLite概述</h3></p>
+<p>SQLite是Android内置的轻量级关系型数据库，适合存储结构化数据。</p>
+<p><strong>特点：</strong></p>
+<p><ul>
+<li>零配置，不需要安装和管理</li>
+<li>单个文件存储整个数据库</li>
+<li>支持标准SQL语句</li>
+<li>适合存储大量结构化数据</li>
+</ul></p>
+<p><h3>4.2 SQLiteOpenHelper</h3></p>
+<p>SQLiteOpenHelper是Android提供的数据库辅助类，用于管理数据库的创建和版本升级。</p>
+<p><pre><code class="language-java"><span class="cm">// 自定义数据库助手类</span>
+<span class="kw">public class</span> <span class="tp">MyDatabaseHelper</span> <span class="kw">extends</span> <span class="tp">SQLiteOpenHelper</span> {
+    
+    <span class="cm">// 数据库名称</span>
+    <span class="kw">private static final</span> <span class="tp">String</span> <span class="tp">DATABASE_NAME</span> = <span class="str">"mydb.db"</span>;
+    
+    <span class="cm">// 数据库版本</span>
+    <span class="kw">private static final</span> <span class="kw">int</span> <span class="tp">DATABASE_VERSION</span> = <span class="num">1</span>;
+    
+    <span class="cm">// 建表语句</span>
+    <span class="kw">private static final</span> <span class="tp">String</span> <span class="tp">CREATE_TABLE_STUDENT</span> = 
+        <span class="str">"CREATE TABLE student ("</span> +
+        <span class="str">"id INTEGER PRIMARY KEY AUTOINCREMENT,"</span> +
+        <span class="str">"name TEXT NOT NULL,"</span> +
+        <span class="str">"age INTEGER,"</span> +
+        <span class="str">"score REAL)"</span>;
+    
+    <span class="cm">// 构造函数</span>
+    <span class="kw">public</span> <span class="tp">MyDatabaseHelper</span>(<span class="tp">Context</span> <span class="kw">context</span>) {
+        <span class="kw">super</span>(<span class="kw">context</span>, <span class="tp">DATABASE_NAME</span>, <span class="kw">null</span>, <span class="tp">DATABASE_VERSION</span>);
+    }
+    
+    <span class="cm">// 数据库首次创建时调用</span>
+    <span class="kw">@Override</span>
+    <span class="kw">public void</span> <span class="tp">onCreate</span>(<span class="tp">SQLiteDatabase</span> <span class="kw">db</span>) {
+        <span class="cm">// 执行建表语句</span>
+        <span class="kw">db</span>.<span class="tp">execSQL</span>(<span class="tp">CREATE_TABLE_STUDENT</span>);
+        <span class="tp">Log</span>.<span class="tp">d</span>(<span class="str">"DB"</span>, <span class="str">"数据库创建成功"</span>);
+    }
+    
+    <span class="cm">// 数据库版本升级时调用</span>
+    <span class="kw">@Override</span>
+    <span class="kw">public void</span> <span class="tp">onUpgrade</span>(<span class="tp">SQLiteDatabase</span> <span class="kw">db</span>, <span class="kw">int</span> <span class="kw">oldVersion</span>, <span class="kw">int</span> <span class="kw">newVersion</span>) {
+        <span class="cm">// 删除旧表，创建新表</span>
+        <span class="kw">db</span>.<span class="tp">execSQL</span>(<span class="str">"DROP TABLE IF EXISTS student"</span>);
+        <span class="kw">onCreate</span>(<span class="kw">db</span>);
+    }
+}
+</code></pre></p>
+<p><h3>4.3 获取数据库对象</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 获取可写数据库（可读可写）</span>
+<span class="tp">MyDatabaseHelper</span> <span class="kw">dbHelper</span> = <span class="kw">new</span> <span class="tp">MyDatabaseHelper</span>(<span class="kw">this</span>);
+<span class="tp">SQLiteDatabase</span> <span class="kw">db</span> = <span class="kw">dbHelper</span>.<span class="tp">getWritableDatabase</span>();
+
+<span class="cm">// 获取只读数据库（仅可读）</span>
+<span class="tp">SQLiteDatabase</span> <span class="kw">dbRead</span> = <span class="kw">dbHelper</span>.<span class="tp">getReadableDatabase</span>();
+<span class="cm">// 注意：当数据库不可写时，getReadableDatabase()会返回只读数据库</span>
+<span class="cm">// 当数据库可写时，两者都返回可写数据库</span>
+</code></pre></p>
+<p><h3>4.4 插入数据（INSERT）</h3></p>
+<p><strong>方式1：使用SQL语句</strong></p>
+<p><pre><code class="language-java"><span class="cm">// 使用原生SQL语句插入</span>
+<span class="kw">String</span> <span class="kw">sql</span> = <span class="str">"INSERT INTO student (name, age, score) VALUES ('张三', 20, 95.5)"</span>;
+<span class="kw">db</span>.<span class="tp">execSQL</span>(<span class="kw">sql</span>);
+</code></pre></p>
+<p><strong>方式2：使用ContentValues（推荐）</strong></p>
+<p><pre><code class="language-java"><span class="cm">// 使用ContentValues插入数据（推荐）</span>
+<span class="tp">ContentValues</span> <span class="kw">values</span> = <span class="kw">new</span> <span class="tp">ContentValues</span>();
+<span class="kw">values</span>.<span class="tp">put</span>(<span class="str">"name"</span>, <span class="str">"张三"</span>);
+<span class="kw">values</span>.<span class="tp">put</span>(<span class="str">"age"</span>, <span class="num">20</span>);
+<span class="kw">values</span>.<span class="tp">put</span>(<span class="str">"score"</span>, <span class="num">95.5</span>);
+
+<span class="cm">// 插入数据，返回新行的ID（失败返回-1）</span>
+<span class="kw">long</span> <span class="kw">newRowId</span> = <span class="kw">db</span>.<span class="tp">insert</span>(<span class="str">"student"</span>, <span class="kw">null</span>, <span class="kw">values</span>);
+
+<span class="kw">if</span> (<span class="kw">newRowId</span> != -<span class="num">1</span>) {
+    <span class="tp">Log</span>.<span class="tp">d</span>(<span class="str">"DB"</span>, <span class="str">"插入成功，ID："</span> + <span class="kw">newRowId</span>);
+} <span class="kw">else</span> {
+    <span class="tp">Log</span>.<span class="tp">d</span>(<span class="str">"DB"</span>, <span class="str">"插入失败"</span>);
+}
+</code></pre></p>
+<p><h3>4.5 查询数据（SELECT）</h3></p>
+<p><strong>方式1：使用SQL语句</strong></p>
+<p><pre><code class="language-java"><span class="cm">// 使用原生SQL语句查询</span>
+<span class="kw">String</span> <span class="kw">sql</span> = <span class="str">"SELECT * FROM student WHERE age > 18"</span>;
+<span class="tp">Cursor</span> <span class="kw">cursor</span> = <span class="kw">db</span>.<span class="tp">rawQuery</span>(<span class="kw">sql</span>, <span class="kw">null</span>);
+
+<span class="cm">// 遍历结果集</span>
+<span class="kw">while</span> (<span class="kw">cursor</span>.<span class="tp">moveToNext</span>()) {
+    <span class="cm">// 获取列索引</span>
+    <span class="kw">int</span> <span class="kw">idIndex</span> = <span class="kw">cursor</span>.<span class="tp">getColumnIndex</span>(<span class="str">"id"</span>);
+    <span class="kw">int</span> <span class="kw">nameIndex</span> = <span class="kw">cursor</span>.<span class="tp">getColumnIndex</span>(<span class="str">"name"</span>);
+    <span class="kw">int</span> <span class="kw">ageIndex</span> = <span class="kw">cursor</span>.<span class="tp">getColumnIndex</span>(<span class="str">"age"</span>);
+    
+    <span class="cm">// 获取数据</span>
+    <span class="kw">int</span> <span class="kw">id</span> = <span class="kw">cursor</span>.<span class="tp">getInt</span>(<span class="kw">idIndex</span>);
+    <span class="tp">String</span> <span class="kw">name</span> = <span class="kw">cursor</span>.<span class="tp">getString</span>(<span class="kw">nameIndex</span>);
+    <span class="kw">int</span> <span class="kw">age</span> = <span class="kw">cursor</span>.<span class="tp">getInt</span>(<span class="kw">ageIndex</span>);
+    
+    <span class="tp">Log</span>.<span class="tp">d</span>(<span class="str">"DB"</span>, <span class="str">"ID:"</span> + <span class="kw">id</span> + <span class="str">", 姓名:"</span> + <span class="kw">name</span> + <span class="str">", 年龄:"</span> + <span class="kw">age</span>);
+}
+
+<span class="cm">// 关闭Cursor</span>
+<span class="kw">cursor</span>.<span class="tp">close</span>();
+</code></pre></p>
+<p><strong>方式2：使用query方法（推荐）</strong></p>
+<p><pre><code class="language-java"><span class="cm">// 使用query方法查询（推荐）</span>
+<span class="cm">// public Cursor query(String table, String[] columns, String selection,</span>
+<span class="cm">//                     String[] selectionArgs, String groupBy, String having,</span>
+<span class="cm">//                     String orderBy)</span>
+<span class="tp">Cursor</span> <span class="kw">cursor</span> = <span class="kw">db</span>.<span class="tp">query</span>(
+    <span class="str">"student"</span>,                      <span class="cm">// 表名</span>
+    <span class="kw">new</span> <span class="tp">String</span>[]{<span class="str">"id"</span>, <span class="str">"name"</span>, <span class="str">"age"</span>, <span class="str">"score"</span>},  <span class="cm">// 要查询的列（null表示所有列）</span>
+    <span class="str">"age > ?"</span>,                    <span class="cm">// WHERE条件（?是占位符）</span>
+    <span class="kw">new</span> <span class="tp">String</span>[]{<span class="str">"18"</span>},          <span class="cm">// WHERE条件参数</span>
+    <span class="kw">null</span>,                            <span class="cm">// GROUP BY</span>
+    <span class="kw">null</span>,                            <span class="cm">// HAVING</span>
+    <span class="str">"score DESC"</span>                   <span class="cm">// ORDER BY（按分数降序）</span>
+);
+
+<span class="cm">// 遍历结果</span>
+<span class="kw">while</span> (<span class="kw">cursor</span>.<span class="tp">moveToNext</span>()) {
+    <span class="cm">// 使用getColumnIndexOrThrow更安全</span>
+    <span class="kw">int</span> <span class="kw">id</span> = <span class="kw">cursor</span>.<span class="tp">getInt</span>(<span class="kw">cursor</span>.<span class="tp">getColumnIndexOrThrow</span>(<span class="str">"id"</span>));
+    <span class="tp">String</span> <span class="kw">name</span> = <span class="kw">cursor</span>.<span class="tp">getString</span>(<span class="kw">cursor</span>.<span class="tp">getColumnIndexOrThrow</span>(<span class="str">"name"</span>));
+    <span class="cm">// ...</span>
+}
+
+<span class="kw">cursor</span>.<span class="tp">close</span>();
+</code></pre></p>
+<p><h3>4.6 更新数据（UPDATE）</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 使用ContentValues更新数据</span>
+<span class="tp">ContentValues</span> <span class="kw">values</span> = <span class="kw">new</span> <span class="tp">ContentValues</span>();
+<span class="kw">values</span>.<span class="tp">put</span>(<span class="str">"name"</span>, <span class="str">"李四"</span>);
+<span class="kw">values</span>.<span class="tp">put</span>(<span class="str">"age"</span>, <span class="num">22</span>);
+<span class="kw">values</span>.<span class="tp">put</span>(<span class="str">"score"</span>, <span class="num">88.0</span>);
+
+<span class="cm">// 更新数据，返回受影响的行数</span>
+<span class="cm">// update(String table, ContentValues values, String whereClause, String[] whereArgs)</span>
+<span class="kw">int</span> <span class="kw">rowsAffected</span> = <span class="kw">db</span>.<span class="tp">update</span>(
+    <span class="str">"student"</span>,               <span class="cm">// 表名</span>
+    <span class="kw">values</span>,                     <span class="cm">// 新值</span>
+    <span class="str">"id = ?"</span>,                <span class="cm">// WHERE条件</span>
+    <span class="kw">new</span> <span class="tp">String</span>[]{<span class="str">"1"</span>}       <span class="cm">// WHERE参数</span>
+);
+
+<span class="tp">Log</span>.<span class="tp">d</span>(<span class="str">"DB"</span>, <span class="str">"更新了"</span> + <span class="kw">rowsAffected</span> + <span class="str">"行"</span>);
+</code></pre></p>
+<p><h3>4.7 删除数据（DELETE）</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 删除数据，返回受影响的行数</span>
+<span class="cm">// delete(String table, String whereClause, String[] whereArgs)</span>
+<span class="kw">int</span> <span class="kw">rowsDeleted</span> = <span class="kw">db</span>.<span class="tp">delete</span>(
+    <span class="str">"student"</span>,               <span class="cm">// 表名</span>
+    <span class="str">"age < ?"</span>,               <span class="cm">// WHERE条件</span>
+    <span class="kw">new</span> <span class="tp">String</span>[]{<span class="str">"18"</span>}       <span class="cm">// WHERE参数</span>
+);
+
+<span class="tp">Log</span>.<span class="tp">d</span>(<span class="str">"DB"</span>, <span class="str">"删除了"</span> + <span class="kw">rowsDeleted</span> + <span class="str">"行"</span>);
+
+<span class="cm">// 删除所有数据</span>
+<span class="cm">// db.delete("student", null, null);</span>
+</code></pre></p>
+<p><hr></p>
+<p><h2>第5节 Room数据库</h2></p>
+<p><h3>5.1 Room概述</h3></p>
+<p>Room是Google推出的SQLite对象映射库，是Jetpack组件的一部分。它在SQLite的基础上提供了一个抽象层，使得数据库访问更加简单、安全。</p>
+<p><strong>Room的三大组件：</strong></p>
+<p><ul>
+<li><strong>Entity</strong>：实体类，对应数据库中的表</li>
+<li><strong>Dao</strong>：数据访问对象，包含访问数据库的方法</li>
+<li><strong>Database</strong>：数据库持有者，是连接Entity和Dao的桥梁</li>
+</ul></p>
+<p><h3>5.2 添加Room依赖</h3></p>
+<p><pre><code class="language-gradle"><span class="cm">// app/build.gradle</span>
+<span class="kw">dependencies</span> {
+    <span class="kw">def</span> <span class="tp">room_version</span> = <span class="str">"2.6.1"</span>
+    
+    <span class="cm">// Room核心库</span>
+    <span class="tp">implementation</span> <span class="str">"androidx.room:room-runtime:${room_version}"</span>
+    
+    <span class="cm">// 编译时注解处理器（Java）</span>
+    <span class="tp">annotationProcessor</span> <span class="str">"androidx.room:room-compiler:${room_version}"</span>
+    
+    <span class="cm">// 如果使用Kotlin，使用kapt instead of annotationProcessor</span>
+    <span class="cm">// kapt "androidx.room:room-compiler:${room_version}"</span>
+    
+    <span class="cm">// 可选：Room的RxJava3支持</span>
+    <span class="cm">// implementation "androidx.room:room-rxjava3:${room_version}"</span>
+    
+    <span class="cm">// 可选：Room的Guava支持</span>
+    <span class="cm">// implementation "androidx.room:room-guava:${room_version}"</span>
+}
+</code></pre></p>
+<p><h3>5.3 定义Entity（实体）</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 使用@Entity注解定义实体类</span>
+<span class="kw">import</span> <span class="tp">androidx</span>.<span class="tp">room</span>.<span class="tp">Entity</span>;
+<span class="kw">import</span> <span class="tp">androidx</span>.<span class="tp">room</span>.<span class="tp">PrimaryKey</span>;
+<span class="kw">import</span> <span class="tp">androidx</span>.<span class="tp">room</span>.<span class="tp">ColumnInfo</span>;
+<span class="kw">import</span> <span class="tp">androidx</span>.<span class="tp">room</span>.<span class="tp">Ignore</span>;
+
+<span class="ann">@Entity</span>(<span class="tp">tableName</span> = <span class="str">"student"</span>)  <span class="cm">// 指定表名</span>
+<span class="kw">public class</span> <span class="tp">Student</span> {
+    
+    <span class="cm">// 主键，自增</span>
+    <span class="ann">@PrimaryKey</span>(<span class="tp">autoGenerate</span> = <span class="kw">true</span>)
+    <span class="kw">private</span> <span class="kw">int</span> <span class="kw">id</span>;
+    
+    <span class="cm">// 列名映射</span>
+    <span class="ann">@ColumnInfo</span>(<span class="tp">name</span> = <span class="str">"student_name"</span>)
+    <span class="kw">private</span> <span class="tp">String</span> <span class="kw">name</span>;
+    
+    <span class="cm">// 不指定@ColumnInfo时，使用字段名作为列名</span>
+    <span class="kw">private</span> <span class="kw">int</span> <span class="kw">age</span>;
+    
+    <span class="cm">// 忽略该字段，不存入数据库</span>
+    <span class="ann">@Ignore</span>
+    <span class="kw">private</span> <span class="kw">boolean</span> <span class="kw">isSelected</span>;
+    
+    <span class="cm">// 必须提供空构造函数（Room需要）</span>
+    <span class="kw">public</span> <span class="tp">Student</span>() {
+    }
+    
+    <span class="cm">// 带参构造函数</span>
+    <span class="kw">public</span> <span class="tp">Student</span>(<span class="tp">String</span> <span class="kw">name</span>, <span class="kw">int</span> <span class="kw">age</span>) {
+        <span class="kw">this</span>.<span class="kw">name</span> = <span class="kw">name</span>;
+        <span class="kw">this</span>.<span class="kw">age</span> = <span class="kw">age</span>;
+    }
+    
+    <span class="cm">// Getter和Setter方法（必须提供）</span>
+    <span class="kw">public int</span> <span class="tp">getId</span>() {
+        <span class="kw">return</span> <span class="kw">id</span>;
+    }
+    
+    <span class="kw">public void</span> <span class="tp">setId</span>(<span class="kw">int</span> <span class="kw">id</span>) {
+        <span class="kw">this</span>.<span class="kw">id</span> = <span class="kw">id</span>;
+    }
+    
+    <span class="kw">public</span> <span class="tp">String</span> <span class="tp">getName</span>() {
+        <span class="kw">return</span> <span class="kw">name</span>;
+    }
+    
+    <span class="kw">public void</span> <span class="tp">setName</span>(<span class="tp">String</span> <span class="kw">name</span>) {
+        <span class="kw">this</span>.<span class="kw">name</span> = <span class="kw">name</span>;
+    }
+    
+    <span class="kw">public int</span> <span class="tp">getAge</span>() {
+        <span class="kw">return</span> <span class="kw">age</span>;
+    }
+    
+    <span class="kw">public void</span> <span class="tp">setAge</span>(<span class="kw">int</span> <span class="kw">age</span>) {
+        <span class="kw">this</span>.<span class="kw">age</span> = <span class="kw">age</span>;
+    }
+}
+</code></pre></p>
+<p><h3>5.4 定义Dao（数据访问对象）</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 使用@Dao注解定义数据访问接口</span>
+<span class="kw">import</span> <span class="tp">androidx</span>.<span class="tp">room</span>.<span class="tp">Dao</span>;
+<span class="kw">import</span> <span class="tp">androidx</span>.<span class="tp">room</span>.<span class="tp">Insert</span>;
+<span class="kw">import</span> <span class="tp">androidx</span>.<span class="tp">room</span>.<span class="tp">Query</span>;
+<span class="kw">import</span> <span class="tp">androidx</span>.<span class="tp">room</span>.<span class="tp">Update</span>;
+<span class="kw">import</span> <span class="tp">androidx</span>.<span class="tp">room</span>.<span class="tp">Delete</span>;
+
+<span class="kw">import</span> <span class="tp">java</span>.<span class="tp">util</span>.<span class="tp">List</span>;
+
+<span class="ann">@Dao</span>
+<span class="kw">public interface</span> <span class="tp">StudentDao</span> {
+    
+    <span class="cm">// 插入数据（可批量插入）</span>
+    <span class="ann">@Insert</span>
+    <span class="kw">void</span> <span class="tp">insert</span>(<span class="tp">Student</span> <span class="kw">student</span>);
+    
+    <span class="ann">@Insert</span>
+    <span class="kw">void</span> <span class="tp">insertAll</span>(<span class="tp">Student</span>... <span class="kw">students</span>);
+    
+    <span class="cm">// 更新数据</span>
+    <span class="ann">@Update</span>
+    <span class="kw">void</span> <span class="tp">update</span>(<span class="tp">Student</span> <span class="kw">student</span>);
+    
+    <span class="cm">// 删除数据</span>
+    <span class="ann">@Delete</span>
+    <span class="kw">void</span> <span class="tp">delete</span>(<span class="tp">Student</span> <span class="kw">student</span>);
+    
+    <span class="cm">// 查询所有学生</span>
+    <span class="ann">@Query</span>(<span class="str">"SELECT * FROM student"</span>)
+    <span class="tp">List</span>&lt;<span class="tp">Student</span>&gt; <span class="tp">getAllStudents</span>();
+    
+    <span class="cm">// 根据ID查询学生</span>
+    <span class="ann">@Query</span>(<span class="str">"SELECT * FROM student WHERE id = :studentId"</span>)
+    <span class="tp">Student</span> <span class="tp">getStudentById</span>(<span class="kw">int</span> <span class="kw">studentId</span>);
+    
+    <span class="cm">// 根据年龄查询学生</span>
+    <span class="ann">@Query</span>(<span class="str">"SELECT * FROM student WHERE age > :minAge"</span>)
+    <span class="tp">List</span>&lt;<span class="tp">Student</span>&gt; <span class="tp">getStudentsByAge</span>(<span class="kw">int</span> <span class="kw">minAge</span>);
+    
+    <span class="cm">// 删除所有学生</span>
+    <span class="ann">@Query</span>(<span class="str">"DELETE FROM student"</span>)
+    <span class="kw">void</span> <span class="tp">deleteAll</span>();
+    
+    <span class="cm">// 获取学生数量</span>
+    <span class="ann">@Query</span>(<span class="str">"SELECT COUNT(*) FROM student"</span>)
+    <span class="kw">int</span> <span class="tp">getCount</span>();
+}
+</code></pre></p>
+<p><h3>5.5 定义Database（数据库）</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 使用@Database注解定义数据库</span>
+<span class="kw">import</span> <span class="tp">androidx</span>.<span class="tp">room</span>.<span class="tp">Database</span>;
+<span class="kw">import</span> <span class="tp">androidx</span>.<span class="tp">room</span>.<span class="tp">Room</span>;
+<span class="kw">import</span> <span class="tp">androidx</span>.<span class="tp">room</span>.<span class="tp">RoomDatabase</span>;
+
+<span class="ann">@Database</span>(
+    <span class="tp">entities</span> = {<span class="tp">Student</span>.<span class="kw">class</span>},  <span class="cm">// 实体类数组</span>
+    <span class="tp">version</span> = <span class="num">1</span>,                      <span class="cm">// 数据库版本</span>
+    <span class="tp">exportSchema</span> = <span class="kw">false</span>              <span class="cm">// 是否导出数据库模式（建议false）</span>
+)
+<span class="kw">public abstract class</span> <span class="tp">AppDatabase</span> <span class="kw">extends</span> <span class="tp">RoomDatabase</span> {
+    
+    <span class="cm">// 定义获取Dao的抽象方法</span>
+    <span class="kw">public abstract</span> <span class="tp">StudentDao</span> <span class="tp">studentDao</span>();
+    
+    <span class="cm">// 单例模式，确保只有一个数据库实例</span>
+    <span class="kw">private static volatile</span> <span class="tp">AppDatabase</span> <span class="tp">INSTANCE</span>;
+    
+    <span class="cm">// 获取数据库实例（线程安全）</span>
+    <span class="kw">public static</span> <span class="tp">AppDatabase</span> <span class="tp">getInstance</span>(<span class="tp">Context</span> <span class="kw">context</span>) {
+        <span class="kw">if</span> (<span class="tp">INSTANCE</span> == <span class="kw">null</span>) {
+            <span class="kw">synchronized</span> (<span class="tp">AppDatabase</span>.<span class="kw">class</span>) {
+                <span class="kw">if</span> (<span class="tp">INSTANCE</span> == <span class="kw">null</span>) {
+                    <span class="tp">INSTANCE</span> = <span class="tp">Room</span>.<span class="tp">databaseBuilder</span>(
+                            <span class="kw">context</span>.<span class="tp">getApplicationContext</span>(),
+                            <span class="tp">AppDatabase</span>.<span class="kw">class</span>,
+                            <span class="str">"app_database"</span>  <span class="cm">// 数据库文件名</span>
+                        )
+                        .<span class="tp">allowMainThreadQueries</span>()  <span class="cm">// 允许主线程查询（仅调试用）</span>
+                        .<span class="tp">build</span>();
+                }
+            }
+        }
+        <span class="kw">return</span> <span class="tp">INSTANCE</span>;
+    }
+}
+</code></pre></p>
+<p><h3>5.6 使用Room进行CRUD操作</h3></p>
+<p><pre><code class="language-java"><span class="cm">// 在Activity/Fragment中使用Room</span>
+<span class="kw">public class</span> <span class="tp">MainActivity</span> <span class="kw">extends</span> <span class="tp">AppCompatActivity</span> {
+    
+    <span class="kw">private</span> <span class="tp">AppDatabase</span> <span class="kw">db</span>;
+    <span class="kw">private</span> <span class="tp">StudentDao</span> <span class="kw">studentDao</span>;
+    
+    <span class="ann">@Override</span>
+    <span class="kw">protected void</span> <span class="tp">onCreate</span>(<span class="tp">Bundle</span> <span class="kw">savedInstanceState</span>) {
+        <span class="kw">super</span>.<span class="tp">onCreate</span>(<span class="kw">savedInstanceState</span>);
+        setContentView(<span class="tp">R</span>.<span class="tp">layout</span>.<span class="tp">activity_main</span>);
+        
+        <span class="cm">// 获取数据库实例</span>
+        <span class="kw">db</span> = <span class="tp">AppDatabase</span>.<span class="tp">getInstance</span>(<span class="kw">this</span>);
+        <span class="kw">studentDao</span> = <span class="kw">db</span>.<span class="tp">studentDao</span>();
+        
+        <span class="cm">// 注意：数据库操作不能在主线程执行（除非allowMainThreadQueries()）</span>
+        <span class="cm">// 建议使用AsyncTask、Thread或LiveData+ViewModel</span>
+        <span class="kw">new</span> <span class="tp">Thread</span>(() -> {
+            <span class="cm">// 插入数据</span>
+            <span class="tp">Student</span> <span class="kw">student</span> = <span class="kw">new</span> <span class="tp">Student</span>(<span class="str">"张三"</span>, <span class="num">20</span>);
+            <span class="kw">studentDao</span>.<span class="tp">insert</span>(<span class="kw">student</span>);
+            
+            <span class="cm">// 查询数据</span>
+            <span class="tp">List</span>&lt;<span class="tp">Student</span>&gt; <span class="kw">students</span> = <span class="kw">studentDao</span>.<span class="tp">getAllStudents</span>();
+            <span class="kw">for</span> (<span class="tp">Student</span> <span class="kw">s</span> : <span class="kw">students</span>) {
+                <span class="tp">Log</span>.<span class="tp">d</span>(<span class="str">"Room"</span>, <span class="str">"姓名："</span> + <span class="kw">s</span>.<span class="tp">getName</span>() + <span class="str">"，年龄："</span> + <span class="kw">s</span>.<span class="tp">getAge</span>());
+            }
+        }).<span class="tp">start</span>();
+    }
+}
+</code></pre></p>
+<p><h3>5.7 数据库迁移（Migration）</h3></p>
+<p>当数据库结构发生变化时（如新增表、新增列），需要进行数据库迁移。</p>
+<p><pre><code class="language-java"><span class="cm">// 定义迁移规则</span>
+<span class="kw">static final</span> <span class="tp">Migration</span> <span class="tp">MIGRATION_1_2</span> = <span class="kw">new</span> <span class="tp">Migration</span>(<span class="num">1</span>, <span class="num">2</span>) {
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="tp">migrate</span>(<span class="kw">@NonNull</span> <span class="tp">SupportSQLiteDatabase</span> <span class="kw">database</span>) {
+        <span class="cm">// 版本1到版本2：新增score列</span>
+        <span class="kw">database</span>.<span class="tp">execSQL</span>(<span class="str">"ALTER TABLE student ADD COLUMN score REAL NOT NULL DEFAULT 0.0"</span>);
+    }
+};
+
+<span class="cm">// 在构建数据库时添加迁移</span>
+<span class="tp">AppDatabase</span> <span class="kw">db</span> = <span class="tp">Room</span>.<span class="tp">databaseBuilder</span>(
+        <span class="kw">context</span>.<span class="tp">getApplicationContext</span>(),
+        <span class="tp">AppDatabase</span>.<span class="kw">class</span>,
+        <span class="str">"app_database"</span>
+    )
+    .<span class="tp">addMigrations</span>(<span class="tp">MIGRATION_1_2</span>)  <span class="cm">// 添加迁移规则</span>
+    .<span class="tp">fallbackToDestructiveMigration</span>()  <span class="cm">// 如果没有匹配的迁移，销毁并重建数据库</span>
+    .<span class="tp">build</span>();
+</code></pre></p>
+<p><h3>5.8 TypeConverters（类型转换器）</h3></p>
+<p>Room默认只支持基本数据类型，如果需要存储复杂类型（如Date、List），需要使用TypeConverter。</p>
+<p><pre><code class="language-java"><span class="cm">// 定义类型转换器</span>
+<span class="kw">import</span> <span class="tp">androidx</span>.<span class="tp">room</span>.<span class="tp">TypeConverter</span>;
+
+<span class="kw">public class</span> <span class="tp">Converters</span> {
+    
+    <span class="cm">// Date <-> Long 转换</span>
+    <span class="ann">@TypeConverter</span>
+    <span class="kw">public static</span> <span class="kw">long</span> <span class="tp">fromDate</span>(<span class="tp">Date</span> <span class="kw">date</span>) {
+        <span class="kw">return</span> <span class="kw">date</span> == <span class="kw">null</span> ? <span class="num">0</span> : <span class="kw">date</span>.<span class="tp">getTime</span>();
+    }
+    
+    <span class="ann">@TypeConverter</span>
+    <span class="kw">public static</span> <span class="tp">Date</span> <span class="tp">toDate</span>(<span class="kw">long</span> <span class="kw">timestamp</span>) {
+        <span class="kw">return</span> <span class="kw">timestamp</span> == <span class="num">0</span> ? <span class="kw">null</span> : <span class="kw">new</span> <span class="tp">Date</span>(<span class="kw">timestamp</span>);
+    }
+    
+    <span class="cm">// List<String> <-> String 转换（使用逗号分隔）</span>
+    <span class="ann">@TypeConverter</span>
+    <span class="kw">public static</span> <span class="tp">String</span> <span class="tp">fromStringList</span>(<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; <span class="kw">list</span>) {
+        <span class="kw">return</span> <span class="kw">list</span> == <span class="kw">null</span> ? <span class="str">""</span> : <span class="tp">TextUtils</span>.<span class="tp">join</span>(<span class="str">","</span>, <span class="kw">list</span>);
+    }
+    
+    <span class="ann">@TypeConverter</span>
+    <span class="kw">public static</span> <span class="tp">List</span>&lt;<span class="tp">String</span>&gt; <span class="tp">toStringList</span>(<span class="tp">String</span> <span class="kw">str</span>) {
+        <span class="kw">if</span> (<span class="kw">str</span> == <span class="kw">null</span> || <span class="kw">str</span>.<span class="tp">isEmpty</span>()) {
+            <span class="kw">return</span> <span class="kw">new</span> <span class="tp">ArrayList</span>&lt;&gt;();
+        }
+        <span class="kw">return</span> <span class="kw">new</span> <span class="tp">ArrayList</span>&lt;&gt;(<span class="tp">Arrays</span>.<span class="tp">asList</span>(<span class="kw">str</span>.<span class="tp">split</span>(<span class="str">","</span>)));
+    }
+}
+</code></pre></p>
+<p><pre><code class="language-java"><span class="cm">// 在Database中使用TypeConverter</span>
+<span class="ann">@Database</span>(<span class="tp">entities</span> = {<span class="tp">Student</span>.<span class="kw">class</span>}, <span class="tp">version</span> = <span class="num">1</span>)
+<span class="ann">@TypeConverters</span>({<span class="tp">Converters</span>.<span class="kw">class</span>})  <span class="cm">// 添加类型转换器</span>
+<span class="kw">public abstract class</span> <span class="tp">AppDatabase</span> <span class="kw">extends</span> <span class="tp">RoomDatabase</span> {
+    <span class="cm">// ...</span>
+}
+</code></pre></p>
+<p><hr></p>
+<p><h2>第6节 综合实战：简易笔记App</h2></p>
+<p><h3>6.1 功能需求</h3></p>
+<p><ul>
+<li>添加笔记</li>
+<li>查看笔记列表</li>
+<li>编辑笔记</li>
+<li>删除笔记</li>
+</ul></p>
+<p><h3>6.2 数据表设计</h3></p>
+<p><pre><code class="language-sql">CREATE TABLE note (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    content TEXT,
+    create_time LONG,
+    update_time LONG
+)
+</code></pre></p>
+<p><h3>6.3 Room实现</h3></p>
+<p><strong>Entity：</strong></p>
+<p><pre><code class="language-java"><span class="ann">@Entity</span>(<span class="tp">tableName</span> = <span class="str">"note"</span>)
+<span class="kw">public class</span> <span class="tp">Note</span> {
+    <span class="ann">@PrimaryKey</span>(<span class="tp">autoGenerate</span> = <span class="kw">true</span>)
+    <span class="kw">private</span> <span class="kw">int</span> <span class="kw">id</span>;
+    
+    <span class="kw">private</span> <span class="tp">String</span> <span class="kw">title</span>;
+    <span class="kw">private</span> <span class="tp">String</span> <span class="kw">content</span>;
+    <span class="kw">private</span> <span class="kw">long</span> <span class="kw">createTime</span>;
+    <span class="kw">private</span> <span class="kw">long</span> <span class="kw">updateTime</span>;
+    
+    <span class="cm">// 构造函数、Getter、Setter省略...</span>
+}
+</code></pre></p>
+<p><strong>Dao：</strong></p>
+<p><pre><code class="language-java"><span class="ann">@Dao</span>
+<span class="kw">public interface</span> <span class="tp">NoteDao</span> {
+    <span class="ann">@Insert</span>
+    <span class="kw">void</span> <span class="tp">insert</span>(<span class="tp">Note</span> <span class="kw">note</span>);
+    
+    <span class="ann">@Update</span>
+    <span class="kw">void</span> <span class="tp">update</span>(<span class="tp">Note</span> <span class="kw">note</span>);
+    
+    <span class="ann">@Delete</span>
+    <span class="kw">void</span> <span class="tp">delete</span>(<span class="tp">Note</span> <span class="kw">note</span>);
+    
+    <span class="ann">@Query</span>(<span class="str">"SELECT * FROM note ORDER BY update_time DESC"</span>)
+    <span class="tp">List</span>&lt;<span class="tp">Note</span>&gt; <span class="tp">getAllNotes</span>();
+    
+    <span class="ann">@Query</span>(<span class="str">"SELECT * FROM note WHERE id = :noteId"</span>)
+    <span class="tp">Note</span> <span class="tp">getNoteById</span>(<span class="kw">int</span> <span class="kw">noteId</span>);
+}
+</code></pre></p>
+<p><hr></p>
+<p><h2>第7节 常见问题与最佳实践</h2></p>
+<p><h3>7.1 存储方式选择</h3></p>
+<p><table>
+<thead>
+<tr>
+<th>存储方式</th>
+<th>适用场景</th>
+<th>数据量</th>
+<th>结构化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SharedPreferences</td>
+<td>配置信息、用户偏好</td>
+<td>小</td>
+<td>否</td>
+</tr>
+<tr>
+<td>内部文件存储</td>
+<td>敏感文件、缓存文件</td>
+<td>中</td>
+<td>否</td>
+</tr>
+<tr>
+<td>外部文件存储</td>
+<td>图片、文档等共享文件</td>
+<td>大</td>
+<td>否</td>
+</tr>
+<tr>
+<td>SQLite数据库</td>
+<td>结构化数据、复杂查询</td>
+<td>大</td>
+<td>是</td>
+</tr>
+<tr>
+<td>Room数据库</td>
+<td>结构化数据、ORM需求</td>
+<td>大</td>
+<td>是</td>
+</tr>
+</tbody>
+</table></p>
+<p><h3>7.2 数据库操作最佳实践</h3></p>
+<p><ul>
+<li>不要在UI线程执行数据库操作</li>
+<li>使用事务（Transaction）批量操作时提高性能</li>
+<li>及时关闭Cursor，避免内存泄漏</li>
+<li>使用Room的LiveData或Flow实现数据观察</li>
+<li>数据库版本升级时提供迁移方案</li>
+</ul></p>
+<p><pre><code class="language-java"><span class="cm">// 使用事务批量插入</span>
+<span class="kw">db</span>.<span class="tp">beginTransaction</span>();
+<span class="kw">try</span> {
+    <span class="kw">for</span> (<span class="tp">Student</span> <span class="kw">s</span> : <span class="kw">studentList</span>) {
+        <span class="kw">db</span>.<span class="tp">insert</span>(<span class="str">"student"</span>, <span class="kw">null</span>, <span class="kw">s</span>.<span class="tp">toContentValues</span>());
+    }
+    <span class="kw">db</span>.<span class="tp">setTransactionSuccessful</span>();
+} <span class="kw">finally</span> {
+    <span class="kw">db</span>.<span class="tp">endTransaction</span>();
+}
+</code></pre></p>
+<p><h3>7.3 常见错误</h3></p>
+<p><table>
+<thead>
+<tr>
+<th>错误</th>
+<th>原因</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQLiteException: table already exists</td>
+<td>重复创建表</td>
+<td>在onCreate中先DROP再CREATE</td>
+</tr>
+<tr>
+<td>CursorIndexOutOfBoundsException</td>
+<td>Cursor越界</td>
+<td>使用moveToFirst()或moveToNext()检查</td>
+</tr>
+<tr>
+<td>Failed to read key from DB</td>
+<td>列名错误</td>
+<td>使用getColumnIndexOrThrow()</td>
+</tr>
+<tr>
+<td>Cannot access database on the main thread</td>
+<td>主线程访问数据库</td>
+<td>使用异步线程或allowMainThreadQueries()</td>
+</tr>
+</tbody>
+</table></p>
+<p><hr></p>
+<p><h2>本章小结</h2></p>
+<p><ul>
+<li>SharedPreferences适合存储简单的键值对数据</li>
+<li>内部存储适合存储应用私有文件</li>
+<li>外部存储适合存储共享文件</li>
+<li>SQLite适合存储结构化数据</li>
+<li>Room是SQLite的现代化封装，推荐使用</li>
+<li>选择合适的存储方式很重要</li>
+</ul></p>
+<p><h2>思考题</h2></p>
+<p><ul>
+<li>SharedPreferences和文件存储的区别是什么？</li>
+<li>内部存储和外部存储的区别是什么？</li>
+<li>SQLite数据库的CRUD操作如何实现？</li>
+<li>Room的三大组件是什么？</li>
+<li>如何实现数据库版本升级？</li>
+</ul></p>
+<p><h2>实验内容</h2></p>
+<p><ul>
+<li>使用SharedPreferences实现记住密码功能</li>
+<li>使用内部存储读写文件</li>
+<li>创建SQLite数据库并进行CRUD操作</li>
+<li>使用Room实现笔记App</li>
+</ul></p>
+<p><hr></p>
+<p><h2>AI赋能教学</h2></p>
+<p><ul>
+<li>AI自动检测存储权限配置是否正确</li>
+<li>AI生成SharedPreferences完整代码示例</li>
+<li>AI智能解析SQLite错误日志，辅助排查数据库报错</li>
+<li>AI生成Room Entity/Dao/Database模板代码</li>
+<li>AI自动检测数据库迁移配置，推荐最佳升级方案</li>
+</ul></p>
+        </div>
+        <div class="footer">
+            <p>Android开发入门课程 | 第四章：数据存储与持久化</p>
+        </div>
+    </div>
+<script src="../js/script.js"></script>
+    </div>
+</body>
+</html>

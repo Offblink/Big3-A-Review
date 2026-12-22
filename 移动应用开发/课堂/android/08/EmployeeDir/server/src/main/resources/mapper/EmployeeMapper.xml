@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeedir.mapper.EmployeeMapper">
+
+    <!-- 共用的列清单：列名 snake_case，属性驼峰，靠 mapUnderscoreToCamelCase 桥接 -->
+    <sql id="cols">
+        id, name, initial, emp_no, dept, title, phone, email, hire_date, avatar_url
+    </sql>
+
+    <select id="selectAll" resultType="com.employeedir.entity.Employee">
+        SELECT <include refid="cols"/>
+        FROM employee
+        ORDER BY initial, name
+    </select>
+
+    <select id="selectById" resultType="com.employeedir.entity.Employee">
+        SELECT <include refid="cols"/>
+        FROM employee
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.employeedir.entity.Employee"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO employee (name, initial, emp_no, dept, title, phone, email, hire_date, avatar_url)
+        VALUES (#{name}, #{initial}, #{empNo}, #{dept}, #{title}, #{phone}, #{email}, #{hireDate}, #{avatarUrl})
+    </insert>
+
+    <update id="update" parameterType="com.employeedir.entity.Employee">
+        UPDATE employee
+        SET name       = #{name},
+            initial    = #{initial},
+            emp_no     = #{empNo},
+            dept       = #{dept},
+            title      = #{title},
+            phone      = #{phone},
+            email      = #{email},
+            hire_date  = #{hireDate},
+            avatar_url = #{avatarUrl}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM employee WHERE id = #{id}
+    </delete>
+
+</mapper>

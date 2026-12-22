@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    布局文件：activity_second.xml
+    功能：SecondActivity的布局文件
+
+    布局说明：
+    - 使用LinearLayout线性布局，居中显示
+    - 显示从LifecycleDemoActivity传递的消息
+    - 包含返回按钮
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp"
+    tools:context=".chapter02.SecondActivity">
+
+    <!-- 标题 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="📄 SecondActivity"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="10dp" />
+
+    <!-- 消息显示 -->
+    <TextView
+        android:id="@+id/tv_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="等待接收消息..."
+        android:textSize="16sp"
+        android:textAlignment="center"
+        android:padding="20dp"
+        android:background="#F0F0F0"
+        android:layout_marginBottom="30dp" />
+
+    <!-- 返回按钮 -->
+    <Button
+        android:id="@+id/btn_back"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:text="🔙 返回上一个Activity"
+        android:padding="15dp" />
+
+</LinearLayout>

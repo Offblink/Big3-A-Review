@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:fitsSystemWindows="true"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🖼️ Glide图片加载"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="5dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="加载网络图片（picsum.photos）"
+        android:textSize="14sp"
+        android:textColor="#888"
+        android:layout_marginBottom="30dp" />
+
+    <ImageView
+        android:id="@+id/iv_glide_image"
+        android:layout_width="300dp"
+        android:layout_height="200dp"
+        android:scaleType="centerCrop"
+        android:background="#E0E0E0"
+        android:layout_marginBottom="20dp" />
+
+    <!-- 两个按钮并排：加载图片 / 返回 HttpUrlActivity（系统返回键同样可用） -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/btn_load_image"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="🔄 加载图片"
+            android:layout_marginEnd="12dp" />
+
+        <Button
+            android:id="@+id/btn_glide_back"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="← 返回"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+</LinearLayout>
