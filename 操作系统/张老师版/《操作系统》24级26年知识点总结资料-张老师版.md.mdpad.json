@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "doc": "《操作系统》24级26年知识点总结资料-张老师版.md",
+  "annotations": [
+    {
+      "id": "amxypm68xrlkfev",
+      "block_line": 455,
+      "offset": 1,
+      "quote": "第 3 题｜I/O 进程的两种实现方式",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "green",
+      "note": "",
+      "created": 1797944302.1153486
+    },
+    {
+      "id": "amxypyuo91vdc1d",
+      "block_line": 473,
+      "offset": 24,
+      "quote": "盘块/簇（物理块",
+      "prefix": "\n为什么：文件系统给文件分配磁盘空间的基本单位是",
+      "suffix": "），文件在逻辑上是记录的集合，但物理分配按块进行",
+      "color": "yellow",
+      "note": "",
+      "created": 1797944893.6439586
+    },
+    {
+      "id": "amxypz87f55m1cl",
+      "block_line": 477,
+      "offset": 1,
+      "quote": "第 5 题｜操作系统管理的四种资源",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1797944911.1799393
+    },
+    {
+      "id": "amxypzsl5n0m0po",
+      "block_line": 493,
+      "offset": 5,
+      "quote": "工作集是进程当前实际需要驻留内存的页面集合",
+      "prefix": "\n为什么：",
+      "suffix": "。抖动是缺页过于频繁，说明进程没有足够页框放下工",
+      "color": "blue",
+      "note": "",
+      "created": 1797944937.5950572
+    },
+    {
+      "id": "amxyq10270hckv3",
+      "block_line": 493,
+      "offset": 54,
+      "quote": "增加/调整工作集",
+      "prefix": "缺页过于频繁，说明进程没有足够页框放下工作集；应",
+      "suffix": "和分配页框、采用合理置换算法或减少并发度，而不是",
+      "color": "yellow",
+      "note": "为什么？增加不是更卡？",
+      "created": 1797944993.9372606
+    },
+    {
+      "id": "amxyq1ctqv9amrw",
+      "block_line": 493,
+      "offset": 63,
+      "quote": "分配页框",
+      "prefix": "进程没有足够页框放下工作集；应增加/调整工作集和",
+      "suffix": "、采用合理置换算法或减少并发度，而不是\"减少工作",
+      "color": "yellow",
+      "note": "这个我倒可以理解",
+      "created": 1797945010.4814143
+    },
+    {
+      "id": "amxyq37lj17bti1",
+      "block_line": 499,
+      "offset": 1,
+      "quote": "原题：操作系统中的线程是为了减少程序并发执行时所付出的时空开销。",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "我认为也是便于管理，你想要是开发没有了线程，IPC的开销会很大，也很不灵活",
+      "created": 1797945097.0172324
+    },
+    {
+      "id": "amxyq4f6pof4cqd",
+      "block_line": 513,
+      "offset": 9,
+      "quote": "界地址寄存器",
+      "prefix": "\n为什么：上下界（",
+      "suffix": "）保护靠 CPU 里的基址/界寄存器与硬件比较电",
+      "color": "blue",
+      "note": "",
+      "created": 1797945153.506566
+    },
+    {
+      "id": "amxyq6yr0ufurjf",
+      "block_line": 529,
+      "offset": 26,
+      "quote": "数据缓冲寄存器",
+      "prefix": "题：DMA 方式挪用 CPU 的一个工作周期内把",
+      "suffix": "中的数据直接送到内存地址寄存器所指向的内存区域。",
+      "color": "blue",
+      "note": "",
+      "created": 1797945272.1732247
+    },
+    {
+      "id": "amxyq82t1pkt2bj",
+      "block_line": 537,
+      "offset": 1,
+      "quote": "第 11 题｜顺序结构文件是否必须定长记录",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "展开一下几种结构，是否定长，以及常见的其他性质",
+      "created": 1797945324.0869324
+    },
+    {
+      "id": "amxyq92jyjrxa0k",
+      "block_line": 549,
+      "offset": 4,
+      "quote": "虚拟存储器",
+      "prefix": "\n原题：",
+      "suffix": "是由操作系统提供的一个假想的特大存储器，它并不是",
+      "color": "yellow",
+      "note": "即 虚拟内存，操作系统的内存管理之中最为基础、重要的部分",
+      "created": 1797945370.416063
+    },
+    {
+      "id": "amxyqbfcxloktpy",
+      "block_line": 563,
+      "offset": 93,
+      "quote": "只有内核（管态）才能直接操作物理地址。",
+      "prefix": "逻辑地址，由硬件/操作系统做地址变换和越界保护。",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797945480.3225665
+    },
+    {
+      "id": "amxyqbhi86vk4ak",
+      "block_line": 559,
+      "offset": 17,
+      "quote": "用户",
+      "prefix": "\n原题：即使在多道程序环境下，普通",
+      "suffix": "也能设计用内存物理地址直接访问内存的程序。\n",
+      "color": "yellow",
+      "note": "目态，故不可以访问",
+      "created": 1797945483.1066933
+    },
+    {
+      "id": "amxyqccdpmics4l",
+      "block_line": 569,
+      "offset": 13,
+      "quote": "有结构",
+      "prefix": "\n原题：文件系统中源程序是",
+      "suffix": "的记录式文件。\n",
+      "color": "yellow",
+      "note": "类似于表结构",
+      "created": 1797945523.1183603
+    },
+    {
+      "id": "amxyqdwlke4bomg",
+      "block_line": 593,
+      "offset": 35,
+      "quote": "用户接口层",
+      "prefix": "是命令解释程序，位于用户与 OS 内核之间，属于",
+      "suffix": "，不是内核。内核负责处理机、存储器、设备、文件等",
+      "color": "blue",
+      "note": "",
+      "created": 1797945595.978536
+    },
+    {
+      "id": "amxyqeab2q3eh1r",
+      "block_line": 597,
+      "offset": 1,
+      "quote": "第 17 题｜死锁的四个必要条件",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797945613.7531161
+    },
+    {
+      "id": "amxyqeukntm2ox9",
+      "block_line": 607,
+      "offset": 1,
+      "quote": "第 18 题｜页式管理是否需要页表始址寄存器",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1797945640.009329
+    },
+    {
+      "id": "amxyqfsw4i0izcr",
+      "block_line": 617,
+      "offset": 1,
+      "quote": "第 19 题｜联想寄存器能否并行比较页号",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1797945684.4853394
+    },
+    {
+      "id": "amxyqfw4utonhdp",
+      "block_line": 619,
+      "offset": 10,
+      "quote": "联想寄存器",
+      "prefix": "\n原题：存储管理中的",
+      "suffix": "各行的页号比较可以同时进行。\n",
+      "color": "yellow",
+      "note": "即快表",
+      "created": 1797945688.6879148
+    },
+    {
+      "id": "amxyqgba6jvmo12",
+      "block_line": 641,
+      "offset": 8,
+      "quote": "分区式",
+      "prefix": "\n原题：一个采用",
+      "suffix": "管理内存的操作系统在某个时刻对操作系统内核（从 ",
+      "color": "blue",
+      "note": "",
+      "created": 1797945708.3200376
+    },
+    {
+      "id": "amxyqhtzvdb7vhk",
+      "block_line": 666,
+      "offset": 44,
+      "quote": "71",
+      "prefix": "= 84 KB\n起始地址 = 62 + 9 = ",
+      "suffix": " KB（验证：115−12−32=71）\n\n",
+      "color": "yellow",
+      "note": "为啥不是72",
+      "created": 1797945779.2285087
+    },
+    {
+      "id": "amxyqi1llcon7sq",
+      "block_line": 675,
+      "offset": 12,
+      "quote": "页式",
+      "prefix": "\n原题：某个操作系统采用",
+      "suffix": "内存管理，每页的尺寸为 1KB。该系统现有一个进",
+      "color": "blue",
+      "note": "",
+      "created": 1797945789.0825312
+    },
+    {
+      "id": "amxyqzu58uy200k",
+      "block_line": 675,
+      "offset": 109,
+      "quote": "LOAD 1, 2400",
+      "prefix": "辑页面的虚拟页面中地址为 260 中存放着指令 ",
+      "suffix": "。计算出虚拟地址 2400 在 ？ 号物理页面上",
+      "color": "yellow",
+      "note": "这啥意思",
+      "created": 1797946619.2365518
+    },
+    {
+      "id": "amxyr10o7uxlpux",
+      "block_line": 675,
+      "offset": 42,
+      "quote": "0~3",
+      "prefix": "，每页的尺寸为 1KB。该系统现有一个进程具有 ",
+      "suffix": " 共 4 页逻辑页面，分别对应着 5、7、16、",
+      "color": "yellow",
+      "note": "除完以后不需要+1",
+      "created": 1797946674.3448982
+    },
+    {
+      "id": "amxyr4pqz8q6dab",
+      "block_line": 708,
+      "offset": 16,
+      "quote": "最短作业优先",
+      "prefix": "\n要求计算在单道程序环境下，采用",
+      "suffix": "调度算法时，系统中全部作业的平均周转时间是 ？ ",
+      "color": "yellow",
+      "note": "SJF",
+      "created": 1797946846.8121858
+    },
+    {
+      "id": "amxyrcya4zebm4x",
+      "block_line": 724,
+      "offset": 1,
+      "quote": "第 5 题｜响应比 HRRN（5/28 与 2.5/19）",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "大于1的取值",
+      "created": 1797947231.1179
+    },
+    {
+      "id": "amxyrffbbc4iekq",
+      "block_line": 741,
+      "offset": 1,
+      "quote": "第 6 题｜请求页式地址的页号（4KB / 16KB）",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "这玩意咋算的？还给个16进制？？",
+      "created": 1797947346.5063117
+    }
+  ]
+}
