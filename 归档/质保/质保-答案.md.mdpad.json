@@ -1134,6 +1134,39 @@
       "color": "yellow",
       "note": "同理\n给我说说这里的1357是什么？哪来的？",
       "created": 1797818172.0936525
+    },
+    {
+      "id": "amxzf6qupq6vuqs",
+      "block_line": 132,
+      "offset": 17,
+      "quote": "每条可执行语句至少跑一次",
+      "prefix": "\n先翻译成人话：语句覆盖就是程序里",
+      "suffix": "。这段代码有三条 return，要全部走到，输入",
+      "color": "yellow",
+      "note": "",
+      "created": 1797987252.341965
+    },
+    {
+      "id": "amxzfeqdbxpff1m",
+      "block_line": 474,
+      "offset": 13,
+      "quote": "基线（Baseline）",
+      "prefix": "\n原题：软件配置管理中，“",
+      "suffix": "”指的是（  ）\n",
+      "color": "yellow",
+      "note": "新的理解：类似于tag",
+      "created": 1797987624.9609199
+    },
+    {
+      "id": "amxzffykmodv1sh",
+      "block_line": 476,
+      "offset": 59,
+      "quote": "版本",
+      "prefix": " 经过正式评审和批准、作为后续变更出发点的配置项",
+      "suffix": "\nD. 缺陷严重程度划分的分界线\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797987682.2475631
     }
   ]
 }

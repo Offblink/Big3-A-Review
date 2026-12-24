@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "doc": "2026操作系统复习.md",
+  "annotations": [
+    {
+      "id": "amxyo4ommr1k3p5",
+      "block_line": 19,
+      "offset": 78,
+      "quote": "私有数据块是进程地址空间里的数据",
+      "prefix": "中断现场\"并列，标准考点在后者）。\n- B ❌ ",
+      "suffix": "，属于进程实体中的\"程序段/数据段\"，不是 PC",
+      "color": "blue",
+      "note": "",
+      "created": 1797941806.5157516
+    },
+    {
+      "id": "amxyo5hd2el51p7",
+      "block_line": 29,
+      "offset": 1,
+      "quote": "第 2 题｜Linux 文件的四种用户",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797941843.7524922
+    },
+    {
+      "id": "amxyo81wl9b3x7u",
+      "block_line": 75,
+      "offset": 22,
+      "quote": "一级页号、二级页号、页内偏移",
+      "prefix": "\n先翻译成人话：32 位逻辑地址要切成三段：",
+      "suffix": "。已知页大小和一级页号位宽，求二级页号位宽。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797941963.689992
+    },
+    {
+      "id": "amxyobhafz1eiln",
+      "block_line": 165,
+      "offset": 24,
+      "quote": "频繁缺页",
+      "prefix": "\n概念词逐个拆：抖动（thrashing）指进程",
+      "suffix": "，大部分时间用于换入换出页面，CPU 有效工作时",
+      "color": "blue",
+      "note": "",
+      "created": 1797942123.5936713
+    },
+    {
+      "id": "amxyobj8440ghw0",
+      "block_line": 165,
+      "offset": 36,
+      "quote": "换入换出",
+      "prefix": "hrashing）指进程频繁缺页，大部分时间用于",
+      "suffix": "页面，CPU 有效工作时间很少。根本原因是页面置",
+      "color": "blue",
+      "note": "",
+      "created": 1797942126.1015096
+    },
+    {
+      "id": "amxyogvr0og2joi",
+      "block_line": 217,
+      "offset": 1,
+      "quote": "第 11 题｜死锁的四个必要条件",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797942375.6141915
+    },
+    {
+      "id": "amxyoi7lj4tqi2i",
+      "block_line": 269,
+      "offset": 29,
+      "quote": "目态（用户态）",
+      "prefix": "个拆：CPU 有两种运行状态：管态（内核态） 和",
+      "suffix": "。操作系统内核代码在管态运行，可访问全部内存（系",
+      "color": "blue",
+      "note": "",
+      "created": 1797942437.6245737
+    },
+    {
+      "id": "amxyokfwnxo4g2k",
+      "block_line": 281,
+      "offset": 1,
+      "quote": "第 14 题｜I/O 端口的 4 个寄存器",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797942541.7049048
+    },
+    {
+      "id": "amxyol5whuvr8i4",
+      "block_line": 309,
+      "offset": 37,
+      "quote": "时间片",
+      "prefix": "统在一个主机上连接多台终端，把 CPU 时间切成",
+      "suffix": "轮流服务各用户。它的特征（教材口径）是：多路性（",
+      "color": "blue",
+      "note": "",
+      "created": 1797942575.4239924
+    },
+    {
+      "id": "amxyonbriq8qe1y",
+      "block_line": 309,
+      "offset": 61,
+      "quote": "路性（多个用户同时使用",
+      "prefix": "时间片轮流服务各用户。它的特征（教材口径）是：多",
+      "suffix": "）、独占性（每个用户感觉像独占一台计算机）、交互",
+      "color": "yellow",
+      "note": "",
+      "created": 1797942676.3036995
+    },
+    {
+      "id": "amxyp7hpty58y55",
+      "block_line": 321,
+      "offset": 1,
+      "quote": "第 16 题｜通道指令：头 1 个 0 的含义",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1797943617.1405523
+    },
+    {
+      "id": "amxypbs38nqzkxp",
+      "block_line": 387,
+      "offset": 1,
+      "quote": "第 19 题｜动态分区回收：不可能出现的情况（卷面瑕疵）",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1797943817.2053843
+    },
+    {
+      "id": "amxypchi1v60i6o",
+      "block_line": 446,
+      "offset": 21,
+      "quote": "- S>0S > 0S>0：当前还有 SSS 个可用资源；",
+      "prefix": "\n概念词逐个拆：信号量 S 的物理意义：\n",
+      "suffix": "\n- S=0S = 0S=0：资源刚好用完，没有",
+      "color": "blue",
+      "note": "",
+      "created": 1797943850.1400647
+    },
+    {
+      "id": "amxypd8lwik9jt6",
+      "block_line": 474,
+      "offset": 31,
+      "quote": "- mutex = 1：没有进程在临界区（资源可用）；",
+      "prefix": "：互斥信号量初值通常为 1（表示临界区空闲）：\n",
+      "suffix": "\n- mutex = 0：已有一个进程执行 P ",
+      "color": "blue",
+      "note": "",
+      "created": 1797943885.273451
+    },
+    {
+      "id": "amxypdcd28lm9uu",
+      "block_line": 474,
+      "offset": 59,
+      "quote": "- mutex = 0：已有一个进程执行 P 操作进入临界区，资源被占用，但还没有其他进程阻塞等待；",
+      "prefix": "tex = 1：没有进程在临界区（资源可用）；\n",
+      "suffix": "\n- mutex = -1：一个进程在临界区，另",
+      "color": "blue",
+      "note": "",
+      "created": 1797943890.1350467
+    },
+    {
+      "id": "amxypdmc0ilt3ix",
+      "block_line": 474,
+      "offset": 110,
+      "quote": "- mutex = -1：一个进程在临界区，另一个进程执行 P 失败而等待（此时 |mutex|=1 个等待）",
+      "prefix": "临界区，资源被占用，但还没有其他进程阻塞等待；\n",
+      "suffix": "。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797943903.056982
+    },
+    {
+      "id": "amxypfey3v4p519",
+      "block_line": 513,
+      "offset": 1,
+      "quote": "第 24 题｜从用户观点看操作系统",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1797943986.7978463
+    },
+    {
+      "id": "amxypgoj5n2d4rk",
+      "block_line": 552,
+      "offset": 106,
+      "quote": "（OS 本身就是最底层软件）",
+      "prefix": "件和用户之间。\n- D ❌ 硬件和软件之间不准确",
+      "suffix": "；标准说法是硬件与用户/应用程序之间。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797944045.874544
+    },
+    {
+      "id": "amxyph2xu76ibj0",
+      "block_line": 539,
+      "offset": 1,
+      "quote": "第 25 题｜操作系统在计算机系统中的位置",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1797944064.547819
+    },
+    {
+      "id": "amxypiwiskr7ymy",
+      "block_line": 589,
+      "offset": 39,
+      "quote": "交替",
+      "prefix": ". 可以被多个进程同时占用\nC. 可以被多个进程",
+      "suffix": "占用\nD. 可以被操作系统和另一个进程同时占用\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797944149.5423079
+    },
+    {
+      "id": "amxzlslsey2tzrs",
+      "block_line": 11,
+      "offset": 29,
+      "quote": "1",
+      "prefix": "号\n位置\n不确定点\n当前答案 / 处理\n\n\n\n\n",
+      "suffix": "\n选择题 8（抖动原因）\n口径可能落在「置换算法",
+      "color": "blue",
+      "note": "",
+      "created": 1797998349.9048972
+    },
+    {
+      "id": "amxzlszuh2rzhpi",
+      "block_line": 11,
+      "offset": 200,
+      "quote": "3",
+      "prefix": "应不及时）；B「独占性」按教材口径视为特征\n\n\n",
+      "suffix": "\n选择题 16（通道指令头 1 个 0）\n严格术",
+      "color": "blue",
+      "note": "",
+      "created": 1797998368.1229813
+    },
+    {
+      "id": "amxzlt3la8tyvcw",
+      "block_line": 11,
+      "offset": 311,
+      "quote": "4",
+      "prefix": " 0 = P 位」（同张老师版选择 26）\n\n\n",
+      "suffix": "\n选择题 19（动态分区回收）\n原题问「不可能出",
+      "color": "blue",
+      "note": "",
+      "created": 1797998372.97623
+    },
+    {
+      "id": "amxzlupy9d2v35u",
+      "block_line": 560,
+      "offset": 9,
+      "quote": "计算机系统",
+      "prefix": "\n原题：操作系统在",
+      "suffix": "中位于（　）之间。\n",
+      "color": "green",
+      "note": "",
+      "created": 1797998448.610978
+    },
+    {
+      "id": "amxzlxkuvkgjn0o",
+      "block_line": 11,
+      "offset": 1272,
+      "quote": "13",
+      "prefix": "就绪最多可写 12（同张老师版综合 10）\n\n\n",
+      "suffix": "\n选择题 25（操作系统在系统中的位置）\n严格说",
+      "color": "blue",
+      "note": "",
+      "created": 1797998581.9766645
+    },
+    {
+      "id": "amxzmxvfx0vmbef",
+      "block_line": 11,
+      "offset": 1437,
+      "quote": "14",
+      "prefix": "老师严格按「硬件与软件」分层理解需另行确认\n\n\n",
+      "suffix": "\n选择题 2（Linux 文件的四种用户）\n「四",
+      "color": "blue",
+      "note": "",
+      "created": 1798000275.3153243
+    }
+  ]
+}

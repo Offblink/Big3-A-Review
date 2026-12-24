@@ -373,7 +373,7 @@
       "prefix": "统的界面　D、系统设计需要确定系统的平台、结构和",
       "suffix": "\n",
       "color": "yellow",
-      "note": "",
+      "note": "需求分析方面的问题\n\n再者，功能由需求而非设计决定",
       "created": 1797643939.549326
     },
     {
@@ -421,17 +421,6 @@
       "created": 1797644038.6876326
     },
     {
-      "id": "amxtqun7in998w0",
-      "block_line": 622,
-      "offset": 28,
-      "quote": "业务",
-      "prefix": "组织目标所决定　B、由组织机构所确定　C、由组织",
-      "suffix": "来确定　D、由组织领导所决定\n",
-      "color": "yellow",
-      "note": "派生的",
-      "created": 1797644046.0809278
-    },
-    {
       "id": "amxtqv2pb63gfdt",
       "block_line": 622,
       "offset": 6,
@@ -439,7 +428,7 @@
       "prefix": "\nA、由组织",
       "suffix": "所决定　B、由组织机构所确定　C、由组织业务来确",
       "color": "yellow",
-      "note": "你的需求是什么？你的目标是什么？\n那么你的职能就是什么。",
+      "note": "你的需求是什么？你的目标是什么？\n那么你的职能就是什么。\n\n目标是先行存在的。",
       "created": 1797644066.1602135
     },
     {
@@ -461,7 +450,7 @@
       "prefix": "\n风险分析：需求实现的风险、约束与假设。\n数据库",
       "suffix": "：分析数据模型、表结构、存取方式，属于设计阶段的",
       "color": "yellow",
-      "note": "tm的都还在需求分析，哪来的数据库",
+      "note": "tm的都还在需求分析，哪来的数据库\n\n一般都叫数据库设计",
       "created": 1797644158.9281552
     },
     {
@@ -703,7 +692,7 @@
       "prefix": "面：✓　我的判断：✓ ✅（💬 口径提醒 P5）\n",
       "suffix": "\n为什么：可行性研究通常从经济（值不值）、技术（",
       "color": "blue",
-      "note": "",
+      "note": "管理方式：技术、经济和人文",
       "created": 1797645181.137547
     },
     {
@@ -835,7 +824,7 @@
       "prefix": "\n",
       "suffix": "\n",
       "color": "yellow",
-      "note": "排序的主键（来自软工人的认可）",
+      "note": "排序的关键字（来自软工人的认可）",
       "created": 1797645825.977743
     },
     {
@@ -1332,6 +1321,127 @@
       "color": "blue",
       "note": "",
       "created": 1797894987.5001972
+    },
+    {
+      "id": "amy0qvynvbnpqqi",
+      "block_line": 123,
+      "offset": 3,
+      "quote": "界面类",
+      "prefix": "\nA、",
+      "suffix": "　B、控制类　C、资源类　D、实体类\n",
+      "color": "yellow",
+      "note": "又叫边界类",
+      "created": 1798067370.8133056
+    },
+    {
+      "id": "amy0snqabhxbq9v",
+      "block_line": 470,
+      "offset": 48,
+      "quote": "简单决策",
+      "prefix": "对组织进行管理的信息系统　D、面向组织全面管理和",
+      "suffix": "的信息系统\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1798070345.9413762
+    },
+    {
+      "id": "amy0t0yd8mqxudl",
+      "block_line": 700,
+      "offset": 8,
+      "quote": "主要工作",
+      "prefix": "\nA、代码实现的",
+      "suffix": "是编写程序　B、在面向对象方法中，代码实现较常采",
+      "color": "blue",
+      "note": "",
+      "created": 1798070962.9421945
+    },
+    {
+      "id": "amy0t74fiqrwhn0",
+      "block_line": 801,
+      "offset": 52,
+      "quote": "但不需要",
+      "prefix": "、网络、信息设备、软件、结构、方法等方面的技术，",
+      "suffix": "考虑各种技术在信息系统建设中的作用，技术来源、途",
+      "color": "blue",
+      "note": "",
+      "created": 1798071250.7358406
+    },
+    {
+      "id": "amy0tbcoj1l6ym8",
+      "block_line": 858,
+      "offset": 54,
+      "quote": "物理",
+      "prefix": "面：✓　我的判断：✓ ✅\n关键词：先逻辑结构，后",
+      "suffix": "设备。\n为什么：设计顺序是先定系统结构（有哪些子",
+      "color": "yellow",
+      "note": "",
+      "created": 1798071448.0524197
+    },
+    {
+      "id": "amy0tbfbmnyfqh1",
+      "block_line": 858,
+      "offset": 48,
+      "quote": "逻辑",
+      "prefix": "计方案。\n卷面：✓　我的判断：✓ ✅\n关键词：先",
+      "suffix": "结构，后物理设备。\n为什么：设计顺序是先定系统结",
+      "color": "yellow",
+      "note": "",
+      "created": 1798071451.4756746
+    },
+    {
+      "id": "amy0tchg37mbmi4",
+      "block_line": 880,
+      "offset": 39,
+      "quote": "动态创造性活动。",
+      "prefix": "的资源进行有效整合以达成组织既定利益和相关职能的",
+      "suffix": "\n卷面：╳　我的判断：╳ ✅（💬 存疑，见 §",
+      "color": "yellow",
+      "note": "",
+      "created": 1798071500.8841965
+    },
+    {
+      "id": "amy0tebcay3oxft",
+      "block_line": 895,
+      "offset": 19,
+      "quote": "先进",
+      "prefix": "\n原句：信息系统建设涉及到：社会文化，",
+      "suffix": "技术，专业知识和组织结构等因素。\n卷面：╳　我的",
+      "color": "blue",
+      "note": "",
+      "created": 1798071586.2840738
+    },
+    {
+      "id": "amy0tm4apgq9mw2",
+      "block_line": 880,
+      "offset": 31,
+      "quote": "利益",
+      "prefix": "对一定组织所拥有的资源进行有效整合以达成组织既定",
+      "suffix": "和相关职能的动态创造性活动。\n卷面：╳　我的判断",
+      "color": "yellow",
+      "note": "",
+      "created": 1798071950.4037426
+    },
+    {
+      "id": "amy0ysfuxoezdv7",
+      "block_line": 1125,
+      "offset": 11,
+      "quote": "案例分析",
+      "prefix": "\n原题：详细分析，针对",
+      "suffix": "做出 PIM 类模型图。根据描述内容设计并作出案",
+      "color": "blue",
+      "note": "",
+      "created": 1798080643.4039114
+    },
+    {
+      "id": "amy0ysszwrvqkex",
+      "block_line": 1125,
+      "offset": 63,
+      "quote": "书店、餐馆",
+      "prefix": "例业务的 PIM 类模型图。参考教材第 9 章 ",
+      "suffix": "中的 PIM 模型（单事务 PIM 类模型作图）",
+      "color": "yellow",
+      "note": "",
+      "created": 1798080660.42902
     }
   ]
 }

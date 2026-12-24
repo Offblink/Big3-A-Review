@@ -4,7 +4,7 @@
   "annotations": [
     {
       "id": "amxypm68xrlkfev",
-      "block_line": 455,
+      "block_line": 454,
       "offset": 1,
       "quote": "第 3 题｜I/O 进程的两种实现方式",
       "prefix": "\n",
@@ -15,7 +15,7 @@
     },
     {
       "id": "amxypyuo91vdc1d",
-      "block_line": 473,
+      "block_line": 472,
       "offset": 24,
       "quote": "盘块/簇（物理块",
       "prefix": "\n为什么：文件系统给文件分配磁盘空间的基本单位是",
@@ -26,7 +26,7 @@
     },
     {
       "id": "amxypz87f55m1cl",
-      "block_line": 477,
+      "block_line": 476,
       "offset": 1,
       "quote": "第 5 题｜操作系统管理的四种资源",
       "prefix": "\n",
@@ -37,7 +37,7 @@
     },
     {
       "id": "amxypzsl5n0m0po",
-      "block_line": 493,
+      "block_line": 492,
       "offset": 5,
       "quote": "工作集是进程当前实际需要驻留内存的页面集合",
       "prefix": "\n为什么：",
@@ -48,7 +48,7 @@
     },
     {
       "id": "amxyq10270hckv3",
-      "block_line": 493,
+      "block_line": 492,
       "offset": 54,
       "quote": "增加/调整工作集",
       "prefix": "缺页过于频繁，说明进程没有足够页框放下工作集；应",
@@ -59,7 +59,7 @@
     },
     {
       "id": "amxyq1ctqv9amrw",
-      "block_line": 493,
+      "block_line": 492,
       "offset": 63,
       "quote": "分配页框",
       "prefix": "进程没有足够页框放下工作集；应增加/调整工作集和",
@@ -70,7 +70,7 @@
     },
     {
       "id": "amxyq37lj17bti1",
-      "block_line": 499,
+      "block_line": 498,
       "offset": 1,
       "quote": "原题：操作系统中的线程是为了减少程序并发执行时所付出的时空开销。",
       "prefix": "\n",
@@ -81,7 +81,7 @@
     },
     {
       "id": "amxyq4f6pof4cqd",
-      "block_line": 513,
+      "block_line": 512,
       "offset": 9,
       "quote": "界地址寄存器",
       "prefix": "\n为什么：上下界（",
@@ -92,7 +92,7 @@
     },
     {
       "id": "amxyq6yr0ufurjf",
-      "block_line": 529,
+      "block_line": 528,
       "offset": 26,
       "quote": "数据缓冲寄存器",
       "prefix": "题：DMA 方式挪用 CPU 的一个工作周期内把",
@@ -103,7 +103,7 @@
     },
     {
       "id": "amxyq82t1pkt2bj",
-      "block_line": 537,
+      "block_line": 536,
       "offset": 1,
       "quote": "第 11 题｜顺序结构文件是否必须定长记录",
       "prefix": "\n",
@@ -114,7 +114,7 @@
     },
     {
       "id": "amxyq92jyjrxa0k",
-      "block_line": 549,
+      "block_line": 548,
       "offset": 4,
       "quote": "虚拟存储器",
       "prefix": "\n原题：",
@@ -125,7 +125,7 @@
     },
     {
       "id": "amxyqbfcxloktpy",
-      "block_line": 563,
+      "block_line": 562,
       "offset": 93,
       "quote": "只有内核（管态）才能直接操作物理地址。",
       "prefix": "逻辑地址，由硬件/操作系统做地址变换和越界保护。",
@@ -136,7 +136,7 @@
     },
     {
       "id": "amxyqbhi86vk4ak",
-      "block_line": 559,
+      "block_line": 558,
       "offset": 17,
       "quote": "用户",
       "prefix": "\n原题：即使在多道程序环境下，普通",
@@ -147,7 +147,7 @@
     },
     {
       "id": "amxyqccdpmics4l",
-      "block_line": 569,
+      "block_line": 568,
       "offset": 13,
       "quote": "有结构",
       "prefix": "\n原题：文件系统中源程序是",
@@ -158,7 +158,7 @@
     },
     {
       "id": "amxyqdwlke4bomg",
-      "block_line": 593,
+      "block_line": 592,
       "offset": 35,
       "quote": "用户接口层",
       "prefix": "是命令解释程序，位于用户与 OS 内核之间，属于",
@@ -169,7 +169,7 @@
     },
     {
       "id": "amxyqeab2q3eh1r",
-      "block_line": 597,
+      "block_line": 596,
       "offset": 1,
       "quote": "第 17 题｜死锁的四个必要条件",
       "prefix": "\n",
@@ -180,7 +180,7 @@
     },
     {
       "id": "amxyqeukntm2ox9",
-      "block_line": 607,
+      "block_line": 606,
       "offset": 1,
       "quote": "第 18 题｜页式管理是否需要页表始址寄存器",
       "prefix": "\n",
@@ -191,7 +191,7 @@
     },
     {
       "id": "amxyqfsw4i0izcr",
-      "block_line": 617,
+      "block_line": 616,
       "offset": 1,
       "quote": "第 19 题｜联想寄存器能否并行比较页号",
       "prefix": "\n",
@@ -202,7 +202,7 @@
     },
     {
       "id": "amxyqfw4utonhdp",
-      "block_line": 619,
+      "block_line": 618,
       "offset": 10,
       "quote": "联想寄存器",
       "prefix": "\n原题：存储管理中的",
@@ -213,7 +213,7 @@
     },
     {
       "id": "amxyqgba6jvmo12",
-      "block_line": 641,
+      "block_line": 640,
       "offset": 8,
       "quote": "分区式",
       "prefix": "\n原题：一个采用",
@@ -224,7 +224,7 @@
     },
     {
       "id": "amxyqhtzvdb7vhk",
-      "block_line": 666,
+      "block_line": 665,
       "offset": 44,
       "quote": "71",
       "prefix": "= 84 KB\n起始地址 = 62 + 9 = ",
@@ -235,7 +235,7 @@
     },
     {
       "id": "amxyqi1llcon7sq",
-      "block_line": 675,
+      "block_line": 672,
       "offset": 12,
       "quote": "页式",
       "prefix": "\n原题：某个操作系统采用",
@@ -246,7 +246,7 @@
     },
     {
       "id": "amxyqzu58uy200k",
-      "block_line": 675,
+      "block_line": 672,
       "offset": 109,
       "quote": "LOAD 1, 2400",
       "prefix": "辑页面的虚拟页面中地址为 260 中存放着指令 ",
@@ -257,7 +257,7 @@
     },
     {
       "id": "amxyr10o7uxlpux",
-      "block_line": 675,
+      "block_line": 672,
       "offset": 42,
       "quote": "0~3",
       "prefix": "，每页的尺寸为 1KB。该系统现有一个进程具有 ",
@@ -268,7 +268,7 @@
     },
     {
       "id": "amxyr4pqz8q6dab",
-      "block_line": 708,
+      "block_line": 703,
       "offset": 16,
       "quote": "最短作业优先",
       "prefix": "\n要求计算在单道程序环境下，采用",
@@ -279,7 +279,7 @@
     },
     {
       "id": "amxyrcya4zebm4x",
-      "block_line": 724,
+      "block_line": 719,
       "offset": 1,
       "quote": "第 5 题｜响应比 HRRN（5/28 与 2.5/19）",
       "prefix": "\n",
@@ -290,7 +290,7 @@
     },
     {
       "id": "amxyrffbbc4iekq",
-      "block_line": 741,
+      "block_line": 736,
       "offset": 1,
       "quote": "第 6 题｜请求页式地址的页号（4KB / 16KB）",
       "prefix": "\n",
@@ -298,6 +298,116 @@
       "color": "yellow",
       "note": "这玩意咋算的？还给个16进制？？",
       "created": 1797947346.5063117
+    },
+    {
+      "id": "amxyswhqqxuygnn",
+      "block_line": 779,
+      "offset": 1,
+      "quote": "第 11 题｜二级页表位宽（12 位 / 10 位）",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "和选择题一样",
+      "created": 1797949822.4204051
+    },
+    {
+      "id": "amxyt0r10ckt5hf",
+      "block_line": 835,
+      "offset": 10,
+      "quote": "优先级调度",
+      "prefix": "\n第 1 题｜非抢占",
+      "suffix": "（3 作业）\n",
+      "color": "yellow",
+      "note": "区别于SJF",
+      "created": 1797950021.0770056
+    },
+    {
+      "id": "amxyt1lw9mg3bnj",
+      "block_line": 847,
+      "offset": 17,
+      "quote": "非抢占式",
+      "prefix": "\n（1）用一个执行时间图描述在采用",
+      "suffix": "优先级算法时执行这些作业的情况。\n（2）对于上述",
+      "color": "blue",
+      "note": "",
+      "created": 1797950061.0829196
+    },
+    {
+      "id": "amxyt3nhh73tabj",
+      "block_line": 853,
+      "offset": 43,
+      "quote": "优先级数字越大优先级越高",
+      "prefix": "时刻：作业1=0，作业2=1，作业3=2。\n- ",
+      "suffix": "：作业3(5) > 作业2(3) > 作业1(2",
+      "color": "green",
+      "note": "",
+      "created": 1797950156.4545665
+    },
+    {
+      "id": "amxyt6v5qxtl41x",
+      "block_line": 903,
+      "offset": 76,
+      "quote": "请用 P、V 信号量机制实现爸爸、儿子和女儿三个并发进程的同步的程序。",
+      "prefix": "蕉。规定当果盘空时一次只能放一个水果供吃者取用。",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1797950306.3679578
+    },
+    {
+      "id": "amxytao2dpxhkeg",
+      "block_line": 911,
+      "offset": 672,
+      "quote": "cobegin",
+      "prefix": ";\n    }\n}\n\nmain() {\n    ",
+      "suffix": "\n        father();\n     ",
+      "color": "yellow",
+      "note": "什么意思？",
+      "created": 1797950483.7991064
+    },
+    {
+      "id": "amxyu7adewh96gw",
+      "block_line": 1172,
+      "offset": 1,
+      "quote": "第 5 题｜Shell >> 追加写文件的 C 程序",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1797952005.7003603
+    },
+    {
+      "id": "amxzlreovvsxiwa",
+      "block_line": 19,
+      "offset": 566,
+      "quote": "6",
+      "prefix": "若卷面问「不可能」则无唯一答案，需确认原意\n\n\n",
+      "suffix": "\n判断题 2（多道批处理优点）\n「系统开销较小」",
+      "color": "blue",
+      "note": "",
+      "created": 1797998294.0510228
+    },
+    {
+      "id": "amxzlriexumr05s",
+      "block_line": 19,
+      "offset": 875,
+      "quote": "9",
+      "prefix": " 号、7620（需回原 .doc 核数字）\n\n\n",
+      "suffix": "\n填空题 15（FIFO 第 6/10 次访问）",
+      "color": "blue",
+      "note": "",
+      "created": 1797998298.874052
+    },
+    {
+      "id": "amxzlrmkoxvmuj7",
+      "block_line": 19,
+      "offset": 1011,
+      "quote": "10",
+      "prefix": "1/累计缺页 8；全程 15/20=75%\n\n\n",
+      "suffix": "\n综合题 1（非抢占优先级调度）\n题干未说明优先",
+      "color": "blue",
+      "note": "",
+      "created": 1797998304.2649567
     }
   ]
 }
