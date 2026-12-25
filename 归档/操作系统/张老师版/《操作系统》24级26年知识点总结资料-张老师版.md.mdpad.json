@@ -54,7 +54,7 @@
       "prefix": "缺页过于频繁，说明进程没有足够页框放下工作集；应",
       "suffix": "和分配页框、采用合理置换算法或减少并发度，而不是",
       "color": "yellow",
-      "note": "为什么？增加不是更卡？",
+      "note": "为什么？增加不是更卡？\n\n工作集是大小，大小越大，自然越不卡",
       "created": 1797944993.9372606
     },
     {
@@ -408,6 +408,127 @@
       "color": "blue",
       "note": "",
       "created": 1797998304.2649567
+    },
+    {
+      "id": "amy1ph7i4ujkwlt",
+      "block_line": 1370,
+      "offset": 1,
+      "quote": "第 9 题｜SJF 与 HRRN 调度对比",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1798125468.9896948
+    },
+    {
+      "id": "amy1px820gmfr70",
+      "block_line": 465,
+      "offset": 9,
+      "quote": "按名存取",
+      "prefix": "\n答案：按文件名（",
+      "suffix": " / 通过文件目录）使用外存。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798126216.20265
+    },
+    {
+      "id": "amy1pxb1nfiznn5",
+      "block_line": 463,
+      "offset": 20,
+      "quote": "直接使用外存",
+      "prefix": "\n原题：在文件管理系统中，用户以什么方式",
+      "suffix": "？\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798126220.078483
+    },
+    {
+      "id": "amy1pxsqzadpbps",
+      "block_line": 504,
+      "offset": 4,
+      "quote": "有一个进程进入临界区（尚无其他进程等待）",
+      "prefix": "\n答案：",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798126243.020044
+    },
+    {
+      "id": "amy1py3vzwe2g0x",
+      "block_line": 547,
+      "offset": 4,
+      "quote": "可重入代码（纯代码 / reentrant code）",
+      "prefix": "\n答案：",
+      "suffix": "。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798126257.4562194
+    },
+    {
+      "id": "amy1qklli2oqkjv",
+      "block_line": 567,
+      "offset": 20,
+      "quote": "中断现场",
+      "prefix": "\n老师答案：进程名、程序状态、程序地址、",
+      "suffix": "等信息。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798127306.8391373
+    },
+    {
+      "id": "amy1qqjl2xiyx30",
+      "block_line": 616,
+      "offset": 4,
+      "quote": "实现对文件的按名存取",
+      "prefix": "\n答案：",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798127584.1681614
+    },
+    {
+      "id": "amy1qquqn9xur15",
+      "block_line": 632,
+      "offset": 9,
+      "quote": "从就绪队列中按一定的调度策略选择一个进程占用 CPU",
+      "prefix": "\n老师答案：进程，",
+      "suffix": "。\n",
+      "color": "green",
+      "note": "",
+      "created": 1798127598.624365
+    },
+    {
+      "id": "amy1rj46nrjfnw4",
+      "block_line": 949,
+      "offset": 10,
+      "quote": "联想寄存器",
+      "prefix": "\n原题：存储管理中的",
+      "suffix": "各行的页号比较可以同时进行。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798128917.234855
+    },
+    {
+      "id": "amy26szrni8vclh",
+      "block_line": 194,
+      "offset": 83,
+      "quote": "淘汰页 1",
+      "prefix": "页 4，页框 [3,4,5]；第 10 次缺页、",
+      "suffix": "、累计缺页 8，页框 [2,3,5]；全程缺页率",
+      "color": "yellow",
+      "note": "",
+      "created": 1798154572.310523
+    },
+    {
+      "id": "amy26t2u0z2r9mt",
+      "block_line": 194,
+      "offset": 52,
+      "quote": "无淘汰",
+      "prefix": " 次访问页面时缺页。（逐次模拟：第 6 次命中、",
+      "suffix": "、累计缺页 4，页框 [3,4,5]；第 10 ",
+      "color": "blue",
+      "note": "",
+      "created": 1798154576.2816
     }
   ]
 }

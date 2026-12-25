@@ -208,7 +208,7 @@
       "prefix": "\n",
       "suffix": "\n",
       "color": "yellow",
-      "note": "",
+      "note": "至此依旧未定",
       "created": 1797944064.547819
     },
     {
@@ -287,6 +287,138 @@
       "color": "blue",
       "note": "",
       "created": 1798000275.3153243
+    },
+    {
+      "id": "amy1tcyh8e0hpny",
+      "block_line": 804,
+      "offset": 1,
+      "quote": "第 6 题｜等待事件发生时进程状态变化",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798131989.1345432
+    },
+    {
+      "id": "amy1td8ypo0p92l",
+      "block_line": 824,
+      "offset": 27,
+      "quote": "须由操作系统用原语",
+      "prefix": "么：进程的创建、撤销、阻塞、唤醒等管理控制操作必",
+      "suffix": "（不可中断的过程）完成，信号量只是用于同步/互斥",
+      "color": "blue",
+      "note": "",
+      "created": 1798132002.72229
+    },
+    {
+      "id": "amy1tdctjbe84k2",
+      "block_line": 826,
+      "offset": 20,
+      "quote": "信号量用于同步与互斥",
+      "prefix": "\n正确说法：对进程的管理和控制使用原语；",
+      "suffix": "。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798132007.719965
+    },
+    {
+      "id": "amy1te2eycaewmg",
+      "block_line": 828,
+      "offset": 1,
+      "quote": "第 8 题｜进程并发执行的时间重叠",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "存疑吧？",
+      "created": 1798132040.8910196
+    },
+    {
+      "id": "amy1thpbokpadxc",
+      "block_line": 947,
+      "offset": 1,
+      "quote": "第 23 题｜等待态进程是否驻留内存",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798132210.5513206
+    },
+    {
+      "id": "amy1tipw2w084ve",
+      "block_line": 991,
+      "offset": 15,
+      "quote": "离散的",
+      "prefix": "\n为什么：分页管理的页框分配是",
+      "suffix": "：作业的逻辑地址空间连续，但各页可以装到不相邻的",
+      "color": "blue",
+      "note": "",
+      "created": 1798132257.9401617
+    },
+    {
+      "id": "amy1tiyuuvu17i5",
+      "block_line": 1007,
+      "offset": 1,
+      "quote": "第 28 题｜分段由谁决定",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798132269.5590284
+    },
+    {
+      "id": "amy1tj6ir65sm8j",
+      "block_line": 1015,
+      "offset": 1,
+      "quote": "为什么：分段的划分依据是程序的逻辑结构（主程序段、子程序段、数据段等），由用户/编译程序按逻辑意义决定；分页则是系统/硬件为了内存分配方便按固定大小机械划分，对用户不可见。",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798132279.4925392
+    },
+    {
+      "id": "amy1ttgdv59a7v7",
+      "block_line": 1131,
+      "offset": 10,
+      "quote": "0 起",
+      "prefix": "\n\n字号（第几个字，",
+      "suffix": "） = 35 // 16 = 2\n位号（该字内第",
+      "color": "blue",
+      "note": "",
+      "created": 1798132758.8360796
+    },
+    {
+      "id": "amy1tvexc1c84wc",
+      "block_line": 1247,
+      "offset": 1,
+      "quote": "要求直尺作图，字迹清晰",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798132850.2570066
+    },
+    {
+      "id": "amy2705hwguu8xx",
+      "block_line": 342,
+      "offset": 96,
+      "quote": "D. 作业，从后备作业队列中调度策略选择一个作业占用CPU",
+      "prefix": "绪队列中按一定的调度策略选择一个进程占用CPU\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798154906.3291903
+    },
+    {
+      "id": "amy2707nr1sqqsp",
+      "block_line": 338,
+      "offset": 1,
+      "quote": "第 5 题｜作业调度的对象和任务",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "区分进程与作业！",
+      "created": 1798154909.1289628
     }
   ]
 }
