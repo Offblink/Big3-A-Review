@@ -101,6 +101,18 @@
 
 记忆顺序：**创建可见可交互（onCreate → onStart → onResume）→ 失焦不可见（onPause → onStop）→ 销毁（onDestroy）；回前台先 onRestart**。
 
+```mermaid
+flowchart TD
+  A["onCreate()<br/>第一次被创建"] --> B["onStart()<br/>变为可见"]
+  B --> C["onResume()<br/>获得焦点、可交互"]
+  C -->|失去焦点| D["onPause()<br/>失去焦点（仍可能可见）"]
+  D -->|回到前台| C
+  D -->|完全不可见| E["onStop()<br/>完全不可见"]
+  E -->|回到前台| F["onRestart()<br/>从停止状态重启"]
+  F --> B
+  E -->|销毁| G["onDestroy()<br/>被销毁前"]
+```
+
 **代码落点 1：7 个回调（LifecycleDemoActivity）**
 
 源码：[`LifecycleDemoActivity.java`](<../课堂/android/02/code/LifecycleDemoActivity.java#L45-L82>)　**L45–L82**
