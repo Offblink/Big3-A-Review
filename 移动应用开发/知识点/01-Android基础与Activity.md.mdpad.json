@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "doc": "01-Android基础与Activity.md",
+  "annotations": [
+    {
+      "id": "amy6oz0t7uki44x",
+      "block_line": 12,
+      "offset": 388,
+      "quote": "Bundle",
+      "prefix": "ow()。\n常见生命周期入口：onCreate(",
+      "suffix": " savedInstanceState) 第一行",
+      "color": "yellow",
+      "note": "这啥来着",
+      "created": 1798426951.3921256
+    },
+    {
+      "id": "amy6ozmzb5b5tqz",
+      "block_line": 22,
+      "offset": 237,
+      "quote": "setContentView(R.layout.activity_main);//绑定布局文件",
+      "prefix": "e.enable(this);\n        ",
+      "suffix": "\n\n\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1798426980.1199574
+    },
+    {
+      "id": "amy6p02jc23ikdf",
+      "block_line": 35,
+      "offset": 171,
+      "quote": "setContentView(R.layout.activity_toast);",
+      "prefix": "      // 加载布局文件\n        ",
+      "suffix": "\n\n\n\n        // 初始化控件的内部方",
+      "color": "yellow",
+      "note": "",
+      "created": 1798427000.2819464
+    },
+    {
+      "id": "amy6pbggye9vwf8",
+      "block_line": 176,
+      "offset": 30,
+      "quote": "onCreate → onStart → onResum",
+      "prefix": "\n执行顺序\n\n\n\n\n首次打开 Activity\n",
+      "suffix": "e\n\n\nA 跳转到 B\nA：onPause → ",
+      "color": "yellow",
+      "note": "",
+      "created": 1798427531.5555084
+    },
+    {
+      "id": "amy6pc8dqzurzhd",
+      "block_line": 176,
+      "offset": 70,
+      "quote": "A：onPause → onStop",
+      "prefix": "rt → onResume\n\n\nA 跳转到 B\n",
+      "suffix": "；B：onCreate → onStart → ",
+      "color": "blue",
+      "note": "",
+      "created": 1798427567.728304
+    },
+    {
+      "id": "amy6pclvsj2xhj0",
+      "block_line": 176,
+      "offset": 229,
+      "quote": "onDestroy；",
+      "prefix": " A\nB：onPause → onStop → ",
+      "suffix": "A：onRestart → onStart → ",
+      "color": "yellow",
+      "note": "我看未必",
+      "created": 1798427585.2263808
+    },
+    {
+      "id": "amy6pcznwprpufk",
+      "block_line": 176,
+      "offset": 295,
+      "quote": "onPause → onStop",
+      "prefix": "（若 A 未被销毁）\n\n\n按 Home 回桌面\n",
+      "suffix": "\n\n\n从桌面返回\nonRestart → onS",
+      "color": "green",
+      "note": "",
+      "created": 1798427603.0861435
+    },
+    {
+      "id": "amy6pda8a8arkq2",
+      "block_line": 176,
+      "offset": 320,
+      "quote": "onRestart → onStart → onResume",
+      "prefix": "nPause → onStop\n\n\n从桌面返回\n",
+      "suffix": "\n\n\nA 启动 B 再返回 A（多选/单选顺序题",
+      "color": "green",
+      "note": "",
+      "created": 1798427616.7808223
+    },
+    {
+      "id": "amy6q9c0yqz1lfy",
+      "block_line": 176,
+      "offset": 518,
+      "quote": "finish()",
+      "prefix": "→ onResume\n\n\n按返回键退出 / 调 ",
+      "suffix": "\nonPause → onStop → onDe",
+      "color": "yellow",
+      "note": "",
+      "created": 1798429112.1000314
+    },
+    {
+      "id": "amy6qfvhyfbl2g6",
+      "block_line": 255,
+      "offset": 214,
+      "quote": "Action",
+      "prefix": "应用内部页面跳转。\n隐式 Intent：只指定 ",
+      "suffix": "、Category、Data 等，由系统匹配声明",
+      "color": "yellow",
+      "note": "",
+      "created": 1798429417.2715876
+    },
+    {
+      "id": "amy6qkefpzmcc9u",
+      "block_line": 275,
+      "offset": 33,
+      "quote": "getIntent()",
+      "prefix": "一个界面通过 Intent 传来的数据，统一先 ",
+      "suffix": " 拿到启动当前 Activity 的 Inten",
+      "color": "yellow",
+      "note": "",
+      "created": 1798429628.4391856
+    }
+  ]
+}

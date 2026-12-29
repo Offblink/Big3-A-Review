@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "doc": "05-ContentProvider与网络.md",
+  "annotations": [
+    {
+      "id": "amy7ze6qhlmhbyh",
+      "block_line": 14,
+      "offset": 48,
+      "quote": "是四大组件中唯一的数据出入口",
+      "prefix": "oid 四大组件之一，用于跨应用共享结构化数据，",
+      "suffix": "。\nC/S 模型：\nServer 端 = Con",
+      "color": "blue",
+      "note": "",
+      "created": 1798504921.2488923
+    },
+    {
+      "id": "amy7zehod6wje1m",
+      "block_line": 14,
+      "offset": 122,
+      "quote": "数据暴露",
+      "prefix": "：自己继承 ContentProvider，实现",
+      "suffix": "（内部通常用 SQLite 存储，如 BookP",
+      "color": "blue",
+      "note": "",
+      "created": 1798504935.4232333
+    },
+    {
+      "id": "amy7zf8lopnqbv9",
+      "block_line": 14,
+      "offset": 292,
+      "quote": "IPC 通信",
+      "prefix": "问 Provider；\n底层通过 Binder ",
+      "suffix": "（即使 Provider 与 Activity ",
+      "color": "blue",
+      "note": "",
+      "created": 1798504970.3194332
+    },
+    {
+      "id": "amy7zhl5fbb7qt0",
+      "block_line": 25,
+      "offset": 111,
+      "quote": "Cursor",
+      "prefix": "(...)\nquery(...)\nSELECT\n",
+      "suffix": "（用完必须 close）\n\n\nresolver.",
+      "color": "blue",
+      "note": "",
+      "created": 1798505079.8923724
+    },
+    {
+      "id": "amy7zhru31kh1xn",
+      "block_line": 25,
+      "offset": 349,
+      "quote": "MIME 类型字符串",
+      "prefix": "ype(...)\ngetType(...)\n—\n",
+      "suffix": "\n\n\n（首次访问自动触发）\nonCreate()",
+      "color": "green",
+      "note": "",
+      "created": 1798505088.556443
+    },
+    {
+      "id": "amy7zhwzr30obwy",
+      "block_line": 25,
+      "offset": 172,
+      "quote": "新记录的完整 Uri",
+      "prefix": "...)\ninsert(...)\nINSERT\n",
+      "suffix": "（如 content://.../book/5）",
+      "color": "blue",
+      "note": "",
+      "created": 1798505095.240765
+    },
+    {
+      "id": "amy7zqh3pdvazqv",
+      "block_line": 135,
+      "offset": 178,
+      "quote": "唯一",
+      "prefix": "：Provider 的唯一标识，在整个系统中必须",
+      "suffix": "（判断 8：是，必须唯一，否则安装冲突/找不到 ",
+      "color": "yellow",
+      "note": "",
+      "created": 1798505494.5503347
+    },
+    {
+      "id": "amy7zr0c5odkwcs",
+      "block_line": 135,
+      "offset": 313,
+      "quote": "填空 9 答案：UriMatcher",
+      "prefix": "=\"...\"> 中注册。\nUriMatcher（",
+      "suffix": "）：在 Provider 端把 URI 匹配成整",
+      "color": "blue",
+      "note": "",
+      "created": 1798505519.4784489
+    },
+    {
+      "id": "amy7zrot7sdq4w2",
+      "block_line": 135,
+      "offset": 333,
+      "quote": "在 Provider 端把 URI 匹配成整数匹配码，从而区分“整表操作”和“单条操作”。",
+      "prefix": "her（填空 9 答案：UriMatcher）：",
+      "suffix": "\nnew UriMatcher(UriMatch",
+      "color": "green",
+      "note": "",
+      "created": 1798505551.1975145
+    },
+    {
+      "id": "amy7zrxpamyhhuq",
+      "block_line": 135,
+      "offset": 495,
+      "quote": "# 通配符只匹配数字，* 匹配任意字符串；",
+      "prefix": ", \"book/#\", BOOK_ITEM)；\n",
+      "suffix": "\nuriMatcher.match(uri) +",
+      "color": "yellow",
+      "note": "",
+      "created": 1798505562.7197118
+    },
+    {
+      "id": "amy7zt04bqbghhn",
+      "block_line": 135,
+      "offset": 793,
+      "quote": "onCreate/query/insert/update/delete/getType，尽量全选",
+      "prefix": "ider 通常必须实现）。\n结论：若多选选项是 ",
+      "suffix": "；若必须区分“抽象必须”，前 5 个是 abst",
+      "color": "blue",
+      "note": "",
+      "created": 1798505612.508875
+    },
+    {
+      "id": "amy8028gawryws7",
+      "block_line": 369,
+      "offset": 183,
+      "quote": "onCreate() 只在 Provider 第一次被访问时调用一次（懒加载），不是 App 启动时立即调用；Provider 生命周期比 Activity 长，没有 onDestroy（系统回收进程时结束）。",
+      "prefix": "rver/CursorLoader 自动刷新。\n",
+      "suffix": "\nContentResolver 的 query",
+      "color": "blue",
+      "note": "",
+      "created": 1798506043.2119393
+    },
+    {
+      "id": "amy80ga81jd4hz8",
+      "block_line": 246,
+      "offset": 133,
+      "quote": "这种表级 URI",
+      "prefix": "   // insert 只能接受 /book ",
+      "suffix": "，不接受 /book/1\n        if ",
+      "color": "blue",
+      "note": "",
+      "created": 1798506698.6912866
+    },
+    {
+      "id": "amy80l4dcbr5tl5",
+      "block_line": 379,
+      "offset": 89,
+      "quote": "INTERNET\"",
+      "prefix": "ame=\"android.permission.",
+      "suffix": " />（否则 SecurityException",
+      "color": "yellow",
+      "note": "",
+      "created": 1798506924.3869445
+    },
+    {
+      "id": "amy80lzzb20jqm1",
+      "block_line": 379,
+      "offset": 213,
+      "quote": "网络请求必须在子线程",
+      "prefix": "networkSecurityConfig）；\n",
+      "suffix": "（否则 NetworkOnMainThreadE",
+      "color": "green",
+      "note": "",
+      "created": 1798506965.3526878
+    }
+  ]
+}

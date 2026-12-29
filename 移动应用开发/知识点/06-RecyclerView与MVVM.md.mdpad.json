@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "doc": "06-RecyclerView与MVVM.md",
+  "annotations": [
+    {
+      "id": "amy7ea8u66r9yll",
+      "block_line": 8,
+      "offset": 16,
+      "quote": "（高效列表）",
+      "prefix": "\n1. RecyclerView",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1798469465.4093442
+    },
+    {
+      "id": "amy7eazie6xqh7h",
+      "block_line": 17,
+      "offset": 65,
+      "quote": "线性/网格/瀑布流",
+      "prefix": "直列表\nLinearLayoutManager（",
+      "suffix": "可切换）\n\n\nViewHolder\n可选（需手动",
+      "color": "yellow",
+      "note": "",
+      "created": 1798469499.977631
+    },
+    {
+      "id": "amy7ebegaeme7xd",
+      "block_line": 17,
+      "offset": 219,
+      "quote": "convertView",
+      "prefix": "er\n在 Adapter 中设置\n\n\n复用机制\n",
+      "suffix": "\nRecycledViewPool（更高效）\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798469519.3395991
+    },
+    {
+      "id": "amy7ebhc2ky6qkg",
+      "block_line": 17,
+      "offset": 231,
+      "quote": "RecycledViewPool（更高效）",
+      "prefix": " 中设置\n\n\n复用机制\nconvertView\n",
+      "suffix": "\n\n\n多 Item 类型\n支持但麻烦\ngetIt",
+      "color": "blue",
+      "note": "",
+      "created": 1798469523.0757322
+    },
+    {
+      "id": "amy7eqmczhqs48g",
+      "block_line": 31,
+      "offset": 389,
+      "quote": "测量和摆放",
+      "prefix": " 强制使用）。\nLayoutManager：负责",
+      "suffix": "条目（LinearLayoutManager、G",
+      "color": "blue",
+      "note": "",
+      "created": 1798470229.4311025
+    },
+    {
+      "id": "amy7es2y5c7c4jd",
+      "block_line": 31,
+      "offset": 563,
+      "quote": "ItemDecoration、ItemAnimator",
+      "prefix": "源和复用机制 RecycledViewPool；",
+      "suffix": " 为可选增强，非核心必需）。\nListView ",
+      "color": "blue",
+      "note": "",
+      "created": 1798470297.583057
+    },
+    {
+      "id": "amy7ey9b5ap1tin",
+      "block_line": 44,
+      "offset": 185,
+      "quote": "setOnItemClickListener",
+      "prefix": "tacts);\n        adapter.",
+      "suffix": "((position, contact) -> ",
+      "color": "yellow",
+      "note": "",
+      "created": 1798470585.7635887
+    },
+    {
+      "id": "amy7fasfibljjla",
+      "block_line": 122,
+      "offset": 111,
+      "quote": "具有生命周期感知",
+      "prefix": "。\nLiveData<T>：可观察的数据持有类，",
+      "suffix": "（只通知处于活跃状态的观察者，避免内存泄漏/崩溃",
+      "color": "blue",
+      "note": "",
+      "created": 1798471170.4163613
+    },
+    {
+      "id": "amy7fbgbxgb37um",
+      "block_line": 122,
+      "offset": 457,
+      "quote": "屏幕旋转时同一个 ViewModel 实例保留。",
+      "prefix": "t(LoginViewModel.class)；",
+      "suffix": "\n对比 MVC/MVP：MVVM 通过 Live",
+      "color": "yellow",
+      "note": "",
+      "created": 1798471201.3902135
+    },
+    {
+      "id": "amy7fbmr4kigwdn",
+      "block_line": 122,
+      "offset": 485,
+      "quote": "MVC",
+      "prefix": "时同一个 ViewModel 实例保留。\n对比 ",
+      "suffix": "/MVP：MVVM 通过 LiveData 自动",
+      "color": "blue",
+      "note": "",
+      "created": 1798471209.7128267
+    },
+    {
+      "id": "amy7fbt0vfwrcxm",
+      "block_line": 122,
+      "offset": 534,
+      "quote": "耦合更低、更易测试",
+      "prefix": "自动绑定，ViewModel 不依赖 View，",
+      "suffix": "。\n\n",
+      "color": "green",
+      "note": "",
+      "created": 1798471217.8401039
+    },
+    {
+      "id": "amy7fdau0287h11",
+      "block_line": 122,
+      "offset": 11,
+      "quote": "LiveData",
+      "prefix": "\n\n填空 10 答案：",
+      "suffix": "（ViewModel 通常配合 LiveData",
+      "color": "yellow",
+      "note": "",
+      "created": 1798471287.5783045
+    }
+  ]
+}

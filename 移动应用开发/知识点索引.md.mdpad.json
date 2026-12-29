@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "doc": "知识点索引.md",
+  "annotations": [
+    {
+      "id": "amy5yi3tfbjwp4p",
+      "block_line": 116,
+      "offset": 876,
+      "quote": "ContentProvider",
+      "prefix": "§1.2 onReceive 方法与线程）\n\n\n",
+      "suffix": " 的授权标志（authority）在系统中是否唯",
+      "color": "yellow",
+      "note": "",
+      "created": 1798382492.1170516
+    },
+    {
+      "id": "amy7ehjolev962j",
+      "block_line": 93,
+      "offset": 1039,
+      "quote": "ViewModel",
+      "prefix": "URI、授权标志与 UriMatcher）\n\n\n",
+      "suffix": " 配合的可观察数据持有类，谁来通知页面更新：Li",
+      "color": "yellow",
+      "note": "",
+      "created": 1798469806.0542948
+    },
+    {
+      "id": "amy7ei2rp66n93v",
+      "block_line": 116,
+      "offset": 816,
+      "quote": "约 10 秒",
+      "prefix": "ext, Intent) 在主线程执行，不能超过",
+      "suffix": "。\n对应：04-广播与Service.md L5",
+      "color": "green",
+      "note": "",
+      "created": 1798469830.791354
+    },
+    {
+      "id": "amy7eikp9xkp048",
+      "block_line": 139,
+      "offset": 1,
+      "quote": "六、简答题",
+      "prefix": "\n",
+      "suffix": "（2 题，每题 10 分）\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1798469854.031013
+    },
+    {
+      "id": "amy81p85v36u9i5",
+      "block_line": 70,
+      "offset": 834,
+      "quote": "addAction",
+      "prefix": "ver → 创建 IntentFilter 并 ",
+      "suffix": " → registerReceiver → on",
+      "color": "yellow",
+      "note": "或者直接new",
+      "created": 1798508795.5412738
+    },
+    {
+      "id": "amy81ydsmt8v42n",
+      "block_line": 116,
+      "offset": 525,
+      "quote": "私有目录",
+      "prefix": "SQLite 数据库保存是私有目录还是公有目录：",
+      "suffix": " /data/data/<包名>/databas",
+      "color": "yellow",
+      "note": "进城内的，应用内的",
+      "created": 1798509222.7439098
+    }
+  ]
+}

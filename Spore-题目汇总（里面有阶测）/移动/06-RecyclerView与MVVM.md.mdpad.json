@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "doc": "06-RecyclerView与MVVM.md",
+  "annotations": [
+    {
+      "id": "amy5x8jw106794b",
+      "block_line": 9,
+      "offset": 1,
+      "quote": "66. 第14题 BaseAdapter 必须实现的方法",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "这道题存疑，课本说getItemID和getItem不到用时可不实现，但是B压根不存在，你说的也有理",
+      "created": 1798380366.7730222
+    },
+    {
+      "id": "amy5xauc8siqos1",
+      "block_line": 44,
+      "offset": 133,
+      "quote": "用于瀑布流布局",
+      "prefix": "edGridLayoutManager 必须”：",
+      "suffix": "\nD ✅ “LinearLayoutManage",
+      "color": "blue",
+      "note": "",
+      "created": 1798380473.6254861
+    },
+    {
+      "id": "amy5xboukfx787j",
+      "block_line": 57,
+      "offset": 39,
+      "quote": "aseAdapter/ArrayAdapter",
+      "prefix": "不直接持有数据，需要通过 Adapter（如 B",
+      "suffix": "）把数据源适配成条目视图并绑定显示。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798380513.164996
+    },
+    {
+      "id": "amy5xcrr1efo970",
+      "block_line": 59,
+      "offset": 1,
+      "quote": "95. 第45题 RecyclerView 三个核心类",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798380563.5846853
+    },
+    {
+      "id": "amy5xub78sigf68",
+      "block_line": 84,
+      "offset": 1,
+      "quote": "98. 第49题 ListView 复用 convertView",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798381381.9431663
+    }
+  ]
+}

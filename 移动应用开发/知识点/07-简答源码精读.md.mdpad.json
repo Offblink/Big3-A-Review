@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "doc": "07-简答源码精读.md",
+  "annotations": [
+    {
+      "id": "amy8590wg2q0kos",
+      "block_line": 81,
+      "offset": 336,
+      "quote": "savedInstanceState",
+      "prefix": "stroy()；\n新实例创建：onCreate(",
+      "suffix": ")（此时 savedInstanceState ",
+      "color": "blue",
+      "note": "",
+      "created": 1798514758.0991535
+    },
+    {
+      "id": "amy85bdru7j3yvo",
+      "block_line": 90,
+      "offset": 112,
+      "quote": "分支说明“屏幕旋转回来了",
+      "prefix": "edInstanceState != null ",
+      "suffix": "”（L73–L81）；\n- onSaveInst",
+      "color": "yellow",
+      "note": "",
+      "created": 1798514868.0923083
+    },
+    {
+      "id": "amy85h6vx2tjqob",
+      "block_line": 124,
+      "offset": 133,
+      "quote": "insert 的参数是什么",
+      "prefix": "种套路；问 ContentValues 怎么用、",
+      "suffix": "、返回值是什么；\nCursor 遍历操作：que",
+      "color": "blue",
+      "note": "",
+      "created": 1798515139.1032078
+    },
+    {
+      "id": "amy85it9vwlebjk",
+      "block_line": 133,
+      "offset": 154,
+      "quote": "db.insert(\"students\", null, values);",
+      "prefix": "id); ...; long result = ",
+      "suffix": "\n成功返回新行 rowId（long，从 1 开",
+      "color": "yellow",
+      "note": "",
+      "created": 1798515214.7724135
+    },
+    {
+      "id": "amy85jzhod5qvah",
+      "block_line": 133,
+      "offset": 195,
+      "quote": "新行 rowId",
+      "prefix": "ts\", null, values);\n成功返回",
+      "suffix": "（long，从 1 开始）；失败返回 -1\nCo",
+      "color": "blue",
+      "note": "",
+      "created": 1798515269.4857662
+    },
+    {
+      "id": "amy85k7ypf2x4ba",
+      "block_line": 133,
+      "offset": 447,
+      "quote": "失败抛 SQLException",
+      "prefix": "xecSQL(sql);\n无返回值（void）；",
+      "suffix": "\n直接写 SQL 字符串；字符串拼接有 SQL ",
+      "color": "blue",
+      "note": "",
+      "created": 1798515280.4663157
+    },
+    {
+      "id": "amy85l1fm62q553",
+      "block_line": 133,
+      "offset": 140,
+      "quote": "long",
+      "prefix": "\"student_id\", id); ...; ",
+      "suffix": " result = db.insert(\"stu",
+      "color": "green",
+      "note": "",
+      "created": 1798515318.6603124
+    },
+    {
+      "id": "amy85ngy12r7rah",
+      "block_line": 138,
+      "offset": 100,
+      "quote": "复用",
+      "prefix": "串出错和 SQL 注入，代码更清晰；批量插入也可",
+      "suffix": " ContentValues（clear() 后",
+      "color": "green",
+      "note": "",
+      "created": 1798515432.0758643
+    },
+    {
+      "id": "amy85nm3ziecmbl",
+      "block_line": 140,
+      "offset": 95,
+      "quote": "- table：表名，此处 \"students\"",
+      "prefix": "ContentValues values)\n  ",
+      "suffix": "；\n  - nullColumnHack：当 v",
+      "color": "yellow",
+      "note": "",
+      "created": 1798515438.768799
+    },
+    {
+      "id": "amy85s3xhbunfsv",
+      "block_line": 189,
+      "offset": 116,
+      "quote": "onCreate和onUpgrade方法",
+      "prefix": "penHelper的子类,用于操作数据库 重写了",
+      "suffix": "\n\n        private static",
+      "color": "yellow",
+      "note": "",
+      "created": 1798515648.4874406
+    },
+    {
+      "id": "amy85z44ndvd09r",
+      "block_line": 237,
+      "offset": 155,
+      "quote": "全部 null 表示查整张表）。",
+      "prefix": "w String[] 只用于 where 参数；",
+      "suffix": "\n遍历：while (cursor.moveTo",
+      "color": "blue",
+      "note": "",
+      "created": 1798515975.3379588
+    },
+    {
+      "id": "amy85zqoyigg8zm",
+      "block_line": 237,
+      "offset": 237,
+      "quote": "boolean",
+      "prefix": "oveToNext() 将游标移到下一行并返回 ",
+      "suffix": "，直到没有下一行返回 false 结束循环；也可",
+      "color": "blue",
+      "note": "",
+      "created": 1798516004.5803504
+    },
+    {
+      "id": "amy861x31pklrqm",
+      "block_line": 237,
+      "offset": 456,
+      "quote": "注意 getColumnCount() 是列数，不是行数",
+      "prefix": "rsor.getCount()（填空 6 答案；",
+      "suffix": "）。\n资源关闭：cursor.close() 和",
+      "color": "blue",
+      "note": "",
+      "created": 1798516106.1748724
+    },
+    {
+      "id": "amy8623249zrvdq",
+      "block_line": 237,
+      "offset": 492,
+      "quote": "cursor.close() 和 db.close() 必须调用",
+      "prefix": "Count() 是列数，不是行数）。\n资源关闭：",
+      "suffix": "，防止内存泄漏/资源占用（try/finally",
+      "color": "blue",
+      "note": "",
+      "created": 1798516113.9189446
+    },
+    {
+      "id": "amy8655yqsuakr4",
+      "block_line": 237,
+      "offset": 296,
+      "quote": "先 cursor.getColumnIndexOrThrow(\"列名\") 得到列索引；",
+      "prefix": "oveToFirst() 移到第一行。\n取值：\n",
+      "suffix": "\n再 cursor.getString(inde",
+      "color": "blue",
+      "note": "",
+      "created": 1798516257.6521473
+    },
+    {
+      "id": "amy868xdoubv0vm",
+      "block_line": 278,
+      "offset": 582,
+      "quote": "cursor.close();\n        db.close();",
+      "prefix": "dent>\n        }\n        ",
+      "suffix": "\n        adapter.notifyD",
+      "color": "yellow",
+      "note": "",
+      "created": 1798516433.1492684
+    },
+    {
+      "id": "amy8697l53ux49i",
+      "block_line": 278,
+      "offset": 626,
+      "quote": "adapter.notifyDataSetChanged();//通知适配器数据变化 填充数据",
+      "prefix": "    db.close();\n        ",
+      "suffix": "\n    }\n\n\n",
+      "color": "green",
+      "note": "",
+      "created": 1798516446.3786225
+    }
+  ]
+}

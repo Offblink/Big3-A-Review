@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "doc": "05-ContentProvider与网络.md",
+  "annotations": [
+    {
+      "id": "amy5vm4u0za7wzo",
+      "block_line": 32,
+      "offset": 4,
+      "quote": "Looper 负责循环从 MessageQueue 中取出消息并交给对应的 Handler 处理",
+      "prefix": "\n解析：",
+      "suffix": "。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798377641.210628
+    },
+    {
+      "id": "amy5vq57x160ra8",
+      "block_line": 49,
+      "offset": 43,
+      "quote": "❌ “HEAD”：只获取响应头",
+      "prefix": "\nB ❌ “GET”：主要用于查询获取资源\nC ",
+      "suffix": "\nD ✅ “POST”：向服务器提交数据\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798377828.334154
+    },
+    {
+      "id": "amy5vrpobvp3xlv",
+      "block_line": 74,
+      "offset": 25,
+      "quote": "表单数据仍需具体 RequestBody 实现",
+      "prefix": "\nA ❌ “RequestBody 无需创建”：",
+      "suffix": "\nB ❌ “JsonObject 直接传”：Js",
+      "color": "yellow",
+      "note": "",
+      "created": 1798377901.5005167
+    },
+    {
+      "id": "amy5vs2v0kxie4k",
+      "block_line": 74,
+      "offset": 70,
+      "quote": "JsonObject 不是 RequestBody，需转成字符串再构建",
+      "prefix": "实现\nB ❌ “JsonObject 直接传”：",
+      "suffix": "\nC ✅ “FormBody（FormEncod",
+      "color": "green",
+      "note": "",
+      "created": 1798377918.5896885
+    },
+    {
+      "id": "amy5vycl7y93sdb",
+      "block_line": 87,
+      "offset": 4,
+      "quote": "Android SDK 自带 org.json 包",
+      "prefix": "\n解析：",
+      "suffix": "，原生解析 JSON 常用 JSONObject",
+      "color": "blue",
+      "note": "",
+      "created": 1798378211.1330159
+    },
+    {
+      "id": "amy5w3uvf5hwbx8",
+      "block_line": 129,
+      "offset": 17,
+      "quote": "onResponse 回调运行在后台子线程，",
+      "prefix": "\n解析：OkHttp 异步请求的 ",
+      "suffix": "不能直接操作 UI，需要切回主线程（如 Hand",
+      "color": "blue",
+      "note": "",
+      "created": 1798378468.1092446
+    },
+    {
+      "id": "amy5w3wsnkqkbbw",
+      "block_line": 129,
+      "offset": 39,
+      "quote": "不能直接操作 UI",
+      "prefix": "的 onResponse 回调运行在后台子线程，",
+      "suffix": "，需要切回主线程（如 Handler/runOn",
+      "color": "yellow",
+      "note": "",
+      "created": 1798378470.6002824
+    },
+    {
+      "id": "amy5w6iyivifu3x",
+      "block_line": 154,
+      "offset": 49,
+      "quote": "请求体",
+      "prefix": "字符串（query string）中，而不是放在",
+      "suffix": "中。\n",
+      "color": "yellow",
+      "note": "他都没有",
+      "created": 1798378592.6352816
+    },
+    {
+      "id": "amy5w7s45oydgbv",
+      "block_line": 171,
+      "offset": 1,
+      "quote": "84. 第33题 Android 9.0 明文 HTTP",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1798378651.1580255
+    },
+    {
+      "id": "amy5w80fa0cnaju",
+      "block_line": 179,
+      "offset": 71,
+      "quote": "如需使用需通过 networkSecurityConfig 配置放行。",
+      "prefix": "rtextTraffic 默认为 false），",
+      "suffix": "\n",
+      "color": "green",
+      "note": "",
+      "created": 1798378661.9278677
+    },
+    {
+      "id": "amy5wa66q3305dz",
+      "block_line": 190,
+      "offset": 95,
+      "quote": "opt",
+      "prefix": "抛异常版　C. readString()　D. ",
+      "suffix": "String(key, defValue)\n",
+      "color": "yellow",
+      "note": "什么的缩写",
+      "created": 1798378762.70747
+    }
+  ]
+}

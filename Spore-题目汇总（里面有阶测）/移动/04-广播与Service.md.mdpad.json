@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "doc": "04-广播与Service.md",
+  "annotations": [
+    {
+      "id": "amy595uu3rkciij",
+      "block_line": 95,
+      "offset": 4,
+      "quote": "B（绑定者全部解绑后服务销毁）",
+      "prefix": "\n解答：",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "那为什么前面说要独立销毁（与activity）",
+      "created": 1798339930.2058408
+    }
+  ]
+}

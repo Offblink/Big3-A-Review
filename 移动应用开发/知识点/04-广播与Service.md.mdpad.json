@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "doc": "04-广播与Service.md",
+  "annotations": [
+    {
+      "id": "amy77kgvrvuk5z3",
+      "block_line": 16,
+      "offset": 387,
+      "quote": "LocalBroadcastManager（已弃用），仅应用内传播，更安全高效",
+      "prefix": "局广播\n可跨应用/系统范围发送\n\n\n\n本地广播\n",
+      "suffix": "\n\n\n按来源\n系统广播\n如开机 BOOT_COM",
+      "color": "blue",
+      "note": "",
+      "created": 1798458185.0825853
+    },
+    {
+      "id": "amy77nnox136jw5",
+      "block_line": 35,
+      "offset": 553,
+      "quote": "Intent",
+      "prefix": "    Intent intent = new ",
+      "suffix": "(\"com.and01.CUSTOM_BROAD",
+      "color": "yellow",
+      "note": "所以广播是通过intent实现的？",
+      "created": 1798458333.8756163
+    },
+    {
+      "id": "amy77ohokle3idd",
+      "block_line": 56,
+      "offset": 29,
+      "quote": "重写 onReceive",
+      "prefix": "adcastReceiver 本身没有界面，通过",
+      "suffix": "(Context context, Intent",
+      "color": "blue",
+      "note": "",
+      "created": 1798458372.741208
+    },
+    {
+      "id": "amy77r3r01kb3tn",
+      "block_line": 56,
+      "offset": 101,
+      "quote": "主线程（UI 线程）",
+      "prefix": "播。\n判断 7：onReceive() 运行在 ",
+      "suffix": "，不是子线程；且执行时间不能超过约 10 秒（否",
+      "color": "blue",
+      "note": "",
+      "created": 1798458494.6555064
+    },
+    {
+      "id": "amy77snqetv0mft",
+      "block_line": 64,
+      "offset": 300,
+      "quote": "intent.getAction().equals(ACTION)",
+      "prefix": "null\n                && ",
+      "suffix": ") {\n\n            // 检测网络",
+      "color": "yellow",
+      "note": "接收广播的过程",
+      "created": 1798458567.2070434
+    },
+    {
+      "id": "amy77uwrqggox36",
+      "block_line": 64,
+      "offset": 225,
+      "quote": "Intent intent",
+      "prefix": "eceive(Context context, ",
+      "suffix": ") {\n        if (intent.g",
+      "color": "yellow",
+      "note": "广播",
+      "created": 1798458672.2329752
+    },
+    {
+      "id": "amy7821k0otvump",
+      "block_line": 101,
+      "offset": 472,
+      "quote": "调用 unregisterReceiver(receiver) 注销",
+      "prefix": " onStop() 或 onDestroy()）",
+      "suffix": "，否则内存泄漏/崩溃。\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798459005.0254397
+    },
+    {
+      "id": "amy78iwv3bxsfqz",
+      "block_line": 101,
+      "offset": 155,
+      "quote": "IntentFilter",
+      "prefix": "指定要监听的 Action ——填空 8 答案：",
+      "suffix": "；\n调用 registerReceiver(re",
+      "color": "blue",
+      "note": "",
+      "created": 1798459792.0968575
+    },
+    {
+      "id": "amy78jdftgkj32u",
+      "block_line": 101,
+      "offset": 172,
+      "quote": "registerReceiver(receiver, filter)",
+      "prefix": "空 8 答案：IntentFilter；\n调用 ",
+      "suffix": " 注册（单选 8 答案；Android 13+ ",
+      "color": "blue",
+      "note": "",
+      "created": 1798459813.5781898
+    },
+    {
+      "id": "amy78le7eui0yt8",
+      "block_line": 156,
+      "offset": 31,
+      "quote": "MyStaticReceiver",
+      "prefix": "iver\n    android:name=\".",
+      "suffix": "\"\n    android:exported=\"",
+      "color": "blue",
+      "note": "",
+      "created": 1798459907.8831742
+    },
+    {
+      "id": "amy78lhszglcax5",
+      "block_line": 156,
+      "offset": 83,
+      "quote": "intent-filter>",
+      "prefix": "d:exported=\"true\">\n    <",
+      "suffix": "\n        <action android",
+      "color": "blue",
+      "note": "",
+      "created": 1798459912.5485213
+    },
+    {
+      "id": "amy78ll1vrnhmtg",
+      "block_line": 156,
+      "offset": 61,
+      "quote": "exported=\"true",
+      "prefix": "icReceiver\"\n    android:",
+      "suffix": "\">\n    <intent-filter>\n ",
+      "color": "yellow",
+      "note": "",
+      "created": 1798459916.755718
+    },
+    {
+      "id": "amy78lp5e94iizk",
+      "block_line": 156,
+      "offset": 107,
+      "quote": "action",
+      "prefix": "intent-filter>\n        <",
+      "suffix": " android:name=\"android.i",
+      "color": "green",
+      "note": "",
+      "created": 1798459922.0679686
+    },
+    {
+      "id": "amy794kdot2u1g1",
+      "block_line": 202,
+      "offset": 42,
+      "quote": "没有用户界面，不直接与用户交互",
+      "prefix": "d 四大组件之一，用于在后台执行长时间运行操作，",
+      "suffix": "。\n运行在主线程（UI 线程）（判断 6）：Se",
+      "color": "yellow",
+      "note": "一前一后",
+      "created": 1798460802.3501363
+    },
+    {
+      "id": "amy7957p5kkosph",
+      "block_line": 202,
+      "offset": 140,
+      "quote": "耗时操作必须自己 new Thread(...) 或使用其他异步机制，否则 ANR",
+      "prefix": "est 指定 android:process）；",
+      "suffix": "。\n生命周期独立于启动它的组件（Started ",
+      "color": "blue",
+      "note": "",
+      "created": 1798460832.571141
+    },
+    {
+      "id": "amy79d4oyv7ixe2",
+      "block_line": 233,
+      "offset": 94,
+      "quote": "再次 startService(intent)：Service 已存在，不会再调 onCreate()，只再次调用 onStartCommand()（每次启动都调）",
+      "prefix": "nt flags, int startId)。\n",
+      "suffix": "。\n停止：stopService(intent)",
+      "color": "blue",
+      "note": "",
+      "created": 1798461201.923679
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "doc": "00-考试说明与命题清单.md",
+  "annotations": [
+    {
+      "id": "amy5ymdco75026n",
+      "block_line": 11,
+      "offset": 278,
+      "quote": "少选、多选都不得分",
+      "prefix": "多数是 3 个正确，个别 4 个、个别 2 个；",
+      "suffix": "（“都选成一个，那是一分都没有”）\n\n\n判断比例",
+      "color": "yellow",
+      "note": "",
+      "created": 1798382691.0980656
+    }
+  ]
+}

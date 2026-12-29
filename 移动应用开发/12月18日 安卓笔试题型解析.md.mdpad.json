@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "doc": "12月18日 安卓笔试题型解析.md",
+  "annotations": [
+    {
+      "id": "amy6v7tvfc44h8d",
+      "block_line": 17,
+      "offset": 413,
+      "quote": "哪一个",
+      "prefix": "是 Fragment 这个问题。它所依赖的核心是",
+      "suffix": "？比如你想进行 Fragment 当中的动态替换",
+      "color": "blue",
+      "note": "",
+      "created": 1798437439.9965062
+    },
+    {
+      "id": "amy6v7zehb8apjn",
+      "block_line": 17,
+      "offset": 436,
+      "quote": "动态替换显示",
+      "prefix": "是哪一个？比如你想进行 Fragment 当中的",
+      "suffix": "，所依赖的核心是哪个？\n03:11 Shared",
+      "color": "blue",
+      "note": "",
+      "created": 1798437447.1630871
+    },
+    {
+      "id": "amy7ef8wdh4sp87",
+      "block_line": 32,
+      "offset": 344,
+      "quote": "07:18 广播的分类，或者说广播的类型有哪些？听好了，我说的是广播的类型有哪些。",
+      "prefix": "e 的正确说法，其实就考我刚才说的这几个要点。\n",
+      "suffix": "\n07:45 动态注册广播接收器的步骤是什么？动",
+      "color": "yellow",
+      "note": "",
+      "created": 1798469698.7659874
+    }
+  ]
+}

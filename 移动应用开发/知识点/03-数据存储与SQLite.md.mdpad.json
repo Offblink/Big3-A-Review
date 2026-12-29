@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "doc": "03-数据存储与SQLite.md",
+  "annotations": [
+    {
+      "id": "amy6s42etf1gc72",
+      "block_line": 47,
+      "offset": 131,
+      "quote": "defValue",
+      "prefix": "取直接 pref.getString(key, ",
+      "suffix": ") / getInt / getBoolean ",
+      "color": "yellow",
+      "note": "",
+      "created": 1798432225.59169
+    },
+    {
+      "id": "amy6s907tdht4qt",
+      "block_line": 136,
+      "offset": 36,
+      "quote": "应用卸载时清除",
+      "prefix": "ata/<包名>/files/；仅本应用可访问；",
+      "suffix": "；不需要权限。\n写：FileOutputStre",
+      "color": "blue",
+      "note": "",
+      "created": 1798432456.0269406
+    },
+    {
+      "id": "amy6sfrccutlmx6",
+      "block_line": 189,
+      "offset": 32,
+      "quote": "整个数据库是一个 .db 文件",
+      "prefix": " 是 Android 内置的轻量级关系型数据库，",
+      "suffix": "。\n数据库文件保存在应用私有目录 /data/d",
+      "color": "yellow",
+      "note": "",
+      "created": 1798432771.118157
+    },
+    {
+      "id": "amy6svsy8odopkk",
+      "block_line": 195,
+      "offset": 61,
+      "quote": "DB_VERSION",
+      "prefix": "context, DB_NAME, null, ",
+      "suffix": ")（4 个参数：上下文、数据库名、CursorF",
+      "color": "yellow",
+      "note": "",
+      "created": 1798433519.6980636
+    },
+    {
+      "id": "amy6t6ggwfktw01",
+      "block_line": 262,
+      "offset": 581,
+      "quote": "课程代码以 ContentValues 为主",
+      "prefix": "t 片段，只有 ContentValues 版（",
+      "suffix": "）。\nupdate：db.update(\"stu",
+      "color": "green",
+      "note": "",
+      "created": 1798434016.7377932
+    },
+    {
+      "id": "amy6tf8ils7b1b7",
+      "block_line": 342,
+      "offset": 17,
+      "quote": "String",
+      "prefix": "\n\n// 使用原生SQL语句插入\n",
+      "suffix": " sql = \"INSERT INTO stud",
+      "color": "blue",
+      "note": "",
+      "created": 1798434426.3346956
+    },
+    {
+      "id": "amy6tlykzk6cgcp",
+      "block_line": 366,
+      "offset": 809,
+      "quote": "getCount",
+      "prefix": "d(\"\\n共 \").append(cursor.",
+      "suffix": "()).append(\" 条记录\");\n\n   ",
+      "color": "yellow",
+      "note": "",
+      "created": 1798434740.0530465
+    },
+    {
+      "id": "amy6tm8vozur9a4",
+      "block_line": 366,
+      "offset": 867,
+      "quote": "oString(",
+      "prefix": "   tvResult.setText(sb.t",
+      "suffix": "));\n        cursor.close",
+      "color": "blue",
+      "note": "",
+      "created": 1798434753.397841
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "doc": "01-Android基础与Activity.md",
+  "annotations": [
+    {
+      "id": "amy56hqdbdlw6oc",
+      "block_line": 15,
+      "offset": 38,
+      "quote": "完全不可见后执行onStop",
+      "prefix": "，Activity先失去焦点执行onPause，",
+      "suffix": "，说法正确。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798335445.4444978
+    },
+    {
+      "id": "amy56hvayfw055b",
+      "block_line": 15,
+      "offset": 15,
+      "quote": "Activity先失去焦点执行onPause",
+      "prefix": "\n解析：按Home键回到桌面，",
+      "suffix": "，完全不可见后执行onStop，说法正确。\n",
+      "color": "green",
+      "note": "",
+      "created": 1798335451.8365827
+    },
+    {
+      "id": "amy56jjl59z10o3",
+      "block_line": 46,
+      "offset": 120,
+      "quote": "局资源 id 不参与 Intent 匹配",
+      "prefix": "是靠这三要素匹配\nC ❌ “布局文件 id”：布",
+      "suffix": "\nD ❌ “目标类的包名”：明确包名/类名属于显",
+      "color": "green",
+      "note": "",
+      "created": 1798335529.9627469
+    },
+    {
+      "id": "amy56jwjck892ng",
+      "block_line": 38,
+      "offset": 1,
+      "quote": "7. 第7题 隐式Intent匹配依据 ⭐",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1798335546.7459638
+    },
+    {
+      "id": "amy56lusav4c3n5",
+      "block_line": 64,
+      "offset": 1,
+      "quote": "11. 第11题 Activity返回结果的方",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798335637.787873
+    },
+    {
+      "id": "amy56m0ivlt6fvj",
+      "block_line": 72,
+      "offset": 109,
+      "quote": "启动服务，不涉及界面结果回传",
+      "prefix": "回值\nC ❌ “startService()”：",
+      "suffix": "\nD ✅ “startActivityForRe",
+      "color": "blue",
+      "note": "",
+      "created": 1798335645.2255309
+    },
+    {
+      "id": "amy56mqxh0h1qrv",
+      "block_line": 83,
+      "offset": 16,
+      "quote": "Bundle可封装多个值或对象，是推荐的载体",
+      "prefix": "\n解析：Intent传递数据时，",
+      "suffix": "。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798335679.446558
+    },
+    {
+      "id": "amy56mtht861sy4",
+      "block_line": 85,
+      "offset": 59,
+      "quote": "数据库结果集",
+      "prefix": "View，不承载数据\nB ❌ “Cursor”：",
+      "suffix": "，与 Intent 传值无关\nC ❌ “Cont",
+      "color": "blue",
+      "note": "",
+      "created": 1798335682.7713792
+    },
+    {
+      "id": "amy56mz9cxm22qr",
+      "block_line": 85,
+      "offset": 100,
+      "quote": "数据库增改用的键值容器，不用于 Intent",
+      "prefix": "值无关\nC ❌ “ContentValues”：",
+      "suffix": "\nD ✅ “Bundle”：Bundle 可封装",
+      "color": "blue",
+      "note": "",
+      "created": 1798335690.2418234
+    },
+    {
+      "id": "amy56rzzqu5x049",
+      "block_line": 98,
+      "offset": 56,
+      "quote": "只是部分不可见（如被对话框半遮挡）时回调",
+      "prefix": "，属于返回流程\nB ❌ “onPause()”：",
+      "suffix": "\nC ❌ “onDestroy()”：销毁实例时",
+      "color": "yellow",
+      "note": "失去焦点",
+      "created": 1798335924.4706585
+    },
+    {
+      "id": "amy56s6ncyozj1h",
+      "block_line": 98,
+      "offset": 126,
+      "quote": "Activity 完全不可见时调用 onStop()",
+      "prefix": "，不是单纯被遮挡\nD ✅ “onStop()”：",
+      "suffix": "\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798335933.0968409
+    },
+    {
+      "id": "amy56sdtr3bja67",
+      "block_line": 98,
+      "offset": 20,
+      "quote": "是从停止态重新可见时回调，属于返回流程",
+      "prefix": "\n\nA ❌ “onRestart()”：",
+      "suffix": "\nB ❌ “onPause()”：只是部分不可见",
+      "color": "green",
+      "note": "",
+      "created": 1798335942.3998656
+    },
+    {
+      "id": "amy56t9q29gxlh8",
+      "block_line": 116,
+      "offset": 1,
+      "quote": "21. 第22题 获取启动Intent的方法",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798335983.73991
+    },
+    {
+      "id": "amy56ufjbc4nqvo",
+      "block_line": 132,
+      "offset": 1,
+      "quote": "26. 第27题 为Button设置点击事件监",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1798336037.92871
+    },
+    {
+      "id": "amy56usyz4rj7rz",
+      "block_line": 145,
+      "offset": 1,
+      "quote": "27. 第28题 putExtra传递对象",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "blue",
+      "note": "这玩意用在哪",
+      "created": 1798336055.3402474
+    },
+    {
+      "id": "amy56vh0pr4lzol",
+      "block_line": 169,
+      "offset": 91,
+      "quote": "Activity 没有 stop() 方法，onStop() 才是回调",
+      "prefix": "把自己从任务栈中移除\nC ❌ “stop()”：",
+      "suffix": "\nD ❌ “exit()”：无此方法；Syste",
+      "color": "blue",
+      "note": "",
+      "created": 1798336086.5065134
+    },
+    {
+      "id": "amy56vrnk9oy4zw",
+      "block_line": 161,
+      "offset": 1,
+      "quote": "30. 第31题 Android退出当前Act ⭐",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1798336100.2899182
+    },
+    {
+      "id": "amy5791133k8cd2",
+      "block_line": 151,
+      "offset": 45,
+      "quote": "Parcelable",
+      "prefix": "String以及实现了Serializable或",
+      "suffix": "接口的对象。\n",
+      "color": "yellow",
+      "note": "这啥",
+      "created": 1798336718.9682336
+    },
+    {
+      "id": "amy57gfe83th70d",
+      "block_line": 206,
+      "offset": 15,
+      "quote": "上下文和目标类",
+      "prefix": "\n解析：显式Intent需指定",
+      "suffix": "，C项使用new Intent(this, Se",
+      "color": "blue",
+      "note": "",
+      "created": 1798337064.1770725
+    },
+    {
+      "id": "amy57kvhyj7noq3",
+      "block_line": 229,
+      "offset": 46,
+      "quote": "B ✅ “getIntExtra(\"age\", 0)”：按 int 类型取 extra 并给默认值，与存入类型一致",
+      "prefix": "Intent 没有单参 getInt() 方法\n",
+      "suffix": "\nC ❌ “getStringExtra(\"ag",
+      "color": "blue",
+      "note": "",
+      "created": 1798337271.6708877
+    },
+    {
+      "id": "amy57mmy6pfv5z7",
+      "block_line": 255,
+      "offset": 13,
+      "quote": "签名在构建配置中",
+      "prefix": "\n\nA ❌ “配置签名”：",
+      "suffix": "，与 Activity 能否启动无关\nB ✅ “",
+      "color": "blue",
+      "note": "",
+      "created": 1798337353.9031625
+    },
+    {
+      "id": "amy57p8r4dmslha",
+      "block_line": 281,
+      "offset": 58,
+      "quote": "B ✅ “onRestart → onStart → onResume”：实例仍存活时回到前台的正确顺序",
+      "prefix": "回必先经过 onRestart/onStart\n",
+      "suffix": "\nC ❌ “onCreate → onStart",
+      "color": "blue",
+      "note": "为什么restart完还要start？他俩的分工是什么？",
+      "created": 1798337475.4739914
+    }
+  ]
+}

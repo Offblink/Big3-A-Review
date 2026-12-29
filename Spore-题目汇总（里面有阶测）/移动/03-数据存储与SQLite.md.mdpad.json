@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "doc": "03-数据存储与SQLite.md",
+  "annotations": [
+    {
+      "id": "amy57stpviti1vi",
+      "block_line": 17,
+      "offset": 192,
+      "quote": "SQLite 是单文件数据库”：整个数据库就是一个文件",
+      "prefix": "MIT/ROLLBACK），说法正确\nD ❌ “",
+      "suffix": "，说法正确\n\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798337642.6144507
+    },
+    {
+      "id": "amy57t18dxue6ur",
+      "block_line": 17,
+      "offset": 98,
+      "quote": "进程内嵌入式库",
+      "prefix": "e 需要单独安装数据库服务器”：SQLite 是",
+      "suffix": "，没有独立服务器进程，该说法错误，符合题意\nC ",
+      "color": "yellow",
+      "note": "",
+      "created": 1798337652.3508303
+    },
+    {
+      "id": "amy57vfphouexjn",
+      "block_line": 41,
+      "offset": 37,
+      "quote": "空列占位符",
+      "prefix": "法用于向SQLite数据库插入数据，参数为表名、",
+      "suffix": "和值。\n",
+      "color": "blue",
+      "note": "",
+      "created": 1798337764.4223955
+    },
+    {
+      "id": "amy57vri9pgkbcx",
+      "block_line": 43,
+      "offset": 121,
+      "quote": "execSQL 仅此一种”：execSQL 也能执行 INSERT 语句，但并非唯一方式，insert() 同样可用",
+      "prefix": "Hack、ContentValues\nC ❌ “",
+      "suffix": "\nD ❌ “put()”：put() 是 Con",
+      "color": "blue",
+      "note": "",
+      "created": 1798337779.71458
+    },
+    {
+      "id": "amy587czn1mdmqt",
+      "block_line": 167,
+      "offset": 21,
+      "quote": "仅适合存储少量简单键值对",
+      "prefix": "\n解析：SharedPreferences",
+      "suffix": "，不适合大量结构化列表数据。\n",
+      "color": "yellow",
+      "note": "类似于一些配置",
+      "created": 1798338320.7727067
+    },
+    {
+      "id": "amy58dlklb8aejr",
+      "block_line": 216,
+      "offset": 31,
+      "quote": "xml",
+      "prefix": "SharedPreferences”：键值写入 ",
+      "suffix": " 文件，应用重启后仍在\nB ❌ “静态局部变量”",
+      "color": "blue",
+      "note": "",
+      "created": 1798338611.8301773
+    },
+    {
+      "id": "amy58fke72munwy",
+      "block_line": 245,
+      "offset": 26,
+      "quote": "只控制访问权限与写入方式，不加密",
+      "prefix": "A ❌ “加密写入”：MODE_PRIVATE ",
+      "suffix": "\nB ✅ “覆盖原文件重新写入”：默认截断原文件",
+      "color": "blue",
+      "note": "",
+      "created": 1798338703.6155407
+    },
+    {
+      "id": "amy58gybkjdg71q",
+      "block_line": 237,
+      "offset": 1,
+      "quote": "44. 第47题 openFileOutput ⭐",
+      "prefix": "\n",
+      "suffix": "\n",
+      "color": "yellow",
+      "note": "",
+      "created": 1798338768.3211768
+    }
+  ]
+}
